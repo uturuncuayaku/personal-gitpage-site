@@ -717,13 +717,88 @@
       z-index: 320;
       margin-top: 10px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      gap: 18px;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 0 16px;
     }
 
     body.is-expanded .app-dock {
       display: none;
+    }
+
+    .marble-holder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px 10px;
+      border-radius: 22px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(14, 19, 24, 0.56) 100%);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -8px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .holder-slots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 5px 7px;
+      border-radius: 999px;
+      background: rgba(8, 12, 16, 0.36);
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.55),
+        0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .holder-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    .holder-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #93c5fd;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .marble-holder[data-category="cpp"] .holder-dot { background: #60a5fa; color: #60a5fa; }
+    .marble-holder[data-category="java"] .holder-dot { background: #fb923c; color: #fb923c; }
+    .marble-holder[data-category="security"] .holder-dot { background: #2dd4bf; color: #2dd4bf; }
+    .marble-holder[data-category="games"] .holder-dot { background: #86efac; color: #86efac; }
+
+    .marble-socket-empty {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px dashed rgba(251, 146, 60, 0.38);
+      background: radial-gradient(circle at 50% 55%, rgba(251, 146, 60, 0.08) 0%, rgba(8, 12, 16, 0.52) 72%);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.55);
+      color: rgba(253, 186, 116, 0.62);
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      user-select: none;
     }
 
     .marble-orb {
@@ -769,6 +844,27 @@
         radial-gradient(circle at 42% 52%, rgba(212, 140, 98, 0.45) 0%, rgba(92, 50, 28, 0.55) 58%, rgba(13, 18, 22, 0.88) 100%);
     }
 
+    .marble-orb.orb-rbac {
+      background:
+        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 54%),
+        radial-gradient(circle at 72% 76%, rgba(167, 139, 250, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 42% 52%, rgba(129, 140, 248, 0.42) 0%, rgba(44, 36, 78, 0.56) 58%, rgba(13, 18, 22, 0.88) 100%);
+    }
+
+    .marble-orb.orb-tls {
+      background:
+        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 54%),
+        radial-gradient(circle at 72% 76%, rgba(56, 189, 248, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 42% 52%, rgba(45, 212, 191, 0.42) 0%, rgba(20, 62, 68, 0.56) 58%, rgba(13, 18, 22, 0.88) 100%);
+    }
+
+    .marble-orb.orb-threads {
+      background:
+        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 54%),
+        radial-gradient(circle at 72% 76%, rgba(250, 204, 21, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 42% 52%, rgba(234, 179, 8, 0.38) 0%, rgba(74, 56, 20, 0.56) 58%, rgba(13, 18, 22, 0.88) 100%);
+    }
+
     .marble-orb:hover {
       transform: translateY(-3px) scale(1.06);
       box-shadow:
@@ -776,6 +872,53 @@
         0 0 24px rgba(134, 239, 172, 0.32),
         inset 0 2px 5px rgba(255, 255, 255, 0.78),
         inset 0 -6px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Home-load staggered drop & bounce off the glass tiles */
+    .marble-orb.is-pre-drop {
+      opacity: 0;
+      transform: translateY(-260px) scale(0.72);
+      pointer-events: none;
+    }
+
+    .marble-orb.is-dropping {
+      animation: marbleDropBounce 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes marbleDropBounce {
+      0% {
+        opacity: 0;
+        transform: translateY(-260px) scale(0.72) rotate(-24deg);
+      }
+      18% {
+        opacity: 1;
+      }
+      34% {
+        /* First bounce off the front glass tile */
+        transform: translateY(-96px) scaleX(1.09) scaleY(0.91) rotate(8deg);
+      }
+      50% {
+        transform: translateY(-142px) scale(0.98) rotate(14deg);
+      }
+      70% {
+        /* Land in the dock */
+        transform: translateY(6px) scaleX(1.11) scaleY(0.89) rotate(-4deg);
+      }
+      83% {
+        transform: translateY(-16px) scale(1.02) rotate(3deg);
+      }
+      93% {
+        transform: translateY(3px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marble-orb.is-pre-drop { opacity: 1; transform: none; pointer-events: auto; }
+      .marble-orb.is-dropping { animation: none; }
     }
 
     .marble-orb.is-active-app {
@@ -818,7 +961,10 @@
 
     /* 8. C++ MEMORY & FUNCTION VISUALIZER (100% FULLSCREEN WHEN ACTIVE) */
     body.is-cpp-fullscreen .hero-viewport,
-    body.is-dns-fullscreen .hero-viewport {
+    body.is-dns-fullscreen .hero-viewport,
+    body.is-rbac-fullscreen .hero-viewport,
+    body.is-tls-fullscreen .hero-viewport,
+    body.is-threads-fullscreen .hero-viewport {
       display: none;
     }
 
@@ -1437,7 +1583,10 @@
       gap: 14px;
     }
 
-    #dnsCanvas {
+    #dnsCanvas,
+    #rbacCanvas,
+    #tlsCanvas,
+    #threadsCanvas {
       width: 100%;
       height: 100%;
       min-height: 270px;
@@ -1568,6 +1717,21 @@
     @media (prefers-reduced-motion: reduce) {
       .bubble { animation: none; }
     }
+
+    /* 13. VIEWPORT BEVELED CUT-GLASS BEZEL */
+    .viewport-frame {
+      position: fixed;
+      inset: 8px;
+      z-index: 420;
+      border-radius: 26px;
+      pointer-events: none;
+      border: 6px solid rgba(255, 255, 255, 0.06);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.18),
+        0 18px 40px rgba(0, 0, 0, 0.45);
+    }
   </style>
 </head>
 <body>
@@ -1577,6 +1741,8 @@
     <div class="bubble bubble-2"></div>
     <div class="bubble bubble-3"></div>
   </div>
+
+  <div class="viewport-frame" id="viewportFrame" aria-hidden="true"></div>
 
   <div class="hero-viewport">
     <main class="wheel-stage" id="wheelStage" aria-label="3D glass tabletop carousel">
@@ -1762,19 +1928,55 @@
 
   <div class="status-bar" id="status">Drag, scroll, hold ▲/▼, or double-click a tile — Front: About Me</div>
 
-  <div class="app-dock" aria-label="Inner app marbles">
-    <button type="button" class="marble-orb" id="orbGame" title="Marble Run Shooter (resets on minimize)" aria-label="Toggle Antigravity Marble Run">
-      <span class="marble-orb-ring" aria-hidden="true"></span>
-      <span class="marble-orb-word">ORBIT</span>
-    </button>
-    <button type="button" class="marble-orb orb-cpp" id="orbCpp" title="C++ Memory & Function Visualizer (keeps state in background)" aria-label="Toggle C++ Memory Visualizer">
-      <span class="marble-orb-ring" aria-hidden="true"></span>
-      <span class="marble-orb-word">C++ MEM</span>
-    </button>
-    <button type="button" class="marble-orb orb-dns" id="orbDns" title="DNS Server & Client-Server Visualizer (keeps state in background)" aria-label="Toggle DNS Server Visualizer">
-      <span class="marble-orb-ring" aria-hidden="true"></span>
-      <span class="marble-orb-word">DNS SRV</span>
-    </button>
+  <div class="app-dock" aria-label="Categorized marble holders">
+    <div class="marble-holder" data-category="cpp" aria-label="C++ marble holder">
+      <div class="holder-slots">
+        <button type="button" class="marble-orb orb-cpp" id="orbCpp" title="C++ Memory & Function Visualizer (keeps state in background)" aria-label="Toggle C++ Memory Visualizer">
+          <span class="marble-orb-ring" aria-hidden="true"></span>
+          <span class="marble-orb-word">C++ MEM</span>
+        </button>
+        <button type="button" class="marble-orb orb-dns" id="orbDns" title="DNS Server & Client-Server Visualizer (keeps state in background)" aria-label="Toggle DNS Server Visualizer">
+          <span class="marble-orb-ring" aria-hidden="true"></span>
+          <span class="marble-orb-word">DNS SRV</span>
+        </button>
+        <button type="button" class="marble-orb orb-threads" id="orbThreads" title="C++ Concurrency: Data Race vs Mutex vs Atomic" aria-label="Toggle Threads Concurrency Visualizer">
+          <span class="marble-orb-ring" aria-hidden="true"></span>
+          <span class="marble-orb-word">THREADS</span>
+        </button>
+      </div>
+      <div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>C++</div>
+    </div>
+
+    <div class="marble-holder" data-category="java" aria-label="Java marble holder">
+      <div class="holder-slots">
+        <div class="marble-socket-empty" title="Java marble coming soon">SOON</div>
+      </div>
+      <div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Java</div>
+    </div>
+
+    <div class="marble-holder" data-category="security" aria-label="Security marble holder">
+      <div class="holder-slots">
+        <button type="button" class="marble-orb orb-rbac" id="orbRbac" title="RBAC / IdP & std::unordered_map Visualizer" aria-label="Toggle RBAC and IdP Visualizer">
+          <span class="marble-orb-ring" aria-hidden="true"></span>
+          <span class="marble-orb-word">RBAC IDP</span>
+        </button>
+        <button type="button" class="marble-orb orb-tls" id="orbTls" title="TLS 1.3 Handshake & Session Resumption Visualizer" aria-label="Toggle TLS 1.3 Visualizer">
+          <span class="marble-orb-ring" aria-hidden="true"></span>
+          <span class="marble-orb-word">TLS 1.3</span>
+        </button>
+      </div>
+      <div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Security</div>
+    </div>
+
+    <div class="marble-holder" data-category="games" aria-label="Games marble holder">
+      <div class="holder-slots">
+        <button type="button" class="marble-orb" id="orbGame" title="Marble Run Shooter (resets on minimize)" aria-label="Toggle Antigravity Marble Run">
+          <span class="marble-orb-ring" aria-hidden="true"></span>
+          <span class="marble-orb-word">ORBIT</span>
+        </button>
+      </div>
+      <div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Games</div>
+    </div>
   </div>
   </div>
 
@@ -1993,6 +2195,143 @@
     </div>
   </section>
 
+  <!-- 10. RBAC / IDP & STD::UNORDERED_MAP VISUALIZER -->
+  <section class="dns-section is-hidden" id="rbacAppSection" aria-label="RBAC and IdP Visualizer">
+    <div class="cpp-bg-orb" aria-hidden="true" style="background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(167,139,250,0.4) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(129,140,248,0.34) 0%, rgba(44,36,78,0.52) 60%, rgba(13,18,22,0.82) 100%);">
+      <span class="cpp-bg-orb-ring"></span>
+      <span class="cpp-bg-orb-title">RBAC IDP</span>
+    </div>
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <span class="game-badge" style="color:#c4b5fd;">RBAC / IdP — std::unordered_map</span>
+        <span class="game-controls-hint" id="rbacStatusDesc">Select a Role &amp; Endpoint, then send an OIDC/JWT request</span>
+      </div>
+      <div class="game-stats">
+        <button type="button" class="game-btn" id="rbacSendBtn">Send Request</button>
+        <button type="button" class="game-btn" id="rbacMinimizeBtn">○ Minimize</button>
+      </div>
+    </div>
+    <div class="dns-main-box">
+      <canvas id="rbacCanvas"></canvas>
+      <div class="dns-controls-col">
+        <div class="cpp-pane-title"><span>Token Role &amp; Hash Buckets</span></div>
+        <div class="cpp-scale-row">
+          <button type="button" class="cpp-scale-btn rbac-role-btn is-active" data-role="admin">Admin</button>
+          <button type="button" class="cpp-scale-btn rbac-role-btn" data-role="editor">Editor</button>
+          <button type="button" class="cpp-scale-btn rbac-role-btn" data-role="viewer">Viewer</button>
+          <button type="button" class="cpp-scale-btn rbac-role-btn" data-role="tampered">Bad JWT</button>
+        </div>
+        <div class="cpp-scale-row">
+          <button type="button" class="cpp-scale-btn rbac-act-btn is-active" data-act="GET /docs">GET /docs</button>
+          <button type="button" class="cpp-scale-btn rbac-act-btn" data-act="POST /docs">POST /docs</button>
+          <button type="button" class="cpp-scale-btn rbac-act-btn" data-act="DELETE /users">DEL /users</button>
+        </div>
+        <div class="cpp-frame-card" style="padding:7px 10px;">
+          <div class="cpp-var-row"><span>std::hash(sub) % 8</span><strong id="rbacBucketInfo">Bucket #3 • O(1)</strong></div>
+          <div class="cpp-var-row"><span>Auth Result</span><strong id="rbacResult">READY</strong></div>
+        </div>
+        <div class="dns-zone-list" id="rbacBucketsList"></div>
+      </div>
+    </div>
+    <div class="cpp-lesson-pane">
+      <span class="cpp-lesson-badge" style="color:#c4b5fd;border-color:rgba(167,139,250,0.4);background:rgba(167,139,250,0.16);">RBAC &amp; IdP</span>
+      <div class="cpp-lesson-text" id="rbacLessonText"><strong>O(1) Access Control:</strong> An IdP signs a JWT (OIDC/PKCE) with your <code>sub</code> &amp; <code>role</code>. The API hashes <code>sub</code> into a <code>std::unordered_map</code> bucket in <code>O(1)</code> to enforce least-privilege RBAC before touching any database.</div>
+    </div>
+  </section>
+
+  <!-- 11. TLS 1.3 HANDSHAKE & SESSION RESUMPTION -->
+  <section class="dns-section is-hidden" id="tlsAppSection" aria-label="TLS 1.3 Visualizer">
+    <div class="cpp-bg-orb" aria-hidden="true" style="background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(45,212,191,0.4) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(56,189,248,0.34) 0%, rgba(20,62,68,0.52) 60%, rgba(13,18,22,0.82) 100%);">
+      <span class="cpp-bg-orb-ring"></span>
+      <span class="cpp-bg-orb-title">TLS 1.3</span>
+    </div>
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <span class="game-badge" style="color:#5eead4;">TLS 1.3 — Handshake &amp; Framing</span>
+        <span class="game-controls-hint" id="tlsStatusDesc">Ready — run a 1-RTT Handshake or 0-RTT PSK Resumption</span>
+      </div>
+      <div class="game-stats">
+        <button type="button" class="game-btn" id="tlsStartBtn">Run Handshake</button>
+        <button type="button" class="game-btn" id="tlsMinimizeBtn">○ Minimize</button>
+      </div>
+    </div>
+    <div class="dns-main-box">
+      <canvas id="tlsCanvas"></canvas>
+      <div class="dns-controls-col">
+        <div class="cpp-pane-title"><span>Handshake Mode &amp; Cipher</span></div>
+        <div class="cpp-scale-row">
+          <button type="button" class="cpp-scale-btn tls-mode-btn is-active" data-mode="1rtt">Full 1-RTT (ECDHE)</button>
+          <button type="button" class="cpp-scale-btn tls-mode-btn" data-mode="0rtt">0-RTT Resumption (PSK)</button>
+        </div>
+        <div class="cpp-frame-card" style="padding:8px 10px;">
+          <div class="cpp-var-row"><span>Cipher Suite</span><strong>TLS_AES_256_GCM_SHA384</strong></div>
+          <div class="cpp-var-row"><span>Key Exchange</span><strong id="tlsKex">X25519 (Forward Secrecy)</strong></div>
+          <div class="cpp-var-row"><span>Handshake RTT</span><strong id="tlsRtt">1 RTT (~22ms)</strong></div>
+        </div>
+        <div class="dns-zone-list" id="tlsLogList"></div>
+      </div>
+    </div>
+    <div class="cpp-lesson-pane">
+      <span class="cpp-lesson-badge" style="color:#5eead4;border-color:rgba(45,212,191,0.4);background:rgba(45,212,191,0.16);">TLS 1.3</span>
+      <div class="cpp-lesson-text" id="tlsLessonText"><strong>Why TLS 1.3 is Faster:</strong> TLS 1.2 needed 2 RTTs before sending data. TLS 1.3 sends <code>ClientHello + X25519 KeyShare</code> together in <strong>1 RTT</strong> (or <strong>0 RTT</strong> with a cached PSK ticket) while encrypting certificates and headers.</div>
+    </div>
+  </section>
+
+  <!-- 12. C++ CONCURRENCY (DATA RACE VS MUTEX VS ATOMIC) -->
+  <section class="dns-section is-hidden" id="threadsAppSection" aria-label="C++ Concurrency Visualizer">
+    <div class="cpp-bg-orb" aria-hidden="true" style="background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(250,204,21,0.36) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(234,179,8,0.34) 0%, rgba(74,56,20,0.52) 60%, rgba(13,18,22,0.82) 100%);">
+      <span class="cpp-bg-orb-ring"></span>
+      <span class="cpp-bg-orb-title">THREADS</span>
+    </div>
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <span class="game-badge" style="color:#fde047;">C++ Concurrency — std::thread</span>
+        <span class="game-controls-hint" id="threadsStatusDesc">Compare Data Race vs. std::mutex vs. std::atomic</span>
+      </div>
+      <div class="game-stats">
+        <button type="button" class="game-btn" id="threadsBurstBtn">Run 3-Thread Burst</button>
+        <button type="button" class="game-btn" id="threadsResetBtn">Reset</button>
+        <button type="button" class="game-btn" id="threadsMinimizeBtn">○ Minimize</button>
+      </div>
+    </div>
+    <div class="dns-main-box">
+      <canvas id="threadsCanvas"></canvas>
+      <div class="dns-controls-col">
+        <div class="cpp-pane-title"><span>Synchronization Mode</span></div>
+        <div class="cpp-scale-row">
+          <button type="button" class="cpp-scale-btn thr-mode-btn is-active" data-tmode="race">No Lock (Race)</button>
+          <button type="button" class="cpp-scale-btn thr-mode-btn" data-tmode="mutex">std::mutex</button>
+          <button type="button" class="cpp-scale-btn thr-mode-btn" data-tmode="atomic">std::atomic</button>
+        </div>
+        <div class="cpp-metrics-row">
+          <div class="cpp-metric">Expected Writes<strong id="thrExpected">0</strong></div>
+          <div class="cpp-metric">Actual Heap Value<strong id="thrActual">0</strong></div>
+          <div class="cpp-metric">Lost Updates<strong id="thrLost" style="color:#ef4444;">0</strong></div>
+          <div class="cpp-metric">Lock Stalls<strong id="thrStalls">0</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="cpp-lesson-pane">
+      <span class="cpp-lesson-badge" style="color:#fde047;border-color:rgba(250,204,21,0.4);background:rgba(250,204,21,0.14);">Concurrency</span>
+      <div class="cpp-lesson-text" id="threadsLessonText"><strong>Data Race vs. Synchronization:</strong> When 3 <code>std::thread</code> workers read-modify-write the same Heap address without locking, updates overwrite each other. <code>std::mutex</code> serializes access (safe, with stalls); <code>std::atomic</code> uses CPU hardware CAS instructions (safe &amp; lock-free).</div>
+    </div>
+  </section>
+
   <script>
     const stage = document.getElementById("wheelStage");
     const status = document.getElementById("status");
@@ -2002,18 +2341,47 @@
     const orbGame = document.getElementById("orbGame");
     const orbCpp = document.getElementById("orbCpp");
     const orbDns = document.getElementById("orbDns");
+    const orbRbac = document.getElementById("orbRbac");
+    const orbTls = document.getElementById("orbTls");
+    const orbThreads = document.getElementById("orbThreads");
+
+    // Wait 250ms after load so tiles settle, then drop & bounce each marble off the glass tiles
+    const allOrbs = [orbGame, orbCpp, orbDns, orbRbac, orbTls, orbThreads];
+    allOrbs.forEach((orb) => orb.classList.add("is-pre-drop"));
+    setTimeout(() => {
+      allOrbs.forEach((orb, idx) => {
+        setTimeout(() => {
+          orb.classList.remove("is-pre-drop");
+          orb.classList.add("is-dropping");
+          orb.addEventListener("animationend", () => {
+            orb.classList.remove("is-dropping");
+          }, { once: true });
+        }, idx * 70);
+      });
+    }, 250);
+
     const gameSection = document.getElementById("marbleGameSection");
     const cppSection = document.getElementById("cppAppSection");
     const dnsSection = document.getElementById("dnsAppSection");
+    const rbacSection = document.getElementById("rbacAppSection");
+    const tlsSection = document.getElementById("tlsAppSection");
+    const threadsSection = document.getElementById("threadsAppSection");
+
     const gameMinimizeBtn = document.getElementById("gameMinimizeBtn");
     const cppMinimizeBtn = document.getElementById("cppMinimizeBtn");
     const dnsMinimizeBtn = document.getElementById("dnsMinimizeBtn");
+    const rbacMinimizeBtn = document.getElementById("rbacMinimizeBtn");
+    const tlsMinimizeBtn = document.getElementById("tlsMinimizeBtn");
+    const threadsMinimizeBtn = document.getElementById("threadsMinimizeBtn");
 
-    let activeInnerApp = null; // "game" | "cpp" | "dns" | null
+    let activeInnerApp = null; // "game" | "cpp" | "dns" | "rbac" | "tls" | "threads" | null
     let onResetGameHook = null;
     let onResizeGameHook = null;
     let onResizeCppHook = null;
     let onResizeDnsHook = null;
+    let onResizeRbacHook = null;
+    let onResizeTlsHook = null;
+    let onResizeThreadsHook = null;
 
     function setActiveInnerApp(nextApp) {
       if (activeInnerApp === "game" && nextApp !== "game" && typeof onResetGameHook === "function") {
@@ -2023,21 +2391,27 @@
       document.body.classList.toggle("has-open-game", activeInnerApp === "game");
       document.body.classList.toggle("is-cpp-fullscreen", activeInnerApp === "cpp");
       document.body.classList.toggle("is-dns-fullscreen", activeInnerApp === "dns");
+      document.body.classList.toggle("is-rbac-fullscreen", activeInnerApp === "rbac");
+      document.body.classList.toggle("is-tls-fullscreen", activeInnerApp === "tls");
+      document.body.classList.toggle("is-threads-fullscreen", activeInnerApp === "threads");
+
       gameSection.classList.toggle("is-hidden", activeInnerApp !== "game");
       cppSection.classList.toggle("is-hidden", activeInnerApp !== "cpp");
       dnsSection.classList.toggle("is-hidden", activeInnerApp !== "dns");
+      rbacSection.classList.toggle("is-hidden", activeInnerApp !== "rbac");
+      tlsSection.classList.toggle("is-hidden", activeInnerApp !== "tls");
+      threadsSection.classList.toggle("is-hidden", activeInnerApp !== "threads");
+
       orbGame.classList.toggle("is-active-app", activeInnerApp === "game");
       orbCpp.classList.toggle("is-active-app", activeInnerApp === "cpp");
       orbDns.classList.toggle("is-active-app", activeInnerApp === "dns");
+      orbRbac.classList.toggle("is-active-app", activeInnerApp === "rbac");
+      orbTls.classList.toggle("is-active-app", activeInnerApp === "tls");
+      orbThreads.classList.toggle("is-active-app", activeInnerApp === "threads");
 
-      if (activeInnerApp === "game" && typeof onResizeGameHook === "function") {
-        requestAnimationFrame(onResizeGameHook);
-      }
-      if (activeInnerApp === "cpp" && typeof onResizeCppHook === "function") {
-        requestAnimationFrame(onResizeCppHook);
-      }
-      if (activeInnerApp === "dns" && typeof onResizeDnsHook === "function") {
-        requestAnimationFrame(onResizeDnsHook);
+      const hooks = { game: onResizeGameHook, cpp: onResizeCppHook, dns: onResizeDnsHook, rbac: onResizeRbacHook, tls: onResizeTlsHook, threads: onResizeThreadsHook };
+      if (activeInnerApp && typeof hooks[activeInnerApp] === "function") {
+        requestAnimationFrame(hooks[activeInnerApp]);
       }
     }
 
@@ -2049,21 +2423,16 @@
       });
     });
 
-    orbGame.addEventListener("click", () => {
-      setActiveInnerApp(activeInnerApp === "game" ? null : "game");
-    });
+    orbGame.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "game" ? null : "game"));
+    orbCpp.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "cpp" ? null : "cpp"));
+    orbDns.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "dns" ? null : "dns"));
+    orbRbac.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "rbac" ? null : "rbac"));
+    orbTls.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "tls" ? null : "tls"));
+    orbThreads.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "threads" ? null : "threads"));
 
-    orbCpp.addEventListener("click", () => {
-      setActiveInnerApp(activeInnerApp === "cpp" ? null : "cpp");
+    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn].forEach((btn) => {
+      btn.addEventListener("click", () => setActiveInnerApp(null));
     });
-
-    orbDns.addEventListener("click", () => {
-      setActiveInnerApp(activeInnerApp === "dns" ? null : "dns");
-    });
-
-    gameMinimizeBtn.addEventListener("click", () => setActiveInnerApp(null));
-    cppMinimizeBtn.addEventListener("click", () => setActiveInnerApp(null));
-    dnsMinimizeBtn.addEventListener("click", () => setActiveInnerApp(null));
 
     const COUNT = slabs.length;
 
@@ -4308,6 +4677,352 @@
 
       renderZones();
       requestAnimationFrame(drawDnsLoop);
+    })();
+
+    // =========================================================
+    // RBAC / IDP & STD::UNORDERED_MAP VISUALIZER
+    // =========================================================
+    (function initRbacApp() {
+      const canvas = document.getElementById("rbacCanvas");
+      const ctx = canvas.getContext("2d");
+      const sendBtn = document.getElementById("rbacSendBtn");
+      const statusEl = document.getElementById("rbacStatusDesc");
+      const bucketInfoEl = document.getElementById("rbacBucketInfo");
+      const resultEl = document.getElementById("rbacResult");
+      const bucketsListEl = document.getElementById("rbacBucketsList");
+      const lessonEl = document.getElementById("rbacLessonText");
+
+      const BUCKETS = [
+        { b: 0, key: "sub:u_881", role: "viewer" },
+        { b: 1, key: "empty", role: "—" },
+        { b: 2, key: "sub:u_404", role: "editor" },
+        { b: 3, key: "sub:u_001", role: "admin" },
+        { b: 4, key: "empty", role: "—" },
+        { b: 5, key: "sub:u_519", role: "editor -> viewer" }
+      ];
+      const ROLE_BUCKET = { admin: 3, editor: 2, viewer: 0, tampered: -1 };
+      const PERMS = {
+        admin: ["GET /docs", "POST /docs", "DELETE /users"],
+        editor: ["GET /docs", "POST /docs"],
+        viewer: ["GET /docs"],
+        tampered: []
+      };
+
+      let activeRole = "admin";
+      let activeAct = "GET /docs";
+      let activeBucket = 3;
+      let packet = null;
+      let lastTime = performance.now();
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const r = canvas.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          canvas.width = Math.round(r.width * dpr);
+          canvas.height = Math.round(r.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+      window.addEventListener("resize", resizeCanvas);
+      onResizeRbacHook = resizeCanvas;
+
+      function renderRbacUI() {
+        document.querySelectorAll(".rbac-role-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.role === activeRole));
+        document.querySelectorAll(".rbac-act-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.act === activeAct));
+        bucketsListEl.innerHTML = BUCKETS.map((item) => `
+          <div class="dns-zone-row" style="${item.b === activeBucket ? "border-color:#c4b5fd;background:rgba(167,139,250,0.18);" : ""}">
+            <span>Bucket #${item.b} [${item.key}]</span>
+            <strong style="color:${item.role === "—" ? "#64748b" : "#86efac"}">${item.role}</strong>
+          </div>
+        `).join("");
+      }
+
+      function sendRequest() {
+        const bIdx = ROLE_BUCKET[activeRole];
+        activeBucket = bIdx;
+        const allowed = PERMS[activeRole].includes(activeAct);
+        const code = activeRole === "tampered" ? "401 INVALID SIG" : (allowed ? "200 OK" : "403 FORBIDDEN");
+        const color = activeRole === "tampered" ? "#ef4444" : (allowed ? "#86efac" : "#fdba74");
+
+        bucketInfoEl.textContent = bIdx >= 0 ? `Bucket #${bIdx} • O(1)` : "Rejected at JWT Verify";
+        resultEl.textContent = code;
+        resultEl.style.color = color;
+        statusEl.textContent = `${activeRole.toUpperCase()} -> ${activeAct} => ${code}`;
+        lessonEl.innerHTML = activeRole === "tampered"
+          ? `<strong>401 Signature Rejected:</strong> The IdP public key (RS256/PKCE) caught a tampered JWT before ever touching <code>std::unordered_map</code> or the database.`
+          : allowed
+            ? `<strong>200 Allowed (${activeRole}):</strong> Hashed <code>sub</code> directly to <code>Bucket #${bIdx}</code> in <code>O(1)</code> and verified <code>${activeAct}</code> permission.`
+            : `<strong>403 Least-Privilege Block:</strong> Signature is valid (<code>Bucket #${bIdx}</code>), but role <code>${activeRole}</code> lacks permission for <code>${activeAct}</code>.`;
+
+        packet = {
+          step: 0,
+          t: 0,
+          color,
+          code,
+          steps: activeRole === "tampered"
+            ? [{ from: 0, to: 1, lbl: "Bad JWT" }, { from: 1, to: 0, lbl: "401" }]
+            : [{ from: 0, to: 1, lbl: "OIDC JWT" }, { from: 1, to: 2, lbl: `Hash #${bIdx}` }, { from: 2, to: 3, lbl: code }, { from: 3, to: 0, lbl: code }]
+        };
+        renderRbacUI();
+      }
+
+      document.querySelectorAll(".rbac-role-btn").forEach((b) => b.addEventListener("click", () => { activeRole = b.dataset.role; renderRbacUI(); }));
+      document.querySelectorAll(".rbac-act-btn").forEach((b) => b.addEventListener("click", () => { activeAct = b.dataset.act; renderRbacUI(); }));
+      sendBtn.addEventListener("click", sendRequest);
+
+      function drawLoop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        if (activeInnerApp === "rbac") {
+          const w = canvas.clientWidth, h = canvas.clientHeight;
+          if (w && h) {
+            ctx.clearRect(0, 0, w, h);
+            const nodes = [
+              { x: w * 0.14, y: h * 0.5, label: "Client", sub: activeRole, color: "#93c5fd" },
+              { x: w * 0.38, y: h * 0.5, label: "IdP / JWT", sub: "Verify Sig", color: "#c4b5fd" },
+              { x: w * 0.64, y: h * 0.5, label: "unordered_map", sub: "O(1) Bucket", color: "#fde047" },
+              { x: w * 0.88, y: h * 0.5, label: "API Resource", sub: activeAct, color: "#86efac" }
+            ];
+            ctx.strokeStyle = "rgba(255,255,255,0.16)";
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 3; i++) {
+              ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[i + 1].x, nodes[i + 1].y); ctx.stroke();
+            }
+            nodes.forEach((n) => {
+              ctx.beginPath(); ctx.roundRect(n.x - 46, n.y - 24, 92, 48, 10);
+              ctx.fillStyle = "rgba(18,24,34,0.94)"; ctx.fill();
+              ctx.strokeStyle = n.color; ctx.lineWidth = 1.6; ctx.stroke();
+              ctx.fillStyle = "#f8fafc"; ctx.font = "700 10px sans-serif"; ctx.textAlign = "center";
+              ctx.fillText(n.label, n.x, n.y - 3);
+              ctx.fillStyle = n.color; ctx.font = "10px monospace";
+              ctx.fillText(n.sub, n.x, n.y + 12);
+            });
+            if (packet && packet.step < packet.steps.length) {
+              const st = packet.steps[packet.step];
+              packet.t += dt * 1.8;
+              if (packet.t >= 1) { packet.t = 0; packet.step += 1; if (packet.step >= packet.steps.length) packet = null; }
+              if (packet) {
+                const a = nodes[st.from], b = nodes[st.to];
+                const px = a.x + (b.x - a.x) * packet.t, py = a.y - Math.sin(packet.t * Math.PI) * 20;
+                ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2); ctx.fillStyle = packet.color; ctx.fill();
+                ctx.fillStyle = "#f8fafc"; ctx.font = "700 10px monospace"; ctx.fillText(st.lbl, px, py - 11);
+              }
+            }
+          }
+        }
+        requestAnimationFrame(drawLoop);
+      }
+      renderRbacUI();
+      requestAnimationFrame(drawLoop);
+    })();
+
+    // =========================================================
+    // TLS 1.3 HANDSHAKE & SESSION RESUMPTION
+    // =========================================================
+    (function initTlsApp() {
+      const canvas = document.getElementById("tlsCanvas");
+      const ctx = canvas.getContext("2d");
+      const startBtn = document.getElementById("tlsStartBtn");
+      const statusEl = document.getElementById("tlsStatusDesc");
+      const kexEl = document.getElementById("tlsKex");
+      const rttEl = document.getElementById("tlsRtt");
+      const logEl = document.getElementById("tlsLogList");
+      const lessonEl = document.getElementById("tlsLessonText");
+
+      let mode = "1rtt";
+      let pkt = null;
+      let lastTime = performance.now();
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const r = canvas.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          canvas.width = Math.round(r.width * dpr);
+          canvas.height = Math.round(r.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+      window.addEventListener("resize", resizeCanvas);
+      onResizeTlsHook = resizeCanvas;
+
+      function updateModeUI() {
+        document.querySelectorAll(".tls-mode-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.mode === mode));
+        kexEl.textContent = mode === "1rtt" ? "X25519 (Forward Secrecy)" : "Cached PSK Session Ticket";
+        rttEl.textContent = mode === "1rtt" ? "1 RTT (~22ms)" : "0 RTT (~0ms extra)";
+      }
+
+      function runHandshake() {
+        const steps = mode === "1rtt"
+          ? [
+              { from: 0, to: 1, color: "#93c5fd", lbl: "ClientHello + X25519 KeyShare" },
+              { from: 1, to: 0, color: "#5eead4", lbl: "ServerHello + Encrypted Cert + Finished" },
+              { from: 0, to: 1, color: "#86efac", lbl: "Finished + AES-GCM App Data" }
+            ]
+          : [
+              { from: 0, to: 1, color: "#fde047", lbl: "ClientHello + PSK + 0-RTT Early Data" },
+              { from: 1, to: 0, color: "#86efac", lbl: "ServerHello + Encrypted Response" }
+            ];
+        logEl.innerHTML = steps.map((s, i) => `<div class="dns-zone-row"><span>${i + 1}. ${s.lbl}</span><strong style="color:${s.color}">TLS 1.3</strong></div>`).join("");
+        statusEl.textContent = mode === "1rtt" ? "Running Full 1-RTT ECDHE Handshake..." : "Running 0-RTT PSK Resumption...";
+        lessonEl.innerHTML = mode === "1rtt"
+          ? `<strong>1-RTT Ephemeral Key Exchange:</strong> Both sides derive a fresh <code>X25519</code> shared secret in 1 round trip, giving full <strong>Forward Secrecy</strong> before encrypting application data.`
+          : `<strong>0-RTT PSK Resumption:</strong> Returning clients send encrypted HTTP/app data inside the very first packet using a cached <code>PSK</code> ticket—cutting handshake latency to zero.`;
+        pkt = { step: 0, t: 0, steps };
+      }
+
+      document.querySelectorAll(".tls-mode-btn").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; updateModeUI(); }));
+      startBtn.addEventListener("click", runHandshake);
+
+      function drawLoop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        if (activeInnerApp === "tls") {
+          const w = canvas.clientWidth, h = canvas.clientHeight;
+          if (w && h) {
+            ctx.clearRect(0, 0, w, h);
+            const nodes = [
+              { x: w * 0.22, y: h * 0.5, label: "TLS Client", sub: mode === "1rtt" ? "X25519" : "PSK Ticket", color: "#93c5fd" },
+              { x: w * 0.78, y: h * 0.5, label: "TLS Server", sub: "AES-256-GCM", color: "#5eead4" }
+            ];
+            ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(nodes[0].x, nodes[0].y); ctx.lineTo(nodes[1].x, nodes[1].y); ctx.stroke();
+            nodes.forEach((n) => {
+              ctx.beginPath(); ctx.roundRect(n.x - 56, n.y - 26, 112, 52, 10);
+              ctx.fillStyle = "rgba(18,24,34,0.94)"; ctx.fill();
+              ctx.strokeStyle = n.color; ctx.lineWidth = 1.6; ctx.stroke();
+              ctx.fillStyle = "#f8fafc"; ctx.font = "700 11px sans-serif"; ctx.textAlign = "center";
+              ctx.fillText(n.label, n.x, n.y - 3);
+              ctx.fillStyle = n.color; ctx.font = "10px monospace";
+              ctx.fillText(n.sub, n.x, n.y + 13);
+            });
+            if (pkt && pkt.step < pkt.steps.length) {
+              const st = pkt.steps[pkt.step];
+              pkt.t += dt * 1.1;
+              if (pkt.t >= 1) { pkt.t = 0; pkt.step += 1; if (pkt.step >= pkt.steps.length) pkt = null; }
+              if (pkt) {
+                const a = nodes[st.from], b = nodes[st.to];
+                const px = a.x + (b.x - a.x) * pkt.t, py = a.y - Math.sin(pkt.t * Math.PI) * 32;
+                ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fillStyle = st.color; ctx.fill();
+                ctx.fillStyle = "#f8fafc"; ctx.font = "700 10px monospace"; ctx.fillText(st.lbl, px, py - 12);
+              }
+            }
+          }
+        }
+        requestAnimationFrame(drawLoop);
+      }
+      updateModeUI();
+      requestAnimationFrame(drawLoop);
+    })();
+
+    // =========================================================
+    // C++ CONCURRENCY (DATA RACE VS MUTEX VS ATOMIC)
+    // =========================================================
+    (function initThreadsApp() {
+      const canvas = document.getElementById("threadsCanvas");
+      const ctx = canvas.getContext("2d");
+      const burstBtn = document.getElementById("threadsBurstBtn");
+      const resetBtn = document.getElementById("threadsResetBtn");
+      const statusEl = document.getElementById("threadsStatusDesc");
+      const expectedEl = document.getElementById("thrExpected");
+      const actualEl = document.getElementById("thrActual");
+      const lostEl = document.getElementById("thrLost");
+      const stallsEl = document.getElementById("thrStalls");
+      const lessonEl = document.getElementById("threadsLessonText");
+
+      let tmode = "race";
+      let expected = 0, actual = 0, stalls = 0;
+      const pulses = [];
+      let lastTime = performance.now();
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const r = canvas.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          canvas.width = Math.round(r.width * dpr);
+          canvas.height = Math.round(r.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+      window.addEventListener("resize", resizeCanvas);
+      onResizeThreadsHook = resizeCanvas;
+
+      function renderUI() {
+        document.querySelectorAll(".thr-mode-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.tmode === tmode));
+        expectedEl.textContent = expected.toLocaleString();
+        actualEl.textContent = actual.toLocaleString();
+        lostEl.textContent = (expected - actual).toLocaleString();
+        stallsEl.textContent = stalls.toLocaleString();
+      }
+
+      function runBurst() {
+        const perThread = 1000;
+        expected += perThread * 3;
+        if (tmode === "race") {
+          actual += Math.round(perThread * (1.35 + Math.random() * 0.45));
+          statusEl.textContent = "Data Race! Unsynchronized threads overwrote shared Heap writes";
+          lessonEl.innerHTML = `<strong>Undefined Behavior (Data Race):</strong> 3 threads read the same old value simultaneously and overwrote each other—losing <strong>${(expected - actual).toLocaleString()}</strong> updates!`;
+        } else if (tmode === "mutex") {
+          actual += perThread * 3;
+          stalls += 1420;
+          statusEl.textContent = "std::mutex: 0 lost updates, threads serialized via OS lock";
+          lessonEl.innerHTML = `<strong><code>std::mutex</code> Protection:</strong> 100% accurate (0 lost updates), but threads stalled <code>${stalls.toLocaleString()}</code> times waiting for the lock.`;
+        } else {
+          actual += perThread * 3;
+          statusEl.textContent = "std::atomic<int>: 0 lost updates, 0 lock stalls (lock-free CAS)";
+          lessonEl.innerHTML = `<strong>Lock-Free <code>std::atomic</code>:</strong> CPU hardware <code>Compare-And-Swap</code> guarantees 0 lost updates without OS mutex sleeping.`;
+        }
+        [0, 1, 2].forEach((i) => pulses.push({ idx: i, t: i * 0.12 }));
+        renderUI();
+      }
+
+      document.querySelectorAll(".thr-mode-btn").forEach((b) => b.addEventListener("click", () => { tmode = b.dataset.tmode; renderUI(); }));
+      burstBtn.addEventListener("click", runBurst);
+      resetBtn.addEventListener("click", () => { expected = 0; actual = 0; stalls = 0; renderUI(); });
+
+      function drawLoop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        if (activeInnerApp === "threads") {
+          const w = canvas.clientWidth, h = canvas.clientHeight;
+          if (w && h) {
+            ctx.clearRect(0, 0, w, h);
+            const threads = [
+              { x: w * 0.2, y: h * 0.22, label: "std::thread #1", color: "#93c5fd" },
+              { x: w * 0.2, y: h * 0.50, label: "std::thread #2", color: "#86efac" },
+              { x: w * 0.2, y: h * 0.78, label: "std::thread #3", color: "#fdba74" }
+            ];
+            const shared = { x: w * 0.76, y: h * 0.5, label: "Shared Heap", sub: `val = ${actual}`, color: tmode === "race" ? "#ef4444" : "#fde047" };
+            ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 1.8;
+            threads.forEach((th) => { ctx.beginPath(); ctx.moveTo(th.x + 56, th.y); ctx.lineTo(shared.x - 56, shared.y); ctx.stroke(); });
+            threads.forEach((th) => {
+              ctx.beginPath(); ctx.roundRect(th.x - 56, th.y - 16, 112, 32, 8);
+              ctx.fillStyle = "rgba(18,24,34,0.94)"; ctx.fill();
+              ctx.strokeStyle = th.color; ctx.stroke();
+              ctx.fillStyle = "#f8fafc"; ctx.font = "700 10px monospace"; ctx.textAlign = "center";
+              ctx.fillText(th.label, th.x, th.y + 3);
+            });
+            ctx.beginPath(); ctx.roundRect(shared.x - 56, shared.y - 26, 112, 52, 10);
+            ctx.fillStyle = "rgba(18,24,34,0.94)"; ctx.fill();
+            ctx.strokeStyle = shared.color; ctx.lineWidth = 2; ctx.stroke();
+            ctx.fillStyle = "#f8fafc"; ctx.font = "700 10px sans-serif"; ctx.fillText(shared.label, shared.x, shared.y - 3);
+            ctx.fillStyle = shared.color; ctx.font = "700 11px monospace"; ctx.fillText(shared.sub, shared.x, shared.y + 13);
+
+            for (let i = pulses.length - 1; i >= 0; i--) {
+              const p = pulses[i];
+              p.t += dt * 1.5;
+              if (p.t >= 1) { pulses.splice(i, 1); continue; }
+              if (p.t < 0) continue;
+              const a = threads[p.idx];
+              const px = (a.x + 56) + ((shared.x - 56) - (a.x + 56)) * p.t;
+              const py = a.y + (shared.y - a.y) * p.t;
+              ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fillStyle = a.color; ctx.fill();
+            }
+          }
+        }
+        requestAnimationFrame(drawLoop);
+      }
+      renderUI();
+      requestAnimationFrame(drawLoop);
     })();
   </script>
 </body>
