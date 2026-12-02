@@ -762,6 +762,13 @@
         radial-gradient(circle at 42% 52%, rgba(94, 140, 168, 0.45) 0%, rgba(30, 52, 72, 0.55) 58%, rgba(13, 18, 22, 0.88) 100%);
     }
 
+    .marble-orb.orb-dns {
+      background:
+        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 54%),
+        radial-gradient(circle at 72% 76%, rgba(212, 140, 98, 0.5) 0%, transparent 48%),
+        radial-gradient(circle at 42% 52%, rgba(212, 140, 98, 0.45) 0%, rgba(92, 50, 28, 0.55) 58%, rgba(13, 18, 22, 0.88) 100%);
+    }
+
     .marble-orb:hover {
       transform: translateY(-3px) scale(1.06);
       box-shadow:
@@ -804,12 +811,14 @@
 
     /* Inner-app visibility in bottom 50% */
     .game-section.is-hidden,
-    .cpp-section.is-hidden {
+    .cpp-section.is-hidden,
+    .dns-section.is-hidden {
       display: none;
     }
 
     /* 8. C++ MEMORY & FUNCTION VISUALIZER (100% FULLSCREEN WHEN ACTIVE) */
-    body.is-cpp-fullscreen .hero-viewport {
+    body.is-cpp-fullscreen .hero-viewport,
+    body.is-dns-fullscreen .hero-viewport {
       display: none;
     }
 
@@ -1345,6 +1354,161 @@
       color: #f8fafc;
     }
 
+    /* Large Middle Live Server & Clients Box inside C++ MEM */
+    .cpp-clients-box {
+      position: relative;
+      z-index: 2;
+      width: 90vw;
+      height: 156px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      background: rgba(14, 19, 24, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cpp-clients-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #86efac;
+    }
+
+    .cpp-clients-stats {
+      display: flex;
+      gap: 14px;
+      font-family: ui-monospace, monospace;
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    #cppClientsCanvas {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: block;
+      border-radius: 10px;
+      background: rgba(10, 14, 18, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* 9. DNS SERVER & CLIENT-SERVER ANIMATION APP */
+    .dns-section {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 100vh;
+      flex-shrink: 0;
+      padding: 12px 0 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      overflow-x: hidden;
+    }
+
+    .dns-main-box {
+      position: relative;
+      z-index: 2;
+      width: 90vw;
+      flex: 1;
+      min-height: 310px;
+      border-radius: 20px;
+      background: rgba(14, 19, 24, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+    }
+
+    #dnsCanvas {
+      width: 100%;
+      height: 100%;
+      min-height: 270px;
+      display: block;
+      border-radius: 12px;
+      background: rgba(10, 14, 18, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dns-controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .dns-input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dns-input {
+      flex: 1;
+      min-width: 0;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      padding: 6px 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    .dns-input:focus {
+      border-color: #fdba74;
+    }
+
+    .dns-zone-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.73rem;
+    }
+
+    .dns-zone-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .dns-zone-row:hover {
+      border-color: rgba(253, 186, 116, 0.5);
+      background: rgba(212, 140, 98, 0.12);
+    }
+
+    @media (max-width: 820px) {
+      .dns-main-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .cpp-frames,
     .cpp-heap {
       flex: 1;
@@ -1607,6 +1771,10 @@
       <span class="marble-orb-ring" aria-hidden="true"></span>
       <span class="marble-orb-word">C++ MEM</span>
     </button>
+    <button type="button" class="marble-orb orb-dns" id="orbDns" title="DNS Server & Client-Server Visualizer (keeps state in background)" aria-label="Toggle DNS Server Visualizer">
+      <span class="marble-orb-ring" aria-hidden="true"></span>
+      <span class="marble-orb-word">DNS SRV</span>
+    </button>
   </div>
   </div>
 
@@ -1744,6 +1912,17 @@
         <canvas id="cppFlowCanvas"></canvas>
       </div>
     </div>
+    <div class="cpp-clients-box" aria-label="Live C++ Server and Concurrent Clients">
+      <div class="cpp-clients-header">
+        <span>Live C++ Server Event Loop (epoll) — recv() → parse → send()</span>
+        <div class="cpp-clients-stats">
+          <span>Active Clients: <strong id="cppClientCount" style="color:#86efac;">3</strong></span>
+          <span>RX Queue: <strong id="cppQueueDepth" style="color:#fdba74;">0 pkts</strong></span>
+          <span>Status: <strong id="cppServerState" style="color:#93c5fd;">Listening :8080</strong></span>
+        </div>
+      </div>
+      <canvas id="cppClientsCanvas"></canvas>
+    </div>
     <div class="cpp-lesson-pane" id="cppLessonPane" aria-live="polite">
       <span class="cpp-lesson-badge" id="cppLessonBadge">Engineering Lesson</span>
       <div class="cpp-lesson-text" id="cppLessonText"></div>
@@ -1755,6 +1934,65 @@
     </div>
   </section>
 
+  <!-- 9. DNS SERVER & CLIENT-SERVER ANIMATION APP -->
+  <section class="dns-section is-hidden" id="dnsAppSection" aria-label="DNS Server Visualizer">
+    <div class="cpp-bg-orb" aria-hidden="true" style="background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(212,140,98,0.42) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(212,140,98,0.34) 0%, rgba(56,30,18,0.48) 60%, rgba(13,18,22,0.8) 100%);">
+      <span class="cpp-bg-orb-ring"></span>
+      <span class="cpp-bg-orb-title">DNS SRV</span>
+    </div>
+
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+          </button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn Profile">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+          </button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub Profile">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+          </button>
+        </div>
+        <span class="game-badge" style="color: #fdba74;">DNS Server (UDP :53)</span>
+        <span class="game-controls-hint" id="dnsStatusDesc">Ready — send a recursive DNS lookup from a client</span>
+      </div>
+      <div class="game-stats">
+        <button type="button" class="game-btn" id="dnsCacheToggleBtn">TTL Cache: ON</button>
+        <button type="button" class="game-btn" id="dnsClearCacheBtn">Flush Cache</button>
+        <button type="button" class="game-btn" id="dnsMinimizeBtn">○ Minimize</button>
+      </div>
+    </div>
+
+    <div class="dns-main-box">
+      <canvas id="dnsCanvas"></canvas>
+      <div class="dns-controls-col">
+        <div class="cpp-pane-title"><span>DNS Query &amp; Wire Inspector</span></div>
+        <div class="cpp-scale-row" aria-label="DNS record type selector">
+          <button type="button" class="cpp-scale-btn dns-rtype-btn is-active" data-rtype="A">A</button>
+          <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="AAAA">AAAA</button>
+          <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="CNAME">CNAME</button>
+          <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="MX">MX</button>
+          <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="TXT">TXT</button>
+        </div>
+        <div class="dns-input-row">
+          <input type="text" class="dns-input" id="dnsQueryInput" value="api.ajaia.dev" aria-label="Domain to resolve" />
+          <button type="button" class="game-btn" id="dnsResolveBtn">Resolve</button>
+        </div>
+        <div class="cpp-frame-card" id="dnsPacketBox" style="padding:7px 10px;">
+          <div class="cpp-var-row"><span>TxID / Flags</span><strong id="dnsPktFlags">0x0000 • IDLE</strong></div>
+          <div class="cpp-var-row"><span>UDP :53 Wire / RTT</span><strong id="dnsPktWire">0B → 0B • 0.0ms</strong></div>
+        </div>
+        <div class="dns-zone-list" id="dnsZoneList"></div>
+      </div>
+    </div>
+
+    <div class="cpp-lesson-pane" id="dnsLessonPane" aria-live="polite">
+      <span class="cpp-lesson-badge" style="color:#fdba74;border-color:rgba(212,140,98,0.4);background:rgba(212,140,98,0.16);">DNS Protocol</span>
+      <div class="cpp-lesson-text" id="dnsLessonText"><strong>How DNS Works:</strong> A client sends a <code>UDP :53</code> query to a Recursive Resolver. On a cache miss, the resolver walks <code>Root (.) → TLD → Authoritative NS</code> and caches the resulting <code>A</code> record for its <code>TTL</code> seconds.</div>
+    </div>
+  </section>
+
   <script>
     const stage = document.getElementById("wheelStage");
     const status = document.getElementById("status");
@@ -1763,15 +2001,19 @@
     // Inner-App Dock Manager (Game resets on minimize; C++ Visualizer keeps state in background)
     const orbGame = document.getElementById("orbGame");
     const orbCpp = document.getElementById("orbCpp");
+    const orbDns = document.getElementById("orbDns");
     const gameSection = document.getElementById("marbleGameSection");
     const cppSection = document.getElementById("cppAppSection");
+    const dnsSection = document.getElementById("dnsAppSection");
     const gameMinimizeBtn = document.getElementById("gameMinimizeBtn");
     const cppMinimizeBtn = document.getElementById("cppMinimizeBtn");
+    const dnsMinimizeBtn = document.getElementById("dnsMinimizeBtn");
 
-    let activeInnerApp = null; // "game" | "cpp" | null
+    let activeInnerApp = null; // "game" | "cpp" | "dns" | null
     let onResetGameHook = null;
     let onResizeGameHook = null;
     let onResizeCppHook = null;
+    let onResizeDnsHook = null;
 
     function setActiveInnerApp(nextApp) {
       if (activeInnerApp === "game" && nextApp !== "game" && typeof onResetGameHook === "function") {
@@ -1780,16 +2022,22 @@
       activeInnerApp = nextApp;
       document.body.classList.toggle("has-open-game", activeInnerApp === "game");
       document.body.classList.toggle("is-cpp-fullscreen", activeInnerApp === "cpp");
+      document.body.classList.toggle("is-dns-fullscreen", activeInnerApp === "dns");
       gameSection.classList.toggle("is-hidden", activeInnerApp !== "game");
       cppSection.classList.toggle("is-hidden", activeInnerApp !== "cpp");
+      dnsSection.classList.toggle("is-hidden", activeInnerApp !== "dns");
       orbGame.classList.toggle("is-active-app", activeInnerApp === "game");
       orbCpp.classList.toggle("is-active-app", activeInnerApp === "cpp");
+      orbDns.classList.toggle("is-active-app", activeInnerApp === "dns");
 
       if (activeInnerApp === "game" && typeof onResizeGameHook === "function") {
         requestAnimationFrame(onResizeGameHook);
       }
       if (activeInnerApp === "cpp" && typeof onResizeCppHook === "function") {
         requestAnimationFrame(onResizeCppHook);
+      }
+      if (activeInnerApp === "dns" && typeof onResizeDnsHook === "function") {
+        requestAnimationFrame(onResizeDnsHook);
       }
     }
 
@@ -1809,8 +2057,13 @@
       setActiveInnerApp(activeInnerApp === "cpp" ? null : "cpp");
     });
 
+    orbDns.addEventListener("click", () => {
+      setActiveInnerApp(activeInnerApp === "dns" ? null : "dns");
+    });
+
     gameMinimizeBtn.addEventListener("click", () => setActiveInnerApp(null));
     cppMinimizeBtn.addEventListener("click", () => setActiveInnerApp(null));
+    dnsMinimizeBtn.addEventListener("click", () => setActiveInnerApp(null));
 
     const COUNT = slabs.length;
 
@@ -3653,8 +3906,408 @@
         requestAnimationFrame(drawFlow);
       }
 
+      // Live Concurrent Clients <-> C++ epoll Server Animation
+      const clientsCanvas = document.getElementById("cppClientsCanvas");
+      const cctx = clientsCanvas.getContext("2d");
+      const queueDepthEl = document.getElementById("cppQueueDepth");
+      const serverStateEl = document.getElementById("cppServerState");
+      const clientPackets = [];
+      let clientSpawnTimer = 0;
+
+      function resizeClientsCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = clientsCanvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          clientsCanvas.width = Math.round(rect.width * dpr);
+          clientsCanvas.height = Math.round(rect.height * dpr);
+          cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+      window.addEventListener("resize", resizeClientsCanvas);
+      const prevCppResize = onResizeCppHook;
+      onResizeCppHook = () => {
+        if (prevCppResize) prevCppResize();
+        resizeClientsCanvas();
+      };
+
+      function drawClientsLoop(now) {
+        if (activeInnerApp === "cpp") {
+          const w = clientsCanvas.clientWidth;
+          const h = clientsCanvas.clientHeight;
+          if (w && h) {
+            cctx.clearRect(0, 0, w, h);
+
+            const clients = [
+              { x: w * 0.12, y: h * 0.22, label: "Client 10.0.0.12", color: "#93c5fd" },
+              { x: w * 0.12, y: h * 0.50, label: "Client 10.0.0.27", color: "#86efac" },
+              { x: w * 0.12, y: h * 0.78, label: "Client 10.0.0.44", color: "#fdba74" }
+            ];
+            const epollNode = { x: w * 0.48, y: h * 0.5, label: "C++ epoll() Loop", sub: `cap ${fmtBytes(bufCap)}` };
+            const workerNode = { x: w * 0.84, y: h * 0.5, label: "Process & Reply", sub: uniqueAddr ? "zero-copy send()" : "parse -> send()" };
+
+            // Spawn steady client traffic
+            clientSpawnTimer -= 0.016;
+            if (clientSpawnTimer <= 0) {
+              const cIdx = Math.floor(Math.random() * clients.length);
+              clientPackets.push({
+                fromIdx: cIdx,
+                phase: 0, // 0: client->epoll, 1: epoll->worker, 2: reply->client
+                t: 0,
+                color: clients[cIdx].color
+              });
+              clientSpawnTimer = scaleCount >= 10000 ? 0.16 : 0.42;
+            }
+
+            // Lines
+            cctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+            cctx.lineWidth = 1.5;
+            clients.forEach((c) => {
+              cctx.beginPath();
+              cctx.moveTo(c.x + 58, c.y);
+              cctx.lineTo(epollNode.x - 64, epollNode.y);
+              cctx.stroke();
+            });
+            cctx.beginPath();
+            cctx.moveTo(epollNode.x + 64, epollNode.y);
+            cctx.lineTo(workerNode.x - 58, workerNode.y);
+            cctx.stroke();
+
+            // Client boxes
+            clients.forEach((c) => {
+              cctx.beginPath();
+              cctx.roundRect(c.x - 58, c.y - 12, 116, 24, 6);
+              cctx.fillStyle = "rgba(20, 28, 36, 0.92)";
+              cctx.fill();
+              cctx.strokeStyle = c.color;
+              cctx.stroke();
+              cctx.fillStyle = "#f8fafc";
+              cctx.font = "600 10px monospace";
+              cctx.textAlign = "center";
+              cctx.fillText(c.label, c.x, c.y + 3);
+            });
+
+            // Server epoll & worker nodes
+            [epollNode, workerNode].forEach((n, idx) => {
+              cctx.beginPath();
+              cctx.roundRect(n.x - 64, n.y - 24, 128, 48, 10);
+              cctx.fillStyle = "rgba(18, 28, 38, 0.95)";
+              cctx.fill();
+              cctx.strokeStyle = idx === 0 ? "#86efac" : "#fde047";
+              cctx.lineWidth = 1.8;
+              cctx.stroke();
+              cctx.fillStyle = "#f8fafc";
+              cctx.font = "700 10px sans-serif";
+              cctx.fillText(n.label, n.x, n.y - 3);
+              cctx.fillStyle = idx === 0 ? "#86efac" : "#fde047";
+              cctx.font = "10px monospace";
+              cctx.fillText(n.sub, n.x, n.y + 12);
+            });
+
+            // Update & draw packets
+            const speedFactor = reallocs > 4 && bufCap < scaleCount * mtuBytes ? 0.014 : 0.028;
+            for (let i = clientPackets.length - 1; i >= 0; i--) {
+              const p = clientPackets[i];
+              p.t += speedFactor;
+              if (p.t >= 1) {
+                p.t = 0;
+                p.phase += 1;
+                if (p.phase > 2) {
+                  clientPackets.splice(i, 1);
+                  continue;
+                }
+              }
+              const cl = clients[p.fromIdx];
+              let ax, ay, bx, by;
+              if (p.phase === 0) {
+                ax = cl.x + 58; ay = cl.y; bx = epollNode.x - 64; by = epollNode.y;
+              } else if (p.phase === 1) {
+                ax = epollNode.x + 64; ay = epollNode.y; bx = workerNode.x - 58; by = workerNode.y;
+              } else {
+                ax = epollNode.x - 64; ay = epollNode.y; bx = cl.x + 58; by = cl.y;
+              }
+              const px = ax + (bx - ax) * p.t;
+              const py = ay + (by - ay) * p.t;
+              cctx.beginPath();
+              cctx.arc(px, py, 4.5, 0, Math.PI * 2);
+              cctx.fillStyle = p.phase === 2 ? "#fde047" : p.color;
+              cctx.fill();
+            }
+
+            if (queueDepthEl) queueDepthEl.textContent = `${clientPackets.length} pkts`;
+            if (serverStateEl) {
+              serverStateEl.textContent = reallocs > 4 ? "Backpressure (Reallocs)" : "epoll_wait :8080";
+            }
+          }
+        }
+        requestAnimationFrame(drawClientsLoop);
+      }
+
       renderCppUI();
       requestAnimationFrame(drawFlow);
+      requestAnimationFrame(drawClientsLoop);
+    })();
+
+    // =========================================================
+    // DNS SERVER & CLIENT-SERVER ANIMATION (UDP :53)
+    // =========================================================
+    (function initDnsServer() {
+      const canvas = document.getElementById("dnsCanvas");
+      const ctx = canvas.getContext("2d");
+      const queryInput = document.getElementById("dnsQueryInput");
+      const resolveBtn = document.getElementById("dnsResolveBtn");
+      const cacheToggleBtn = document.getElementById("dnsCacheToggleBtn");
+      const clearCacheBtn = document.getElementById("dnsClearCacheBtn");
+      const zoneListEl = document.getElementById("dnsZoneList");
+      const statusDescEl = document.getElementById("dnsStatusDesc");
+      const lessonTextEl = document.getElementById("dnsLessonText");
+      const pktFlagsEl = document.getElementById("dnsPktFlags");
+      const pktWireEl = document.getElementById("dnsPktWire");
+
+      const ZONES = {
+        "api.ajaia.dev": {
+          ttl: 60,
+          A: "76.76.21.21",
+          AAAA: "2606:4700:4700::1111",
+          CNAME: "cname.vercel-dns.com",
+          MX: "10 mail.ajaia.dev",
+          TXT: "\"v=spf1 ~all\""
+        },
+        "auth.idp.local": {
+          ttl: 30,
+          A: "10.0.4.15",
+          AAAA: "fd00::15",
+          CNAME: "keycloak.idp.local",
+          MX: "10 mx.idp.local",
+          TXT: "\"oidc-issuer=https://auth.idp.local\""
+        },
+        "uturuncuayaku.github.io": {
+          ttl: 120,
+          A: "185.199.108.153",
+          AAAA: "2606:50c0:8000::153",
+          CNAME: "uturuncuayaku.github.io",
+          MX: "— (no MX)",
+          TXT: "\"github-pages-verified\""
+        },
+        "dosbox.capstone.org": {
+          ttl: 90,
+          A: "198.51.100.42",
+          AAAA: "2001:db8::42",
+          CNAME: "dosbox-staging.org",
+          MX: "20 relay.capstone.org",
+          TXT: "\"codepath-ai301\""
+        }
+      };
+
+      let activeRtype = "A";
+      let cacheEnabled = true;
+      const cache = new Map(); // key = `${domain}|${rtype}` -> { val, remTtl, rcode }
+      let animSteps = [];
+      let activePacket = null;
+      let lastTime = performance.now();
+
+      function resizeDnsCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = Math.round(rect.width * dpr);
+          canvas.height = Math.round(rect.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+      window.addEventListener("resize", resizeDnsCanvas);
+      onResizeDnsHook = resizeDnsCanvas;
+
+      function renderZones() {
+        document.querySelectorAll(".dns-rtype-btn").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.rtype === activeRtype);
+        });
+
+        zoneListEl.innerHTML = Object.entries(ZONES).map(([domain, rec]) => {
+          const cacheKey = `${domain}|${activeRtype}`;
+          const cached = cache.get(cacheKey);
+          const val = rec[activeRtype] || rec.A;
+          return `
+            <div class="dns-zone-row" data-domain="${domain}">
+              <span>${domain} (${activeRtype})</span>
+              <strong style="color:${cached ? "#86efac" : "#fdba74"}">${val}${cached ? ` • ${cached.remTtl}s` : ""}</strong>
+            </div>
+          `;
+        }).join("");
+
+        zoneListEl.querySelectorAll(".dns-zone-row").forEach((row) => {
+          row.addEventListener("click", () => {
+            queryInput.value = row.dataset.domain;
+            startResolve(row.dataset.domain);
+          });
+        });
+      }
+
+      function startResolve(domainRaw) {
+        const domain = (domainRaw || "").trim().toLowerCase() || "api.ajaia.dev";
+        const zone = ZONES[domain];
+        const cacheKey = `${domain}|${activeRtype}`;
+        const txId = `0x${Math.floor(0x1000 + Math.random() * 0xefff).toString(16)}`;
+        const queryBytes = 18 + domain.length;
+
+        const cached = cacheEnabled ? cache.get(cacheKey) : null;
+        if (cached) {
+          animSteps = [
+            { from: 0, to: 1, color: "#93c5fd", label: `${activeRtype} ? ${domain}` },
+            { from: 1, to: 0, color: "#86efac", label: `HIT ${cached.val}` }
+          ];
+          pktFlagsEl.textContent = `${txId} • QR=1 RD=1 RA=1 ${cached.rcode}`;
+          pktWireEl.textContent = `${queryBytes}B → ${queryBytes + 16}B • 0.4ms`;
+          statusDescEl.textContent = `Cache HIT (${activeRtype}) ${domain} -> ${cached.val} (TTL ${cached.remTtl}s left)`;
+          lessonTextEl.innerHTML = `<strong>DNS Cache Hit (${activeRtype}):</strong> Resolver returned <code>${cached.val}</code> in <code>0.4ms</code> with <strong>${cached.remTtl}s</strong> remaining on its TTL—skipping Root, TLD, and Auth NS.`;
+        } else if (!zone) {
+          animSteps = [
+            { from: 0, to: 1, color: "#93c5fd", label: `${activeRtype} ? ${domain}` },
+            { from: 1, to: 2, color: "#fdba74", label: "Root (.) ?" },
+            { from: 2, to: 1, color: "#fde047", label: "-> TLD NS" },
+            { from: 1, to: 3, color: "#fdba74", label: "TLD ?" },
+            { from: 3, to: 1, color: "#fde047", label: "-> Auth NS" },
+            { from: 1, to: 4, color: "#fdba74", label: "Auth ?" },
+            { from: 4, to: 1, color: "#ef4444", label: "NXDOMAIN (3)" },
+            { from: 1, to: 0, color: "#ef4444", label: "NXDOMAIN" }
+          ];
+          pktFlagsEl.textContent = `${txId} • QR=1 AA=1 RCODE=NXDOMAIN (3)`;
+          pktWireEl.textContent = `${queryBytes}B → ${queryBytes + 12}B • 48.2ms`;
+          statusDescEl.textContent = `NXDOMAIN (3): ${domain} does not exist in Authoritative Zone`;
+          lessonTextEl.innerHTML = `<strong>NXDOMAIN (RCODE 3):</strong> No zone record exists for <code>${domain}</code>. The Authoritative NS returned <code>RCODE=3</code> after a full 48ms recursive walk.`;
+        } else {
+          const val = zone[activeRtype] || zone.A;
+          if (cacheEnabled) {
+            cache.set(cacheKey, { val, remTtl: zone.ttl, rcode: "NOERROR" });
+          }
+          const respBytes = queryBytes + 16 + val.length;
+          animSteps = [
+            { from: 0, to: 1, color: "#93c5fd", label: `${activeRtype} ? ${domain}` },
+            { from: 1, to: 2, color: "#fdba74", label: "Root (.) ?" },
+            { from: 2, to: 1, color: "#fde047", label: "-> TLD NS" },
+            { from: 1, to: 3, color: "#fdba74", label: "TLD ?" },
+            { from: 3, to: 1, color: "#fde047", label: "-> Auth NS" },
+            { from: 1, to: 4, color: "#fdba74", label: "Auth ?" },
+            { from: 4, to: 1, color: "#86efac", label: `${activeRtype} ${val}` },
+            { from: 1, to: 0, color: "#86efac", label: `ANS ${val}` }
+          ];
+          pktFlagsEl.textContent = `${txId} • QR=1 AA=1 RD=1 RA=1 NOERROR`;
+          pktWireEl.textContent = `${queryBytes}B → ${respBytes}B • 54.0ms`;
+          statusDescEl.textContent = `Cache MISS (${activeRtype}): ${domain} -> ${val} (TTL ${zone.ttl}s)`;
+          lessonTextEl.innerHTML = `<strong>Recursive Lookup (${activeRtype}):</strong> Walked <code>Root → TLD → Auth NS</code> in <code>54.0ms</code> over <code>UDP :53</code> (${queryBytes}B query → ${respBytes}B response) and cached <code>${val}</code> for <code>${zone.ttl}s</code>.`;
+        }
+        activePacket = { stepIdx: 0, t: 0 };
+        renderZones();
+      }
+
+      // Live 1-second TTL countdown & expiration
+      setInterval(() => {
+        if (cache.size === 0) return;
+        let changed = false;
+        for (const [k, entry] of cache.entries()) {
+          entry.remTtl -= 1;
+          changed = true;
+          if (entry.remTtl <= 0) cache.delete(k);
+        }
+        if (changed && activeInnerApp === "dns") renderZones();
+      }, 1000);
+
+      document.querySelectorAll(".dns-rtype-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeRtype = btn.dataset.rtype;
+          renderZones();
+        });
+      });
+
+      resolveBtn.addEventListener("click", () => startResolve(queryInput.value));
+      queryInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") startResolve(queryInput.value);
+      });
+
+      cacheToggleBtn.addEventListener("click", () => {
+        cacheEnabled = !cacheEnabled;
+        cacheToggleBtn.textContent = `TTL Cache: ${cacheEnabled ? "ON" : "OFF"}`;
+      });
+
+      clearCacheBtn.addEventListener("click", () => {
+        cache.clear();
+        statusDescEl.textContent = "Resolver TTL cache flushed";
+        renderZones();
+      });
+
+      function drawDnsLoop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (activeInnerApp === "dns") {
+          const w = canvas.clientWidth;
+          const h = canvas.clientHeight;
+          if (w && h) {
+            ctx.clearRect(0, 0, w, h);
+            const nodes = [
+              { x: w * 0.14, y: h * 0.50, label: "Client", sub: "UDP :53", color: "#93c5fd" },
+              { x: w * 0.44, y: h * 0.50, label: "Resolver", sub: cacheEnabled ? `Cache (${cache.size})` : "No Cache", color: "#86efac" },
+              { x: w * 0.80, y: h * 0.20, label: "Root (.)", sub: "198.41.0.4", color: "#fdba74" },
+              { x: w * 0.80, y: h * 0.50, label: "TLD Server", sub: ".dev / .io", color: "#fde047" },
+              { x: w * 0.80, y: h * 0.80, label: "Auth NS", sub: "Zone File", color: "#86efac" }
+            ];
+
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+            ctx.lineWidth = 1.8;
+            [[0, 1], [1, 2], [1, 3], [1, 4]].forEach(([a, b]) => {
+              ctx.beginPath();
+              ctx.moveTo(nodes[a].x, nodes[a].y);
+              ctx.lineTo(nodes[b].x, nodes[b].y);
+              ctx.stroke();
+            });
+
+            nodes.forEach((n) => {
+              ctx.beginPath();
+              ctx.roundRect(n.x - 48, n.y - 24, 96, 48, 10);
+              ctx.fillStyle = "rgba(18, 26, 34, 0.94)";
+              ctx.fill();
+              ctx.strokeStyle = n.color;
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+
+              ctx.fillStyle = "#f8fafc";
+              ctx.font = "700 10px sans-serif";
+              ctx.textAlign = "center";
+              ctx.fillText(n.label, n.x, n.y - 3);
+              ctx.fillStyle = n.color;
+              ctx.font = "10px monospace";
+              ctx.fillText(n.sub, n.x, n.y + 12);
+            });
+
+            if (activePacket && activePacket.stepIdx < animSteps.length) {
+              const step = animSteps[activePacket.stepIdx];
+              activePacket.t += dt * 1.65;
+              if (activePacket.t >= 1) {
+                activePacket.t = 0;
+                activePacket.stepIdx += 1;
+                if (activePacket.stepIdx >= animSteps.length) activePacket = null;
+              }
+              if (activePacket) {
+                const a = nodes[step.from];
+                const b = nodes[step.to];
+                const px = a.x + (b.x - a.x) * activePacket.t;
+                const py = a.y + (b.y - a.y) * activePacket.t - Math.sin(activePacket.t * Math.PI) * 16;
+
+                ctx.beginPath();
+                ctx.arc(px, py, 7, 0, Math.PI * 2);
+                ctx.fillStyle = step.color;
+                ctx.fill();
+                ctx.fillStyle = "#f8fafc";
+                ctx.font = "700 10px monospace";
+                ctx.fillText(step.label, px, py - 12);
+              }
+            }
+          }
+        }
+        requestAnimationFrame(drawDnsLoop);
+      }
+
+      renderZones();
+      requestAnimationFrame(drawDnsLoop);
     })();
   </script>
 </body>
