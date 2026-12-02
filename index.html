@@ -817,14 +817,15 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: 100vh;
+      min-height: 100vh;
+      height: auto;
       flex-shrink: 0;
-      padding: 12px 0 16px;
+      padding: 12px 0 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
     /* Giant 3D Glass Circle Heading BEHIND all memory tiles */
@@ -1668,6 +1669,12 @@
           <button type="button" class="cpp-subtab" data-stl="unique_ptr">std::unique_ptr&lt;Packet&gt;</button>
         </div>
         <div class="cpp-ops" id="cppOps"></div>
+        <div class="cpp-scale-row" id="cppWidthRow" aria-label="Integer width selector">
+          <button type="button" class="cpp-scale-btn cpp-width-btn is-active" data-bits="8">uint8_t (1B)</button>
+          <button type="button" class="cpp-scale-btn cpp-width-btn" data-bits="16">uint16_t (2B)</button>
+          <button type="button" class="cpp-scale-btn cpp-width-btn" data-bits="32">uint32_t (4B)</button>
+          <button type="button" class="cpp-scale-btn cpp-width-btn" data-bits="64">uint64_t (8B)</button>
+        </div>
         <div class="cpp-scale-row" aria-label="Scale selector">
           <button type="button" class="cpp-scale-btn is-active" data-scale="10">10 pkts</button>
           <button type="button" class="cpp-scale-btn" data-scale="10000">10K pkts</button>
@@ -1693,7 +1700,8 @@
           <div class="cpp-frame-card">
             <div class="cpp-frame-name">Stack: main()</div>
             <div class="cpp-var-row"><span>buf.data() (0x7ffd10)</span><strong id="cppStackPtr">0x55a000</strong></div>
-            <div class="cpp-var-row"><span>buf.size() / cap()</span><strong id="cppStackSize">0 / 0 B</strong></div>
+            <div class="cpp-var-row"><span>buf.size() / cap()</span><strong id="cppStackSize">0 B / 0 B</strong></div>
+            <div class="cpp-var-row"><span>buf.elements</span><strong id="cppStackElems">0 × 1B</strong></div>
             <div class="cpp-var-row"><span>pkt (unique_ptr)</span><strong id="cppUniquePtr">nullptr</strong></div>
           </div>
           <div class="cpp-heap-card" id="cppHeapBox" style="flex-direction:column; align-items:stretch; gap:4px;">
@@ -3055,7 +3063,9 @@
       const stepDescEl = document.getElementById("cppStepDesc");
       const stackPtrEl = document.getElementById("cppStackPtr");
       const stackSizeEl = document.getElementById("cppStackSize");
+      const stackElemsEl = document.getElementById("cppStackElems");
       const uniquePtrEl = document.getElementById("cppUniquePtr");
+      const widthRowEl = document.getElementById("cppWidthRow");
       const heapAddrEl = document.getElementById("cppHeapAddr");
       const heapStateEl = document.getElementById("cppHeapState");
       const capBarEl = document.getElementById("cppCapBar");
@@ -3085,6 +3095,7 @@
 
       let activeStl = "vector";
       let activeMidView = "stackheap";
+      let elemBits = 8;
       let scaleCount = 10;
       let mtuBytes = 1500;
       let lastAction = "init";
@@ -3127,6 +3138,22 @@
         os_syscall: {
           title: "OS Syscalls (recv / send / mmap)",
           body: "Transitions from user-space C++ into the OS Kernel. Each <code>recv()</code> or <code>mmap()</code> (during a <code>std::vector</code> reallocation) pays kernel-boundary overhead—why batching and <code>reserve()</code> matter at scale."
+        },
+        uint_types: {
+          title: "Fixed-Width Integers (uint8_t .. uint64_t)",
+          body: "From <code>&lt;cstdint&gt;</code>: <code>uint8_t</code> = 8 bits (1B), <code>uint16_t</code> = 16 bits (2B), <code>uint32_t</code> = 32 bits (4B), <code>uint64_t</code> = 64 bits (8B). Choosing the exact width controls alignment, cache density, and elements per MTU."
+        },
+        raii: {
+          title: "RAII (Resource Acquisition Is Initialization)",
+          body: "C++'s core ownership rule: tie a Heap allocation's lifetime to a Stack object (<code>std::vector</code> or <code>std::unique_ptr</code>). When the Stack frame exits, the destructor automatically frees the Heap memory—zero leaks."
+        },
+        memcpy: {
+          title: "memcpy & Reallocation Cost",
+          body: "When <code>std::vector</code> outgrows its capacity, it allocates a 2× larger Heap block, calls <code>memcpy</code> to copy every existing byte over, and frees the old block—invalidating all previous pointers/iterators."
+        },
+        page_fault: {
+          title: "OS Page Fault (Lazy Physical Mapping)",
+          body: "<code>reserve()</code> only reserves virtual address range; physical RAM pages aren't mapped until first write (<code>push_back</code> or <code>resize</code>), which triggers a minor page fault into the OS Kernel."
         }
       };
 
@@ -3251,6 +3278,10 @@
 
       function renderCppUI(noteOverride) {
         const doc = STL_DOCS[activeStl];
+        const elemBytes = elemBits / 8;
+        const vecTab = document.querySelector(".cpp-subtab[data-stl='vector']");
+        if (vecTab) vecTab.textContent = `std::vector<uint${elemBits}_t>`;
+
         document.querySelectorAll(".cpp-subtab[data-stl]").forEach((el) => {
           el.classList.toggle("is-active", el.dataset.stl === activeStl);
         });
@@ -3259,7 +3290,11 @@
         });
         stackHeapViewEl.classList.toggle("is-hidden", activeMidView !== "stackheap");
         byteMapViewEl.classList.toggle("is-hidden", activeMidView !== "bytemap");
-        document.querySelectorAll(".cpp-scale-btn:not(.cpp-mtu-btn)").forEach((el) => {
+        if (widthRowEl) widthRowEl.style.display = activeStl === "vector" ? "flex" : "none";
+        document.querySelectorAll(".cpp-width-btn").forEach((el) => {
+          el.classList.toggle("is-active", Number(el.dataset.bits) === elemBits);
+        });
+        document.querySelectorAll(".cpp-scale-btn:not(.cpp-mtu-btn):not(.cpp-width-btn)").forEach((el) => {
           el.classList.toggle("is-active", Number(el.dataset.scale) === scaleCount);
         });
         document.querySelectorAll(".cpp-mtu-btn").forEach((el) => {
@@ -3277,7 +3312,9 @@
         refNoteEl.innerHTML = noteOverride || doc.note;
         const addrHex = `0x${heapAddr.toString(16)}`;
         stackPtrEl.textContent = bufCap > 0 ? addrHex : "nullptr";
+        const elemCount = Math.floor(bufSize / elemBytes);
         stackSizeEl.textContent = `${fmtBytes(bufSize)} / ${fmtBytes(bufCap)}`;
+        if (stackElemsEl) stackElemsEl.textContent = `${elemCount.toLocaleString()} × uint${elemBits}_t (${elemBytes}B)`;
         uniquePtrEl.textContent = uniqueAddr ? `0x${uniqueAddr.toString(16)}` : "nullptr";
         heapAddrEl.textContent = bufCap > 0 ? addrHex : "unallocated";
         heapStateEl.textContent = bufCap > 0 ? `${Math.round((bufSize / bufCap) * 100)}% used` : "empty";
@@ -3298,6 +3335,10 @@
         updateLesson(pages);
       }
 
+      function gt(key, label) {
+        return `<button type="button" class="glossary-term" data-term="${key}">${label}</button>`;
+      }
+
       function updateLesson(pages) {
         const scaleLabel = scaleCount.toLocaleString();
         const neededBytes = fmtBytes(scaleCount * mtuBytes);
@@ -3305,42 +3346,42 @@
         const mtuLabel = mtuBytes === 9000 ? "9000B Jumbo" : `${mtuBytes}B`;
 
         if (activeStl === "vector") {
-          lessonBadgeEl.textContent = `vector • ${scaleLabel} × ${mtuLabel}`;
+          lessonBadgeEl.textContent = `vector<uint${elemBits}_t> • ${scaleLabel} × ${mtuLabel}`;
           if (lastAction === "reserve") {
-            lessonTextEl.innerHTML = `<strong>Pre-Allocation Win (${mtuLabel}):</strong> Calling <code>reserve(${scaleLabel})</code> maps <code>${fmtBytes(bufCap)}</code> (${pages} × 4KB OS pages) upfront. With <code>${mtuBytes}B</code> frames, the NIC still fires 1 DMA/IRQ per packet, but user-space Heap needs <strong>0 reallocations</strong>.`;
+            lessonTextEl.innerHTML = `<strong>Pre-Allocation Win (${mtuLabel}):</strong> Calling <code>reserve(${scaleLabel})</code> reserves <code>${fmtBytes(bufCap)}</code> (${pages} × ${gt("os_page", "4KB OS pages")}) upfront without triggering ${gt("page_fault", "page faults")} yet. User-space Heap needs <strong>0 reallocations</strong>.`;
           } else if (lastAction === "resize") {
-            lessonTextEl.innerHTML = `<strong>Committed Pages vs. Capacity:</strong> Unlike <code>reserve()</code>, <code>resize(${scaleLabel})</code> zero-initializes all <code>${fmtBytes(bufSize)}</code> immediately—forcing the OS to fault in all <code>${pages}</code> physical 4KB pages right now instead of lazily on <code>recv()</code>.`;
+            lessonTextEl.innerHTML = `<strong>Committed Pages vs. Capacity:</strong> Unlike <code>reserve()</code>, <code>resize(${scaleLabel})</code> zero-initializes all <code>${fmtBytes(bufSize)}</code> immediately—forcing a ${gt("page_fault", "page fault")} on all <code>${pages}</code> physical 4KB pages right now.`;
           } else if (lastAction === "shrink") {
-            lessonTextEl.innerHTML = `<strong>Reclaiming Excess Heap:</strong> <code>shrink_to_fit()</code> allocates a tight <code>${fmtBytes(bufCap)}</code> block, copies <code>${fmtBytes(bufSize)}</code>, and frees the oversized Heap buffer back to the OS allocator—useful after a huge network spike subsides.`;
+            lessonTextEl.innerHTML = `<strong>Reclaiming Excess Heap:</strong> <code>shrink_to_fit()</code> allocates a tight <code>${fmtBytes(bufCap)}</code> block, ${gt("memcpy", "copies")} <code>${fmtBytes(bufSize)}</code>, and frees the oversized Heap buffer back to the OS allocator.`;
           } else if (lastAction === "move_vec") {
-            lessonTextEl.innerHTML = `<strong>O(1) Container Handoff:</strong> <code>std::move(buf)</code> transfers the entire Heap buffer pointer directly into <code>unique_ptr&lt;Packet&gt;</code> (<code>0x${(uniqueAddr || 0x55a000).toString(16)}</code>) by moving <strong>24 bytes</strong> on the Stack—zero Heap bytes copied!`;
+            lessonTextEl.innerHTML = `<strong>O(1) Container Handoff:</strong> <code>std::move(buf)</code> transfers the entire Heap buffer pointer directly into <code>unique_ptr&lt;Packet&gt;</code> (<code>0x${(uniqueAddr || 0x55a000).toString(16)}</code>) by moving <strong>24 bytes</strong> on the Stack—zero ${gt("memcpy", "memcpy")}!`;
           } else if (lastAction === "clear") {
-            lessonTextEl.innerHTML = `<strong>Buffer Reuse Pattern:</strong> <code>clear()</code> resets <code>size = 0</code> on the Stack while keeping <code>capacity = ${fmtBytes(bufCap)}</code> on the Heap—avoiding repeated OS <code>mmap</code>/<code>brk</code> syscalls across bursts.`;
+            lessonTextEl.innerHTML = `<strong>Buffer Reuse Pattern:</strong> <code>clear()</code> resets <code>size = 0</code> on the Stack while keeping <code>capacity = ${fmtBytes(bufCap)}</code> on the Heap—avoiding repeated ${gt("os_syscall", "OS syscalls")} across bursts.`;
           } else if (lastAction === "burst") {
             lessonTextEl.innerHTML = reserved && reallocs <= 1
-              ? `<strong>Reserved Burst (${scaleLabel} × ${mtuLabel}):</strong> All <code>${neededBytes}</code> landed in 1 contiguous Heap block (${pages} OS pages) across <code>${nicOps.toLocaleString()}</code> NIC DMA ops and <code>${osSyscalls.toLocaleString()}</code> OS syscalls with minimal copying.`
-              : `<strong>Scale + MTU Impact:</strong> Growing dynamically for <code>${scaleLabel}</code> × <code>${mtuLabel}</code> packets triggered <code>${reallocs}</code> reallocs, <code>${fmtBytes(bytesCopied)}</code> copied, <code>${nicOps.toLocaleString()}</code> NIC DMA ops, and <code>${osSyscalls.toLocaleString()}</code> OS syscalls across <code>${pages}</code> 4KB pages.`;
+              ? `<strong>Reserved Burst (${scaleLabel} × ${mtuLabel}):</strong> All <code>${neededBytes}</code> landed in 1 contiguous Heap block (${pages} ${gt("os_page", "OS pages")}) across <code>${nicOps.toLocaleString()}</code> ${gt("dma_ops", "DMA ops")} and <code>${osSyscalls.toLocaleString()}</code> ${gt("os_syscall", "OS syscalls")}.`
+              : `<strong>Scale + MTU Impact:</strong> Growing dynamically for <code>${scaleLabel}</code> × <code>${mtuLabel}</code> packets triggered <code>${reallocs}</code> reallocs and ${gt("memcpy", "copied")} <code>${fmtBytes(bytesCopied)}</code> across <code>${pages}</code> ${gt("os_page", "4KB pages")}.`;
           } else if (lastAction === "push") {
-            lessonTextEl.innerHTML = `<strong>Kernel → User Copy (${mtuLabel}):</strong> Each <code>recv()</code> syscall pulls ${mtuBytes}B from the OS <code>sk_buff</code> (${Math.ceil(mtuBytes / 4096)} OS page/pkt) into your Heap. ${mtuBytes === 9000 ? "Jumbo frames carry 6× more payload per NIC interrupt than 1500B MTU!" : "Try switching to 9000B Jumbo to see how larger MTUs pack more bytes per NIC/OS op."}`;
+            lessonTextEl.innerHTML = `<strong>Kernel → User Copy (${mtuLabel}):</strong> Each <code>recv()</code> ${gt("os_syscall", "syscall")} pulls ${mtuBytes}B from the OS ${gt("sk_buff", "sk_buff")} (${Math.ceil(mtuBytes / 4096)} ${gt("os_page", "OS page")}/pkt) into your Heap as ${gt("uint_types", `uint${elemBits}_t`)} elements.`;
           } else {
-            lessonTextEl.innerHTML = `<strong>NIC MTU &amp; OS Pages:</strong> Standard Ethernet is <code>1500B</code>, while <code>9000B Jumbo</code> packs 6× more payload per NIC IRQ/syscall (spanning 3 × 4KB OS pages per frame). Compare <code>Run Scale Burst</code> at <code>1500B</code> vs <code>9000B Jumbo</code>!`;
+            lessonTextEl.innerHTML = `<strong>Contiguous ${gt("uint_types", `uint${elemBits}_t`)} Buffer &amp; ${gt("nic_mtu", "NIC MTU")}:</strong> Standard Ethernet is <code>1500B</code>, while <code>9000B Jumbo</code> packs 6× more payload per ${gt("nic_irq", "NIC IRQ")}/${gt("os_syscall", "syscall")} (spanning 3 × ${gt("os_page", "4KB OS pages")}). Compare <code>Run Scale Burst</code> with vs. without <code>reserve()</code>!`;
           }
         } else {
           lessonBadgeEl.textContent = `unique_ptr • ${scaleLabel} × ${mtuLabel}`;
           if (lastAction === "make") {
-            lessonTextEl.innerHTML = `<strong>RAII Ownership (${mtuLabel}):</strong> <code>make_unique&lt;Packet&gt;()</code> allocates one <code>${mtuBytes}B</code> Heap block (<code>0x${(uniqueAddr || 0x55c040).toString(16)}</code>) bound to the Stack frame—zero leak risk.`;
+            lessonTextEl.innerHTML = `<strong>${gt("raii", "RAII")} Ownership (${mtuLabel}):</strong> <code>make_unique&lt;Packet&gt;()</code> allocates one <code>${mtuBytes}B</code> Heap block (<code>0x${(uniqueAddr || 0x55c040).toString(16)}</code>) bound to the Stack frame. Note: guessing worst-case ${gt("nic_mtu", "NIC MTU")} wastes Heap if a 64B frame arrives.`;
           } else if (lastAction === "get") {
-            lessonTextEl.innerHTML = `<strong>Non-Owning Borrow:</strong> <code>pkt.get()</code> passes a raw <code>Packet*</code> to inspect headers or call a C socket API while keeping RAII ownership on your Stack frame—no copy and no premature <code>delete</code>.`;
+            lessonTextEl.innerHTML = `<strong>Non-Owning Borrow:</strong> <code>pkt.get()</code> passes a raw <code>Packet*</code> to inspect headers or call a C socket API while keeping ${gt("raii", "RAII")} ownership on your Stack frame—no copy and no premature <code>delete</code>.`;
           } else if (lastAction === "swap") {
-            lessonTextEl.innerHTML = `<strong>O(1) Pointer Swap:</strong> <code>pkt.swap(other)</code> exchanges two 8-byte Stack addresses (now <code>0x${(uniqueAddr || 0x55c080).toString(16)}</code>) in a single CPU instruction—ideal for double-buffering NIC RX/TX packets.`;
+            lessonTextEl.innerHTML = `<strong>O(1) Pointer Swap:</strong> <code>pkt.swap(other)</code> exchanges two 8-byte Stack addresses (now <code>0x${(uniqueAddr || 0x55c080).toString(16)}</code>) in a single CPU instruction—ideal for double-buffering ${gt("rx_ring", "NIC RX")} packets.`;
           } else if (lastAction === "release") {
-            lessonTextEl.innerHTML = `<strong>Manual Ownership Escape:</strong> <code>pkt.release()</code> sets your Stack <code>unique_ptr</code> to <code>nullptr</code> <em>without</em> freeing the Heap block—handing raw <code>delete</code> responsibility to a C/OS kernel callback.`;
+            lessonTextEl.innerHTML = `<strong>Manual Ownership Escape:</strong> <code>pkt.release()</code> sets your Stack <code>unique_ptr</code> to <code>nullptr</code> <em>without</em> freeing the Heap block—handing raw <code>delete</code> responsibility to an ${gt("os_syscall", "OS/C callback")}.`;
           } else if (lastAction === "move") {
-            lessonTextEl.innerHTML = `<strong>Zero-Copy Network Handoff:</strong> <code>std::move(pkt)</code> hands the <code>${mtuBytes}B</code> payload to the OS socket <code>send()</code> queue by moving just <strong>8 bytes</strong> (one pointer)—critical when forwarding <code>9000B</code> Jumbo frames at scale!`;
+            lessonTextEl.innerHTML = `<strong>Zero-Copy Network Handoff:</strong> <code>std::move(pkt)</code> hands the <code>${mtuBytes}B</code> payload to the OS socket <code>send()</code> queue by moving just <strong>8 bytes</strong> (one pointer)—zero ${gt("memcpy", "memcpy")}!`;
           } else if (lastAction === "reset") {
             lessonTextEl.innerHTML = `<strong>Deterministic Free:</strong> <code>pkt.reset()</code> immediately returns the <code>${mtuBytes}B</code> Heap block to the OS allocator with zero GC pause.`;
           } else {
-            lessonTextEl.innerHTML = `<strong>Smart Pointers at Scale:</strong> <code>std::unique_ptr</code> has <strong>zero overhead</strong> over a raw pointer and lets you move <code>${mtuLabel}</code> packets across threads or socket queues without copying payload bytes.`;
+            lessonTextEl.innerHTML = `<strong>Smart Pointers at Scale:</strong> <code>std::unique_ptr</code> enforces ${gt("raii", "RAII")} with <strong>zero overhead</strong> over a raw pointer and lets you move <code>${mtuLabel}</code> packets across threads or socket queues without copying payload bytes.`;
           }
         }
       }
@@ -3499,7 +3540,14 @@
         });
       });
 
-      document.querySelectorAll(".cpp-scale-btn:not(.cpp-mtu-btn)").forEach((btn) => {
+      document.querySelectorAll(".cpp-width-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          elemBits = Number(btn.dataset.bits);
+          renderCppUI();
+        });
+      });
+
+      document.querySelectorAll(".cpp-scale-btn:not(.cpp-mtu-btn):not(.cpp-width-btn)").forEach((btn) => {
         btn.addEventListener("click", () => {
           scaleCount = Number(btn.dataset.scale);
           renderCppUI();
