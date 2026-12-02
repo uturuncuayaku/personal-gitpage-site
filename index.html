@@ -1277,6 +1277,73 @@
       border-color: #fdba74;
     }
 
+    /* Clickable Glossary Terms & Bottom Glossary Tile */
+    .glossary-term {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: #fde047;
+      text-decoration: underline dotted rgba(253, 224, 71, 0.65);
+      text-underline-offset: 2px;
+      cursor: pointer;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    .glossary-term:hover {
+      color: #fef08a;
+      text-decoration-color: #fef08a;
+    }
+
+    .cpp-glossary-tile {
+      position: relative;
+      z-index: 3;
+      width: 90vw;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: rgba(20, 26, 34, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(253, 224, 71, 0.36);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .cpp-glossary-tile.is-hidden {
+      display: none;
+    }
+
+    .cpp-glossary-badge {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde047;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(253, 224, 71, 0.12);
+      border: 1px solid rgba(253, 224, 71, 0.38);
+    }
+
+    .cpp-glossary-body {
+      flex: 1;
+      color: #cbd5e1;
+    }
+
+    .cpp-glossary-body strong {
+      color: #f8fafc;
+    }
+
     .cpp-frames,
     .cpp-heap {
       flex: 1;
@@ -1661,10 +1728,10 @@
       <div class="cpp-pane">
         <div class="cpp-pane-title"><span>NIC ↔ OS Kernel ↔ Heap ↔ Stack</span></div>
         <div class="cpp-metrics-row" aria-label="NIC and OS Specifications">
-          <div class="cpp-metric">NIC MTU / RX Ring<strong id="cppNicSpec">1500B • 2048 desc</strong></div>
-          <div class="cpp-metric">OS Page / sk_buff<strong id="cppOsSpec">4096B • 256B hdr</strong></div>
-          <div class="cpp-metric">NIC IRQs / DMA Ops<strong id="cppNicOps">0</strong></div>
-          <div class="cpp-metric">OS Syscalls (recv/mmap)<strong id="cppOsSyscalls">0</strong></div>
+          <div class="cpp-metric"><button type="button" class="glossary-term" data-term="nic_mtu">NIC MTU</button> / <button type="button" class="glossary-term" data-term="rx_ring">RX Ring</button><strong id="cppNicSpec">1500B • 2048 desc</strong></div>
+          <div class="cpp-metric"><button type="button" class="glossary-term" data-term="os_page">OS Page</button> / <button type="button" class="glossary-term" data-term="sk_buff">sk_buff</button><strong id="cppOsSpec">4096B • 256B hdr</strong></div>
+          <div class="cpp-metric"><button type="button" class="glossary-term" data-term="nic_irq">NIC IRQs</button> / <button type="button" class="glossary-term" data-term="dma_ops">DMA Ops</button><strong id="cppNicOps">0</strong></div>
+          <div class="cpp-metric"><button type="button" class="glossary-term" data-term="os_syscall">OS Syscalls</button> (recv/mmap)<strong id="cppOsSyscalls">0</strong></div>
         </div>
         <canvas id="cppFlowCanvas"></canvas>
       </div>
@@ -1672,6 +1739,11 @@
     <div class="cpp-lesson-pane" id="cppLessonPane" aria-live="polite">
       <span class="cpp-lesson-badge" id="cppLessonBadge">Engineering Lesson</span>
       <div class="cpp-lesson-text" id="cppLessonText"></div>
+    </div>
+    <div class="cpp-glossary-tile is-hidden" id="cppGlossaryTile" aria-live="polite">
+      <span class="cpp-glossary-badge" id="cppGlossaryTerm">Term</span>
+      <div class="cpp-glossary-body" id="cppGlossaryBody"></div>
+      <button type="button" class="game-btn" id="cppGlossaryCloseBtn">✕</button>
     </div>
   </section>
 
@@ -3004,6 +3076,10 @@
       const byteUnitEl = document.getElementById("cppByteUnit");
       const byteRangeEl = document.getElementById("cppByteRange");
       const byteRowsEl = document.getElementById("cppByteRows");
+      const glossaryTileEl = document.getElementById("cppGlossaryTile");
+      const glossaryTermEl = document.getElementById("cppGlossaryTerm");
+      const glossaryBodyEl = document.getElementById("cppGlossaryBody");
+      const glossaryCloseBtn = document.getElementById("cppGlossaryCloseBtn");
       const flowCanvas = document.getElementById("cppFlowCanvas");
       const fctx = flowCanvas.getContext("2d");
 
@@ -3023,22 +3099,78 @@
       let flowPackets = [];
       let lastFlowTime = performance.now();
 
+      const GLOSSARY_DEFS = {
+        nic_mtu: {
+          title: "NIC MTU (Maximum Transmission Unit)",
+          body: "<strong>Largest frame payload</strong> a network card transmits without splitting (Standard Ethernet = <code>1500B</code>, Jumbo Frame = <code>9000B</code>). Larger MTUs pack up to 6× more data per interrupt and syscall."
+        },
+        rx_ring: {
+          title: "RX Ring Buffer (2048 descriptors)",
+          body: "A circular queue of memory descriptors shared between the <strong>NIC</strong> and <strong>OS Kernel</strong>. The NIC writes incoming packets straight into these pre-allocated slots before notifying the CPU."
+        },
+        os_page: {
+          title: "OS Page (4096 B / 4 KB)",
+          body: "The smallest block of virtual memory the OS Kernel maps to physical RAM. A <code>9000B Jumbo</code> frame spans <code>3</code> pages, and touching uninitialized memory via <code>resize()</code> faults in every page."
+        },
+        sk_buff: {
+          title: "sk_buff (Socket Kernel Buffer)",
+          body: "The Linux kernel's per-packet struct (~<code>256B</code> header + payload pointers). <code>recv()</code> copies payload bytes out of kernel <code>sk_buff</code> memory into your user-space Heap."
+        },
+        nic_irq: {
+          title: "NIC IRQs (Hardware Interrupts)",
+          body: "Signals sent by the network card to wake the CPU when packets arrive in the RX Ring. At 1M packets, fewer/larger frames (or interrupt coalescing) drastically cut CPU context-switch overhead."
+        },
+        dma_ops: {
+          title: "DMA Ops (Direct Memory Access)",
+          body: "Hardware transfers where the NIC writes incoming frame bytes directly into RAM (<code>RX Ring</code>) without tying up the CPU to copy each byte."
+        },
+        os_syscall: {
+          title: "OS Syscalls (recv / send / mmap)",
+          body: "Transitions from user-space C++ into the OS Kernel. Each <code>recv()</code> or <code>mmap()</code> (during a <code>std::vector</code> reallocation) pays kernel-boundary overhead—why batching and <code>reserve()</code> matter at scale."
+        }
+      };
+
+      function openGlossary(key) {
+        const entry = GLOSSARY_DEFS[key];
+        if (!entry) return;
+        glossaryTermEl.textContent = entry.title;
+        glossaryBodyEl.innerHTML = entry.body;
+        glossaryTileEl.classList.remove("is-hidden");
+      }
+
+      glossaryCloseBtn.addEventListener("click", () => {
+        glossaryTileEl.classList.add("is-hidden");
+      });
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".glossary-term");
+        if (btn && btn.dataset.term) {
+          openGlossary(btn.dataset.term);
+        }
+      });
+
       const STL_DOCS = {
         vector: {
           ops: [
             { id: "push", label: "recv() + push_back()" },
             { id: "reserve", label: "reserve(scale)" },
+            { id: "resize", label: "resize(scale)" },
+            { id: "shrink", label: "shrink_to_fit()" },
+            { id: "move_vec", label: "std::move(buf) -> pkt" },
             { id: "clear", label: "clear()" }
           ],
-          note: "<code>std::vector&lt;uint8_t&gt;</code> stores contiguous bytes on the Heap. Without <code>reserve()</code>, growing from 0 to N doubles capacity (~log2 N reallocations), forcing the OS to allocate new pages and <code>memcpy</code> every existing byte."
+          note: "<code>std::vector&lt;uint8_t&gt;</code> stores contiguous bytes on the Heap. Compare <code>reserve()</code> (capacity only) vs <code>resize()</code> (commits &amp; touches <button type=\"button\" class=\"glossary-term\" data-term=\"os_page\">OS Pages</button>), <code>shrink_to_fit()</code> (reclaims excess Heap), and <code>std::move(buf)</code> (O(1) pointer handoff to <code>unique_ptr</code>)."
         },
         unique_ptr: {
           ops: [
             { id: "make", label: "make_unique<Packet>()" },
+            { id: "get", label: "get() -> inspect/send()" },
             { id: "move", label: "std::move() -> send()" },
+            { id: "swap", label: "swap(other)" },
+            { id: "release", label: "release()" },
             { id: "reset", label: "reset()" }
           ],
-          note: "<code>std::unique_ptr&lt;Packet&gt;</code> owns a single Heap allocation with zero ref-count overhead. <code>std::move(pkt)</code> transfers ownership to the Network socket queue by copying 1 pointer (8 bytes) instead of copying the payload."
+          note: "<code>std::unique_ptr&lt;Packet&gt;</code> owns a single Heap allocation with zero ref-count overhead. Reading socket size first via <code>MSG_PEEK</code> saves wasted <button type=\"button\" class=\"glossary-term\" data-term=\"nic_mtu\">NIC MTU</button> bytes, but adds a 2nd <button type=\"button\" class=\"glossary-term\" data-term=\"os_syscall\">syscall</button>; reading into a pre-reserved buffer is fastest."
         }
       };
 
@@ -3176,6 +3308,12 @@
           lessonBadgeEl.textContent = `vector • ${scaleLabel} × ${mtuLabel}`;
           if (lastAction === "reserve") {
             lessonTextEl.innerHTML = `<strong>Pre-Allocation Win (${mtuLabel}):</strong> Calling <code>reserve(${scaleLabel})</code> maps <code>${fmtBytes(bufCap)}</code> (${pages} × 4KB OS pages) upfront. With <code>${mtuBytes}B</code> frames, the NIC still fires 1 DMA/IRQ per packet, but user-space Heap needs <strong>0 reallocations</strong>.`;
+          } else if (lastAction === "resize") {
+            lessonTextEl.innerHTML = `<strong>Committed Pages vs. Capacity:</strong> Unlike <code>reserve()</code>, <code>resize(${scaleLabel})</code> zero-initializes all <code>${fmtBytes(bufSize)}</code> immediately—forcing the OS to fault in all <code>${pages}</code> physical 4KB pages right now instead of lazily on <code>recv()</code>.`;
+          } else if (lastAction === "shrink") {
+            lessonTextEl.innerHTML = `<strong>Reclaiming Excess Heap:</strong> <code>shrink_to_fit()</code> allocates a tight <code>${fmtBytes(bufCap)}</code> block, copies <code>${fmtBytes(bufSize)}</code>, and frees the oversized Heap buffer back to the OS allocator—useful after a huge network spike subsides.`;
+          } else if (lastAction === "move_vec") {
+            lessonTextEl.innerHTML = `<strong>O(1) Container Handoff:</strong> <code>std::move(buf)</code> transfers the entire Heap buffer pointer directly into <code>unique_ptr&lt;Packet&gt;</code> (<code>0x${(uniqueAddr || 0x55a000).toString(16)}</code>) by moving <strong>24 bytes</strong> on the Stack—zero Heap bytes copied!`;
           } else if (lastAction === "clear") {
             lessonTextEl.innerHTML = `<strong>Buffer Reuse Pattern:</strong> <code>clear()</code> resets <code>size = 0</code> on the Stack while keeping <code>capacity = ${fmtBytes(bufCap)}</code> on the Heap—avoiding repeated OS <code>mmap</code>/<code>brk</code> syscalls across bursts.`;
           } else if (lastAction === "burst") {
@@ -3191,6 +3329,12 @@
           lessonBadgeEl.textContent = `unique_ptr • ${scaleLabel} × ${mtuLabel}`;
           if (lastAction === "make") {
             lessonTextEl.innerHTML = `<strong>RAII Ownership (${mtuLabel}):</strong> <code>make_unique&lt;Packet&gt;()</code> allocates one <code>${mtuBytes}B</code> Heap block (<code>0x${(uniqueAddr || 0x55c040).toString(16)}</code>) bound to the Stack frame—zero leak risk.`;
+          } else if (lastAction === "get") {
+            lessonTextEl.innerHTML = `<strong>Non-Owning Borrow:</strong> <code>pkt.get()</code> passes a raw <code>Packet*</code> to inspect headers or call a C socket API while keeping RAII ownership on your Stack frame—no copy and no premature <code>delete</code>.`;
+          } else if (lastAction === "swap") {
+            lessonTextEl.innerHTML = `<strong>O(1) Pointer Swap:</strong> <code>pkt.swap(other)</code> exchanges two 8-byte Stack addresses (now <code>0x${(uniqueAddr || 0x55c080).toString(16)}</code>) in a single CPU instruction—ideal for double-buffering NIC RX/TX packets.`;
+          } else if (lastAction === "release") {
+            lessonTextEl.innerHTML = `<strong>Manual Ownership Escape:</strong> <code>pkt.release()</code> sets your Stack <code>unique_ptr</code> to <code>nullptr</code> <em>without</em> freeing the Heap block—handing raw <code>delete</code> responsibility to a C/OS kernel callback.`;
           } else if (lastAction === "move") {
             lessonTextEl.innerHTML = `<strong>Zero-Copy Network Handoff:</strong> <code>std::move(pkt)</code> hands the <code>${mtuBytes}B</code> payload to the OS socket <code>send()</code> queue by moving just <strong>8 bytes</strong> (one pointer)—critical when forwarding <code>9000B</code> Jumbo frames at scale!`;
           } else if (lastAction === "reset") {
@@ -3233,6 +3377,40 @@
             spawnFlow(1, 2, "#86efac", `reserve(${fmtBytes(needed)})`);
           }
           stepDescEl.textContent = `Pre-reserved ${fmtBytes(bufCap)} (${Math.ceil(bufCap / 4096)} OS pages) — 0 future reallocs`;
+        } else if (opId === "resize") {
+          const needed = scaleCount * mtuBytes;
+          if (needed > bufCap) {
+            bytesCopied += bufSize;
+            bufCap = needed;
+            heapAddr += 0x2000;
+            reallocs += 1;
+            osSyscalls += 1;
+          }
+          bufSize = needed;
+          osSyscalls += Math.ceil(needed / 4096);
+          stepDescEl.textContent = `resize(${scaleCount.toLocaleString()}): committed ${fmtBytes(bufSize)} across ${Math.ceil(bufCap / 4096)} OS pages`;
+          spawnFlow(3, 2, "#93c5fd", "zero-init");
+        } else if (opId === "shrink") {
+          if (bufCap > bufSize) {
+            bytesCopied += bufSize;
+            bufCap = bufSize;
+            if (bufCap > 0) heapAddr += 0x1000;
+            reallocs += 1;
+            osSyscalls += 1;
+            spawnFlow(2, 1, "#fdba74", "free excess");
+          }
+          stepDescEl.textContent = `shrink_to_fit(): capacity tightened to ${fmtBytes(bufCap)}`;
+        } else if (opId === "move_vec") {
+          if (bufCap === 0) {
+            bufCap = Math.max(2048, mtuBytes);
+            bufSize = mtuBytes;
+          }
+          uniqueAddr = heapAddr;
+          bufSize = 0;
+          bufCap = 0;
+          heapAddr += 0x1000;
+          stepDescEl.textContent = `std::move(buf) -> unique_ptr 0x${uniqueAddr.toString(16)} (O(1) 24B Stack move)`;
+          spawnFlow(3, 2, "#fde047", "move buf");
         } else if (opId === "clear") {
           bufSize = 0;
           stepDescEl.textContent = "buf.clear(): size=0, capacity kept in Heap (zero OS syscalls)";
@@ -3240,6 +3418,20 @@
           uniqueAddr = (uniqueAddr || 0x55c000) + 0x40;
           stepDescEl.textContent = `std::make_unique<Packet>(${mtuBytes}B) -> 0x${uniqueAddr.toString(16)}`;
           spawnFlow(3, 2, "#86efac", `${mtuBytes}B Pkt`);
+        } else if (opId === "get") {
+          if (!uniqueAddr) uniqueAddr = 0x55c040;
+          osSyscalls += 1;
+          stepDescEl.textContent = `pkt.get() -> borrowed 0x${uniqueAddr.toString(16)} for OS send() without moving ownership`;
+          spawnFlow(2, 1, "#93c5fd", "borrow*");
+        } else if (opId === "swap") {
+          uniqueAddr = uniqueAddr ? (uniqueAddr ^ 0x80) : 0x55c0c0;
+          stepDescEl.textContent = `pkt.swap(other) -> O(1) 8B Stack pointer swap to 0x${uniqueAddr.toString(16)}`;
+          spawnFlow(3, 2, "#86efac", "swap 8B");
+        } else if (opId === "release") {
+          const oldAddr = uniqueAddr ? `0x${uniqueAddr.toString(16)}` : "0x55c040";
+          uniqueAddr = null;
+          stepDescEl.textContent = `pkt.release() -> yielded raw ${oldAddr} (Stack=nullptr, Heap still live)`;
+          spawnFlow(3, 1, "#ef4444", "raw*");
         } else if (opId === "move") {
           if (!uniqueAddr) uniqueAddr = 0x55c040;
           nicOps += 1;
