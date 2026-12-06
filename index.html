@@ -1603,6 +1603,17 @@
       overflow: hidden;
     }
 
+    .threads-actions-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
     .dns-input-row {
       display: flex;
       gap: 6px;
@@ -2341,13 +2352,13 @@
         <span class="game-badge" style="color:#fde047;">C++ Concurrency — std::thread</span>
         <span class="game-controls-hint" id="threadsStatusDesc">Compare Data Race vs. std::mutex vs. std::atomic</span>
       </div>
-      <div class="game-stats">
+    </div>
+    <div class="dns-main-box">
+      <div class="threads-actions-bar">
         <button type="button" class="game-btn" id="threadsBurstBtn">Run 3-Thread Burst</button>
         <button type="button" class="game-btn" id="threadsResetBtn">Reset</button>
         <button type="button" class="game-btn" id="threadsMinimizeBtn">○ Minimize</button>
       </div>
-    </div>
-    <div class="dns-main-box">
       <canvas id="threadsCanvas"></canvas>
       <div class="dns-controls-col">
         <div class="cpp-pane-title"><span>Synchronization Mode</span></div>
@@ -2491,6 +2502,8 @@
     let velocity = 0;
     let targetStep = null;
     let expandedIndex = null;
+    let lastMoveDir = 1; // +1 = down (front tucks behind), -1 = up (back comes to front)
+    let wheelNeedsRender = true;
 
     const articleTag = document.getElementById("articleTag");
     const deckTiles = Array.from(document.querySelectorAll(".deck-tile"));
@@ -2584,12 +2597,17 @@
           zIndex = Math.round(100 + pos * 50);
           opacity = 0.68 + (pos / 2) * 0.32;
         } else {
-          // Tucking from front (2) back to rear (0) behind the other tabs
+          // Wrap interval (2, 3): tucking behind when moving down, or rising to front when moving up
           const t = rawPos - 2; // 0 -> 1
           const eased = t * t * (3 - 2 * t);
           pos = 2 * (1 - eased);
-          zIndex = 60;
-          opacity = 0.62;
+          if (lastMoveDir < 0) {
+            zIndex = Math.round(100 + pos * 50);
+            opacity = 0.68 + (pos / 2) * 0.32;
+          } else {
+            zIndex = 60;
+            opacity = 0.62;
+          }
         }
 
         // Monotonic folder-tab staircase: (-stepX, -stepY) -> (0, 0) -> (+stepX, +stepY)
@@ -2641,42 +2659,58 @@
     function snapToSlab(index) {
       let delta = mod(index - currentStep, COUNT);
       if (delta > COUNT / 2) delta -= COUNT;
+      if (delta !== 0) lastMoveDir = delta > 0 ? 1 : -1;
       targetStep = currentStep + delta;
       velocity = 0;
+      wheelNeedsRender = true;
     }
 
     function stepWheel(dir) {
       const base = targetStep !== null ? targetStep : Math.round(currentStep);
+      lastMoveDir = dir >= 0 ? 1 : -1;
       targetStep = base + dir;
       velocity = 0;
+      wheelNeedsRender = true;
     }
 
     function animate() {
+      const prevStep = currentStep;
       if (isHoldingArrow) {
         if (performance.now() - holdStartTime >= HOLD_DELAY) {
           targetStep = null;
+          lastMoveDir = holdDir >= 0 ? 1 : -1;
           velocity += (holdDir * HOLD_MAX_SPEED - velocity) * 0.14;
           currentStep += velocity;
+          wheelNeedsRender = true;
         }
       } else if (!isDragging) {
         if (targetStep !== null) {
           const diff = targetStep - currentStep;
+          if (Math.abs(diff) > 0.0001) lastMoveDir = diff > 0 ? 1 : -1;
           currentStep += diff * SNAP_SPEED;
           if (Math.abs(diff) < 0.001) {
             currentStep = targetStep;
             targetStep = null;
           }
+          wheelNeedsRender = true;
         } else if (Math.abs(velocity) > 0.0005) {
+          lastMoveDir = velocity > 0 ? 1 : -1;
           currentStep += velocity;
           velocity *= FRICTION;
           if (Math.abs(velocity) < 0.003) {
             targetStep = Math.round(currentStep);
             velocity = 0;
           }
+          wheelNeedsRender = true;
         }
+      } else {
+        wheelNeedsRender = true;
       }
 
-      renderWheel();
+      if (wheelNeedsRender || currentStep !== prevStep) {
+        renderWheel();
+        wheelNeedsRender = false;
+      }
       requestAnimationFrame(animate);
     }
 
@@ -2766,8 +2800,10 @@
       }
 
       const deltaStep = dy * DRAG_SENSITIVITY;
+      if (deltaStep !== 0) lastMoveDir = deltaStep > 0 ? 1 : -1;
       currentStep += deltaStep;
       velocity = deltaStep;
+      wheelNeedsRender = true;
     });
 
     function endDrag() {
@@ -2792,7 +2828,13 @@
       e.preventDefault();
       targetStep = null;
       velocity += -e.deltaY * WHEEL_SPEED;
+      if (velocity !== 0) lastMoveDir = velocity > 0 ? 1 : -1;
+      wheelNeedsRender = true;
     }, { passive: false });
+
+    window.addEventListener("resize", () => {
+      wheelNeedsRender = true;
+    });
 
     // Keyboard arrow & Escape support
     window.addEventListener("keydown", (e) => {
