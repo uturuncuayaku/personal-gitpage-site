@@ -4971,6 +4971,8 @@
       let expected = 0, actual = 0, stalls = 0;
       const pulses = [];
       let lastTime = performance.now();
+      const defaultStatus = statusEl.textContent;
+      const defaultLesson = lessonEl.innerHTML;
 
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -5013,9 +5015,22 @@
         renderUI();
       }
 
-      document.querySelectorAll(".thr-mode-btn").forEach((b) => b.addEventListener("click", () => { tmode = b.dataset.tmode; renderUI(); }));
+      function resetStats() {
+        expected = 0;
+        actual = 0;
+        stalls = 0;
+        pulses.length = 0;
+        statusEl.textContent = defaultStatus;
+        lessonEl.innerHTML = defaultLesson;
+        renderUI();
+      }
+
+      document.querySelectorAll(".thr-mode-btn").forEach((b) => b.addEventListener("click", () => {
+        tmode = b.dataset.tmode;
+        resetStats();
+      }));
       burstBtn.addEventListener("click", runBurst);
-      resetBtn.addEventListener("click", () => { expected = 0; actual = 0; stalls = 0; renderUI(); });
+      resetBtn.addEventListener("click", resetStats);
 
       function drawLoop(now) {
         const dt = Math.min(0.05, (now - lastTime) / 1000);
