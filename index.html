@@ -1607,11 +1607,71 @@
       grid-column: 1 / -1;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 10px;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .threads-desc-box {
+      flex: 1 1 300px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .threads-desc-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fde047;
+    }
+
+    .threads-desc-text {
+      font-size: 0.74rem;
+      line-height: 1.38;
+      color: #cbd5e1;
+    }
+
+    .threads-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    #threadsAppSection {
+      padding: 10px 0 28px;
+      gap: 8px;
+    }
+
+    #threadsAppSection .cpp-top-bar,
+    #threadsAppSection .dns-main-box,
+    #threadsAppSection .cpp-lesson-pane {
+      width: 82vw;
+    }
+
+    #threadsAppSection .dns-main-box {
+      flex: 0 1 auto;
+      min-height: 240px;
+      padding: 10px 14px;
+      gap: 12px;
+    }
+
+    #threadsAppSection #threadsCanvas {
+      min-height: 215px;
+    }
+
+    #threadsAppSection .cpp-lesson-pane {
+      padding: 8px 14px;
+      font-size: 0.78rem;
     }
 
     .dns-input-row {
@@ -2350,14 +2410,19 @@
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
         <span class="game-badge" style="color:#fde047;">C++ Concurrency — std::thread</span>
-        <span class="game-controls-hint" id="threadsStatusDesc">Compare Data Race vs. std::mutex vs. std::atomic</span>
       </div>
     </div>
     <div class="dns-main-box">
       <div class="threads-actions-bar">
-        <button type="button" class="game-btn" id="threadsBurstBtn">Run 3-Thread Burst</button>
-        <button type="button" class="game-btn" id="threadsResetBtn">Reset</button>
-        <button type="button" class="game-btn" id="threadsMinimizeBtn">○ Minimize</button>
+        <div class="threads-desc-box">
+          <div class="threads-desc-title">3-Thread Shared Heap Increment Test</div>
+          <div class="threads-desc-text" id="threadsStatusDesc">Three std::thread workers concurrently read, increment, and write the same shared Heap integer 1,000 times per burst. Select a synchronization mode and run a burst to observe lost updates and lock stalls.</div>
+        </div>
+        <div class="threads-btn-group">
+          <button type="button" class="game-btn" id="threadsBurstBtn">Run 3-Thread Burst</button>
+          <button type="button" class="game-btn" id="threadsResetBtn">Reset</button>
+          <button type="button" class="game-btn" id="threadsMinimizeBtn">○ Minimize</button>
+        </div>
       </div>
       <canvas id="threadsCanvas"></canvas>
       <div class="dns-controls-col">
@@ -5041,16 +5106,16 @@
         expected += perThread * 3;
         if (tmode === "race") {
           actual += Math.round(perThread * (1.35 + Math.random() * 0.45));
-          statusEl.textContent = "Data Race! Unsynchronized threads overwrote shared Heap writes";
+          statusEl.textContent = "Three threads read-modify-write the same Heap address without locking, so concurrent writes overwrite each other. Lost Updates climb as race conditions drop increments.";
           lessonEl.innerHTML = `<strong>Undefined Behavior (Data Race):</strong> 3 threads read the same old value simultaneously and overwrote each other—losing <strong>${(expected - actual).toLocaleString()}</strong> updates!`;
         } else if (tmode === "mutex") {
           actual += perThread * 3;
           stalls += 1420;
-          statusEl.textContent = "std::mutex: 0 lost updates, threads serialized via OS lock";
+          statusEl.textContent = "Each thread acquires an OS std::mutex before reading or writing the shared Heap value, serializing access. This guarantees 0 lost updates at the cost of Lock Stalls while threads wait.";
           lessonEl.innerHTML = `<strong><code>std::mutex</code> Protection:</strong> 100% accurate (0 lost updates), but threads stalled <code>${stalls.toLocaleString()}</code> times waiting for the lock.`;
         } else {
           actual += perThread * 3;
-          statusEl.textContent = "std::atomic<int>: 0 lost updates, 0 lock stalls (lock-free CAS)";
+          statusEl.textContent = "Each increment uses a CPU hardware Compare-And-Swap (std::atomic<int>) instruction without sleeping on an OS lock. This guarantees 0 lost updates and 0 lock stalls.";
           lessonEl.innerHTML = `<strong>Lock-Free <code>std::atomic</code>:</strong> CPU hardware <code>Compare-And-Swap</code> guarantees 0 lost updates without OS mutex sleeping.`;
         }
         [0, 1, 2].forEach((i) => pulses.push({ idx: i, t: i * 0.12 }));
