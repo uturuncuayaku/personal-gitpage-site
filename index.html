@@ -912,7 +912,7 @@
       display: block;
     }
 
-    /* 7. INNER-APP 3D GLASS MARBLE DOCK (PINNED TO BOTTOM OF TOP 50% AREA) */
+    /* 7. INNER-APP 3D LEAN-TO TENT GLASS MARBLE DRAWERS */
     .app-dock {
       position: relative;
       z-index: 320;
@@ -921,32 +921,91 @@
       align-items: flex-end;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 18px;
       padding: 0 16px;
+      perspective: 950px;
     }
 
     body.is-expanded .app-dock {
       display: none;
     }
 
-    /* Top-down arched glass drawer with thick rounded rim & recessed tray */
+    /* Lean-to tent drawer: sloped glass board into background + raised 3D ridge + front text face */
     .marble-holder {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      padding: 12px 16px 10px;
-      border-radius: 38px 38px 20px 20px;
-      background: linear-gradient(175deg, rgba(255, 255, 255, 0.07) 0%, rgba(12, 17, 22, 0.68) 100%);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: 3.5px solid rgba(255, 255, 255, 0.22);
-      border-bottom: 5px solid rgba(255, 255, 255, 0.30);
+      transform-style: preserve-3d;
+    }
+
+    .drawer-slope-board {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px 12px;
+      border-radius: 16px 16px 4px 4px;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 13, 18, 0.36) 0%,
+        rgba(14, 21, 28, 0.72) 100%
+      );
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-bottom: none;
       box-shadow:
-        0 14px 28px rgba(0, 0, 0, 0.50),
-        0 3px 0 rgba(116, 198, 157, 0.16),
-        inset 0 2px 3px rgba(255, 255, 255, 0.30),
-        inset 0 10px 20px rgba(0, 0, 0, 0.56);
+        0 -8px 22px rgba(0, 0, 0, 0.42),
+        inset 0 1px 2px rgba(255, 255, 255, 0.24);
+      transform-origin: bottom center;
+      transform: perspective(900px) rotateX(44deg);
+      transform-style: preserve-3d;
+    }
+
+    .drawer-front-face {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px 7px;
+      border-radius: 3px 3px 12px 12px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(10, 15, 20, 0.86) 100%
+      );
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-top: 2.5px solid rgba(186, 255, 224, 0.78);
+      box-shadow:
+        0 -2px 10px rgba(134, 239, 172, 0.22),
+        0 12px 24px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transform-origin: top center;
+      transform: perspective(900px) rotateX(-12deg);
+    }
+
+    .marble-holder[data-category="cpp"] .drawer-front-face {
+      border-top-color: rgba(96, 165, 250, 0.88);
+      box-shadow: 0 -2px 12px rgba(96, 165, 250, 0.26), 0 12px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .marble-holder[data-category="java"] .drawer-front-face {
+      border-top-color: rgba(251, 146, 60, 0.88);
+      box-shadow: 0 -2px 12px rgba(251, 146, 60, 0.26), 0 12px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .marble-holder[data-category="security"] .drawer-front-face {
+      border-top-color: rgba(45, 212, 191, 0.88);
+      box-shadow: 0 -2px 12px rgba(45, 212, 191, 0.26), 0 12px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .marble-holder[data-category="games"] .drawer-front-face {
+      border-top-color: rgba(134, 239, 172, 0.9);
+      box-shadow: 0 -2px 12px rgba(134, 239, 172, 0.28), 0 12px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
 
     .holder-slots {
@@ -954,19 +1013,20 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      padding: 2px 4px;
+      padding: 0 2px;
     }
 
     .holder-label {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.62rem;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, ui-monospace, monospace;
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #cbd5e1;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+      color: #f8fafc;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
     }
 
     .holder-dot {
@@ -1065,12 +1125,37 @@
     }
 
     .marble-orb:hover {
-      transform: translateY(-3px) scale(1.06);
+      transform: translateY(4px) scale(0.92);
       box-shadow:
-        0 16px 30px rgba(0, 0, 0, 0.65),
-        0 0 24px rgba(134, 239, 172, 0.32),
-        inset 0 2px 5px rgba(255, 255, 255, 0.78),
-        inset 0 -6px 12px rgba(0, 0, 0, 0.5);
+        0 4px 10px rgba(0, 0, 0, 0.72),
+        0 0 18px rgba(134, 239, 172, 0.28),
+        inset 0 4px 10px rgba(0, 0, 0, 0.55),
+        inset 0 -2px 4px rgba(255, 255, 255, 0.25);
+    }
+
+    .marble-orb:active {
+      transform: translateY(6px) scale(0.88);
+    }
+
+    .marble-orb.is-launching {
+      z-index: 500;
+      pointer-events: none;
+      animation: marbleLaunchOut 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes marbleLaunchOut {
+      0% {
+        transform: translateY(4px) scale(0.92);
+        opacity: 1;
+      }
+      45% {
+        transform: translateY(-38px) scale(1.75);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-56px) scale(2.35);
+        opacity: 0;
+      }
     }
 
     /* Home-load staggered drop & bounce off the glass tiles */
@@ -1118,6 +1203,7 @@
     @media (prefers-reduced-motion: reduce) {
       .marble-orb.is-pre-drop { opacity: 1; transform: none; pointer-events: auto; }
       .marble-orb.is-dropping { animation: none; }
+      .marble-orb.is-launching { animation: none; }
       .marble-orb-ring { animation: none; }
     }
 
@@ -2367,53 +2453,61 @@
   </section>
 
   <div class="app-dock" aria-label="Categorized marble holders">
-    <div class="marble-holder" data-category="cpp" aria-label="C++ marble holder">
-      <div class="holder-slots">
-        <button type="button" class="marble-orb orb-cpp" id="orbCpp" title="C++ Memory & Function Visualizer (keeps state in background)" aria-label="Toggle C++ Memory Visualizer">
-          <span class="marble-orb-ring" aria-hidden="true"></span>
-          <span class="marble-orb-word">C++ MEM</span>
-        </button>
-        <button type="button" class="marble-orb orb-dns" id="orbDns" title="DNS Server & Client-Server Visualizer (keeps state in background)" aria-label="Toggle DNS Server Visualizer">
-          <span class="marble-orb-ring" aria-hidden="true"></span>
-          <span class="marble-orb-word">DNS SRV</span>
-        </button>
-        <button type="button" class="marble-orb orb-threads" id="orbThreads" title="C++ Concurrency: Data Race vs Mutex vs Atomic" aria-label="Toggle Threads Concurrency Visualizer">
-          <span class="marble-orb-ring" aria-hidden="true"></span>
-          <span class="marble-orb-word">THREADS</span>
-        </button>
+    <div class="marble-holder" data-category="cpp" aria-label="C++ marble drawer">
+      <div class="drawer-slope-board">
+        <div class="holder-slots">
+          <button type="button" class="marble-orb orb-cpp" id="orbCpp" title="C++ Memory & Function Visualizer (keeps state in background)" aria-label="Toggle C++ Memory Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">C++ MEM</span>
+          </button>
+          <button type="button" class="marble-orb orb-dns" id="orbDns" title="DNS Server & Client-Server Visualizer (keeps state in background)" aria-label="Toggle DNS Server Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">DNS SRV</span>
+          </button>
+          <button type="button" class="marble-orb orb-threads" id="orbThreads" title="C++ Concurrency: Data Race vs Mutex vs Atomic" aria-label="Toggle Threads Concurrency Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">THREADS</span>
+          </button>
+        </div>
       </div>
-      <div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>C++</div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>C++</div></div>
     </div>
 
-    <div class="marble-holder" data-category="java" aria-label="Java marble holder">
-      <div class="holder-slots">
-        <div class="marble-socket-empty" title="Java marble coming soon">SOON</div>
+    <div class="marble-holder" data-category="java" aria-label="Java marble drawer">
+      <div class="drawer-slope-board">
+        <div class="holder-slots">
+          <div class="marble-socket-empty" title="Java marble coming soon">SOON</div>
+        </div>
       </div>
-      <div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Java</div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Java</div></div>
     </div>
 
-    <div class="marble-holder" data-category="security" aria-label="Security marble holder">
-      <div class="holder-slots">
-        <button type="button" class="marble-orb orb-rbac" id="orbRbac" title="RBAC / IdP & std::unordered_map Visualizer" aria-label="Toggle RBAC and IdP Visualizer">
-          <span class="marble-orb-ring" aria-hidden="true"></span>
-          <span class="marble-orb-word">RBAC IDP</span>
-        </button>
-        <button type="button" class="marble-orb orb-tls" id="orbTls" title="TLS 1.3 Handshake & Session Resumption Visualizer" aria-label="Toggle TLS 1.3 Visualizer">
-          <span class="marble-orb-ring" aria-hidden="true"></span>
-          <span class="marble-orb-word">TLS 1.3</span>
-        </button>
+    <div class="marble-holder" data-category="security" aria-label="Security marble drawer">
+      <div class="drawer-slope-board">
+        <div class="holder-slots">
+          <button type="button" class="marble-orb orb-rbac" id="orbRbac" title="RBAC / IdP & std::unordered_map Visualizer" aria-label="Toggle RBAC and IdP Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">RBAC IDP</span>
+          </button>
+          <button type="button" class="marble-orb orb-tls" id="orbTls" title="TLS 1.3 Handshake & Session Resumption Visualizer" aria-label="Toggle TLS 1.3 Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">TLS 1.3</span>
+          </button>
+        </div>
       </div>
-      <div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Security</div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Security</div></div>
     </div>
 
-    <div class="marble-holder" data-category="games" aria-label="Games marble holder">
-      <div class="holder-slots">
-        <button type="button" class="marble-orb" id="orbGame" title="Marble Run Shooter (resets on minimize)" aria-label="Toggle Antigravity Marble Run">
-          <span class="marble-orb-ring" aria-hidden="true"></span>
-          <span class="marble-orb-word">ORBIT</span>
-        </button>
+    <div class="marble-holder" data-category="games" aria-label="Games marble drawer">
+      <div class="drawer-slope-board">
+        <div class="holder-slots">
+          <button type="button" class="marble-orb" id="orbGame" title="Marble Run Shooter (resets on minimize)" aria-label="Toggle Antigravity Marble Run">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">ORBIT</span>
+          </button>
+        </div>
       </div>
-      <div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Games</div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Games</div></div>
     </div>
   </div>
   </div>
@@ -2949,12 +3043,37 @@
       });
     });
 
-    orbGame.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "game" ? null : "game"));
-    orbCpp.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "cpp" ? null : "cpp"));
-    orbDns.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "dns" ? null : "dns"));
-    orbRbac.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "rbac" ? null : "rbac"));
-    orbTls.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "tls" ? null : "tls"));
-    orbThreads.addEventListener("click", () => setActiveInnerApp(activeInnerApp === "threads" ? null : "threads"));
+    let marbleLaunchTimer = null;
+
+    function launchMarbleToApp(orb, appName) {
+      if (activeInnerApp === appName) {
+        setActiveInnerApp(null);
+        return;
+      }
+      if (marbleLaunchTimer) {
+        clearTimeout(marbleLaunchTimer);
+        marbleLaunchTimer = null;
+      }
+      allOrbs.forEach((o) => o.classList.remove("is-launching"));
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setActiveInnerApp(appName);
+        return;
+      }
+      void orb.offsetWidth;
+      orb.classList.add("is-launching");
+      marbleLaunchTimer = setTimeout(() => {
+        marbleLaunchTimer = null;
+        orb.classList.remove("is-launching");
+        setActiveInnerApp(appName);
+      }, 340);
+    }
+
+    orbGame.addEventListener("click", () => launchMarbleToApp(orbGame, "game"));
+    orbCpp.addEventListener("click", () => launchMarbleToApp(orbCpp, "cpp"));
+    orbDns.addEventListener("click", () => launchMarbleToApp(orbDns, "dns"));
+    orbRbac.addEventListener("click", () => launchMarbleToApp(orbRbac, "rbac"));
+    orbTls.addEventListener("click", () => launchMarbleToApp(orbTls, "tls"));
+    orbThreads.addEventListener("click", () => launchMarbleToApp(orbThreads, "threads"));
 
     [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn].forEach((btn) => {
       btn.addEventListener("click", () => setActiveInnerApp(null));
