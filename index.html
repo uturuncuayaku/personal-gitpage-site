@@ -26,8 +26,27 @@
       initial-value: 0deg;
     }
 
+    @property --project-pulse-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
     @keyframes marbleRingSpin {
       to { --marble-ring-angle: 360deg; }
+    }
+
+    @keyframes projectElectricSpin {
+      to { --project-pulse-angle: 360deg; }
+    }
+
+    @keyframes projectElectricGlow {
+      0%, 100% {
+        opacity: 0.45;
+      }
+      50% {
+        opacity: 1;
+      }
     }
 
     @keyframes borderWaveSpin {
@@ -529,21 +548,21 @@
       will-change: transform, opacity;
 
       background: linear-gradient(
-        125deg,
-        rgba(255, 255, 255, 0.08) 0%,
-        rgba(255, 255, 255, 0.16) 42%,
-        rgba(148, 197, 178, 0.07) 68%,
-        rgba(255, 255, 255, 0.12) 100%
+        135deg,
+        rgba(9, 14, 19, 0.76) 0%,
+        rgba(13, 19, 25, 0.68) 50%,
+        rgba(8, 13, 18, 0.78) 100%
       );
-      backdrop-filter: blur(22px) saturate(145%);
-      -webkit-backdrop-filter: blur(22px) saturate(145%);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      border-bottom: 2px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.38);
       box-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.18),
-        0 5px 0 rgba(107, 163, 140, 0.14),
-        0 24px 52px rgba(0, 0, 0, 0.55),
-        inset 0 1px 2px rgba(255, 255, 255, 0.28);
+        0 2px 0 rgba(255, 255, 255, 0.24),
+        0 6px 0 rgba(107, 163, 140, 0.18),
+        0 28px 60px rgba(0, 0, 0, 0.62),
+        inset 0 1px 2px rgba(255, 255, 255, 0.42),
+        inset 0 -2px 10px rgba(0, 0, 0, 0.35);
 
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, border-color 0.25s ease;
     }
@@ -635,16 +654,19 @@
 
     .writing-area {
       flex: 1;
+      max-width: 72ch;
       outline: none;
-      line-height: 1.72;
-      font-size: 1rem;
+      line-height: 1.78;
+      font-size: 1.02rem;
       color: #e2e8f0;
     }
 
     .writing-area h2 {
-      font-size: 1.3rem;
-      color: #f8fafc;
-      margin: 18px 0 8px;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, ui-monospace, monospace;
+      font-size: 1.18rem;
+      letter-spacing: -0.01em;
+      color: #86efac;
+      margin: 22px 0 10px;
       font-weight: 600;
     }
 
@@ -653,18 +675,78 @@
     }
 
     .writing-area p {
-      color: #cbd5e1;
+      color: #e2e8f0;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
       margin-bottom: 12px;
     }
 
     .writing-area ul {
-      padding-left: 20px;
-      color: #cbd5e1;
+      list-style: none;
+      padding-left: 0;
+      display: grid;
+      gap: 10px;
+      color: #e2e8f0;
       margin-bottom: 14px;
     }
 
     .writing-area li {
-      margin-bottom: 6px;
+      position: relative;
+      margin-bottom: 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(6, 10, 14, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 4px 14px rgba(0, 0, 0, 0.28);
+      color: #e2e8f0;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
+    }
+
+    .writing-area li strong {
+      color: #f8fafc;
+    }
+
+    /* Electric pulse around the border of each individual project tile */
+    .writing-area li::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      pointer-events: none;
+      background: conic-gradient(
+        from var(--project-pulse-angle),
+        transparent 0deg,
+        transparent 215deg,
+        rgba(16, 185, 129, 0.45) 255deg,
+        rgba(134, 239, 172, 0.92) 295deg,
+        rgba(255, 255, 255, 1) 324deg,
+        rgba(56, 189, 248, 0.85) 346deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      animation:
+        projectElectricSpin 3.4s linear infinite,
+        projectElectricGlow 1.7s ease-in-out infinite;
+    }
+
+    .writing-area li:nth-child(2n)::before {
+      animation-delay: -0.9s, -0.45s;
+    }
+
+    .writing-area li:nth-child(3n)::before {
+      animation-delay: -1.8s, -0.9s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .writing-area li::before {
+        animation: none;
+        opacity: 0.45;
+      }
     }
 
     .skills-grid {
@@ -2899,6 +2981,7 @@
     let expandedIndex = null;
     let lastMoveDir = 1; // +1 = down (front tucks behind), -1 = up (back comes to front)
     let wheelNeedsRender = true;
+    let wheelTransitionUntil = 0;
 
     const articleTag = document.getElementById("articleTag");
     const deckTiles = Array.from(document.querySelectorAll(".deck-tile"));
@@ -3048,6 +3131,8 @@
       if (expandedIndex === null) return;
       expandedIndex = null;
       document.body.classList.remove("is-expanded");
+      wheelTransitionUntil = performance.now() + 520;
+      wheelNeedsRender = true;
       renderWheel();
     }
 
@@ -3099,6 +3184,10 @@
           wheelNeedsRender = true;
         }
       } else {
+        wheelNeedsRender = true;
+      }
+
+      if (performance.now() < wheelTransitionUntil) {
         wheelNeedsRender = true;
       }
 
