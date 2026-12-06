@@ -4,7 +4,58 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andres Trujillo — Personal Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    @property --border-wave-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    @property --border-breathe {
+      syntax: "<number>";
+      inherits: false;
+      initial-value: 0.36;
+    }
+
+    @property --marble-ring-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    @keyframes marbleRingSpin {
+      to { --marble-ring-angle: 360deg; }
+    }
+
+    @keyframes borderWaveSpin {
+      to { --border-wave-angle: 360deg; }
+    }
+
+    @keyframes borderBreathe {
+      0%   { --border-breathe: 0.30; }
+      100% { --border-breathe: 0.78; }
+    }
+
+    /* Right-side vertical breathing along the tile edge (up and down) */
+    @keyframes borderRightBreathe {
+      0% {
+        background-position: 122% 8%;
+        opacity: 0.35;
+      }
+      100% {
+        background-position: 122% 92%;
+        opacity: 0.90;
+      }
+    }
+
+    @keyframes viewportPulse {
+      0%   { opacity: 0.16; }
+      100% { opacity: 0.72; }
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -30,18 +81,30 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: 100vh;
+      height: 50vh;
+      min-height: 340px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 8px 0 4px;
+      justify-content: space-between;
+      padding: 10px 0 10px;
       transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body.has-open-game .hero-viewport {
-      height: 50vh;
+      height: 25vh;
+      min-height: 170px;
+      padding: 6px 0;
+    }
+
+    body.has-open-game .glass-slab {
+      width: min(320px, 52vw, 28vh);
+    }
+
+    body.has-open-game .app-dock {
+      transform: scale(0.76);
+      transform-origin: bottom center;
     }
 
     body.is-expanded {
@@ -149,7 +212,7 @@
     /* 3. LITERAL GLASS TABLETOP SLAB (60" x 24" PROPORTION) */
     .glass-slab {
       position: absolute;
-      width: min(560px, 76vw, 72vh);
+      width: min(540px, 76vw, 56vh);
       aspect-ratio: 60 / 24;
       border-radius: 22px;
       display: flex;
@@ -250,25 +313,25 @@
       stroke-linejoin: round;
     }
 
-    .slab-label {
-      font-size: 0.82rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .slab-title {
+      font-family: "JetBrains Mono", "Fira Code", Consolas, "SFMono-Regular", ui-monospace, monospace;
+      font-size: clamp(1.65rem, 2.7vw, 2.25rem);
       font-weight: 700;
-      color: #d48c62;
-      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #f8fafc;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
     }
 
-    .slab-title {
-      font-size: 1.45rem;
-      font-weight: 600;
-      color: #f8fafc;
+    body.has-open-game .slab-title {
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
     }
 
     .slab-subtitle {
       display: none;
       margin-top: 6px;
-      font-size: 0.92rem;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, "SFMono-Regular", ui-monospace, monospace;
+      font-size: 0.88rem;
       color: #cbd5e1;
     }
 
@@ -359,23 +422,79 @@
       outline-offset: -3px;
     }
 
-    .status-bar {
-      position: relative;
-      z-index: 300;
-      margin-top: 8px;
-      padding: 10px 22px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      text-align: center;
-      transition: opacity 0.25s ease;
+    .help-hint-wrap {
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      z-index: 430;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
     }
 
-    body.is-expanded .status-bar {
-      display: none;
+    .help-hint-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(22, 163, 74, 0.55);
+      background: rgba(0, 0, 0, 0.82);
+      color: #16a34a;
+      font-family: Consolas, "Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 12px rgba(22, 163, 74, 0.18);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .help-hint-btn:hover,
+    .help-hint-btn[aria-expanded="true"] {
+      transform: scale(1.06);
+      border-color: #22c55e;
+      color: #22c55e;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7), 0 0 16px rgba(34, 197, 94, 0.3);
+    }
+
+    .help-hint-terminal,
+    .game-console-hint {
+      max-width: min(370px, 84vw);
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #000000;
+      border: 1px solid rgba(22, 163, 74, 0.55);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85), 0 0 18px rgba(22, 163, 74, 0.16);
+      color: #16a34a;
+      text-shadow: 0 0 8px rgba(22, 163, 74, 0.42);
+      font-family: Consolas, "Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+      user-select: text;
+    }
+
+    .game-console-hint {
+      width: fit-content;
+      max-width: 90vw;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+
+    .help-hint-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      color: #22c55e;
+      animation: helpCursorBlink 0.9s steps(2, start) infinite;
+    }
+
+    @keyframes helpCursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
 
     /* 5. EXPANDED STACKED GLASS DECK WITH VERTICAL LEFT TABS */
@@ -597,12 +716,12 @@
       color: #94a3b8;
     }
 
-    /* 6. 3D MARBLE SLOPE GAME SECTION (BOTTOM 50% VIEWPORT, 90% WIDTH RAMP) */
+    /* 6. 3D MARBLE SLOPE GAME SECTION (75% VIEWPORT WHEN OPEN, 90% WIDTH RAMP) */
     .game-section {
       position: relative;
       z-index: 1;
       width: 100%;
-      height: 50vh;
+      height: 75vh;
       flex-shrink: 0;
       padding: 6px 0 14px;
       display: flex;
@@ -711,16 +830,16 @@
       display: block;
     }
 
-    /* 7. INNER-APP 3D GLASS MARBLE DOCK (UNDER TILES IN TOP 50% AREA) */
+    /* 7. INNER-APP 3D GLASS MARBLE DOCK (PINNED TO BOTTOM OF TOP 50% AREA) */
     .app-dock {
       position: relative;
       z-index: 320;
-      margin-top: 10px;
+      margin-top: auto;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
       padding: 0 16px;
     }
 
@@ -728,21 +847,24 @@
       display: none;
     }
 
+    /* Top-down arched glass drawer with thick rounded rim & recessed tray */
     .marble-holder {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
-      padding: 9px 13px 10px;
-      border-radius: 22px;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(14, 19, 24, 0.56) 100%);
+      gap: 8px;
+      padding: 12px 16px 10px;
+      border-radius: 38px 38px 20px 20px;
+      background: linear-gradient(175deg, rgba(255, 255, 255, 0.07) 0%, rgba(12, 17, 22, 0.68) 100%);
       backdrop-filter: blur(18px) saturate(140%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 3.5px solid rgba(255, 255, 255, 0.22);
+      border-bottom: 5px solid rgba(255, 255, 255, 0.30);
       box-shadow:
-        0 14px 28px rgba(0, 0, 0, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
-        inset 0 -8px 16px rgba(0, 0, 0, 0.45);
+        0 14px 28px rgba(0, 0, 0, 0.50),
+        0 3px 0 rgba(116, 198, 157, 0.16),
+        inset 0 2px 3px rgba(255, 255, 255, 0.30),
+        inset 0 10px 20px rgba(0, 0, 0, 0.56);
     }
 
     .holder-slots {
@@ -750,12 +872,7 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      padding: 5px 7px;
-      border-radius: 999px;
-      background: rgba(8, 12, 16, 0.36);
-      box-shadow:
-        inset 0 3px 8px rgba(0, 0, 0, 0.55),
-        0 1px 0 rgba(255, 255, 255, 0.08);
+      padding: 2px 4px;
     }
 
     .holder-label {
@@ -919,6 +1036,7 @@
     @media (prefers-reduced-motion: reduce) {
       .marble-orb.is-pre-drop { opacity: 1; transform: none; pointer-events: auto; }
       .marble-orb.is-dropping { animation: none; }
+      .marble-orb-ring { animation: none; }
     }
 
     .marble-orb.is-active-app {
@@ -931,10 +1049,24 @@
 
     .marble-orb-ring {
       position: absolute;
-      inset: 5px;
+      inset: 3px;
       border-radius: 50%;
-      border: 1px dashed rgba(255, 255, 255, 0.28);
+      padding: 1.5px;
       pointer-events: none;
+      background: conic-gradient(
+        from var(--marble-ring-angle),
+        rgba(116, 198, 157, 0.85) 0deg,
+        rgba(186, 255, 224, 0.96) 85deg,
+        rgba(94, 140, 168, 0.78) 175deg,
+        rgba(212, 140, 98, 0.74) 265deg,
+        rgba(116, 198, 157, 0.85) 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      opacity: 0.82;
+      animation: marbleRingSpin 4.5s linear infinite;
     }
 
     .marble-orb-word {
@@ -1615,6 +1747,7 @@
     }
 
     .threads-desc-box {
+      position: relative;
       flex: 1 1 300px;
       border-radius: 6px;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1672,6 +1805,101 @@
     #threadsAppSection .cpp-lesson-pane {
       padding: 8px 14px;
       font-size: 0.78rem;
+    }
+
+    /* Bright left-hand side border glow + subtle quiet rim elsewhere */
+    .glass-slab::before,
+    .deck-tile::before,
+    .cpp-top-bar::before,
+    .cpp-lesson-pane::before,
+    .cpp-pane::before,
+    .dns-main-box::before,
+    .threads-desc-box::before,
+    .game-topbar::before,
+    .game-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      pointer-events: none;
+      z-index: 4;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(186, 255, 224, 0.85) 14%,
+        rgba(116, 198, 157, 0.32) 34%,
+        rgba(47, 94, 78, 0.16) 58%,
+        rgba(47, 94, 78, 0.14) 100%
+      );
+      opacity: 0.92;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+    }
+
+    /* Right-side vertical breathing glow (moves up and down the right edge) */
+    .glass-slab::after,
+    .deck-tile::after,
+    .cpp-top-bar::after,
+    .cpp-lesson-pane::after,
+    .cpp-pane::after,
+    .dns-main-box::after,
+    .threads-desc-box::after,
+    .game-topbar::after,
+    .game-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      pointer-events: none;
+      z-index: 5;
+      background-image: radial-gradient(
+        ellipse 55% 65% at center,
+        rgba(186, 255, 224, 0.88) 0%,
+        rgba(116, 198, 157, 0.52) 45%,
+        transparent 75%
+      );
+      background-size: 90% 110%;
+      background-repeat: no-repeat;
+      background-position: 122% 8%;
+      opacity: 0.35;
+      will-change: background-position, opacity;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      animation: borderRightBreathe 2.6s ease-in-out infinite alternate;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glass-slab::before,
+      .deck-tile::before,
+      .cpp-top-bar::before,
+      .cpp-lesson-pane::before,
+      .cpp-pane::before,
+      .dns-main-box::before,
+      .threads-desc-box::before,
+      .game-topbar::before,
+      .game-stage::before {
+        animation: none;
+        opacity: 0.42;
+      }
+
+      .glass-slab::after,
+      .deck-tile::after,
+      .cpp-top-bar::after,
+      .cpp-lesson-pane::after,
+      .cpp-pane::after,
+      .dns-main-box::after,
+      .threads-desc-box::after,
+      .game-topbar::after,
+      .game-stage::after {
+        animation: none;
+        opacity: 0;
+      }
     }
 
     .dns-input-row {
@@ -1803,6 +2031,29 @@
         0 0 0 1px rgba(255, 255, 255, 0.18),
         0 18px 40px rgba(0, 0, 0, 0.45);
     }
+
+    .viewport-frame::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: inherit;
+      pointer-events: none;
+      border: 2px solid rgba(186, 255, 224, 0.58);
+      box-shadow:
+        0 0 42px 8px rgba(116, 198, 157, 0.30),
+        0 0 90px 18px rgba(94, 140, 168, 0.18),
+        inset 0 0 38px rgba(167, 243, 208, 0.24);
+      opacity: 0.22;
+      will-change: opacity;
+      animation: viewportPulse 3.6s ease-in-out infinite alternate;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .viewport-frame::before {
+        animation: none;
+        opacity: 0.28;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1814,6 +2065,11 @@
   </div>
 
   <div class="viewport-frame" id="viewportFrame" aria-hidden="true"></div>
+
+  <div class="help-hint-wrap" id="helpHintWrap">
+    <button type="button" class="help-hint-btn" id="helpHintBtn" aria-label="Show navigation hint" aria-expanded="false" title="Navigation hint">?</button>
+    <div class="help-hint-terminal" id="helpHintTerminal" role="status" aria-live="polite" hidden><span id="helpHintTyped"></span><span class="help-hint-cursor" aria-hidden="true">▌</span></div>
+  </div>
 
   <div class="hero-viewport">
     <main class="wheel-stage" id="wheelStage" aria-label="3D glass tabletop carousel">
@@ -1827,7 +2083,6 @@
             <rect x="14" y="14" width="7" height="7" rx="1.5" />
           </svg>
         </div>
-        <span class="slab-label">Layer 01</span>
         <span class="slab-title">About Me</span>
         <span class="slab-subtitle">Andres Trujillo · B.S. Computer Science (SNHU 2026)</span>
       </div>
@@ -1847,9 +2102,7 @@
             <circle cx="4" cy="4" r="2" />
           </svg>
         </div>
-        <span class="slab-label">Layer 02</span>
         <span class="slab-title">LinkedIn Profile</span>
-        <a href="https://www.linkedin.com/in/andres-trujillo-3941b51a1" target="_blank" rel="noopener noreferrer" style="color:#86efac;font-size:0.86rem;margin-top:4px;text-decoration:none;" onclick="event.stopPropagation()">linkedin.com/in/andres-trujillo-3941b51a1 ↗</a>
       </div>
       <div class="etched-arrows">
         <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
@@ -1865,9 +2118,7 @@
             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
           </svg>
         </div>
-        <span class="slab-label">Layer 03</span>
         <span class="slab-title">GitHub Profile</span>
-        <a href="https://github.com/uturuncuayaku" target="_blank" rel="noopener noreferrer" style="color:#fdba74;font-size:0.86rem;margin-top:4px;text-decoration:none;" onclick="event.stopPropagation()">github.com/uturuncuayaku ↗</a>
       </div>
       <div class="etched-arrows">
         <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
@@ -1889,24 +2140,22 @@
       <article class="deck-body">
         <div class="article-meta">
           <span class="article-tag" id="articleTag">About Me — Resume</span>
-          <span class="article-hint">Click anywhere below to write or edit</span>
         </div>
-        <div class="writing-area" id="writingArea" contenteditable="true" spellcheck="true">
+        <div class="writing-area" id="writingArea">
           <h2>Andres Trujillo</h2>
           <p>Oklahoma, USA · <a href="https://github.com/uturuncuayaku" target="_blank" rel="noopener noreferrer" style="color:#fdba74;">github.com/uturuncuayaku</a> · <a href="https://www.linkedin.com/in/andres-trujillo-3941b51a1" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;">linkedin.com/in/andres-trujillo-3941b51a1</a></p>
 
-          <h2>Summary</h2>
           <p>Software engineer (B.S. Computer Science, Software Engineering, SNHU 2026, 3.9 GPA) focused on secure development, cloud architecture, and dependable delivery. Built secure-coding artifacts and policy for C/C++, Java, and SQL, migrated a containerized application to AWS serverless, and researched C++ emulator file handling for CodePath's AI Engineering Capstone. Seven years in high-volume logistics operations at Amazon have built a deadline-driven, delivery-first work ethic.</p>
 
           <h2>Projects</h2>
           <ul>
-            <li><strong><a href="https://github.com/uturuncuayaku/Ajaia-Online-Text-Editor" target="_blank" rel="noopener noreferrer" style="color:#86efac;">Ajaia Online Text Editor</a></strong> (<a href="https://ajaia-online-text-editor.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;">Live Demo ↗</a> · Next.js · Prisma · Tiptap · Tailwind) — Full-stack collaborative document editor featuring multi-user role permissions, file upload parsing, and integration tests (with a separate branch exploring a local Keycloak OIDC/PKCE flow over TLS 1.3 for RBAC/IdP deep dives).</li>
-            <li><strong>Secure Development Suite</strong> (C/C++ · SQLite) — Built buffer overflow mitigation with boundary checking, an XOR cipher module with assertions, and SQL injection defense using parameterized SQLite queries; authored a 10-principle Secure Development Policy covering C/C++, Java, and SQL.</li>
-            <li><strong>Q&amp;A Portal: Serverless Cloud Migration</strong> (AWS Lambda · API Gateway · DynamoDB · Node.js) — Migrated a Node.js/MongoDB Q&amp;A app from Docker containers to AWS serverless while maintaining REST API compatibility.</li>
-            <li><strong>Course Planner: Data Structures &amp; Algorithms</strong> (C++) — Built a course advising tool using merge sort (O(n log n)) and case-insensitive search with input validation and runtime analysis.</li>
-            <li><strong>Animal Rescue Search Dashboard</strong> (Python · Dash/Flask · MongoDB · Google Maps API) — Full-stack CRUD app with dynamic filtering and a reusable PyMongo data access module with authentication.</li>
-            <li><strong>Treasure Hunt AI: Deep Reinforcement Learning</strong> (Python · TensorFlow/Keras) — Trained a deep Q-learning agent to reach 97%+ maze success using experience replay, epsilon-greedy exploration, and GPU-accelerated training.</li>
-            <li><strong>MS-DOS APPEND Research &amp; Prototype, DOSBox Staging</strong> (C++ · CodePath AI Engineering Capstone, Summer 2026) — Created a separate fork and multiple branches to study how the 500K+ LOC emulator opens and closes files, referencing Microsoft's reverse-engineered MS-DOS APPEND source to solve the command behavior; earned high marks for engineering and thorough research (attempted PR was not merged).</li>
+            <li><strong>Ajaia Online Text Editor</strong> — Full-stack collaborative document editor built with Next.js, Prisma, Tiptap, and Tailwind, featuring multi-user role permissions, file upload parsing, and integration tests (with a separate branch exploring a local Keycloak OIDC/PKCE flow over TLS 1.3 for RBAC/IdP deep dives).</li>
+            <li><strong>Secure Development Suite</strong> — Built buffer overflow mitigation with boundary checking, an XOR cipher module with assertions, and SQL injection defense using parameterized SQLite queries in C/C++; authored a 10-principle Secure Development Policy covering C/C++, Java, and SQL.</li>
+            <li><strong>Q&amp;A Portal: Serverless Cloud Migration</strong> — Migrated a Node.js/MongoDB Q&amp;A app from Docker containers to AWS serverless (Lambda, API Gateway, DynamoDB) while maintaining REST API compatibility.</li>
+            <li><strong>Course Planner: Data Structures &amp; Algorithms</strong> — Built a C++ course advising tool using merge sort (O(n log n)) and case-insensitive search with input validation and runtime analysis.</li>
+            <li><strong>Animal Rescue Search Dashboard</strong> — Full-stack Python (Dash/Flask) and MongoDB CRUD app with dynamic filtering, Google Maps API integration, and a reusable PyMongo data access module with authentication.</li>
+            <li><strong>Treasure Hunt AI: Deep Reinforcement Learning</strong> — Trained a TensorFlow/Keras deep Q-learning agent to reach 97%+ maze success using experience replay, epsilon-greedy exploration, and GPU-accelerated training.</li>
+            <li><strong>MS-DOS APPEND Research &amp; Prototype, DOSBox Staging</strong> — Created a separate C++ fork and multiple branches for CodePath's AI Engineering Capstone (Summer 2026) to study how the 500K+ LOC emulator opens and closes files, referencing Microsoft's reverse-engineered MS-DOS APPEND source; earned high marks for engineering and thorough research.</li>
             <li><strong>Additional Projects</strong> — <em>Inventory Tracker</em> (Android, Java/Kotlin: SQLite CRUD, auth, SMS/push, offline-first) &amp; <em>Smart Thermostat</em> (Raspberry Pi, Python: GPIO, temperature sensor, LCD, serial, state machine).</li>
           </ul>
 
@@ -1950,7 +2199,7 @@
           <span class="skill-pill">TensorFlow / Keras / Pandas</span>
           <span class="skill-pill">React / Node.js / Spring Boot</span>
         </div>
-        <div class="writing-area" contenteditable="true" spellcheck="true">
+        <div class="writing-area">
           <h2>Technical Skills Breakdown</h2>
           <ul>
             <li><strong>Languages</strong>: C++, C, Python, Java, Kotlin, JavaScript, SQL, x86 Assembly, HTML/CSS</li>
@@ -2016,7 +2265,7 @@
           <span class="article-tag">Udacity Frontend Fundamentals Blog</span>
           <span class="article-hint">Published 8/1/2024 · <a href="https://github.com/uturuncuayaku/Udacity-Frontend-Web-Fundamentals/tree/main/Udacity%20Blog" target="_blank" rel="noopener noreferrer" style="color:#86efac;">View Source ↗</a></span>
         </div>
-        <div class="writing-area" contenteditable="true" spellcheck="true">
+        <div class="writing-area">
           <h2>First Post — Critical Thought &amp; Engineering</h2>
           <p><u>AI won't replace the software engineer's job</u> because of the need for understanding and critical thought needed to untangle complexity. Data is simply not as dynamic as the thread of thought connecting it to a solution for a computer to understand, which will require proper communication within the best programming language available for the task or problem.</p>
           <p>This blog is my personal blog and recollections of the past detailing my previous jobs and personal opinions as I finish my software engineering degree at Southern New Hampshire University.</p>
@@ -2034,8 +2283,6 @@
       </section>
     </div>
   </section>
-
-  <div class="status-bar" id="status">Drag, scroll, hold ▲/▼, or double-click a tile — Front: About Me</div>
 
   <div class="app-dock" aria-label="Categorized marble holders">
     <div class="marble-holder" data-category="cpp" aria-label="C++ marble holder">
@@ -2106,6 +2353,7 @@
         <button type="button" class="game-btn" id="gameMinimizeBtn">○ Minimize</button>
       </div>
     </div>
+    <div class="game-console-hint" id="gameConsoleHint" aria-live="polite"><span id="gameConsoleTyped"></span><span class="help-hint-cursor" aria-hidden="true">▌</span></div>
     <div class="game-canvas-wrap">
       <canvas id="marbleCanvas"></canvas>
     </div>
@@ -2448,7 +2696,76 @@
 
   <script>
     const stage = document.getElementById("wheelStage");
-    const status = document.getElementById("status");
+    const helpHintWrap = document.getElementById("helpHintWrap");
+    const helpHintBtn = document.getElementById("helpHintBtn");
+    const helpHintTerminal = document.getElementById("helpHintTerminal");
+    const helpHintTyped = document.getElementById("helpHintTyped");
+    const gameConsoleTyped = document.getElementById("gameConsoleTyped");
+    const GAME_CONSOLE_TEXT = "You can only fire on the left side with the left fire button, and you can only fire on the right side with the right fire button.";
+    let currentHintText = "Drag, scroll, hold ▲/▼, or double-click a tile — Front: About Me";
+    let helpTypeTimer = null;
+    let gameConsoleTimer = null;
+
+    function startConsoleTypewriter(targetEl, text, getTimer, setTimer, shouldContinue) {
+      const prev = getTimer();
+      if (prev) {
+        clearTimeout(prev);
+        setTimer(null);
+      }
+      targetEl.textContent = "";
+      let idx = 0;
+      const msPerChar = 150; // ~80 WPM (400 chars/min)
+      function typeNext() {
+        if (!shouldContinue()) return;
+        idx += 1;
+        targetEl.textContent = text.slice(0, idx);
+        if (idx < text.length) {
+          setTimer(setTimeout(typeNext, msPerChar));
+        } else {
+          setTimer(null);
+        }
+      }
+      setTimer(setTimeout(typeNext, msPerChar));
+    }
+
+    function closeHelpHint() {
+      if (helpTypeTimer) {
+        clearTimeout(helpTypeTimer);
+        helpTypeTimer = null;
+      }
+      helpHintTerminal.hidden = true;
+      helpHintBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function openHelpHint() {
+      helpHintTerminal.hidden = false;
+      helpHintBtn.setAttribute("aria-expanded", "true");
+      startConsoleTypewriter(
+        helpHintTyped,
+        currentHintText,
+        () => helpTypeTimer,
+        (t) => { helpTypeTimer = t; },
+        () => !helpHintTerminal.hidden
+      );
+    }
+
+    helpHintBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (helpHintTerminal.hidden) openHelpHint();
+      else closeHelpHint();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!helpHintTerminal.hidden && !helpHintWrap.contains(e.target)) {
+        closeHelpHint();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !helpHintTerminal.hidden) {
+        closeHelpHint();
+      }
+    });
     const slabs = Array.from(document.querySelectorAll(".glass-slab"));
 
     // Inner-App Dock Manager (Game resets on minimize; C++ Visualizer keeps state in background)
@@ -2522,6 +2839,19 @@
       orbRbac.classList.toggle("is-active-app", activeInnerApp === "rbac");
       orbTls.classList.toggle("is-active-app", activeInnerApp === "tls");
       orbThreads.classList.toggle("is-active-app", activeInnerApp === "threads");
+
+      if (activeInnerApp === "game") {
+        startConsoleTypewriter(
+          gameConsoleTyped,
+          GAME_CONSOLE_TEXT,
+          () => gameConsoleTimer,
+          (t) => { gameConsoleTimer = t; },
+          () => activeInnerApp === "game"
+        );
+      } else if (gameConsoleTimer) {
+        clearTimeout(gameConsoleTimer);
+        gameConsoleTimer = null;
+      }
 
       const hooks = { game: onResizeGameHook, cpp: onResizeCppHook, dns: onResizeDnsHook, rbac: onResizeRbacHook, tls: onResizeTlsHook, threads: onResizeThreadsHook };
       if (activeInnerApp && typeof hooks[activeInnerApp] === "function") {
@@ -2700,7 +3030,7 @@
         slab.classList.toggle("is-front", slab === frontSlab);
       });
 
-      status.textContent = `Drag, scroll, hold ▲/▼, or double-click a tile — Front: ${frontSlab.dataset.name}`;
+      currentHintText = `Drag, scroll, hold ▲/▼, or double-click a tile — Front: ${frontSlab.dataset.name}`;
     }
 
     function openSlab(index) {
@@ -3278,12 +3608,14 @@
           const penetration = signX > 0 ? (targetX - marbleX) : (marbleX - targetX);
 
           if (penetration > 0) {
-            // Ultra-gentle (~20x slower) slide along the wall face with zero bounce
-            const maxStep = 0.03 * subDt;
+            // Smoothly separate from the wall face and roll off along its downhill slope as the floor moves
+            const maxStep = 2.8 * subDt;
             marbleX += signX * Math.min(penetration, maxStep);
             if ((signX > 0 && marbleVx < 0) || (signX < 0 && marbleVx > 0)) {
-              marbleVx *= 0.85;
+              marbleVx *= 0.45;
             }
+            const wallSlopeVx = (vx / vz) * speedZ;
+            marbleVx += (signX * 1.4 + wallSlopeVx * 0.25) * subDt;
             wall.flash = 1;
           }
         } else {
