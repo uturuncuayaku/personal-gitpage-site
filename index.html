@@ -36,6 +36,17 @@
       to { --marble-ring-angle: 360deg; }
     }
 
+    @keyframes marbleSpotSweep {
+      0%, 100% {
+        background-position: 0 0, 145% -20%;
+        opacity: 0.72;
+      }
+      50% {
+        background-position: 0 0, -45% 120%;
+        opacity: 1;
+      }
+    }
+
     @keyframes projectElectricSpin {
       to { --project-pulse-angle: 360deg; }
     }
@@ -122,7 +133,7 @@
     }
 
     body.has-open-game .app-dock {
-      transform: scale(0.76);
+      transform: scale(0.68);
       transform-origin: bottom center;
     }
 
@@ -496,12 +507,51 @@
 
     .game-console-hint {
       width: fit-content;
-      max-width: 90vw;
-      padding: 6px 14px;
-      border-radius: 8px;
+      max-width: min(640px, 88vw);
+      padding: 8px 14px;
+      border-radius: 10px;
       font-size: 0.76rem;
-      line-height: 1.35;
+      line-height: 1.4;
       flex-shrink: 0;
+    }
+
+    .game-bottom-help-wrap {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .game-bottom-help-wrap > * {
+      pointer-events: auto;
+    }
+
+    .game-help-btn {
+      appearance: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 163, 74, 0.55);
+      background: rgba(0, 0, 0, 0.84);
+      color: #16a34a;
+      font-family: Consolas, "Courier New", ui-monospace, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 12px rgba(22, 163, 74, 0.2);
+      transition: transform 0.16s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .game-help-btn:hover,
+    .game-help-btn[aria-expanded="true"] {
+      transform: scale(1.04);
+      border-color: #22c55e;
+      color: #22c55e;
     }
 
     .help-hint-cursor {
@@ -798,6 +848,162 @@
       color: #94a3b8;
     }
 
+    /* Architecture Decks tile: tech stack filter badges + deck cards + embedded viewer */
+    .deck-stack-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-filter-btn {
+      appearance: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-family: "JetBrains Mono", Consolas, ui-monospace, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .stack-filter-btn:hover {
+      background: rgba(107, 163, 140, 0.22);
+      border-color: rgba(134, 239, 172, 0.45);
+      color: #f8fafc;
+    }
+
+    .stack-filter-btn.is-active {
+      background: rgba(107, 163, 140, 0.34);
+      border-color: #86efac;
+      color: #f8fafc;
+      box-shadow: 0 0 12px rgba(134, 239, 172, 0.22);
+    }
+
+    .deck-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 12px;
+    }
+
+    .deck-project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(6, 10, 14, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .deck-project-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(134, 239, 172, 0.48);
+      background: rgba(10, 16, 22, 0.68);
+    }
+
+    .deck-project-card.is-hidden-card {
+      display: none;
+    }
+
+    .deck-card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .deck-card-course {
+      font-family: "JetBrains Mono", Consolas, ui-monospace, monospace;
+      font-size: 0.7rem;
+      color: #86efac;
+      margin-top: 2px;
+    }
+
+    .deck-card-desc {
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+    }
+
+    .deck-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .deck-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .deck-mini-tag {
+      font-family: "JetBrains Mono", Consolas, ui-monospace, monospace;
+      font-size: 0.64rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(94, 140, 168, 0.18);
+      border: 1px solid rgba(94, 140, 168, 0.35);
+      color: #bae6fd;
+    }
+
+    .deck-open-btn {
+      appearance: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(134, 239, 172, 0.45);
+      background: rgba(107, 163, 140, 0.24);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .deck-open-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+    }
+
+    .deck-viewer-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-height: 400px;
+    }
+
+    .deck-viewer-panel.is-open {
+      display: flex;
+    }
+
+    .deck-viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .deck-viewer-frame {
+      width: 100%;
+      flex: 1;
+      min-height: 380px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      background: #0b0d10;
+    }
+
     /* 6. 3D MARBLE SLOPE GAME SECTION (75% VIEWPORT WHEN OPEN, 90% WIDTH RAMP) */
     .game-section {
       position: relative;
@@ -813,7 +1019,7 @@
     }
 
     .game-hud {
-      width: 90vw;
+      width: 96vw;
       flex-shrink: 0;
       display: flex;
       flex-wrap: wrap;
@@ -894,7 +1100,8 @@
     }
 
     .game-canvas-wrap {
-      width: 90vw;
+      position: relative;
+      width: 96vw;
       flex: 1;
       min-height: 0;
       border-radius: 22px;
@@ -923,7 +1130,6 @@
       flex-wrap: wrap;
       gap: 18px;
       padding: 0 16px;
-      perspective: 950px;
     }
 
     body.is-expanded .app-dock {
@@ -932,87 +1138,101 @@
 
     /* Lean-to tent drawer: sloped glass board into background + raised 3D ridge + front text face */
     .marble-holder {
+      --drawer-accent: rgba(186, 255, 224, 0.85);
+      --drawer-glow: rgba(134, 239, 172, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
-      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .marble-holder[data-category="cpp"] { --drawer-accent: rgba(96, 165, 250, 0.92); --drawer-glow: rgba(96, 165, 250, 0.30); }
+    .marble-holder[data-category="java"] { --drawer-accent: rgba(251, 146, 60, 0.92); --drawer-glow: rgba(251, 146, 60, 0.30); }
+    .marble-holder[data-category="security"] { --drawer-accent: rgba(45, 212, 191, 0.92); --drawer-glow: rgba(45, 212, 191, 0.30); }
+    .marble-holder[data-category="games"] { --drawer-accent: rgba(134, 239, 172, 0.94); --drawer-glow: rgba(134, 239, 172, 0.32); }
+
+    .drawer-deck-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 22px 10px;
     }
 
     .drawer-slope-board {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 14px 12px;
-      border-radius: 16px 16px 4px 4px;
-      background: linear-gradient(
-        180deg,
-        rgba(8, 13, 18, 0.36) 0%,
-        rgba(14, 21, 28, 0.72) 100%
-      );
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: 18px 18px 0 0;
+      background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%, rgba(255, 255, 255, 0.06) 100%),
+        linear-gradient(180deg, rgba(6, 10, 15, 0.32) 0%, rgba(14, 21, 28, 0.84) 100%);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
       border-bottom: none;
       box-shadow:
-        0 -8px 22px rgba(0, 0, 0, 0.42),
-        inset 0 1px 2px rgba(255, 255, 255, 0.24);
+        0 -12px 28px rgba(0, 0, 0, 0.52),
+        inset 0 1px 2px rgba(255, 255, 255, 0.34),
+        inset 0 -10px 20px rgba(0, 0, 0, 0.42);
       transform-origin: bottom center;
-      transform: perspective(900px) rotateX(44deg);
-      transform-style: preserve-3d;
+      transform: perspective(750px) rotateX(58deg);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .drawer-front-face {
       position: relative;
       z-index: 4;
       width: 100%;
+      margin-top: -1px;
+      pointer-events: none;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 6px 16px 7px;
-      border-radius: 3px 3px 12px 12px;
+      border-radius: 0 0 14px 14px;
       background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(10, 15, 20, 0.86) 100%
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(14, 20, 26, 0.88) 48%,
+        rgba(8, 12, 16, 0.94) 100%
       );
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      border-top: 2.5px solid rgba(186, 255, 224, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-top: 3px solid var(--drawer-accent);
       box-shadow:
-        0 -2px 10px rgba(134, 239, 172, 0.22),
-        0 12px 24px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        0 -3px 14px var(--drawer-glow),
+        0 2px 0 rgba(255, 255, 255, 0.20),
+        0 5px 0 rgba(107, 163, 140, 0.14),
+        0 16px 30px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
       transform-origin: top center;
       transform: perspective(900px) rotateX(-12deg);
+      transition: box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
-    .marble-holder[data-category="cpp"] .drawer-front-face {
-      border-top-color: rgba(96, 165, 250, 0.88);
-      box-shadow: 0 -2px 12px rgba(96, 165, 250, 0.26), 0 12px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    .marble-holder:hover .drawer-slope-board {
+      border-color: rgba(255, 255, 255, 0.32);
     }
 
-    .marble-holder[data-category="java"] .drawer-front-face {
-      border-top-color: rgba(251, 146, 60, 0.88);
-      box-shadow: 0 -2px 12px rgba(251, 146, 60, 0.26), 0 12px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    }
-
-    .marble-holder[data-category="security"] .drawer-front-face {
-      border-top-color: rgba(45, 212, 191, 0.88);
-      box-shadow: 0 -2px 12px rgba(45, 212, 191, 0.26), 0 12px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    }
-
-    .marble-holder[data-category="games"] .drawer-front-face {
-      border-top-color: rgba(134, 239, 172, 0.9);
-      box-shadow: 0 -2px 12px rgba(134, 239, 172, 0.28), 0 12px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    .marble-holder:hover .drawer-front-face {
+      box-shadow:
+        0 -4px 18px var(--drawer-glow),
+        0 2px 0 rgba(255, 255, 255, 0.26),
+        0 5px 0 rgba(107, 163, 140, 0.20),
+        0 18px 34px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.68);
     }
 
     .holder-slots {
+      position: relative;
+      z-index: 6;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       padding: 0 2px;
     }
 
@@ -1043,8 +1263,8 @@
     .marble-holder[data-category="games"] .holder-dot { background: #86efac; color: #86efac; }
 
     .marble-socket-empty {
-      width: 68px;
-      height: 68px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -1053,7 +1273,7 @@
       background: radial-gradient(circle at 50% 55%, rgba(251, 146, 60, 0.08) 0%, rgba(8, 12, 16, 0.52) 72%);
       box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.55);
       color: rgba(253, 186, 116, 0.62);
-      font-size: 0.5rem;
+      font-size: 0.56rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -1062,8 +1282,9 @@
 
     .marble-orb {
       position: relative;
-      width: 68px;
-      height: 68px;
+      z-index: 8;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       appearance: none;
       cursor: pointer;
@@ -1073,55 +1294,79 @@
       justify-content: center;
       overflow: hidden;
 
-      /* 3D Frosted Glass Marble Shading */
+      /* 3D Bocce-Set Sphere Shading: sharp catchlight, rim bounce, deep core shadow */
       background:
-        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 54%),
-        radial-gradient(circle at 72% 76%, rgba(212, 140, 98, 0.35) 0%, transparent 48%),
-        radial-gradient(circle at 42% 52%, rgba(107, 163, 140, 0.42) 0%, rgba(45, 78, 86, 0.48) 58%, rgba(13, 18, 22, 0.84) 100%);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      border: 1.5px solid rgba(255, 255, 255, 0.38);
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(212, 140, 98, 0.42) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(107, 163, 140, 0.52) 0%, rgba(40, 72, 80, 0.66) 54%, rgba(8, 12, 16, 0.94) 100%);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
       box-shadow:
-        0 12px 24px rgba(0, 0, 0, 0.55),
-        inset 0 2px 4px rgba(255, 255, 255, 0.6),
-        inset 0 -6px 12px rgba(0, 0, 0, 0.5);
+        0 14px 22px rgba(0, 0, 0, 0.72),
+        0 4px 7px rgba(0, 0, 0, 0.65),
+        inset 4px 6px 10px rgba(255, 255, 255, 0.45),
+        inset -6px -12px 18px rgba(0, 0, 0, 0.72);
 
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.2s ease, opacity 0.25s ease;
     }
 
+    .marble-orb::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(circle at var(--spot-x, 30%) var(--spot-y, 24%), rgba(255, 255, 255, 0.75) 0%, rgba(186, 255, 224, 0.28) 18%, transparent 46%),
+        linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.28) 47%, rgba(186, 255, 224, 0.16) 53%, transparent 68%);
+      background-size: 100% 100%, 220% 220%;
+      background-position: 0 0, 145% -20%;
+      animation: marbleSpotSweep 4.6s ease-in-out infinite;
+    }
+
+    .holder-slots .marble-orb:nth-child(2)::before {
+      animation-delay: -1.5s;
+    }
+
+    .holder-slots .marble-orb:nth-child(3)::before {
+      animation-delay: -3.0s;
+    }
+
     .marble-orb.orb-cpp {
       background:
-        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 54%),
-        radial-gradient(circle at 72% 76%, rgba(94, 140, 168, 0.45) 0%, transparent 48%),
-        radial-gradient(circle at 42% 52%, rgba(94, 140, 168, 0.45) 0%, rgba(30, 52, 72, 0.55) 58%, rgba(13, 18, 22, 0.88) 100%);
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(94, 140, 168, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(96, 165, 250, 0.52) 0%, rgba(26, 48, 70, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
     }
 
     .marble-orb.orb-dns {
       background:
-        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 54%),
-        radial-gradient(circle at 72% 76%, rgba(212, 140, 98, 0.5) 0%, transparent 48%),
-        radial-gradient(circle at 42% 52%, rgba(212, 140, 98, 0.45) 0%, rgba(92, 50, 28, 0.55) 58%, rgba(13, 18, 22, 0.88) 100%);
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(212, 140, 98, 0.52) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(234, 148, 96, 0.52) 0%, rgba(88, 46, 24, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
     }
 
     .marble-orb.orb-rbac {
       background:
-        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 54%),
-        radial-gradient(circle at 72% 76%, rgba(167, 139, 250, 0.45) 0%, transparent 48%),
-        radial-gradient(circle at 42% 52%, rgba(129, 140, 248, 0.42) 0%, rgba(44, 36, 78, 0.56) 58%, rgba(13, 18, 22, 0.88) 100%);
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(167, 139, 250, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(139, 148, 252, 0.50) 0%, rgba(40, 32, 74, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
     }
 
     .marble-orb.orb-tls {
       background:
-        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 54%),
-        radial-gradient(circle at 72% 76%, rgba(56, 189, 248, 0.45) 0%, transparent 48%),
-        radial-gradient(circle at 42% 52%, rgba(45, 212, 191, 0.42) 0%, rgba(20, 62, 68, 0.56) 58%, rgba(13, 18, 22, 0.88) 100%);
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(56, 189, 248, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(45, 212, 191, 0.50) 0%, rgba(18, 58, 64, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
     }
 
     .marble-orb.orb-threads {
       background:
-        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 54%),
-        radial-gradient(circle at 72% 76%, rgba(250, 204, 21, 0.42) 0%, transparent 48%),
-        radial-gradient(circle at 42% 52%, rgba(234, 179, 8, 0.38) 0%, rgba(74, 56, 20, 0.56) 58%, rgba(13, 18, 22, 0.88) 100%);
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(250, 204, 21, 0.45) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(234, 179, 8, 0.46) 0%, rgba(70, 52, 18, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
     }
 
     .marble-orb:hover {
@@ -1161,38 +1406,32 @@
     /* Home-load staggered drop & bounce off the glass tiles */
     .marble-orb.is-pre-drop {
       opacity: 0;
-      transform: translateY(-260px) scale(0.72);
+      transform: translateY(-146px) scale(0.78);
       pointer-events: none;
     }
 
     .marble-orb.is-dropping {
-      animation: marbleDropBounce 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: marbleDropBounce 0.80s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes marbleDropBounce {
       0% {
         opacity: 0;
-        transform: translateY(-260px) scale(0.72) rotate(-24deg);
+        transform: translateY(-146px) scale(0.78) rotate(-16deg);
       }
       18% {
         opacity: 1;
       }
-      34% {
-        /* First bounce off the front glass tile */
-        transform: translateY(-96px) scaleX(1.09) scaleY(0.91) rotate(8deg);
+      40% {
+        /* Single crisp bounce closer to the dock */
+        transform: translateY(-31px) scaleX(1.07) scaleY(0.93) rotate(6deg);
       }
-      50% {
-        transform: translateY(-142px) scale(0.98) rotate(14deg);
+      58% {
+        transform: translateY(-53px) scale(0.99) rotate(9deg);
       }
-      70% {
-        /* Land in the dock */
-        transform: translateY(6px) scaleX(1.11) scaleY(0.89) rotate(-4deg);
-      }
-      83% {
-        transform: translateY(-16px) scale(1.02) rotate(3deg);
-      }
-      93% {
-        transform: translateY(3px) scale(0.99);
+      80% {
+        /* Land cleanly in the dock */
+        transform: translateY(4px) scaleX(1.06) scaleY(0.94) rotate(-2deg);
       }
       100% {
         opacity: 1;
@@ -1205,6 +1444,7 @@
       .marble-orb.is-dropping { animation: none; }
       .marble-orb.is-launching { animation: none; }
       .marble-orb-ring { animation: none; }
+      .marble-orb::before { animation: none; opacity: 0.78; }
     }
 
     .marble-orb.is-active-app {
@@ -2294,6 +2534,25 @@
       </div>
       <button type="button" class="close-standing-btn" aria-label="Return to stack">✕ Back</button>
     </div>
+
+    <div class="glass-slab" data-index="3" data-name="Architecture Decks">
+      <div class="slab-content">
+        <div class="slab-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 7l10-4 10 4-10 4-10-4z" />
+            <path d="M2 12l10 4 10-4" />
+            <path d="M2 17l10 4 10-4" />
+          </svg>
+        </div>
+        <span class="slab-title">Architecture Decks</span>
+        <span class="slab-subtitle">Interactive Technical Deep-Dives by Tech Stack</span>
+      </div>
+      <div class="etched-arrows">
+        <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
+        <button type="button" class="arrow-btn" data-dir="down" aria-label="Spin down">▼</button>
+      </div>
+      <button type="button" class="close-standing-btn" aria-label="Return to stack">✕ Back</button>
+    </div>
   </main>
 
   <section class="article-shell" id="articleShell" aria-label="Stacked article, skills, and GitHub tiles">
@@ -2304,6 +2563,7 @@
         <button type="button" class="vtab-btn" data-target="1">Skills</button>
         <button type="button" class="vtab-btn" data-target="2">Github</button>
         <button type="button" class="vtab-btn" data-target="3">Blog</button>
+        <button type="button" class="vtab-btn" data-target="4">Decks</button>
       </nav>
       <article class="deck-body">
         <div class="article-meta">
@@ -2350,6 +2610,7 @@
         <button type="button" class="vtab-btn is-active" data-target="1">Skills</button>
         <button type="button" class="vtab-btn" data-target="2">Github</button>
         <button type="button" class="vtab-btn" data-target="3">Blog</button>
+        <button type="button" class="vtab-btn" data-target="4">Decks</button>
       </nav>
       <section class="deck-body">
         <div class="article-meta">
@@ -2389,6 +2650,7 @@
         <button type="button" class="vtab-btn" data-target="1">Skills</button>
         <button type="button" class="vtab-btn is-active" data-target="2">Github</button>
         <button type="button" class="vtab-btn" data-target="3">Blog</button>
+        <button type="button" class="vtab-btn" data-target="4">Decks</button>
       </nav>
       <section class="deck-body">
         <div class="article-meta">
@@ -2427,6 +2689,7 @@
         <button type="button" class="vtab-btn" data-target="1">Skills</button>
         <button type="button" class="vtab-btn" data-target="2">Github</button>
         <button type="button" class="vtab-btn is-active" data-target="3">Blog</button>
+        <button type="button" class="vtab-btn" data-target="4">Decks</button>
       </nav>
       <section class="deck-body">
         <div class="article-meta">
@@ -2450,11 +2713,147 @@
         </div>
       </section>
     </div>
+
+    <!-- Tile 4: Architecture Decks -->
+    <div class="deck-tile" data-deck-index="4" data-tab="decks">
+      <nav class="vertical-tabs" aria-label="Section tabs">
+        <button type="button" class="vtab-btn" data-target="0">About</button>
+        <button type="button" class="vtab-btn" data-target="1">Skills</button>
+        <button type="button" class="vtab-btn" data-target="2">Github</button>
+        <button type="button" class="vtab-btn" data-target="3">Blog</button>
+        <button type="button" class="vtab-btn is-active" data-target="4">Decks</button>
+      </nav>
+      <section class="deck-body">
+        <div class="article-meta">
+          <span class="article-tag">Architecture Decks by Tech Stack</span>
+          <span class="article-hint">Filter by stack to inspect project architecture slides</span>
+        </div>
+
+        <div id="deckBrowserView">
+          <div class="deck-stack-filters" role="group" aria-label="Filter projects by technology stack" style="margin-bottom:14px;">
+            <button type="button" class="stack-filter-btn is-active" data-stack="all">All Stacks</button>
+            <button type="button" class="stack-filter-btn" data-stack="js">JS / TS / Next.js</button>
+            <button type="button" class="stack-filter-btn" data-stack="db">SQL / NoSQL / SQLite</button>
+            <button type="button" class="stack-filter-btn" data-stack="java">Android / Java</button>
+            <button type="button" class="stack-filter-btn" data-stack="cpp">C++ / OpenDOSBox</button>
+            <button type="button" class="stack-filter-btn" data-stack="py">Python / ML</button>
+          </div>
+
+          <div class="deck-cards-grid" id="deckCardsGrid">
+            <article class="deck-project-card" data-stacks="js db">
+              <div>
+                <div class="deck-card-title">Ajaia Online Text Editor</div>
+                <div class="deck-card-course">Full-Stack · Next.js · Prisma · PostgreSQL</div>
+                <p class="deck-card-desc" style="margin-top:6px;">Collaborative editor with role permissions, file parsing, integration tests, and Keycloak OIDC/PKCE exploration.</p>
+              </div>
+              <div class="deck-card-footer">
+                <div class="deck-card-tags"><span class="deck-mini-tag">Next.js</span><span class="deck-mini-tag">TS</span><span class="deck-mini-tag">SQL</span></div>
+                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+              </div>
+            </article>
+
+            <article class="deck-project-card" data-stacks="js db">
+              <div>
+                <div class="deck-card-title">LAFS Web — Serverless &amp; MEAN</div>
+                <div class="deck-card-course">SNHU · Fullstack Development I &amp; II</div>
+                <p class="deck-card-desc" style="margin-top:6px;">Containerized Angular/Node app migrated to AWS Lambda, API Gateway, and DynamoDB with REST parity.</p>
+              </div>
+              <div class="deck-card-footer">
+                <div class="deck-card-tags"><span class="deck-mini-tag">JS/TS</span><span class="deck-mini-tag">NoSQL</span><span class="deck-mini-tag">AWS</span></div>
+                <button type="button" class="deck-open-btn" data-deck-src="decks/lafs-web.html" data-deck-title="CS-470 LAFS Web — Serverless &amp; Angular">View Deck</button>
+              </div>
+            </article>
+
+            <article class="deck-project-card" data-stacks="db py">
+              <div>
+                <div class="deck-card-title">Grazioso Salvare Dashboard</div>
+                <div class="deck-card-course">SNHU · Client Server Development</div>
+                <p class="deck-card-desc" style="margin-top:6px;">Python Dash/Flask animal-rescue search dashboard backed by an authenticated PyMongo CRUD layer.</p>
+              </div>
+              <div class="deck-card-footer">
+                <div class="deck-card-tags"><span class="deck-mini-tag">NoSQL</span><span class="deck-mini-tag">Python</span></div>
+                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+              </div>
+            </article>
+
+            <article class="deck-project-card" data-stacks="java db">
+              <div>
+                <div class="deck-card-title">Inventory Tracker &amp; NutriScan360</div>
+                <div class="deck-card-course">SNHU · Mobile Architect &amp; UI/UX</div>
+                <p class="deck-card-desc" style="margin-top:6px;">Offline-first Android Java/Kotlin apps with SQLite persistence, barcode/camera workflows, and SMS alerts.</p>
+              </div>
+              <div class="deck-card-footer">
+                <div class="deck-card-tags"><span class="deck-mini-tag">Android</span><span class="deck-mini-tag">Java</span><span class="deck-mini-tag">SQLite</span></div>
+                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+              </div>
+            </article>
+
+            <article class="deck-project-card" data-stacks="cpp">
+              <div>
+                <div class="deck-card-title">3D Desk Scene Engine (OpenGL)</div>
+                <div class="deck-card-course">SNHU · Computer Graphics &amp; Visualization</div>
+                <p class="deck-card-desc" style="margin-top:6px;">OpenGL 4.6 Core C++ scene engine with 4-point lighting, 16-slot mipmapped textures, and 5 composite 3D models.</p>
+              </div>
+              <div class="deck-card-footer">
+                <div class="deck-card-tags"><span class="deck-mini-tag">C++</span><span class="deck-mini-tag">OpenGL</span><span class="deck-mini-tag">GLM</span></div>
+                <button type="button" class="deck-open-btn" data-deck-src="decks/computer-graphics.html" data-deck-title="CS-330 Computer Graphics &amp; Visualization">View Deck</button>
+              </div>
+            </article>
+
+            <article class="deck-project-card" data-stacks="cpp">
+              <div>
+                <div class="deck-card-title">DOSBox Staging — MS-DOS APPEND</div>
+                <div class="deck-card-course">CodePath AI301 · Open-Source C++</div>
+                <p class="deck-card-desc" style="margin-top:6px;">Fork &amp; file-handle research across 500K+ LOC emulator internals referencing reverse-engineered DOS source.</p>
+              </div>
+              <div class="deck-card-footer">
+                <div class="deck-card-tags"><span class="deck-mini-tag">C++</span><span class="deck-mini-tag">OpenDOSBox</span></div>
+                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+              </div>
+            </article>
+
+            <article class="deck-project-card" data-stacks="cpp db">
+              <div>
+                <div class="deck-card-title">Course Planner &amp; Secure Coding</div>
+                <div class="deck-card-course">SNHU · DSA &amp; Secure Coding</div>
+                <p class="deck-card-desc" style="margin-top:6px;">O(n log n) C++ advising planner, buffer-overflow bounds guards, XOR cipher, and parameterized SQLite queries.</p>
+              </div>
+              <div class="deck-card-footer">
+                <div class="deck-card-tags"><span class="deck-mini-tag">C++</span><span class="deck-mini-tag">SQLite</span></div>
+                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+              </div>
+            </article>
+
+            <article class="deck-project-card" data-stacks="py">
+              <div>
+                <div class="deck-card-title">Treasure Hunt AI &amp; Smart Thermostat</div>
+                <div class="deck-card-course">SNHU · Emerging Trends &amp; Systems</div>
+                <p class="deck-card-desc" style="margin-top:6px;">Deep Q-Learning maze agent (97%+ win rate in TensorFlow/Keras) and Raspberry Pi GPIO state machine.</p>
+              </div>
+              <div class="deck-card-footer">
+                <div class="deck-card-tags"><span class="deck-mini-tag">Python</span><span class="deck-mini-tag">ML</span></div>
+                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="deck-viewer-panel" id="deckViewerPanel">
+          <div class="deck-viewer-bar">
+            <button type="button" class="game-btn" id="deckViewerBackBtn">← All Decks</button>
+            <span class="article-tag" id="deckViewerTitle">Architecture Deck</span>
+            <a class="game-btn" id="deckViewerExtLink" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open Fullscreen ↗</a>
+          </div>
+          <iframe class="deck-viewer-frame" id="deckViewerFrame" title="Project Architecture Slide Deck"></iframe>
+        </div>
+      </section>
+    </div>
   </section>
 
   <div class="app-dock" aria-label="Categorized marble holders">
     <div class="marble-holder" data-category="cpp" aria-label="C++ marble drawer">
-      <div class="drawer-slope-board">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
         <div class="holder-slots">
           <button type="button" class="marble-orb orb-cpp" id="orbCpp" title="C++ Memory & Function Visualizer (keeps state in background)" aria-label="Toggle C++ Memory Visualizer">
             <span class="marble-orb-ring" aria-hidden="true"></span>
@@ -2474,7 +2873,8 @@
     </div>
 
     <div class="marble-holder" data-category="java" aria-label="Java marble drawer">
-      <div class="drawer-slope-board">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
         <div class="holder-slots">
           <div class="marble-socket-empty" title="Java marble coming soon">SOON</div>
         </div>
@@ -2483,7 +2883,8 @@
     </div>
 
     <div class="marble-holder" data-category="security" aria-label="Security marble drawer">
-      <div class="drawer-slope-board">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
         <div class="holder-slots">
           <button type="button" class="marble-orb orb-rbac" id="orbRbac" title="RBAC / IdP & std::unordered_map Visualizer" aria-label="Toggle RBAC and IdP Visualizer">
             <span class="marble-orb-ring" aria-hidden="true"></span>
@@ -2499,7 +2900,8 @@
     </div>
 
     <div class="marble-holder" data-category="games" aria-label="Games marble drawer">
-      <div class="drawer-slope-board">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
         <div class="holder-slots">
           <button type="button" class="marble-orb" id="orbGame" title="Marble Run Shooter (resets on minimize)" aria-label="Toggle Antigravity Marble Run">
             <span class="marble-orb-ring" aria-hidden="true"></span>
@@ -2516,9 +2918,6 @@
     <div class="game-hud">
       <div class="game-title-group">
         <span class="game-badge">Endless Slope 3D</span>
-        <span class="game-controls-hint">
-          <kbd>F</kbd><kbd>J</kbd> Steer &nbsp;•&nbsp; <kbd>D</kbd><kbd>K</kbd> Fire &nbsp;•&nbsp; <kbd>E</kbd><kbd>I</kbd> Spread &nbsp;•&nbsp; <kbd>A</kbd><kbd>;</kbd> Dash &nbsp;•&nbsp; <kbd>S</kbd><kbd>L</kbd> Brake/Boost &nbsp;•&nbsp; <kbd>Space</kbd> Hop
-        </span>
       </div>
       <div class="game-stats">
         <span>Speed: <strong id="gameSpeed">1.0x</strong></span>
@@ -2529,9 +2928,12 @@
         <button type="button" class="game-btn" id="gameMinimizeBtn">○ Minimize</button>
       </div>
     </div>
-    <div class="game-console-hint" id="gameConsoleHint" aria-live="polite"><span id="gameConsoleTyped"></span><span class="help-hint-cursor" aria-hidden="true">▌</span></div>
     <div class="game-canvas-wrap">
       <canvas id="marbleCanvas"></canvas>
+      <div class="game-bottom-help-wrap" id="gameHelpWrap">
+        <div class="game-console-hint" id="gameConsoleHint" role="status" aria-live="polite" hidden><span id="gameConsoleTyped"></span><span class="help-hint-cursor" aria-hidden="true">▌</span></div>
+        <button type="button" class="game-help-btn" id="gameHelpBtn" aria-expanded="false">? Help</button>
+      </div>
     </div>
   </section>
 
@@ -2876,8 +3278,11 @@
     const helpHintBtn = document.getElementById("helpHintBtn");
     const helpHintTerminal = document.getElementById("helpHintTerminal");
     const helpHintTyped = document.getElementById("helpHintTyped");
+    const gameHelpWrap = document.getElementById("gameHelpWrap");
+    const gameHelpBtn = document.getElementById("gameHelpBtn");
+    const gameConsoleHint = document.getElementById("gameConsoleHint");
     const gameConsoleTyped = document.getElementById("gameConsoleTyped");
-    const GAME_CONSOLE_TEXT = "You can only fire on the left side with the left fire button, and you can only fire on the right side with the right fire button.";
+    const GAME_CONSOLE_TEXT = "F/J Steer • D/K Fire • E/I Spread • A/; Dash • S/L Brake/Boost • Space Hop — You can only fire on the left side with the left fire button, and you can only fire on the right side with the right fire button.";
     let currentHintText = "Drag, scroll, hold ▲/▼, or double-click a tile — Front: About Me";
     let helpTypeTimer = null;
     let gameConsoleTimer = null;
@@ -2931,15 +3336,46 @@
       else closeHelpHint();
     });
 
+    function closeGameHelp() {
+      if (gameConsoleTimer) {
+        clearTimeout(gameConsoleTimer);
+        gameConsoleTimer = null;
+      }
+      gameConsoleHint.hidden = true;
+      gameHelpBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function openGameHelp() {
+      gameConsoleHint.hidden = false;
+      gameHelpBtn.setAttribute("aria-expanded", "true");
+      startConsoleTypewriter(
+        gameConsoleTyped,
+        GAME_CONSOLE_TEXT,
+        () => gameConsoleTimer,
+        (t) => { gameConsoleTimer = t; },
+        () => !gameConsoleHint.hidden && activeInnerApp === "game"
+      );
+    }
+
+    gameHelpBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (gameConsoleHint.hidden) openGameHelp();
+      else closeGameHelp();
+    });
+
     document.addEventListener("click", (e) => {
       if (!helpHintTerminal.hidden && !helpHintWrap.contains(e.target)) {
         closeHelpHint();
       }
+      if (!gameConsoleHint.hidden && !gameHelpWrap.contains(e.target)) {
+        closeGameHelp();
+      }
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !helpHintTerminal.hidden) {
-        closeHelpHint();
+      if (e.key === "Escape") {
+        if (!helpHintTerminal.hidden) closeHelpHint();
+        if (!gameConsoleHint.hidden) closeGameHelp();
       }
     });
     const slabs = Array.from(document.querySelectorAll(".glass-slab"));
@@ -3016,17 +3452,8 @@
       orbTls.classList.toggle("is-active-app", activeInnerApp === "tls");
       orbThreads.classList.toggle("is-active-app", activeInnerApp === "threads");
 
-      if (activeInnerApp === "game") {
-        startConsoleTypewriter(
-          gameConsoleTyped,
-          GAME_CONSOLE_TEXT,
-          () => gameConsoleTimer,
-          (t) => { gameConsoleTimer = t; },
-          () => activeInnerApp === "game"
-        );
-      } else if (gameConsoleTimer) {
-        clearTimeout(gameConsoleTimer);
-        gameConsoleTimer = null;
+      if (activeInnerApp !== "game") {
+        closeGameHelp();
       }
 
       const hooks = { game: onResizeGameHook, cpp: onResizeCppHook, dns: onResizeDnsHook, rbac: onResizeRbacHook, tls: onResizeTlsHook, threads: onResizeThreadsHook };
@@ -3042,6 +3469,25 @@
         if (typeof snapToSlab === "function") snapToSlab(tileIdx);
       });
     });
+
+    const appDockEl = document.querySelector(".app-dock");
+    if (appDockEl) {
+      appDockEl.addEventListener("pointermove", (e) => {
+        allOrbs.forEach((orb) => {
+          const rect = orb.getBoundingClientRect();
+          const dx = Math.max(-1, Math.min(1, (e.clientX - (rect.left + rect.width * 0.5)) / 140));
+          const dy = Math.max(-1, Math.min(1, (e.clientY - (rect.top + rect.height * 0.5)) / 140));
+          orb.style.setProperty("--spot-x", `${(34 + dx * 24).toFixed(1)}%`);
+          orb.style.setProperty("--spot-y", `${(28 + dy * 22).toFixed(1)}%`);
+        });
+      });
+      appDockEl.addEventListener("pointerleave", () => {
+        allOrbs.forEach((orb) => {
+          orb.style.setProperty("--spot-x", "30%");
+          orb.style.setProperty("--spot-y", "24%");
+        });
+      });
+    }
 
     let marbleLaunchTimer = null;
 
@@ -3180,22 +3626,24 @@
       let frontSlab = slabs[0];
       let bestFrontDist = Infinity;
 
-      slabs.forEach((slab, i) => {
-        // Position in [0, 3): 2 = frontmost (bottom-right), 1 = middle, 0 = backmost (top-left)
-        const rawPos = mod(2 - (i - currentStep), COUNT);
+      const maxVis = COUNT - 1;
 
-        // Smoothly map [0, 2] along the folder-tab diagonal, and [2, 3) tucking behind back to 0
+      slabs.forEach((slab, i) => {
+        // Position in [0, COUNT): maxVis = frontmost (bottom-right), 0 = backmost (top-left)
+        const rawPos = mod(maxVis - (i - currentStep), COUNT);
+
+        // Smoothly map [0, maxVis] -> [0, 2] along the folder-tab diagonal, and (maxVis, COUNT) tucking behind
         let pos;
         let zIndex;
         let opacity;
 
-        if (rawPos <= 2) {
-          pos = rawPos;
+        if (rawPos <= maxVis) {
+          pos = (rawPos / maxVis) * 2;
           zIndex = Math.round(100 + pos * 50);
           opacity = 0.68 + (pos / 2) * 0.32;
         } else {
-          // Wrap interval (2, 3): tucking behind when moving down, or rising to front when moving up
-          const t = rawPos - 2; // 0 -> 1
+          // Wrap interval (maxVis, COUNT): tucking behind when moving down, or rising to front when moving up
+          const t = rawPos - maxVis; // 0 -> 1
           const eased = t * t * (3 - 2 * t);
           pos = 2 * (1 - eased);
           if (lastMoveDir < 0) {
@@ -3221,7 +3669,7 @@
         slab.style.transform =
           `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) perspective(1100px) rotateX(${tiltX.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
 
-        const distToFront = Math.min(Math.abs(rawPos - 2), Math.abs(rawPos - 2 + COUNT));
+        const distToFront = Math.min(Math.abs(rawPos - maxVis), Math.abs(rawPos - maxVis + COUNT));
         if (distToFront < bestFrontDist) {
           bestFrontDist = distToFront;
           frontSlab = slab;
@@ -3243,7 +3691,53 @@
       velocity = 0;
       document.body.classList.add("is-expanded");
       articleTag.textContent = `${slabs[index].dataset.name} — Article & Resume`;
+      if (index === 3) {
+        activeDeckIndex = 4;
+        renderDeck();
+      }
       renderWheel();
+    }
+
+    // Architecture Decks: Tech-stack filter badges & embedded slide viewer
+    const stackFilterBtns = Array.from(document.querySelectorAll(".stack-filter-btn"));
+    const deckProjectCards = Array.from(document.querySelectorAll(".deck-project-card"));
+    const deckBrowserView = document.getElementById("deckBrowserView");
+    const deckViewerPanel = document.getElementById("deckViewerPanel");
+    const deckViewerFrame = document.getElementById("deckViewerFrame");
+    const deckViewerTitle = document.getElementById("deckViewerTitle");
+    const deckViewerExtLink = document.getElementById("deckViewerExtLink");
+    const deckViewerBackBtn = document.getElementById("deckViewerBackBtn");
+
+    stackFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stack = btn.dataset.stack;
+        stackFilterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        deckProjectCards.forEach((card) => {
+          const stacks = (card.dataset.stacks || "").split(/\s+/);
+          card.classList.toggle("is-hidden-card", stack !== "all" && !stacks.includes(stack));
+        });
+      });
+    });
+
+    document.querySelectorAll(".deck-open-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.dataset.deckSrc;
+        if (!src) return;
+        const title = btn.dataset.deckTitle || "Architecture Deck";
+        deckViewerTitle.textContent = title;
+        deckViewerFrame.src = src;
+        deckViewerExtLink.href = src;
+        deckBrowserView.style.display = "none";
+        deckViewerPanel.classList.add("is-open");
+      });
+    });
+
+    if (deckViewerBackBtn) {
+      deckViewerBackBtn.addEventListener("click", () => {
+        deckViewerPanel.classList.remove("is-open");
+        deckViewerFrame.src = "";
+        deckBrowserView.style.display = "";
+      });
     }
 
     function closeSlab() {
@@ -3467,7 +3961,7 @@
 
       const FOV = 2.6;
       const Z_MAX = 26;
-      const SLOPE_DROP = 0.25;
+      const SLOPE_DROP = 0.46;
       const MARBLE_Z = 1.65;
       const MARBLE_R = 0.058;
       const RAMP_LIMIT = 0.94;
@@ -3512,6 +4006,7 @@
       let bugsCleared = 0;
       let stripeOffset = 0;
       let walls = [];
+      let bridges = [];
       let snakes = [];
       let apple = { u: 0.45, pulse: 0 };
       let powerTimer = 0;
@@ -3525,7 +4020,90 @@
       let waveCounter = 0;
       let leftRailFlash = 0;
       let rightRailFlash = 0;
+      let fallingOff = false;
+      let deathTimer = 0;
+      let debugSnakeTrack = new URLSearchParams(window.location.search).has("debugTrack");
+      window.toggleSnakeTrack = () => {
+        debugSnakeTrack = !debugSnakeTrack;
+        return debugSnakeTrack;
+      };
       let lastTime = performance.now();
+
+      let skyCanvas = null;
+      let skyW = 0;
+      let skyH = 0;
+
+      function buildSkybox(w, h) {
+        skyW = w;
+        skyH = h;
+        skyCanvas = document.createElement("canvas");
+        skyCanvas.width = w;
+        skyCanvas.height = h;
+        const sctx = skyCanvas.getContext("2d");
+
+        // Deep midnight space base
+        const base = sctx.createLinearGradient(0, 0, 0, h);
+        base.addColorStop(0, "#040710");
+        base.addColorStop(0.55, "#070c1a");
+        base.addColorStop(1, "#04060d");
+        sctx.fillStyle = base;
+        sctx.fillRect(0, 0, w, h);
+
+        // Subtle muted Milky Way band (diagonal, soft slate-blue dust — subdued compared to green)
+        sctx.save();
+        sctx.translate(w * 0.5, h * 0.45);
+        sctx.rotate(-0.34);
+        const mwGrad = sctx.createLinearGradient(0, -h * 0.28, 0, h * 0.28);
+        mwGrad.addColorStop(0, "rgba(15, 23, 42, 0)");
+        mwGrad.addColorStop(0.32, "rgba(30, 58, 108, 0.16)");
+        mwGrad.addColorStop(0.5, "rgba(56, 118, 178, 0.22)");
+        mwGrad.addColorStop(0.68, "rgba(30, 58, 108, 0.14)");
+        mwGrad.addColorStop(1, "rgba(15, 23, 42, 0)");
+        sctx.fillStyle = mwGrad;
+        sctx.fillRect(-w, -h * 0.28, w * 2, h * 0.56);
+
+        // Soft Milky Way core dust patches (muted blue)
+        for (let i = 0; i < 18; i++) {
+          const px = (Math.random() - 0.5) * w * 1.4;
+          const py = (Math.random() - 0.5) * h * 0.22;
+          const rad = 40 + Math.random() * 90;
+          const patch = sctx.createRadialGradient(px, py, 0, px, py, rad);
+          patch.addColorStop(0, "rgba(56, 189, 248, 0.06)");
+          patch.addColorStop(1, "rgba(15, 23, 42, 0)");
+          sctx.fillStyle = patch;
+          sctx.beginPath();
+          sctx.arc(px, py, rad, 0, Math.PI * 2);
+          sctx.fill();
+        }
+        sctx.restore();
+
+        // Muted blue & neon-blue starfield (denser along Milky Way diagonal)
+        const starColors = [
+          "rgba(147, 197, 253, ", // soft blue
+          "rgba(96, 165, 250, ",  // blue
+          "rgba(56, 189, 248, ",  // muted neon sky-blue
+          "rgba(34, 211, 238, "   // muted neon cyan-blue
+        ];
+        const starCount = Math.min(260, Math.round((w * h) / 2600));
+        for (let i = 0; i < starCount; i++) {
+          let sx = Math.random() * w;
+          let sy = Math.random() * h;
+          // 55% of stars cluster near the Milky Way diagonal
+          if (Math.random() < 0.55) {
+            const t = Math.random() - 0.5;
+            const spread = (Math.random() - 0.5) * h * 0.26;
+            sx = w * 0.5 + t * w * 1.1;
+            sy = h * 0.45 - t * w * 0.34 + spread;
+          }
+          const r = Math.random() < 0.12 ? 1.5 : (0.6 + Math.random() * 0.8);
+          const alpha = Math.random() < 0.14 ? (0.42 + Math.random() * 0.22) : (0.16 + Math.random() * 0.26);
+          const col = starColors[i % starColors.length];
+          sctx.beginPath();
+          sctx.arc(sx, sy, r, 0, Math.PI * 2);
+          sctx.fillStyle = `${col}${alpha.toFixed(2)})`;
+          sctx.fill();
+        }
+      }
 
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3534,6 +4112,7 @@
           canvas.width = Math.round(rect.width * dpr);
           canvas.height = Math.round(rect.height * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          buildSkybox(Math.round(rect.width), Math.round(rect.height));
         }
       }
 
@@ -3541,80 +4120,129 @@
       resizeCanvas();
 
       function spawnWallSet() {
-        // Guaranteed-Path + Pattern Chunks algorithm
+        // Guaranteed-Path + Randomized Chunks + Narrow Bridges
         waveCounter += 1;
 
         // Every 6th wave is a clean breather stretch to line up shots on the bugs
         if (waveCounter % 6 === 0) return;
 
-        // Meander the safe lane smoothly inside [-0.55, 0.55]
-        pathX = Math.max(-0.55, Math.min(0.55, pathX + (Math.random() - 0.5) * 0.55));
-        const gapHalf = Math.max(0.18, 0.28 - (baseSpeedZ - 5.4) * 0.008);
         const zStart = Z_MAX;
-        const lenZ = 1.8 + Math.random() * 0.6;
-        const shallowDx = 0.13; // gentle angle so the marble rolls down smoothly instead of snapping sideways
 
-        const pattern = waveCounter % 3;
-        if (pattern === 1) {
-          // Single angled deflector outside the safe corridor
+        // Meander the safe lane smoothly inside [-0.62, 0.62]
+        pathX = Math.max(-0.62, Math.min(0.62, pathX + (Math.random() - 0.5) * 0.72));
+
+        // Periodically spawn a narrow bridge over a deadly void chasm (with a 2.4-unit clear buffer from any walls)
+        const hasNearbyBridge = bridges.some((b) => b.z2 > zStart - 2.4);
+        const hasNearbyWallForBridge = walls.some((w) => w.z2 > zStart - 2.4);
+        if (!hasNearbyBridge && !hasNearbyWallForBridge && waveCounter >= 3 && (waveCounter % 4 === 0 || Math.random() < 0.24)) {
+          const bridgeLen = 3.6 + Math.random() * 1.4;
+          const halfWidth = Math.max(0.22, 0.29 - (baseSpeedZ - 5.4) * 0.005);
+          const cx = Math.max(-0.48, Math.min(0.48, pathX));
+          bridges.push({
+            z1: zStart,
+            z2: zStart + bridgeLen,
+            cx,
+            halfWidth,
+            scored: false
+          });
+          return;
+        }
+
+        // Never spawn walls near or inside any bridge/hole (2.4-unit clear buffer)
+        if (bridges.some((b) => b.z2 > zStart - 2.4 && b.z1 < zStart + 3.2)) {
+          return;
+        }
+
+        const gapHalf = Math.max(0.19, 0.26 - (baseSpeedZ - 5.4) * 0.006);
+        const lenZ = 0.85 + Math.random() * 0.75; // shorter walls
+        const shallowDx = 0.08 + Math.random() * 0.10;
+        const clampWallX = (x) => Math.max(-0.74, Math.min(0.74, x));
+        const pattern = Math.floor(Math.random() * 5);
+
+        if (pattern === 0) {
+          // Single angled deflector kept well inside the ramp edges
           const placeLeft = pathX > 0 || (pathX > -0.2 && Math.random() < 0.5);
           if (placeLeft) {
-            const x2 = Math.min(pathX - gapHalf, -0.12);
-            const x1 = Math.max(-0.92, x2 - shallowDx);
+            const x2 = clampWallX(Math.min(pathX - gapHalf, -0.10));
+            const x1 = clampWallX(x2 - shallowDx);
             walls.push({ x1, z1: zStart, x2, z2: zStart + lenZ, scored: false, side: 0, hue: "#6ba38c" });
           } else {
-            const x2 = Math.max(pathX + gapHalf, 0.12);
-            const x1 = Math.min(0.92, x2 + shallowDx);
+            const x2 = clampWallX(Math.max(pathX + gapHalf, 0.10));
+            const x1 = clampWallX(x2 + shallowDx);
             walls.push({ x1, z1: zStart, x2, z2: zStart + lenZ, scored: false, side: 0, hue: "#d48c62" });
           }
-        } else if (pattern === 2) {
-          // Funnel gate framing the safe corridor
+        } else if (pattern === 1) {
+          // Offset funnel gate kept away from the outer rails
           const leftEnd = pathX - gapHalf;
           const rightEnd = pathX + gapHalf;
-          if (leftEnd > -0.78) {
+          if (leftEnd > -0.66) {
+            const x2 = clampWallX(leftEnd);
             walls.push({
-              x1: Math.max(-0.92, leftEnd - shallowDx),
+              x1: clampWallX(x2 - shallowDx),
               z1: zStart,
-              x2: leftEnd,
+              x2,
               z2: zStart + lenZ,
               scored: false,
               side: 0,
               hue: "#6ba38c"
             });
           }
-          if (rightEnd < 0.78) {
+          if (rightEnd < 0.66) {
+            const zOff = Math.random() * 0.45;
+            const x2 = clampWallX(rightEnd);
             walls.push({
-              x1: Math.min(0.92, rightEnd + shallowDx),
-              z1: zStart + 0.25,
-              x2: rightEnd,
-              z2: zStart + 0.25 + lenZ,
+              x1: clampWallX(x2 + shallowDx),
+              z1: zStart + zOff,
+              x2,
+              z2: zStart + zOff + lenZ,
               scored: false,
               side: 0,
               hue: "#5e8ca8"
             });
           }
-        } else {
-          // Slalom pair: gentle staggered deflectors
-          const leftEnd = Math.min(-0.18, pathX - gapHalf);
-          const rightEnd = Math.max(0.18, pathX + gapHalf);
+        } else if (pattern === 2) {
+          // Random staggered slalom pair away from the outer rails
+          const leftFirst = Math.random() < 0.5;
+          const leftEnd = clampWallX(Math.min(-0.14, pathX - gapHalf));
+          const rightEnd = clampWallX(Math.max(0.14, pathX + gapHalf));
           walls.push({
-            x1: Math.max(-0.92, leftEnd - shallowDx),
-            z1: zStart,
+            x1: clampWallX(leftEnd - shallowDx),
+            z1: zStart + (leftFirst ? 0 : 1.15),
             x2: leftEnd,
-            z2: zStart + lenZ,
+            z2: zStart + (leftFirst ? 0 : 1.15) + lenZ,
             scored: false,
             side: 0,
             hue: "#d48c62"
           });
           walls.push({
-            x1: Math.min(0.92, rightEnd + shallowDx),
-            z1: zStart + 1.6,
+            x1: clampWallX(rightEnd + shallowDx),
+            z1: zStart + (leftFirst ? 1.15 : 0),
             x2: rightEnd,
-            z2: zStart + 1.6 + lenZ,
+            z2: zStart + (leftFirst ? 1.15 : 0) + lenZ,
             scored: false,
             side: 0,
             hue: "#5e8ca8"
           });
+        } else if (pattern === 3) {
+          // Center-ish short splitter forcing a left or right pick
+          const blockX = Math.max(-0.42, Math.min(0.42, pathX + (Math.random() < 0.5 ? 0.32 : -0.32)));
+          const tilt = (Math.random() - 0.5) * 0.14;
+          walls.push({
+            x1: clampWallX(blockX - tilt),
+            z1: zStart,
+            x2: clampWallX(blockX + tilt),
+            z2: zStart + lenZ * 0.9,
+            scored: false,
+            side: 0,
+            hue: "#5e8ca8"
+          });
+        } else {
+          // Twin short inner blockers leaving a randomized wide lane
+          const shift = (Math.random() - 0.5) * 0.28;
+          const lX = clampWallX(-0.52 + shift);
+          const rX = clampWallX(0.52 + shift);
+          walls.push({ x1: clampWallX(lX - 0.08), z1: zStart, x2: lX, z2: zStart + lenZ * 0.85, scored: false, side: 0, hue: "#6ba38c" });
+          walls.push({ x1: clampWallX(rX + 0.08), z1: zStart + 0.35, x2: rX, z2: zStart + 0.35 + lenZ * 0.85, scored: false, side: 0, hue: "#d48c62" });
         }
       }
 
@@ -3722,6 +4350,7 @@
         slotsCleared = 0;
         bugsCleared = 0;
         walls = [];
+        bridges = [];
         bullets = [];
         particles = [];
         powerTimer = 0;
@@ -3729,6 +4358,8 @@
         waveCounter = 0;
         leftRailFlash = 0;
         rightRailFlash = 0;
+        fallingOff = false;
+        deathTimer = 0;
         spawnBugWave();
         spawnTimer = 0.65;
         for (let i = 0; i < 4; i++) {
@@ -3759,6 +4390,9 @@
           e.preventDefault();
           hopMarble();
         }
+        if (e.shiftKey && k === "t") {
+          debugSnakeTrack = !debugSnakeTrack;
+        }
       });
 
       window.addEventListener("keyup", (e) => {
@@ -3772,10 +4406,10 @@
       function project(wx, wy, wz, w, h) {
         const dz = Math.max(0.25, wz + FOV);
         const scale = FOV / dz;
-        const horizonY = h * 0.18;
-        // Twice as wide near closest to the player's perspective
-        const sx = w * 0.5 + wx * (w * 0.90) * scale;
-        const sy = horizonY + (wy + wz * SLOPE_DROP) * (h * 0.52) * scale;
+        const horizonY = h * 0.08;
+        // Wider perspective game board with steeper view down the ceiling ramp
+        const sx = w * 0.5 + wx * (w * 1.04) * scale;
+        const sy = horizonY + (wy + wz * SLOPE_DROP) * (h * 0.56) * scale;
         return { x: sx, y: sy, scale };
       }
 
@@ -3832,6 +4466,24 @@
       }
 
       function updateGame(dt) {
+        if (fallingOff) {
+          deathTimer -= dt;
+          marbleVy += 7.5 * dt;
+          marbleY += marbleVy * dt;
+          rollAngle += speedZ * dt * 1.6;
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.life -= dt;
+            if (p.life <= 0) particles.splice(i, 1);
+          }
+          if (deathTimer <= 0) {
+            resetGame();
+          }
+          return;
+        }
+
         // Progressive base speed + S (Brake, <1s before gravity wins) / L (Turbo Boost)
         baseSpeedZ = Math.min(18, baseSpeedZ + 0.14 * dt);
         if (keys.brake) {
@@ -3869,11 +4521,11 @@
         const SUBSTEPS = 8;
         const subDt = dt / SUBSTEPS;
         const steer = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-        const accelX = 7.2; // responsive, smooth-rolling lateral momentum
+        const accelX = 12.5; // fast, snappy steering with tight stopping control
 
         for (let s = 0; s < SUBSTEPS; s++) {
           marbleVx += steer * accelX * subDt;
-          marbleVx *= Math.pow(0.11, subDt);
+          marbleVx *= Math.pow(0.018, subDt);
           marbleX += marbleVx * subDt;
 
           // Spongy continuous side-rail walls (cushion instead of knocking across the ramp)
@@ -3892,6 +4544,47 @@
             wall.z1 -= speedZ * subDt;
             wall.z2 -= speedZ * subDt;
             resolveWallCollision(wall, subDt);
+          }
+
+          for (let i = bridges.length - 1; i >= 0; i--) {
+            const b = bridges[i];
+            b.z1 -= speedZ * subDt;
+            b.z2 -= speedZ * subDt;
+          }
+        }
+
+        // Check narrow bridge fall-off & cleanup
+        for (let i = bridges.length - 1; i >= 0; i--) {
+          const b = bridges[i];
+          if (b.z1 <= MARBLE_Z && b.z2 >= MARBLE_Z && marbleY >= -0.09) {
+            if (Math.abs(marbleX) <= 0.97 && Math.abs(marbleX - b.cx) > b.halfWidth + 0.015) {
+              fallingOff = true;
+              deathTimer = 0.72;
+              marbleVy = 1.8;
+              const cw = canvas.clientWidth;
+              const ch = canvas.clientHeight;
+              if (cw && ch) {
+                const mp = project(marbleX, 0, MARBLE_Z, cw, ch);
+                for (let p = 0; p < 18; p++) {
+                  particles.push({
+                    x: mp.x,
+                    y: mp.y,
+                    vx: (Math.random() - 0.5) * 240,
+                    vy: (Math.random() - 0.5) * 220,
+                    life: 0.55,
+                    color: p % 2 === 0 ? "#f87171" : "#fbbf24"
+                  });
+                }
+              }
+              break;
+            }
+          }
+          if (!b.scored && b.z2 < MARBLE_Z) {
+            b.scored = true;
+            slotsCleared += 2;
+          }
+          if (b.z2 < -1.5) {
+            bridges.splice(i, 1);
           }
         }
 
@@ -4067,13 +4760,11 @@
 
         ctx.clearRect(0, 0, w, h);
 
-        // Horizon glow
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-        bgGrad.addColorStop(0, "rgba(13, 18, 22, 0.92)");
-        bgGrad.addColorStop(0.24, "rgba(22, 34, 42, 0.72)");
-        bgGrad.addColorStop(1, "rgba(10, 14, 18, 0.94)");
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, w, h);
+        // Muted blue & neon-blue Milky Way skybox
+        if (!skyCanvas || skyW !== w || skyH !== h) {
+          buildSkybox(w, h);
+        }
+        ctx.drawImage(skyCanvas, 0, 0, w, h);
 
         // Ramp surface polygon (90% width at foreground)
         const fl = project(-1, 0, 0, w, h);
@@ -4082,9 +4773,9 @@
         const br = project(1, 0, Z_MAX, w, h);
 
         const rampGrad = ctx.createLinearGradient(0, bl.y, 0, fl.y);
-        rampGrad.addColorStop(0, "rgba(45, 72, 82, 0.18)");
-        rampGrad.addColorStop(0.5, "rgba(107, 163, 140, 0.14)");
-        rampGrad.addColorStop(1, "rgba(255, 255, 255, 0.12)");
+        rampGrad.addColorStop(0, "rgba(45, 72, 82, 0.26)");
+        rampGrad.addColorStop(0.5, "rgba(107, 163, 140, 0.22)");
+        rampGrad.addColorStop(1, "rgba(255, 255, 255, 0.18)");
 
         ctx.beginPath();
         ctx.moveTo(bl.x, bl.y);
@@ -4096,7 +4787,7 @@
         ctx.fill();
 
         // Scrolling horizontal depth ribs
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
         ctx.lineWidth = 1;
         for (let z = 0; z < Z_MAX; z += 2) {
           const rz = z - stripeOffset;
@@ -4120,11 +4811,95 @@
           ctx.stroke();
         });
 
-        // Continuous bouncy 3D glass side-rail walls (real-life marble run)
-        const flTop = project(-1, -0.26, 0, w, h);
-        const blTop = project(-1, -0.26, Z_MAX, w, h);
-        const frTop = project(1, -0.26, 0, w, h);
-        const brTop = project(1, -0.26, Z_MAX, w, h);
+        // Draw narrow bridges over deadly void holes (bounded to the first left/right rail edges, drawn before side rails)
+        const sortedBridges = [...bridges].sort((a, b) => (b.z1 + b.z2) - (a.z1 + a.z2));
+        sortedBridges.forEach((b) => {
+          if (b.z2 < 0) return;
+          const zA = Math.max(0, b.z1);
+          const zB = Math.min(Z_MAX, b.z2);
+          if (zB <= zA) return;
+
+          // Surface hole opening extending to the first rail edge, keeping the border line width off
+          const holeHalfX = 0.97;
+          const vfl = project(-holeHalfX, 0, zA, w, h);
+          const vfr = project(holeHalfX, 0, zA, w, h);
+          const vbl = project(-holeHalfX, 0, zB, w, h);
+          const vbr = project(holeHalfX, 0, zB, w, h);
+
+          // Deep dark-red hole void
+          const abyssGrad = ctx.createLinearGradient(0, vbl.y, 0, vfl.y);
+          abyssGrad.addColorStop(0, "rgba(32, 3, 8, 0.96)");
+          abyssGrad.addColorStop(0.5, "rgba(14, 1, 5, 0.98)");
+          abyssGrad.addColorStop(1, "rgba(44, 5, 11, 0.96)");
+          ctx.beginPath();
+          ctx.moveTo(vbl.x, vbl.y);
+          ctx.lineTo(vbr.x, vbr.y);
+          ctx.lineTo(vfr.x, vfr.y);
+          ctx.lineTo(vfl.x, vfl.y);
+          ctx.closePath();
+          ctx.fillStyle = abyssGrad;
+          ctx.fill();
+
+          // Prominent bright neon-red rim around the hole opening
+          ctx.save();
+          ctx.shadowBlur = 14;
+          ctx.shadowColor = "#ff1e42";
+          ctx.strokeStyle = "#ff2a4b";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(vfl.x, vfl.y);
+          ctx.lineTo(vfr.x, vfr.y);
+          ctx.moveTo(vbl.x, vbl.y);
+          ctx.lineTo(vbr.x, vbr.y);
+          ctx.moveTo(vbl.x, vbl.y);
+          ctx.lineTo(vfl.x, vfl.y);
+          ctx.moveTo(vbr.x, vbr.y);
+          ctx.lineTo(vfr.x, vfr.y);
+          ctx.stroke();
+          ctx.restore();
+
+          // Narrow walkable neon-green bridge deck spanning across the hole
+          const lx = b.cx - b.halfWidth;
+          const rx = b.cx + b.halfWidth;
+          const bfl = project(lx, 0, zA, w, h);
+          const bfr = project(rx, 0, zA, w, h);
+          const bbl = project(lx, 0, zB, w, h);
+          const bbr = project(rx, 0, zB, w, h);
+
+          const deckGrad = ctx.createLinearGradient(0, bbl.y, 0, bfl.y);
+          deckGrad.addColorStop(0, "rgba(34, 255, 122, 0.44)");
+          deckGrad.addColorStop(0.5, "rgba(74, 222, 128, 0.54)");
+          deckGrad.addColorStop(1, "rgba(134, 239, 172, 0.64)");
+
+          ctx.beginPath();
+          ctx.moveTo(bbl.x, bbl.y);
+          ctx.lineTo(bbr.x, bbr.y);
+          ctx.lineTo(bfr.x, bfr.y);
+          ctx.lineTo(bfl.x, bfl.y);
+          ctx.closePath();
+          ctx.fillStyle = deckGrad;
+          ctx.fill();
+
+          // Bright neon-green bridge side borders
+          ctx.save();
+          ctx.shadowBlur = 14;
+          ctx.shadowColor = "#22ff7a";
+          ctx.strokeStyle = "#4ade80";
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(bbl.x, bbl.y);
+          ctx.lineTo(bfl.x, bfl.y);
+          ctx.moveTo(bbr.x, bbr.y);
+          ctx.lineTo(bfr.x, bfr.y);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Continuous bouncy 3D glass side-rail walls hanging down from the ceiling board (wy = 0 -> +0.26)
+        const flTop = project(-1, 0.26, 0, w, h);
+        const blTop = project(-1, 0.26, Z_MAX, w, h);
+        const frTop = project(1, 0.26, 0, w, h);
+        const brTop = project(1, 0.26, Z_MAX, w, h);
 
         // Left rail wall
         ctx.beginPath();
@@ -4162,8 +4937,8 @@
 
           const b1 = project(xA, 0, zA, w, h);
           const b2 = project(wall.x2, 0, zB, w, h);
-          const t1 = project(xA, -0.22, zA, w, h);
-          const t2 = project(wall.x2, -0.22, zB, w, h);
+          const t1 = project(xA, 0.14, zA, w, h);
+          const t2 = project(wall.x2, 0.14, zB, w, h);
 
           ctx.beginPath();
           ctx.moveTo(b1.x, b1.y);
@@ -4173,27 +4948,37 @@
           ctx.closePath();
           const flash = wall.flash || 0;
           ctx.fillStyle = wall.hue === "#6ba38c"
-            ? `rgba(107, 163, 140, ${(0.45 + flash * 0.35).toFixed(2)})`
+            ? `rgba(107, 163, 140, ${(0.82 + flash * 0.18).toFixed(2)})`
             : wall.hue === "#d48c62"
-              ? `rgba(212, 140, 98, ${(0.48 + flash * 0.35).toFixed(2)})`
-              : `rgba(94, 140, 168, ${(0.45 + flash * 0.35).toFixed(2)})`;
+              ? `rgba(212, 140, 98, ${(0.84 + flash * 0.16).toFixed(2)})`
+              : `rgba(94, 140, 168, ${(0.82 + flash * 0.18).toFixed(2)})`;
           ctx.fill();
-          ctx.strokeStyle = `rgba(255, 255, 255, ${(0.55 + flash * 0.45).toFixed(2)})`;
-          ctx.lineWidth = 1.5 + flash * 1.5;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(0.72 + flash * 0.28).toFixed(2)})`;
+          ctx.lineWidth = 1.8 + flash * 1.5;
+          ctx.stroke();
+
+          // Crisp base seam on the board so the wall reads as sitting on top of the surface
+          ctx.beginPath();
+          ctx.moveTo(b1.x, b1.y);
+          ctx.lineTo(b2.x, b2.y);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+          ctx.lineWidth = 2;
           ctx.stroke();
         });
 
-        // Draw 3rd-person marble + shadow (supports vertical hop)
+        // Draw 3rd-person marble + shadow hanging below the ceiling board (supports vertical hop)
         const mShadow = project(marbleX, 0, MARBLE_Z, w, h);
-        const mScreen = project(marbleX, marbleY - MARBLE_R * 0.95, MARBLE_Z, w, h);
+        const mScreen = project(marbleX, -(marbleY - MARBLE_R * 0.95), MARBLE_Z, w, h);
         const rPx = Math.max(12, MARBLE_R * (w * 0.45) * mScreen.scale);
         const shadowScale = Math.max(0.45, 1 + marbleY * 2.2);
 
-        // Contact shadow
-        ctx.beginPath();
-        ctx.ellipse(mShadow.x, mShadow.y + 3, rPx * 1.05 * shadowScale, rPx * 0.42 * shadowScale, 0, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 0, 0, ${(0.45 * shadowScale).toFixed(2)})`;
-        ctx.fill();
+        // Contact shadow (hidden when falling into the void)
+        if (!fallingOff) {
+          ctx.beginPath();
+          ctx.ellipse(mShadow.x, mShadow.y + 3, rPx * 1.05 * shadowScale, rPx * 0.42 * shadowScale, 0, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 0, 0, ${(0.45 * shadowScale).toFixed(2)})`;
+          ctx.fill();
+        }
 
         // Marble sphere
         const sphereGrad = ctx.createRadialGradient(
@@ -4234,19 +5019,28 @@
         ctx.stroke();
         ctx.restore();
 
-        // Draw faint pre-determined Snake track below the upside-down ramp
-        ctx.beginPath();
-        for (let i = 0; i < SNAKE_WAYPOINTS.length; i++) {
-          const wp = SNAKE_WAYPOINTS[i];
-          if (i === 0) ctx.moveTo(wp[0] * w, wp[1] * h);
-          else ctx.lineTo(wp[0] * w, wp[1] * h);
+        if (fallingOff) {
+          ctx.save();
+          ctx.font = '700 14px "JetBrains Mono", Consolas, monospace';
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#f87171";
+          ctx.fillText("FELL OFF BRIDGE — RESETTING", w * 0.5, h * 0.26);
+          ctx.restore();
         }
-        ctx.closePath();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
-        ctx.lineWidth = 2;
-        ctx.setLineDash([6, 8]);
-        ctx.stroke();
-        ctx.setLineDash([]);
+
+        // Snake track is invisible by default; toggle with Shift+T, ?debugTrack=1, or window.toggleSnakeTrack()
+        if (debugSnakeTrack) {
+          ctx.beginPath();
+          for (let i = 0; i < SNAKE_WAYPOINTS.length; i++) {
+            const wp = SNAKE_WAYPOINTS[i];
+            if (i === 0) ctx.moveTo(wp[0] * w, wp[1] * h);
+            else ctx.lineTo(wp[0] * w, wp[1] * h);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
 
         // Draw Apple / Power-Up orb on the snake path
         const applePos = sampleSnakePath(apple.u, w, h);

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS-470 Fullstack Development II — LAFS Web Architecture Deck</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #14171d;
+      --border: #262b36;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #6ba38c;
+      --accent2: #86efac;
+      --blue: #60a5fa;
+      --amber: #d48c62;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .progress-bar { height: 3px; background: #1a1f29; width: 100%; }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    main.deck-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 36px;
+    }
+    .slide {
+      display: none;
+      width: min(1040px, 100%);
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .slide.is-active { display: flex; }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent2);
+    }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.15; color: #f8fafc; }
+    h2 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); color: #f8fafc; }
+    p { color: #cbd5e1; line-height: 1.6; font-size: 0.98rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--blue);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stat-num {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+    .stat-label { font-size: 0.84rem; color: var(--muted); }
+    pre, code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    pre {
+      background: #07090c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: #cbd5e1; font-size: 0.92rem; line-height: 1.5; }
+    li strong { color: #f8fafc; }
+    .flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .flow-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: #f8fafc;
+    }
+    .flow-arrow { color: var(--accent2); font-weight: 700; }
+    footer.controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 28px;
+      border-top: 1px solid var(--border);
+      background: #0d1015;
+    }
+    .ctrl-btn {
+      appearance: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { border-color: var(--accent2); }
+    .counter { font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-stage">
+    <!-- Slide 1 -->
+    <section class="slide is-active">
+      <div class="kicker">SNHU · CS-470 Fullstack Development II</div>
+      <h1>LAFS Web — Serverless Q&amp;A Cloud Migration</h1>
+      <p>Angular 7 Q&amp;A portal migrated from a containerized LoopBack + MongoDB stack to an AWS Serverless architecture (API Gateway, AWS Lambda, DynamoDB) while preserving full REST API contract parity for the typed LoopBack SDK.</p>
+      <div class="badges">
+        <span class="badge">Angular 7.2 + TypeScript 3.2</span>
+        <span class="badge">AWS API Gateway</span>
+        <span class="badge">AWS Lambda</span>
+        <span class="badge">Amazon DynamoDB</span>
+        <span class="badge">Docker / Firebase</span>
+        <span class="badge">LoopBack SDK</span>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="kicker">01 · By The Numbers</div>
+      <h2>Codebase Scale &amp; Stack</h2>
+      <div class="grid-3">
+        <div class="card"><div class="stat-num">4,053</div><div class="stat-label">Total TypeScript / HTML / SCSS LOC across <code>src/</code> + <code>sdk/</code></div></div>
+        <div class="card"><div class="stat-num">1,380</div><div class="stat-label">Authored Angular app LOC in <code>src/</code></div></div>
+        <div class="card"><div class="stat-num">2,673</div><div class="stat-label">Generated LoopBack REST SDK LOC in <code>sdk/</code></div></div>
+        <div class="card"><div class="stat-num">3</div><div class="stat-label">Routed feature views with pre-fetch Resolvers</div></div>
+        <div class="card"><div class="stat-num">4</div><div class="stat-label">CRUD modal workflows (New/Delete Question &amp; Answer)</div></div>
+        <div class="card"><div class="stat-num">4200</div><div class="stat-label">Dockerized dev server port on <code>lafs-net</code></div></div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="kicker">02 · Module Boundaries</div>
+      <h2>Angular Feature &amp; SDK Layers</h2>
+      <div class="grid-2">
+        <div class="card">
+          <strong>Feature &amp; Service Layer (<code>src/app/</code>)</strong>
+          <ul>
+            <li><code>categories/</code> — Landing grid driven by <code>assets/categories.json</code> + <code>CategoriesResolver</code>.</li>
+            <li><code>category-questions/</code> — Filtered question feed + <code>NewQuestionModal</code> &amp; <code>DeleteQuestionModal</code>.</li>
+            <li><code>question-answers/</code> — Threaded answers + voting + <code>NewAnswerModal</code> &amp; <code>DeleteAnswerModal</code>.</li>
+            <li><code>services/</code> — <code>CategoriesService</code>, <code>QuestionsService</code>, <code>AnswersService</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>SDK &amp; Transport Layer (<code>sdk/</code>)</strong>
+          <ul>
+            <li><code>services/core/base.service.ts</code> (435 LOC) — HTTP transport, LoopBack filter serialization, auth headers.</li>
+            <li><code>services/custom/</code> — <code>QuestionApi</code> (344 LOC), <code>AnswerApi</code> (132 LOC), <code>UserApi</code> (623 LOC).</li>
+            <li><code>storage/</code> — <code>CookieBrowser</code> &amp; <code>StorageBrowser</code> token persistence.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div class="kicker">03 · System Architecture Map</div>
+      <h2>Client-to-Serverless Dependency Flow</h2>
+      <div class="card">
+        <svg viewBox="0 0 820 250" style="width:100%;height:auto;" aria-label="LAFS Web serverless architecture">
+          <rect x="30" y="20" width="220" height="54" rx="8" fill="#14171d" stroke="#86efac" stroke-width="1.5"/>
+          <text x="140" y="52" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">Angular Views + Resolvers</text>
+
+          <line x1="250" y1="47" x2="305" y2="47" stroke="#60a5fa" stroke-width="1.5"/>
+
+          <rect x="305" y="20" width="210" height="54" rx="8" fill="#14171d" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="410" y="52" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">Questions/AnswersService</text>
+
+          <line x1="515" y1="47" x2="570" y2="47" stroke="#60a5fa" stroke-width="1.5"/>
+
+          <rect x="570" y="20" width="220" height="54" rx="8" fill="#14171d" stroke="#d48c62" stroke-width="1.5"/>
+          <text x="680" y="52" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">LoopBack SDK (sdk/)</text>
+
+          <line x1="680" y1="74" x2="680" y2="128" stroke="#86efac" stroke-width="1.5"/>
+
+          <rect x="530" y="128" width="260" height="54" rx="8" fill="#0d1015" stroke="#86efac" stroke-width="1.5"/>
+          <text x="660" y="152" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">AWS API Gateway</text>
+          <text x="660" y="170" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">zxb2fd0ct0.execute-api.us-east-1</text>
+
+          <line x1="530" y1="155" x2="460" y2="155" stroke="#d48c62" stroke-width="1.5"/>
+
+          <rect x="270" y="128" width="190" height="54" rx="8" fill="#0d1015" stroke="#d48c62" stroke-width="1.5"/>
+          <text x="365" y="160" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">AWS Lambda Functions</text>
+
+          <line x1="270" y1="155" x2="210" y2="155" stroke="#60a5fa" stroke-width="1.5"/>
+
+          <rect x="30" y="128" width="180" height="54" rx="8" fill="#0d1015" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="120" y="160" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">Amazon DynamoDB</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="kicker">04 · Routing &amp; Request Pipeline</div>
+      <h2>Resolver-First Navigation Lifecycle</h2>
+      <div class="flow-row">
+        <div class="flow-box">1. Route Match<br><small><code>questions/about/:categorySlug</code></small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">2. Route Resolver<br><small><code>CategoryQuestionsResolver</code></small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">3. Domain Service<br><small><code>getQuestionsByCategory()</code></small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">4. API Gateway → Lambda<br><small>DynamoDB Query + Response</small></div>
+      </div>
+      <div class="card">
+        <strong>Environment Endpoint Switch (<code>src/environments/environment.prod.ts</code>)</strong>
+        <pre>export const environment = {
+  production: true,
+  api_url: 'https://zxb2fd0ct0.execute-api.us-east-1.amazonaws.com'
+};</pre>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div class="kicker">05 · Data Model &amp; REST Contract</div>
+      <h2>Question &amp; Answer Schemas (<code>sdk/models/</code>)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <strong><code>Question.ts</code></strong>
+          <pre>export interface QuestionInterface {
+  categorySlug?: string;
+  questionSlug: string;
+  question: string;
+  negativeVotes?: number;
+  positiveVotes?: number;
+  id?: any;
+  answers?: Answer[];
+}</pre>
+        </div>
+        <div class="card">
+          <strong><code>Answer.ts</code></strong>
+          <pre>export interface AnswerInterface {
+  answer: string;
+  negativeVotes?: number;
+  positiveVotes?: number;
+  id?: any;
+  questionId?: any;
+  question?: Question;
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div class="kicker">06 · Serverless API Compatibility</div>
+      <h2>Preserving LoopBack Filters on AWS</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Relational Includes:</strong> <code>QuestionsService</code> passes <code>{ include: { relation: "answers" }, where: { categorySlug } }</code> to <code>questionApi.find()</code>.</li>
+          <li><strong>Single-Item Slug Lookup:</strong> <code>getQuestionBySlug(slug)</code> calls <code>questionApi.findOne(filter)</code> mapped to an API Gateway <code>findOne</code> Lambda endpoint.</li>
+          <li><strong>Zero-Rewrite Frontend Migration:</strong> By matching LoopBack's URL paths and JSON envelopes inside AWS Lambda, the 2,673 LOC Angular SDK worked unmodified against DynamoDB.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div class="kicker">07 · Containerization &amp; Hosting</div>
+      <h2>Docker &amp; Firebase Deployment</h2>
+      <div class="grid-2">
+        <div class="card">
+          <strong>Local Container (<code>docker-compose.yml</code>)</strong>
+          <pre>services:
+  app:
+    container_name: lafs-web
+    ports: ['4200:4200']
+    command: bash -c "npm install && ng serve --host 0.0.0.0 --port 4200"
+networks:
+  default:
+    external: { name: lafs-net }</pre>
+        </div>
+        <div class="card">
+          <strong>Production Static Hosting (<code>firebase.json</code>)</strong>
+          <ul>
+            <li>Pre-built production bundle in <code>dist/learn-angular-from-scratch/</code> with hashed JS/CSS chunks.</li>
+            <li>Serves static SPA directly while API calls hit AWS API Gateway (<code>us-east-1</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <div class="kicker">08 · Testing &amp; Quality Gates</div>
+      <h2>Verification Pyramid</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Unit Tests (<code>ng test</code>):</strong> Karma 4.0 + Jasmine 2.99 with Istanbul coverage reporter (<code>app.component.spec.ts</code>).</li>
+          <li><strong>End-to-End Tests (<code>ng e2e</code>):</strong> Protractor 5.4 (<code>e2e/protractor.conf.js</code>, <code>app.e2e-spec.ts</code>, <code>app.po.ts</code>).</li>
+          <li><strong>Static Analysis (<code>ng lint</code>):</strong> TSLint 5.11 + Codelyzer 4.5 Angular template &amp; TypeScript rules.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide">
+      <div class="kicker">09 · Engineering Tradeoffs</div>
+      <h2>Cloud Migration Postmortems</h2>
+      <div class="grid-2">
+        <div class="card">
+          <strong>1. Container-to-Serverless Contract Parity</strong>
+          <ul>
+            <li><strong>Challenge:</strong> Replacing MongoDB + LoopBack containers without breaking Angular's strongly typed <code>QuestionApi</code> / <code>AnswerApi</code> SDK.</li>
+            <li><strong>Solution:</strong> Implemented API Gateway routes + Lambda handlers matching LoopBack's <code>find</code>, <code>findOne</code>, <code>create</code>, <code>updateAttributes</code>, and <code>deleteById</code> shapes.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>2. Relational Joins in NoSQL (DynamoDB)</strong>
+          <ul>
+            <li><strong>Challenge:</strong> LoopBack queries expect nested <code>answers[]</code> embedded on each <code>Question</code>.</li>
+            <li><strong>Solution:</strong> Lambda handlers hydrate related answers per question ID before returning the response payload.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide">
+      <div class="kicker">10 · Next Architectural Steps</div>
+      <h2>Modernization Roadmap</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Upgrade Angular 7 → Modern Angular:</strong> Migrate from deprecated <code>@angular/http</code> + <code>rxjs-compat</code> to <code>HttpClient</code> and standalone components.</li>
+          <li><strong>Infrastructure as Code (IaC):</strong>Codify the API Gateway routes, Lambda handlers, and DynamoDB tables in AWS SAM or Terraform.</li>
+          <li><strong>CI Pipeline:</strong> Automate <code>ng lint</code>, <code>ng test</code>, and <code>ng build --prod</code> on pull requests.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <button type="button" class="ctrl-btn" id="prevBtn">← Prev</button>
+    <span class="counter" id="slideCounter">Slide 1 / 11</span>
+    <button type="button" class="ctrl-btn" id="nextBtn">Next →</button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const progressFill = document.getElementById("progressFill");
+    const slideCounter = document.getElementById("slideCounter");
+    let current = 0;
+
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === current));
+      slideCounter.textContent = `Slide ${current + 1} / ${slides.length}`;
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => showSlide(current - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => showSlide(current + 1));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        showSlide(current + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        showSlide(current - 1);
+      }
+    });
+    showSlide(0);
+  </script>
+</body>
+</html>
