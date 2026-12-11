@@ -1155,6 +1155,7 @@
     .marble-holder[data-category="java"] { --drawer-accent: rgba(251, 146, 60, 0.92); --drawer-glow: rgba(251, 146, 60, 0.30); }
     .marble-holder[data-category="security"] { --drawer-accent: rgba(45, 212, 191, 0.92); --drawer-glow: rgba(45, 212, 191, 0.30); }
     .marble-holder[data-category="games"] { --drawer-accent: rgba(134, 239, 172, 0.94); --drawer-glow: rgba(134, 239, 172, 0.32); }
+    .marble-holder[data-category="linux"] { --drawer-accent: rgba(163, 230, 53, 0.92); --drawer-glow: rgba(163, 230, 53, 0.30); }
 
     .drawer-deck-wrap {
       position: relative;
@@ -1266,6 +1267,7 @@
     .marble-holder[data-category="java"] .holder-dot { background: #fb923c; color: #fb923c; }
     .marble-holder[data-category="security"] .holder-dot { background: #2dd4bf; color: #2dd4bf; }
     .marble-holder[data-category="games"] .holder-dot { background: #86efac; color: #86efac; }
+    .marble-holder[data-category="linux"] .holder-dot { background: #a3e635; color: #a3e635; }
 
     .marble-socket-empty {
       width: 78px;
@@ -1372,6 +1374,41 @@
         radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
         radial-gradient(circle at 74% 78%, rgba(250, 204, 21, 0.45) 0%, transparent 46%),
         radial-gradient(circle at 40% 44%, rgba(234, 179, 8, 0.46) 0%, rgba(70, 52, 18, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-linux-perms {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(163, 230, 53, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(132, 204, 22, 0.48) 0%, rgba(36, 58, 18, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-linux-proc {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(52, 211, 153, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(16, 185, 129, 0.48) 0%, rgba(14, 52, 42, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-java {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(251, 146, 60, 0.52) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(234, 88, 12, 0.48) 0%, rgba(76, 36, 14, 0.72) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-java-cup {
+      position: relative;
+      z-index: 2;
+      width: 24px;
+      height: 24px;
+      margin-bottom: 2px;
+      stroke: #fed7aa;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.75));
     }
 
     .marble-orb:hover {
@@ -1509,7 +1546,9 @@
     body.is-dns-fullscreen .hero-viewport,
     body.is-rbac-fullscreen .hero-viewport,
     body.is-tls-fullscreen .hero-viewport,
-    body.is-threads-fullscreen .hero-viewport {
+    body.is-threads-fullscreen .hero-viewport,
+    body.is-linux-perms-fullscreen .hero-viewport,
+    body.is-linux-proc-fullscreen .hero-viewport {
       display: none;
     }
 
@@ -2193,9 +2232,30 @@
       flex-shrink: 0;
     }
 
-    #threadsAppSection {
+    #threadsAppSection,
+    #linuxPermsAppSection,
+    #linuxProcAppSection {
       padding: 10px 0 28px;
       gap: 8px;
+    }
+
+    #linuxPermsAppSection .cpp-top-bar,
+    #linuxPermsAppSection .dns-main-box,
+    #linuxPermsAppSection .cpp-lesson-pane,
+    #linuxProcAppSection .cpp-top-bar,
+    #linuxProcAppSection .dns-main-box,
+    #linuxProcAppSection .cpp-lesson-pane {
+      width: min(980px, 88vw);
+    }
+
+    #linuxPermsAppSection .dns-main-box,
+    #linuxProcAppSection .dns-main-box {
+      display: flex;
+      flex-direction: column;
+      flex: 0 1 auto;
+      min-height: auto;
+      padding: 14px 18px;
+      gap: 12px;
     }
 
     #threadsAppSection .cpp-top-bar,
@@ -2215,9 +2275,74 @@
       min-height: 215px;
     }
 
-    #threadsAppSection .cpp-lesson-pane {
-      padding: 8px 14px;
+    #threadsAppSection .cpp-lesson-pane,
+    #linuxPermsAppSection .cpp-lesson-pane,
+    #linuxProcAppSection .cpp-lesson-pane {
+      padding: 10px 16px;
       font-size: 0.78rem;
+    }
+
+    .linux-perm-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 780px) {
+      .linux-perm-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .linux-perm-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(6, 10, 14, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .linux-perm-bits {
+      display: flex;
+      gap: 6px;
+    }
+
+    .linux-bit-btn {
+      flex: 1;
+      appearance: none;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: #94a3b8;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .linux-bit-btn.is-on {
+      background: rgba(163, 230, 53, 0.24);
+      border-color: #a3e635;
+      color: #ecfccb;
+    }
+
+    .linux-proc-log {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #050806;
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      color: #bef264;
+      min-height: 110px;
+      max-height: 145px;
+      overflow-y: auto;
     }
 
     /* Bright left-hand side border glow + subtle quiet rim elsewhere */
@@ -2881,7 +3006,17 @@
       <div class="drawer-deck-wrap">
         <div class="drawer-slope-board" aria-hidden="true"></div>
         <div class="holder-slots">
-          <div class="marble-socket-empty" title="Java marble coming soon">SOON</div>
+          <button type="button" class="marble-orb orb-java" id="orbJava" title="Java — Coming Soon" aria-label="Java Marble (Coming Soon)">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <svg class="marble-java-cup" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 3c-.6 1 .6 1.8 0 2.8" />
+              <path d="M13 2.5c-.6 1 .6 1.8 0 2.8" />
+              <path d="M5 9h10v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z" />
+              <path d="M15 10h2a2 2 0 0 1 0 4h-2" />
+              <path d="M4 20h13" />
+            </svg>
+            <span class="marble-orb-word">JAVA</span>
+          </button>
         </div>
       </div>
       <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Java</div></div>
@@ -2915,6 +3050,23 @@
         </div>
       </div>
       <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Games</div></div>
+    </div>
+
+    <div class="marble-holder" data-category="linux" aria-label="Linux marble drawer">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
+        <div class="holder-slots">
+          <button type="button" class="marble-orb orb-linux-perms" id="orbLinuxPerms" title="Linux Permissions, Octal Mode &amp; Special Bits Visualizer" aria-label="Toggle Linux Permissions Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">CHMOD</span>
+          </button>
+          <button type="button" class="marble-orb orb-linux-proc" id="orbLinuxProc" title="Linux Process Lifecycle, Signals &amp; systemd Visualizer" aria-label="Toggle Linux Process &amp; Signals Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">SYSTEMD</span>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Linux</div></div>
     </div>
   </div>
   </div>
@@ -3277,6 +3429,141 @@
     </div>
   </section>
 
+  <!-- Linux Permissions & Octal Mode Knowledge Visualizer -->
+  <section class="dns-section is-hidden" id="linuxPermsAppSection" aria-label="Linux Permissions Visualizer">
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <span class="game-badge" style="color:#a3e635;">Linux — POSIX Permissions &amp; Octal Mode</span>
+      </div>
+      <button type="button" class="game-btn" id="linuxPermsMinimizeBtn">○ Minimize</button>
+    </div>
+    <div class="dns-main-box">
+      <div class="cpp-scale-row">
+        <button type="button" class="cpp-scale-btn linux-preset-btn" data-octal="0755">0755 (Executable)</button>
+        <button type="button" class="cpp-scale-btn linux-preset-btn" data-octal="0644">0644 (Standard File)</button>
+        <button type="button" class="cpp-scale-btn linux-preset-btn" data-octal="0600">0600 (SSH Key)</button>
+        <button type="button" class="cpp-scale-btn linux-preset-btn" data-octal="4755">4755 (SUID Binary)</button>
+        <button type="button" class="cpp-scale-btn linux-preset-btn" data-octal="1777">1777 (/tmp Sticky)</button>
+      </div>
+      <div class="linux-perm-grid">
+        <div class="linux-perm-card">
+          <div class="cpp-pane-title"><span>Owner (u)</span><strong id="permOwnerOct">7</strong></div>
+          <div class="linux-perm-bits">
+            <button type="button" class="linux-bit-btn is-on" data-scope="owner" data-bit="4">r (4)</button>
+            <button type="button" class="linux-bit-btn is-on" data-scope="owner" data-bit="2">w (2)</button>
+            <button type="button" class="linux-bit-btn is-on" data-scope="owner" data-bit="1">x (1)</button>
+          </div>
+        </div>
+        <div class="linux-perm-card">
+          <div class="cpp-pane-title"><span>Group (g)</span><strong id="permGroupOct">5</strong></div>
+          <div class="linux-perm-bits">
+            <button type="button" class="linux-bit-btn is-on" data-scope="group" data-bit="4">r (4)</button>
+            <button type="button" class="linux-bit-btn" data-scope="group" data-bit="2">w (2)</button>
+            <button type="button" class="linux-bit-btn is-on" data-scope="group" data-bit="1">x (1)</button>
+          </div>
+        </div>
+        <div class="linux-perm-card">
+          <div class="cpp-pane-title"><span>Other (o)</span><strong id="permOtherOct">5</strong></div>
+          <div class="linux-perm-bits">
+            <button type="button" class="linux-bit-btn is-on" data-scope="other" data-bit="4">r (4)</button>
+            <button type="button" class="linux-bit-btn" data-scope="other" data-bit="2">w (2)</button>
+            <button type="button" class="linux-bit-btn is-on" data-scope="other" data-bit="1">x (1)</button>
+          </div>
+        </div>
+        <div class="linux-perm-card">
+          <div class="cpp-pane-title"><span>Special</span><strong id="permSpecOct">0</strong></div>
+          <div class="linux-perm-bits">
+            <button type="button" class="linux-bit-btn" data-scope="special" data-bit="4">SUID</button>
+            <button type="button" class="linux-bit-btn" data-scope="special" data-bit="2">SGID</button>
+            <button type="button" class="linux-bit-btn" data-scope="special" data-bit="1">Sticky</button>
+          </div>
+        </div>
+      </div>
+      <div class="cpp-metrics-row">
+        <div class="cpp-metric">Octal Mode<strong id="permOctalOut" style="color:#a3e635;">0755</strong></div>
+        <div class="cpp-metric">Symbolic<strong id="permSymbolicOut">-rwxr-xr-x</strong></div>
+        <div class="cpp-metric">Command<strong id="permCmdOut">chmod 0755 app</strong></div>
+        <div class="cpp-metric">umask 022 Dir<strong id="permUmaskOut">0755</strong></div>
+      </div>
+    </div>
+    <div class="cpp-lesson-pane">
+      <span class="cpp-lesson-badge" style="color:#a3e635;border-color:rgba(163,230,53,0.4);background:rgba(163,230,53,0.14);">POSIX Security</span>
+      <div class="cpp-lesson-text" id="linuxPermsLesson"><strong>Least Privilege:</strong> Use <code>0600</code> for private SSH keys/secrets, <code>0755</code> for executables, and <code>1777</code> (Sticky Bit) on shared temp directories so users can only delete their own files.</div>
+    </div>
+    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="cpp-lesson-badge" style="color:#60a5fa;border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.14);">Kernel Space VFS</span>
+        <strong style="color:#f8fafc;font-size:0.84rem;">How the Linux Kernel Blocks Modifying Another User's File (<code>fs/inode.c</code> &amp; <code>fs/namei.c</code>)</strong>
+      </div>
+      <div class="linux-proc-log" style="min-height:auto;max-height:none;color:#a3e635;">/* fs/inode.c — inode_owner_or_capable(): checks file ownership vs current_fsuid() */
+vfsuid = i_uid_into_vfsuid(idmap, inode);
+if (vfsuid_eq_kuid(vfsuid, current_fsuid()))
+    return true;
+if (capable_wrt_inode_uidgid(idmap, inode, CAP_FOWNER))
+    return true;
+return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */</div>
+      <div class="cpp-lesson-text" style="font-size:0.78rem;">
+        <strong>Why the OS refuses non-owner modifications:</strong> Every syscall that alters a file (<code>open(O_WRONLY)</code>, <code>chmod</code>, <code>unlink</code>) crosses into VFS kernel space.
+        For metadata changes, <code>setattr_prepare()</code> (<code>fs/attr.c</code>) calls <code>inode_owner_or_capable()</code>: it maps the inode's owner UID into the mount's namespace (<code>i_uid_into_vfsuid</code>) and checks <code>vfsuid_eq_kuid(vfsuid, current_fsuid())</code>—returning <code>-EPERM</code> if it doesn't match and the process lacks <code>CAP_FOWNER</code>.
+        For content writes, <code>generic_permission()</code> (<code>fs/namei.c</code>) checks <code>MAY_WRITE</code> against owner/group/other bits (returning <code>-EACCES</code> without <code>CAP_DAC_OVERRIDE</code>), and <code>check_sticky()</code> blocks unlinking another user's file inside sticky directories (<code>1777</code>).
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
+        <div><strong style="color:#fde047;"><code>VFS (Virtual File System)</code></strong> — The kernel's universal traffic cop for files. Whether a file is on SSD, USB, or RAM, VFS checks your permissions the same way first.</div>
+        <div><strong style="color:#fde047;"><code>syscall</code></strong> — A request from a user program to the Linux kernel (like <code>open(O_WRONLY)</code> to write, <code>chmod</code> to change permissions, <code>chown</code> to change owner, <code>utimes</code> to change timestamps, or <code>unlink</code> to delete).</div>
+        <div><strong style="color:#fde047;"><code>inode</code></strong> — A file's ID card on disk. It stores who owns the file, its size, and its <code>rwx</code> permissions (not its name).</div>
+        <div><strong style="color:#fde047;"><code>current_fsuid()</code></strong> — "Who is asking right now?" The user ID of the running program making the request.</div>
+        <div><strong style="color:#fde047;"><code>vfsuid</code> / <code>idmap</code></strong> — Translates the file's owner ID so containers/mounts agree on who owns what.</div>
+        <div><strong style="color:#fde047;"><code>setattr_prepare()</code></strong> — Kernel gatekeeper in <code>fs/attr.c</code> that runs before changing file settings (<code>chmod</code>/<code>chown</code>/<code>utimes</code>).</div>
+        <div><strong style="color:#fde047;"><code>generic_permission()</code></strong> — Kernel check in <code>fs/namei.c</code> that verifies if you have <code>MAY_WRITE</code> (write) or read/exec access on a file.</div>
+        <div><strong style="color:#fde047;"><code>check_sticky()</code></strong> — Kernel rule in <code>fs/namei.c</code> for shared folders (<code>1777</code>) so you can't delete someone else's file.</div>
+        <div><strong style="color:#fde047;"><code>-EPERM</code> vs <code>-EACCES</code></strong> — <code>-EPERM</code> = "You aren't the owner." <code>-EACCES</code> = "Missing <code>r/w/x</code> permission."</div>
+        <div><strong style="color:#fde047;"><code>CAP_FOWNER</code> / <code>CAP_DAC_OVERRIDE</code></strong> — Admin "master override" badges (what <code>root</code>/<code>sudo</code> has) that bypass normal owner or <code>rwx</code> checks.</div>
+        <div><strong style="color:#fde047;"><code>SUID</code> / <code>SGID</code> / <code>Sticky</code></strong> — Special bits: <code>SUID</code> runs a program as its owner, <code>SGID</code> shares group ownership, and <code>Sticky (1777)</code> protects files in shared folders like <code>/tmp</code>.</div>
+        <div><strong style="color:#fde047;"><code>umask 022</code></strong> — Default subtraction mask when creating files/folders (removes write from Group &amp; Other: <code>777 - 022 = 755</code>).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Linux Process Lifecycle & Signals Knowledge Visualizer -->
+  <section class="dns-section is-hidden" id="linuxProcAppSection" aria-label="Linux Process &amp; Signals Visualizer">
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <span class="game-badge" style="color:#34d399;">Linux — systemd, Signals &amp; /proc</span>
+      </div>
+      <button type="button" class="game-btn" id="linuxProcMinimizeBtn">○ Minimize</button>
+    </div>
+    <div class="dns-main-box">
+      <div class="cpp-scale-row">
+        <button type="button" class="cpp-scale-btn" id="procForkBtn">fork() + exec() Service</button>
+        <button type="button" class="cpp-scale-btn" id="procHupBtn">SIGHUP (1) Reload</button>
+        <button type="button" class="cpp-scale-btn" id="procStopBtn">SIGSTOP / SIGCONT</button>
+        <button type="button" class="cpp-scale-btn" id="procTermBtn">SIGTERM (15) Graceful</button>
+        <button type="button" class="cpp-scale-btn" id="procKillBtn">SIGKILL (9) Force</button>
+      </div>
+      <div class="cpp-metrics-row">
+        <div class="cpp-metric">PID / PPID<strong id="procPidOut">1042 / 1</strong></div>
+        <div class="cpp-metric">State (/proc/stat)<strong id="procStateOut" style="color:#34d399;">R (running)</strong></div>
+        <div class="cpp-metric">cgroup v2 Slice<strong>system.slice</strong></div>
+        <div class="cpp-metric">Exit Code<strong id="procExitOut">—</strong></div>
+      </div>
+      <div class="linux-proc-log" id="linuxProcLog">[systemd PID 1] Spawned worker PID 1042 in system.slice/api.service (cgroup v2).</div>
+    </div>
+    <div class="cpp-lesson-pane">
+      <span class="cpp-lesson-badge" style="color:#34d399;border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.14);">Kernel &amp; systemd</span>
+      <div class="cpp-lesson-text"><strong>Graceful vs. Forced Termination:</strong> <code>SIGTERM (15)</code> can be caught so a daemon flushes buffers and closes sockets before exiting; <code>SIGKILL (9)</code> is handled directly by the kernel and cannot be trapped. PID 1 (<code>systemd</code>) reaps exited children via <code>waitpid()</code> to prevent zombies.</div>
+    </div>
+  </section>
+
   <script>
     const stage = document.getElementById("wheelStage");
     const helpHintWrap = document.getElementById("helpHintWrap");
@@ -3392,9 +3679,12 @@
     const orbRbac = document.getElementById("orbRbac");
     const orbTls = document.getElementById("orbTls");
     const orbThreads = document.getElementById("orbThreads");
+    const orbLinuxPerms = document.getElementById("orbLinuxPerms");
+    const orbLinuxProc = document.getElementById("orbLinuxProc");
+    const orbJava = document.getElementById("orbJava");
 
     // Wait 250ms after load so tiles settle, then drop & bounce each marble off the glass tiles
-    const allOrbs = [orbGame, orbCpp, orbDns, orbRbac, orbTls, orbThreads];
+    const allOrbs = [orbGame, orbCpp, orbDns, orbRbac, orbTls, orbThreads, orbLinuxPerms, orbLinuxProc, orbJava];
     allOrbs.forEach((orb) => orb.classList.add("is-pre-drop"));
     setTimeout(() => {
       allOrbs.forEach((orb, idx) => {
@@ -3414,6 +3704,8 @@
     const rbacSection = document.getElementById("rbacAppSection");
     const tlsSection = document.getElementById("tlsAppSection");
     const threadsSection = document.getElementById("threadsAppSection");
+    const linuxPermsSection = document.getElementById("linuxPermsAppSection");
+    const linuxProcSection = document.getElementById("linuxProcAppSection");
 
     const gameMinimizeBtn = document.getElementById("gameMinimizeBtn");
     const cppMinimizeBtn = document.getElementById("cppMinimizeBtn");
@@ -3421,6 +3713,8 @@
     const rbacMinimizeBtn = document.getElementById("rbacMinimizeBtn");
     const tlsMinimizeBtn = document.getElementById("tlsMinimizeBtn");
     const threadsMinimizeBtn = document.getElementById("threadsMinimizeBtn");
+    const linuxPermsMinimizeBtn = document.getElementById("linuxPermsMinimizeBtn");
+    const linuxProcMinimizeBtn = document.getElementById("linuxProcMinimizeBtn");
 
     let activeInnerApp = null; // "game" | "cpp" | "dns" | "rbac" | "tls" | "threads" | null
     let onResetGameHook = null;
@@ -3442,6 +3736,8 @@
       document.body.classList.toggle("is-rbac-fullscreen", activeInnerApp === "rbac");
       document.body.classList.toggle("is-tls-fullscreen", activeInnerApp === "tls");
       document.body.classList.toggle("is-threads-fullscreen", activeInnerApp === "threads");
+      document.body.classList.toggle("is-linux-perms-fullscreen", activeInnerApp === "linuxPerms");
+      document.body.classList.toggle("is-linux-proc-fullscreen", activeInnerApp === "linuxProc");
 
       gameSection.classList.toggle("is-hidden", activeInnerApp !== "game");
       cppSection.classList.toggle("is-hidden", activeInnerApp !== "cpp");
@@ -3449,6 +3745,8 @@
       rbacSection.classList.toggle("is-hidden", activeInnerApp !== "rbac");
       tlsSection.classList.toggle("is-hidden", activeInnerApp !== "tls");
       threadsSection.classList.toggle("is-hidden", activeInnerApp !== "threads");
+      linuxPermsSection.classList.toggle("is-hidden", activeInnerApp !== "linuxPerms");
+      linuxProcSection.classList.toggle("is-hidden", activeInnerApp !== "linuxProc");
 
       orbGame.classList.toggle("is-active-app", activeInnerApp === "game");
       orbCpp.classList.toggle("is-active-app", activeInnerApp === "cpp");
@@ -3456,6 +3754,8 @@
       orbRbac.classList.toggle("is-active-app", activeInnerApp === "rbac");
       orbTls.classList.toggle("is-active-app", activeInnerApp === "tls");
       orbThreads.classList.toggle("is-active-app", activeInnerApp === "threads");
+      orbLinuxPerms.classList.toggle("is-active-app", activeInnerApp === "linuxPerms");
+      orbLinuxProc.classList.toggle("is-active-app", activeInnerApp === "linuxProc");
 
       if (activeInnerApp !== "game") {
         closeGameHelp();
@@ -3506,10 +3806,132 @@
     orbRbac.addEventListener("click", () => launchMarbleToApp(orbRbac, "rbac"));
     orbTls.addEventListener("click", () => launchMarbleToApp(orbTls, "tls"));
     orbThreads.addEventListener("click", () => launchMarbleToApp(orbThreads, "threads"));
+    orbLinuxPerms.addEventListener("click", () => launchMarbleToApp(orbLinuxPerms, "linuxPerms"));
+    orbLinuxProc.addEventListener("click", () => launchMarbleToApp(orbLinuxProc, "linuxProc"));
 
-    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn].forEach((btn) => {
+    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn].forEach((btn) => {
       btn.addEventListener("click", () => setActiveInnerApp(null));
     });
+
+    // Linux Permissions (CHMOD) Interactive Visualizer
+    (function initLinuxPerms() {
+      const permState = { special: 0, owner: 7, group: 5, other: 5 };
+      const bitBtns = Array.from(document.querySelectorAll(".linux-bit-btn"));
+      const presetBtns = Array.from(document.querySelectorAll(".linux-preset-btn"));
+
+      function formatTriad(val, specialBit, sChar, tChar) {
+        const r = (val & 4) ? "r" : "-";
+        const w = (val & 2) ? "w" : "-";
+        let x = (val & 1) ? "x" : "-";
+        if (specialBit) {
+          x = (val & 1) ? sChar : sChar.toUpperCase();
+        }
+        return r + w + x;
+      }
+
+      function renderPerms() {
+        document.getElementById("permOwnerOct").textContent = permState.owner;
+        document.getElementById("permGroupOct").textContent = permState.group;
+        document.getElementById("permOtherOct").textContent = permState.other;
+        document.getElementById("permSpecOct").textContent = permState.special;
+        const octal = `${permState.special}${permState.owner}${permState.group}${permState.other}`;
+        const sym = "-" +
+          formatTriad(permState.owner, permState.special & 4, "s") +
+          formatTriad(permState.group, permState.special & 2, "s") +
+          formatTriad(permState.other, permState.special & 1, "t");
+        document.getElementById("permOctalOut").textContent = octal;
+        document.getElementById("permSymbolicOut").textContent = sym;
+        document.getElementById("permCmdOut").textContent = `chmod ${octal} app`;
+        bitBtns.forEach((btn) => {
+          const scope = btn.dataset.scope;
+          const bit = Number(btn.dataset.bit);
+          btn.classList.toggle("is-on", (permState[scope] & bit) !== 0);
+        });
+      }
+
+      bitBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const scope = btn.dataset.scope;
+          const bit = Number(btn.dataset.bit);
+          permState[scope] ^= bit;
+          renderPerms();
+        });
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const o = btn.dataset.octal;
+          permState.special = Number(o[0]);
+          permState.owner = Number(o[1]);
+          permState.group = Number(o[2]);
+          permState.other = Number(o[3]);
+          renderPerms();
+        });
+      });
+
+      renderPerms();
+    })();
+
+    // Linux Process & Signals (SYSTEMD) Interactive Visualizer
+    (function initLinuxProc() {
+      let pid = 1042;
+      let state = "running";
+      const pidEl = document.getElementById("procPidOut");
+      const stateEl = document.getElementById("procStateOut");
+      const exitEl = document.getElementById("procExitOut");
+      const logEl = document.getElementById("linuxProcLog");
+
+      function log(msg) {
+        logEl.textContent += `\n${msg}`;
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      function renderProc(stateText, color, exitCode) {
+        pidEl.textContent = `${pid} / 1`;
+        stateEl.textContent = stateText;
+        stateEl.style.color = color;
+        exitEl.textContent = exitCode;
+      }
+
+      document.getElementById("procForkBtn").addEventListener("click", () => {
+        pid += 1;
+        state = "running";
+        renderProc("R (running)", "#34d399", "—");
+        log(`[fork+exec] PID 1 spawned worker PID ${pid} in system.slice/api.service`);
+      });
+
+      document.getElementById("procHupBtn").addEventListener("click", () => {
+        if (state === "exited") return log(`[SIGHUP] No active process; fork() a new worker first.`);
+        log(`[SIGHUP 1] PID ${pid} caught signal → reloaded config without dropping sockets.`);
+      });
+
+      document.getElementById("procStopBtn").addEventListener("click", () => {
+        if (state === "exited") return log(`[SIGSTOP] Process already exited.`);
+        if (state === "stopped") {
+          state = "running";
+          renderProc("R (running)", "#34d399", "—");
+          log(`[SIGCONT 18] Resumed PID ${pid} on scheduler runqueue.`);
+        } else {
+          state = "stopped";
+          renderProc("T (stopped)", "#fde047", "—");
+          log(`[SIGSTOP 19] Kernel paused PID ${pid} (cannot be caught or ignored).`);
+        }
+      });
+
+      document.getElementById("procTermBtn").addEventListener("click", () => {
+        if (state === "exited") return log(`[SIGTERM] Already exited.`);
+        state = "exited";
+        renderProc("Z → Reaped", "#60a5fa", "0 (clean)");
+        log(`[SIGTERM 15] PID ${pid} flushed buffers, closed FDs, exited(0); systemd reaped via waitpid().`);
+      });
+
+      document.getElementById("procKillBtn").addEventListener("click", () => {
+        if (state === "exited") return log(`[SIGKILL] Already exited.`);
+        state = "exited";
+        renderProc("X (killed)", "#ef4444", "137 (SIGKILL)");
+        log(`[SIGKILL 9] Kernel terminated PID ${pid} immediately (exit 128+9=137).`);
+      });
+    })();
 
     const COUNT = slabs.length;
 
@@ -4232,6 +4654,14 @@
         }
       }
 
+      function mapSnakeY(ny, h) {
+        const boardBottomY = project(0, 0.26, Z_MAX, 100, h).y;
+        const topY = Math.min(h - 68, boardBottomY + 52); // at least 40px+ clearance from any board piece
+        const botY = h - 14;
+        const frac = (ny - 0.69) / (0.96 - 0.69);
+        return topY + frac * (botY - topY);
+      }
+
       function sampleSnakePath(u, w, h) {
         const wrapped = ((u % 1) + 1) % 1;
         const targetDist = wrapped * PATH_TOTAL_LEN;
@@ -4241,11 +4671,13 @@
             const t = seg.len > 0 ? (targetDist - seg.start) / seg.len : 0;
             const nx = seg.ax + (seg.bx - seg.ax) * t;
             const ny = seg.ay + (seg.by - seg.ay) * t;
-            const angle = Math.atan2((seg.by - seg.ay) * h, (seg.bx - seg.ax) * w);
-            return { x: nx * w, y: ny * h, angle };
+            const y0 = mapSnakeY(seg.ay, h);
+            const y1 = mapSnakeY(seg.by, h);
+            const angle = Math.atan2(y1 - y0, (seg.bx - seg.ax) * w);
+            return { x: nx * w, y: mapSnakeY(ny, h), angle };
           }
         }
-        return { x: 0.1 * w, y: 0.69 * h, angle: 0 };
+        return { x: 0.1 * w, y: mapSnakeY(0.69, h), angle: 0 };
       }
 
       function spawnApple() {
@@ -5019,8 +5451,8 @@
           ctx.beginPath();
           for (let i = 0; i < SNAKE_WAYPOINTS.length; i++) {
             const wp = SNAKE_WAYPOINTS[i];
-            if (i === 0) ctx.moveTo(wp[0] * w, wp[1] * h);
-            else ctx.lineTo(wp[0] * w, wp[1] * h);
+            if (i === 0) ctx.moveTo(wp[0] * w, mapSnakeY(wp[1], h));
+            else ctx.lineTo(wp[0] * w, mapSnakeY(wp[1], h));
           }
           ctx.closePath();
           ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
