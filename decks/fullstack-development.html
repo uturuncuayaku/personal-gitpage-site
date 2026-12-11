@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CS-470 Fullstack Development II — LAFS Web Architecture Deck</title>
+  <title>CS-465 &amp; CS-470 Fullstack Development I &amp; II — Architecture Deck</title>
   <style>
     :root {
       --bg: #0b0d10;
@@ -140,53 +140,51 @@
   <main class="deck-stage">
     <!-- Slide 1 -->
     <section class="slide is-active">
-      <div class="kicker">SNHU · CS-470 Fullstack Development II</div>
-      <h1>LAFS Web — Serverless Q&amp;A Cloud Migration</h1>
-      <p>Angular 7 Q&amp;A portal migrated from a containerized LoopBack + MongoDB stack to an AWS Serverless architecture (API Gateway, AWS Lambda, DynamoDB) while preserving full REST API contract parity for the typed LoopBack SDK.</p>
+      <div class="kicker">SNHU · CS-465 &amp; CS-470 Fullstack Development I &amp; II</div>
+      <h1>From MEAN Stack to AWS Serverless</h1>
+      <p>Two-stage fullstack evolution: starting with <strong>Travlr Getaways</strong> (Express, Handlebars SSR, MongoDB/Mongoose, Passport/JWT, Angular Admin SPA) in Fullstack I, and migrating to an <strong>AWS Serverless</strong> architecture (API Gateway, Lambda, DynamoDB, Docker/Firebase) in Fullstack II.</p>
       <div class="badges">
-        <span class="badge">Angular 7.2 + TypeScript 3.2</span>
-        <span class="badge">AWS API Gateway</span>
-        <span class="badge">AWS Lambda</span>
+        <span class="badge">MongoDB + Mongoose</span>
+        <span class="badge">Express + Handlebars</span>
+        <span class="badge">Angular + TypeScript</span>
+        <span class="badge">Passport + HS256 JWT</span>
+        <span class="badge">AWS API Gateway + Lambda</span>
         <span class="badge">Amazon DynamoDB</span>
-        <span class="badge">Docker / Firebase</span>
-        <span class="badge">LoopBack SDK</span>
       </div>
     </section>
 
     <!-- Slide 2 -->
     <section class="slide">
       <div class="kicker">01 · By The Numbers</div>
-      <h2>Codebase Scale &amp; Stack</h2>
+      <h2>Combined Two-Course Scale</h2>
       <div class="grid-3">
-        <div class="card"><div class="stat-num">4,053</div><div class="stat-label">Total TypeScript / HTML / SCSS LOC across <code>src/</code> + <code>sdk/</code></div></div>
-        <div class="card"><div class="stat-num">1,380</div><div class="stat-label">Authored Angular app LOC in <code>src/</code></div></div>
-        <div class="card"><div class="stat-num">2,673</div><div class="stat-label">Generated LoopBack REST SDK LOC in <code>sdk/</code></div></div>
-        <div class="card"><div class="stat-num">3</div><div class="stat-label">Routed feature views with pre-fetch Resolvers</div></div>
-        <div class="card"><div class="stat-num">4</div><div class="stat-label">CRUD modal workflows (New/Delete Question &amp; Answer)</div></div>
-        <div class="card"><div class="stat-num">4200</div><div class="stat-label">Dockerized dev server port on <code>lafs-net</code></div></div>
+        <div class="card"><div class="stat-num">1,383</div><div class="stat-label">Fullstack I LOC (<code>app_api</code>, <code>app_server</code>, <code>app_admin</code>)</div></div>
+        <div class="card"><div class="stat-num">4,053</div><div class="stat-label">Fullstack II LOC (<code>src/</code> 1,380 + <code>sdk/</code> 2,673)</div></div>
+        <div class="card"><div class="stat-num">5,436</div><div class="stat-label">Total authored &amp; SDK LOC across both courses</div></div>
+        <div class="card"><div class="stat-num">5</div><div class="stat-label">JWT-protected &amp; public REST endpoints in <code>travlr</code></div></div>
+        <div class="card"><div class="stat-num">3</div><div class="stat-label">Angular Route Resolvers in Fullstack II SPA</div></div>
+        <div class="card"><div class="stat-num">2</div><div class="stat-label">NoSQL engines mastered (MongoDB → DynamoDB)</div></div>
       </div>
     </section>
 
     <!-- Slide 3 -->
     <section class="slide">
-      <div class="kicker">02 · Module Boundaries</div>
-      <h2>Angular Feature &amp; SDK Layers</h2>
+      <div class="kicker">02 · Fullstack Development I (MEAN Stack)</div>
+      <h2>Travlr Getaways Module Boundaries</h2>
       <div class="grid-2">
         <div class="card">
-          <strong>Feature &amp; Service Layer (<code>src/app/</code>)</strong>
+          <strong>Server &amp; SSR (<code>app_server/</code> + <code>app.js</code>)</strong>
           <ul>
-            <li><code>categories/</code> — Landing grid driven by <code>assets/categories.json</code> + <code>CategoriesResolver</code>.</li>
-            <li><code>category-questions/</code> — Filtered question feed + <code>NewQuestionModal</code> &amp; <code>DeleteQuestionModal</code>.</li>
-            <li><code>question-answers/</code> — Threaded answers + voting + <code>NewAnswerModal</code> &amp; <code>DeleteAnswerModal</code>.</li>
-            <li><code>services/</code> — <code>CategoriesService</code>, <code>QuestionsService</code>, <code>AnswersService</code>.</li>
+            <li>Express 4.16 serving static pages (<code>public/</code>) and Handlebars views (<code>index.hbs</code>, <code>travel.hbs</code>).</li>
+            <li>Mounts <code>/api</code> with CORS headers for Angular SPA (<code>http://localhost:4200</code>) and serves compiled <code>/admin</code> bundle.</li>
           </ul>
         </div>
         <div class="card">
-          <strong>SDK &amp; Transport Layer (<code>sdk/</code>)</strong>
+          <strong>REST API &amp; Auth (<code>app_api/</code> + <code>app_admin/</code>)</strong>
           <ul>
-            <li><code>services/core/base.service.ts</code> (435 LOC) — HTTP transport, LoopBack filter serialization, auth headers.</li>
-            <li><code>services/custom/</code> — <code>QuestionApi</code> (344 LOC), <code>AnswerApi</code> (132 LOC), <code>UserApi</code> (623 LOC).</li>
-            <li><code>storage/</code> — <code>CookieBrowser</code> &amp; <code>StorageBrowser</code> token persistence.</li>
+            <li><code>models/travlr.js</code> &amp; <code>user.js</code> — Mongoose schemas with indexed <code>code</code> and <code>name</code>.</li>
+            <li><code>config/passport.js</code> + <code>express-jwt</code> — HS256 bearer auth protecting <code>POST</code>/<code>PUT /api/trips</code>.</li>
+            <li><code>app_admin/</code> — Angular SPA with <code>TripListingComponent</code> &amp; <code>TripCardComponent</code>.</li>
           </ul>
         </div>
       </div>
@@ -194,46 +192,69 @@
 
     <!-- Slide 4 -->
     <section class="slide">
-      <div class="kicker">03 · System Architecture Map</div>
-      <h2>Client-to-Serverless Dependency Flow</h2>
+      <div class="kicker">03 · Fullstack I Auth &amp; API Contract</div>
+      <h2>JWT-Protected Trip Mutations (<code>app_api/routes/index.js</code>)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <strong>Route Guard Configuration</strong>
+          <pre>const auth = jwt({
+  secret: process.env.JWT_SECRET,
+  userProperty: 'payload',
+  algorithms: ['HS256']
+});
+router.route('/trips').get(tripsController.tripsList)
+  .post(auth, tripsController.tripsAddTrip);
+router.route('/trips/:tripCode').get(tripsController.tripsFindByCode)
+  .put(auth, tripsController.tripsUpdateTrip);</pre>
+        </div>
+        <div class="card">
+          <strong>Mongoose Trip Schema (<code>travlr.js</code>)</strong>
+          <pre>const tripSchema = new mongoose.Schema({
+  code:        { type: String, required: true, index: true },
+  name:        { type: String, required: true, index: true },
+  length:      { type: String, required: true },
+  start:       { type: Date,   required: true },
+  resort:      { type: String, required: true },
+  perPerson:   { type: String, required: true },
+  image:       { type: String, required: true },
+  description: { type: String, required: true }
+});</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="kicker">04 · Fullstack Development II (Cloud Architecture)</div>
+      <h2>Serverless AWS Migration Map</h2>
       <div class="card">
-        <svg viewBox="0 0 820 250" style="width:100%;height:auto;" aria-label="LAFS Web serverless architecture">
+        <svg viewBox="0 0 820 250" style="width:100%;height:auto;" aria-label="Fullstack II serverless architecture">
           <rect x="30" y="20" width="220" height="54" rx="8" fill="#14171d" stroke="#86efac" stroke-width="1.5"/>
           <text x="140" y="52" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">Angular Views + Resolvers</text>
-
           <line x1="250" y1="47" x2="305" y2="47" stroke="#60a5fa" stroke-width="1.5"/>
-
           <rect x="305" y="20" width="210" height="54" rx="8" fill="#14171d" stroke="#60a5fa" stroke-width="1.5"/>
           <text x="410" y="52" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">Questions/AnswersService</text>
-
           <line x1="515" y1="47" x2="570" y2="47" stroke="#60a5fa" stroke-width="1.5"/>
-
           <rect x="570" y="20" width="220" height="54" rx="8" fill="#14171d" stroke="#d48c62" stroke-width="1.5"/>
           <text x="680" y="52" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">LoopBack SDK (sdk/)</text>
-
           <line x1="680" y1="74" x2="680" y2="128" stroke="#86efac" stroke-width="1.5"/>
-
           <rect x="530" y="128" width="260" height="54" rx="8" fill="#0d1015" stroke="#86efac" stroke-width="1.5"/>
           <text x="660" y="152" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">AWS API Gateway</text>
           <text x="660" y="170" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">zxb2fd0ct0.execute-api.us-east-1</text>
-
           <line x1="530" y1="155" x2="460" y2="155" stroke="#d48c62" stroke-width="1.5"/>
-
           <rect x="270" y="128" width="190" height="54" rx="8" fill="#0d1015" stroke="#d48c62" stroke-width="1.5"/>
           <text x="365" y="160" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">AWS Lambda Functions</text>
-
           <line x1="270" y1="155" x2="210" y2="155" stroke="#60a5fa" stroke-width="1.5"/>
-
           <rect x="30" y="128" width="180" height="54" rx="8" fill="#0d1015" stroke="#60a5fa" stroke-width="1.5"/>
           <text x="120" y="160" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="monospace">Amazon DynamoDB</text>
         </svg>
       </div>
     </section>
 
-    <!-- Slide 5 -->
+    <!-- Slide 6 -->
     <section class="slide">
-      <div class="kicker">04 · Routing &amp; Request Pipeline</div>
-      <h2>Resolver-First Navigation Lifecycle</h2>
+      <div class="kicker">05 · Routing &amp; Request Pipeline</div>
+      <h2>Resolver-First Navigation in Fullstack II</h2>
       <div class="flow-row">
         <div class="flow-box">1. Route Match<br><small><code>questions/about/:categorySlug</code></small></div>
         <span class="flow-arrow">→</span>
@@ -244,7 +265,7 @@
         <div class="flow-box">4. API Gateway → Lambda<br><small>DynamoDB Query + Response</small></div>
       </div>
       <div class="card">
-        <strong>Environment Endpoint Switch (<code>src/environments/environment.prod.ts</code>)</strong>
+        <strong>Production API Endpoint (<code>src/environments/environment.prod.ts</code>)</strong>
         <pre>export const environment = {
   production: true,
   api_url: 'https://zxb2fd0ct0.execute-api.us-east-1.amazonaws.com'
@@ -252,10 +273,10 @@
       </div>
     </section>
 
-    <!-- Slide 6 -->
+    <!-- Slide 7 -->
     <section class="slide">
-      <div class="kicker">05 · Data Model &amp; REST Contract</div>
-      <h2>Question &amp; Answer Schemas (<code>sdk/models/</code>)</h2>
+      <div class="kicker">06 · Data Models</div>
+      <h2>Question &amp; Answer Contracts (<code>sdk/models/</code>)</h2>
       <div class="grid-2">
         <div class="card">
           <strong><code>Question.ts</code></strong>
@@ -283,40 +304,24 @@
       </div>
     </section>
 
-    <!-- Slide 7 -->
-    <section class="slide">
-      <div class="kicker">06 · Serverless API Compatibility</div>
-      <h2>Preserving LoopBack Filters on AWS</h2>
-      <div class="card">
-        <ul>
-          <li><strong>Relational Includes:</strong> <code>QuestionsService</code> passes <code>{ include: { relation: "answers" }, where: { categorySlug } }</code> to <code>questionApi.find()</code>.</li>
-          <li><strong>Single-Item Slug Lookup:</strong> <code>getQuestionBySlug(slug)</code> calls <code>questionApi.findOne(filter)</code> mapped to an API Gateway <code>findOne</code> Lambda endpoint.</li>
-          <li><strong>Zero-Rewrite Frontend Migration:</strong> By matching LoopBack's URL paths and JSON envelopes inside AWS Lambda, the 2,673 LOC Angular SDK worked unmodified against DynamoDB.</li>
-        </ul>
-      </div>
-    </section>
-
     <!-- Slide 8 -->
     <section class="slide">
-      <div class="kicker">07 · Containerization &amp; Hosting</div>
-      <h2>Docker &amp; Firebase Deployment</h2>
+      <div class="kicker">07 · Containerization &amp; Deployment</div>
+      <h2>Docker, Firebase &amp; AWS</h2>
       <div class="grid-2">
         <div class="card">
-          <strong>Local Container (<code>docker-compose.yml</code>)</strong>
+          <strong>Dockerized Dev Environment (<code>docker-compose.yml</code>)</strong>
           <pre>services:
   app:
     container_name: lafs-web
     ports: ['4200:4200']
-    command: bash -c "npm install && ng serve --host 0.0.0.0 --port 4200"
-networks:
-  default:
-    external: { name: lafs-net }</pre>
+    command: bash -c "npm install && ng serve --host 0.0.0.0 --port 4200"</pre>
         </div>
         <div class="card">
-          <strong>Production Static Hosting (<code>firebase.json</code>)</strong>
+          <strong>Cloud Hosting &amp; API Parity</strong>
           <ul>
-            <li>Pre-built production bundle in <code>dist/learn-angular-from-scratch/</code> with hashed JS/CSS chunks.</li>
-            <li>Serves static SPA directly while API calls hit AWS API Gateway (<code>us-east-1</code>).</li>
+            <li>Static Angular SPA bundle hosted via Firebase (<code>firebase.json</code>).</li>
+            <li>Backend API routes (<code>find</code>, <code>findOne</code>, <code>create</code>, <code>updateAttributes</code>, <code>deleteById</code>) served by AWS API Gateway + Lambda + DynamoDB.</li>
           </ul>
         </div>
       </div>
@@ -324,34 +329,34 @@ networks:
 
     <!-- Slide 9 -->
     <section class="slide">
-      <div class="kicker">08 · Testing &amp; Quality Gates</div>
-      <h2>Verification Pyramid</h2>
+      <div class="kicker">08 · Security &amp; Quality Gates</div>
+      <h2>Auth Guardrails &amp; Test Pyramid</h2>
       <div class="card">
         <ul>
-          <li><strong>Unit Tests (<code>ng test</code>):</strong> Karma 4.0 + Jasmine 2.99 with Istanbul coverage reporter (<code>app.component.spec.ts</code>).</li>
-          <li><strong>End-to-End Tests (<code>ng e2e</code>):</strong> Protractor 5.4 (<code>e2e/protractor.conf.js</code>, <code>app.e2e-spec.ts</code>, <code>app.po.ts</code>).</li>
-          <li><strong>Static Analysis (<code>ng lint</code>):</strong> TSLint 5.11 + Codelyzer 4.5 Angular template &amp; TypeScript rules.</li>
+          <li><strong>Fail-Closed 401 Middleware (Fullstack I):</strong> Express catches <code>UnauthorizedError</code> from <code>express-jwt</code> and returns structured <code>401 JSON</code>.</li>
+          <li><strong>Unit &amp; E2E Tests (Fullstack II):</strong> Karma 4.0 + Jasmine 2.99 (<code>ng test</code>) and Protractor 5.4 E2E (<code>ng e2e</code>).</li>
+          <li><strong>Linting:</strong> TSLint 5.11 + Codelyzer 4.5 enforcing Angular &amp; TypeScript style contracts.</li>
         </ul>
       </div>
     </section>
 
     <!-- Slide 10 -->
     <section class="slide">
-      <div class="kicker">09 · Engineering Tradeoffs</div>
-      <h2>Cloud Migration Postmortems</h2>
+      <div class="kicker">09 · Engineering Postmortems</div>
+      <h2>Key Architectural Challenges Solved</h2>
       <div class="grid-2">
         <div class="card">
           <strong>1. Container-to-Serverless Contract Parity</strong>
           <ul>
-            <li><strong>Challenge:</strong> Replacing MongoDB + LoopBack containers without breaking Angular's strongly typed <code>QuestionApi</code> / <code>AnswerApi</code> SDK.</li>
-            <li><strong>Solution:</strong> Implemented API Gateway routes + Lambda handlers matching LoopBack's <code>find</code>, <code>findOne</code>, <code>create</code>, <code>updateAttributes</code>, and <code>deleteById</code> shapes.</li>
+            <li><strong>Challenge:</strong> Migrating off MongoDB/LoopBack containers without breaking the 2,673 LOC Angular <code>sdk/</code> client.</li>
+            <li><strong>Solution:</strong> Matched LoopBack's filter query parameters and JSON shapes inside AWS Lambda handlers.</li>
           </ul>
         </div>
         <div class="card">
-          <strong>2. Relational Joins in NoSQL (DynamoDB)</strong>
+          <strong>2. Cross-Origin SPA + Admin Mounting</strong>
           <ul>
-            <li><strong>Challenge:</strong> LoopBack queries expect nested <code>answers[]</code> embedded on each <code>Question</code>.</li>
-            <li><strong>Solution:</strong> Lambda handlers hydrate related answers per question ID before returning the response payload.</li>
+            <li><strong>Challenge:</strong> Serving Angular dev server (<code>:4200</code>) and SSR Express (<code>:3000</code>) simultaneously.</li>
+            <li><strong>Solution:</strong> Scoped CORS preflight middleware on <code>/api</code> and mounted production <code>app_admin/dist</code> at <code>/admin</code>.</li>
           </ul>
         </div>
       </div>
@@ -360,12 +365,12 @@ networks:
     <!-- Slide 11 -->
     <section class="slide">
       <div class="kicker">10 · Next Architectural Steps</div>
-      <h2>Modernization Roadmap</h2>
+      <h2>Evolution Roadmap</h2>
       <div class="card">
         <ul>
-          <li><strong>Upgrade Angular 7 → Modern Angular:</strong> Migrate from deprecated <code>@angular/http</code> + <code>rxjs-compat</code> to <code>HttpClient</code> and standalone components.</li>
-          <li><strong>Infrastructure as Code (IaC):</strong>Codify the API Gateway routes, Lambda handlers, and DynamoDB tables in AWS SAM or Terraform.</li>
-          <li><strong>CI Pipeline:</strong> Automate <code>ng lint</code>, <code>ng test</code>, and <code>ng build --prod</code> on pull requests.</li>
+          <li><strong>Infrastructure as Code:</strong> Codify API Gateway, Lambda, and DynamoDB resources in AWS SAM or Terraform.</li>
+          <li><strong>Angular Upgrade:</strong> Migrate Angular 7 <code>@angular/http</code> + <code>rxjs-compat</code> to modern <code>HttpClient</code> and standalone components.</li>
+          <li><strong>Unified CI/CD:</strong> Add GitHub Actions running <code>ng lint</code>, <code>ng test</code>, and <code>ng build</code> on every PR.</li>
         </ul>
       </div>
     </section>
