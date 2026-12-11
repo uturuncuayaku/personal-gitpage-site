@@ -570,8 +570,8 @@
     .article-shell {
       position: relative;
       z-index: 2;
-      width: min(1080px, 94vw);
-      min-height: 500px;
+      width: min(1140px, 95vw);
+      min-height: 540px;
       margin-top: 22px;
       display: none;
       opacity: 0;
@@ -884,8 +884,8 @@
 
     .deck-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
     }
 
     .deck-project-card {
@@ -893,9 +893,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      padding: 14px 16px;
-      border-radius: 14px;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
       background: rgba(6, 10, 14, 0.52);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -913,22 +913,27 @@
     }
 
     .deck-card-title {
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #f8fafc;
     }
 
     .deck-card-course {
       font-family: "JetBrains Mono", Consolas, ui-monospace, monospace;
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       color: #86efac;
       margin-top: 2px;
     }
 
     .deck-card-desc {
-      font-size: 0.82rem;
-      line-height: 1.48;
+      font-size: 0.76rem;
+      line-height: 1.4;
       color: #cbd5e1;
+    }
+
+    .deck-tile[data-tab="decks"] .deck-body {
+      padding: 20px 26px;
+      gap: 12px;
     }
 
     .deck-card-footer {
@@ -2748,7 +2753,7 @@
               </div>
               <div class="deck-card-footer">
                 <div class="deck-card-tags"><span class="deck-mini-tag">Next.js</span><span class="deck-mini-tag">TS</span><span class="deck-mini-tag">SQL</span></div>
-                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+                <button type="button" class="deck-open-btn" data-deck-src="decks/ajaia-editor.html" data-deck-title="Ajaia Online Text Editor">View Deck</button>
               </div>
             </article>
 
@@ -2772,7 +2777,7 @@
               </div>
               <div class="deck-card-footer">
                 <div class="deck-card-tags"><span class="deck-mini-tag">NoSQL</span><span class="deck-mini-tag">Python</span></div>
-                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+                <button type="button" class="deck-open-btn" data-deck-src="decks/grazioso-salvare.html" data-deck-title="CS-340 Grazioso Salvare Dashboard">View Deck</button>
               </div>
             </article>
 
@@ -2784,7 +2789,7 @@
               </div>
               <div class="deck-card-footer">
                 <div class="deck-card-tags"><span class="deck-mini-tag">Android</span><span class="deck-mini-tag">Java</span><span class="deck-mini-tag">SQLite</span></div>
-                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+                <button type="button" class="deck-open-btn" data-deck-src="decks/mobile-android.html" data-deck-title="CS-360 &amp; CS-319 Android Mobile Apps">View Deck</button>
               </div>
             </article>
 
@@ -2808,7 +2813,7 @@
               </div>
               <div class="deck-card-footer">
                 <div class="deck-card-tags"><span class="deck-mini-tag">C++</span><span class="deck-mini-tag">OpenDOSBox</span></div>
-                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+                <button type="button" class="deck-open-btn" data-deck-src="decks/dosbox-append.html" data-deck-title="CodePath AI301 — DOSBox Staging APPEND">View Deck</button>
               </div>
             </article>
 
@@ -2820,7 +2825,7 @@
               </div>
               <div class="deck-card-footer">
                 <div class="deck-card-tags"><span class="deck-mini-tag">C++</span><span class="deck-mini-tag">SQLite</span></div>
-                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+                <button type="button" class="deck-open-btn" data-deck-src="decks/dsa-secure-coding.html" data-deck-title="CS-300 &amp; CS-405 DSA &amp; Secure Coding">View Deck</button>
               </div>
             </article>
 
@@ -2832,7 +2837,7 @@
               </div>
               <div class="deck-card-footer">
                 <div class="deck-card-tags"><span class="deck-mini-tag">Python</span><span class="deck-mini-tag">ML</span></div>
-                <button type="button" class="deck-open-btn" disabled>Pending Deck</button>
+                <button type="button" class="deck-open-btn" data-deck-src="decks/python-ml-embedded.html" data-deck-title="CS-370 &amp; CS-350 Python ML &amp; Thermostat">View Deck</button>
               </div>
             </article>
           </div>
