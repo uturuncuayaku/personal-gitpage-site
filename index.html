@@ -1375,7 +1375,7 @@
     }
 
     .marble-orb:hover {
-      transform: translateY(4px) scale(0.92);
+      transform: translateY(2px);
       box-shadow:
         0 4px 10px rgba(0, 0, 0, 0.72),
         0 0 18px rgba(134, 239, 172, 0.28),
@@ -1384,7 +1384,7 @@
     }
 
     .marble-orb:active {
-      transform: translateY(6px) scale(0.88);
+      transform: translateY(4px) scale(0.96);
     }
 
     .marble-orb.is-launching {
@@ -3474,25 +3474,6 @@
         if (typeof snapToSlab === "function") snapToSlab(tileIdx);
       });
     });
-
-    const appDockEl = document.querySelector(".app-dock");
-    if (appDockEl) {
-      appDockEl.addEventListener("pointermove", (e) => {
-        allOrbs.forEach((orb) => {
-          const rect = orb.getBoundingClientRect();
-          const dx = Math.max(-1, Math.min(1, (e.clientX - (rect.left + rect.width * 0.5)) / 140));
-          const dy = Math.max(-1, Math.min(1, (e.clientY - (rect.top + rect.height * 0.5)) / 140));
-          orb.style.setProperty("--spot-x", `${(34 + dx * 24).toFixed(1)}%`);
-          orb.style.setProperty("--spot-y", `${(28 + dy * 22).toFixed(1)}%`);
-        });
-      });
-      appDockEl.addEventListener("pointerleave", () => {
-        allOrbs.forEach((orb) => {
-          orb.style.setProperty("--spot-x", "30%");
-          orb.style.setProperty("--spot-y", "24%");
-        });
-      });
-    }
 
     let marbleLaunchTimer = null;
 
