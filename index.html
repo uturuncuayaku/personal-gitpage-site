@@ -511,23 +511,34 @@
           <span class="article-tag">Wireflow Systems — Enterprise Ecosystem</span>
           <span class="article-hint">Ajaia Text Editor &amp; NutriScan360 · Self-Hosted Infrastructure</span>
         </div>
-        <div class="writing-area">
+        <div class="wireflow-inner-tabs" role="tablist" aria-label="Wireflow Systems progress reports">
+          <button type="button" class="wireflow-tab-btn is-active" role="tab" aria-selected="true" data-wireflow-tab="overview">Overview &amp; Timeline</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-1">01 · Docker &amp; Postgres</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-2">02 · OIDC / PKCE &amp; Sessions</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-3">03 · RBAC &amp; MinIO Storage</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-4">04 · Parallel Vitest Suite</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-5">05 · Enterprise Skills &amp; Marbles</button>
+        </div>
+
+        <div class="writing-area wireflow-tab-panel is-active" data-wireflow-panel="overview">
           <h2>Wireflow Systems</h2>
-          <p><strong>Wireflow Systems</strong> is a self-hosted enterprise identity and application ecosystem powering two core web applications—<strong>Ajaia Text Editor</strong> (collaborative rich-text workspace) and <strong>NutriScan360</strong> (nutrition &amp; barcode scanning web app)—behind a unified Keycloak OIDC/PKCE SSO, TLS 1.3 transport clamping, PostgreSQL + S3 persistence, and Mailpit SMTP verification.</p>
+          <p><strong>Wireflow Systems</strong> is a self-hosted enterprise identity and application ecosystem powering two core web applications—<strong>Ajaia Text Editor</strong> (collaborative rich-text workspace) and <strong>NutriScan360</strong> (nutrition &amp; barcode scanning web app)—behind a unified Keycloak OIDC/PKCE SSO, TLS 1.3 transport clamping, PostgreSQL + MinIO persistence, and Mailpit SMTP verification.</p>
 
           <dl class="bio-specs">
             <dt>Ecosystem Apps</dt><dd><strong>Ajaia Text Editor</strong> (Next.js + Tiptap) &amp; <strong>NutriScan360</strong> (Web App)</dd>
             <dt>Identity &amp; SSO</dt><dd>Keycloak OIDC Authorization Code + S256 PKCE, JWKS verification, shared RBAC</dd>
             <dt>Transport</dt><dd>Local CA via <code>mkcert</code> with strict TLS 1.3 clamping across service boundaries</dd>
-            <dt>Persistence</dt><dd>Prisma + PostgreSQL metadata paired with S3-compatible private bucket storage</dd>
+            <dt>Persistence</dt><dd>Prisma + PostgreSQL metadata paired with self-hosted MinIO private bucket storage</dd>
             <dt>Email Pipeline</dt><dd>Mailpit isolated SMTP capture (<code>:1025</code>) and inspection API (<code>:8025</code>)</dd>
           </dl>
 
-          <h2>High-Level Architecture Flow</h2>
+          <h2>Evolutionary Timeline</h2>
           <ul>
-            <li><strong>1. Unified TLS 1.3 &amp; OIDC SSO:</strong> Users authenticate once via Keycloak (<code>S256</code> PKCE + <code>HttpOnly</code> session cookies) over <code>mkcert</code>-signed TLS 1.3 to access both Ajaia Text Editor and NutriScan360.</li>
-            <li><strong>2. Shared RBAC &amp; Dual-Tier Storage:</strong> Verified JWT claims enforce per-app permissions; structured records commit to PostgreSQL while document exports and NutriScan360 scan/label assets use short-lived S3 presigned URLs.</li>
-            <li><strong>3. Verification &amp; Audit Loop:</strong> Outbound Keycloak account verification, password resets, and app notifications route exclusively to Mailpit for deterministic inspection and end-to-end testing.</li>
+            <li><strong>01 · Docker &amp; PostgreSQL Foundation:</strong> Migrated Ajaia from single-file SQLite to a containerized PostgreSQL 16 instance (<code>wireflow?schema=ajaia</code>) with idempotent <code>upsert</code> seeding and a unique-hashed <code>ConsumedPkceAttempt</code> replay table.</li>
+            <li><strong>02 · OIDC / PKCE &amp; Encrypted Sessions:</strong> Implemented S256 PKCE validation, <code>jose</code> <code>RS256</code> JWT verification, <code>A256GCM</code> encrypted <code>__Host-</code> session cookies, timeout-clamped token exchange, and idempotent <code>keycloakSub</code> user linking.</li>
+            <li><strong>03 · Document RBAC &amp; MinIO Storage:</strong> Added server-side <code>OWNER</code> / <code>ADMIN</code> / <code>EDITOR</code> / <code>VIEWER</code> enforcement, constant-time <code>SHA-256</code> asset verification, and HMAC-signed local MinIO presigned <code>PUT</code>/<code>GET</code> URLs with zero AWS SDK bloat.</li>
+            <li><strong>04 · Parallel Isolated Vitest Suite:</strong> Built a <code>globalSetup</code> 8-worker schema pool in <code>wireflow_test</code> with per-test table truncation and deterministic worker slot mapping—passing 16 test files (54 tests) in parallel.</li>
+            <li><strong>05 · Enterprise Skills &amp; Portfolio Marbles:</strong> Standardized all 47 TypeScript files with JSDoc headers, codified the <code>wireflow-systems-architecture</code>, <code>typescript-effectiveness</code>, and <code>ts-file-headers</code> skills, and added interactive <strong>Docker</strong> and <strong>Postgres</strong> marbles to the portfolio dock.</li>
           </ul>
 
           <div class="deck-card-footer" style="margin-top: 8px; justify-content: flex-start; gap: 12px;">
@@ -535,7 +546,165 @@
             <a href="decks/wireflow.html" target="_blank" rel="noopener noreferrer" class="game-btn" style="text-decoration:none;">Open Slide Deck ↗</a>
           </div>
         </div>
+
+        <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-1">
+          <h2>01 · Docker &amp; PostgreSQL Foundation</h2>
+          <p><strong>Report Summary:</strong> The original Ajaia prototype stored all data in a local SQLite file, which cannot support concurrent multi-service writes or separate app schemas. We containerized PostgreSQL 16 (<code>postgres:16-alpine</code>) inside <code>docker-compose.yml</code> with a persistent volume (<code>wireflow-pg-data</code>) and health check, then updated Prisma to target the <code>ajaia</code> schema inside the shared <code>wireflow</code> database.</p>
+          <ul>
+            <li>
+              <strong>Schema Upgrades:</strong> Added optional <code>keycloakSub</code> on <code>User</code> for SSO linking, <code>AssetRef</code> for MinIO object metadata with cascading deletes, and <code>ConsumedPkceAttempt</code> with a unique <code>keyHash</code> index to block replayed OAuth callbacks at the database level.
+              <div style="margin-top: 8px;">
+                <button type="button" class="wireflow-tab-btn is-active" data-open-deck-tile="6">Open Schema Deep-Dive &amp; Code →</button>
+              </div>
+            </li>
+            <li><strong>Idempotent Seeding:</strong> Replaced destructive <code>deleteMany()</code> wipes in <code>prisma/seed.ts</code> with deterministic <code>upsert</code> operations so re-running seeds never fails with unique-constraint errors (<code>P2002</code>) or deletes active records.</li>
+          </ul>
+          <h2>Definitions &amp; Glossary</h2>
+          <dl class="bio-specs">
+            <dt>PostgreSQL Schema</dt><dd>A named namespace inside one Postgres database (e.g., <code>ajaia</code>, <code>nutriscan360</code>, <code>keycloak</code>) that isolates each service's tables cleanly.</dd>
+            <dt>Idempotent Upsert</dt><dd>An insert-or-update operation keyed by a unique ID or email so running the same seed script multiple times always produces the exact same database state.</dd>
+            <dt>Cascade Delete</dt><dd>A database rule (<code>onDelete: Cascade</code>) that automatically removes child rows (<code>Share</code>, <code>AssetRef</code>) when their parent <code>Document</code> is deleted.</dd>
+            <dt>P2002</dt><dd>Prisma's unique-constraint violation error code, caught intentionally when two concurrent requests try to insert the same unique key.</dd>
+          </dl>
+        </div>
+
+        <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-2">
+          <h2>02 · OIDC / PKCE &amp; Encrypted Sessions</h2>
+          <p><strong>Report Summary:</strong> Instead of trusting client-side user switchers or storing raw tokens in <code>localStorage</code>, Wireflow authenticates users through Keycloak using OAuth 2.1 Authorization Code + PKCE (<code>S256</code>) and seals session state inside encrypted <code>__Host-</code> cookies.</p>
+          <ul>
+            <li><strong>Cryptographic Boundaries:</strong> Verified asymmetric <code>RS256</code> JWTs with <code>jose</code>, normalized <code>realm_access</code> and <code>resource_access</code> roles defensively, and encrypted session cookies using <code>A256GCM</code> JWE so user PII is unreadable to the browser.</li>
+            <li><strong>Callback &amp; Replay Hardening:</strong> Enforced constant-time <code>state</code>/<code>code_verifier</code> checks, one-time PostgreSQL replay consumption, <code>AbortController</code> timeouts (<code>504</code>/<code>502</code>/<code>400</code>) on Keycloak token exchange, and automatic <code>Max-Age=0</code> cookie clearing on logout or error.</li>
+            <li><strong>Idempotent User Linking:</strong> Matched returning logins by <code>keycloakSub</code>, linked legacy accounts only when <code>email_verified</code> is <code>true</code>, and handled concurrent first-login races without creating duplicate users.</li>
+          </ul>
+          <h2>Definitions &amp; Glossary</h2>
+          <dl class="bio-specs">
+            <dt>OIDC (OpenID Connect)</dt><dd>An identity layer built on OAuth 2.0 that issues signed ID/Access JWTs verifying who the user is.</dd>
+            <dt>PKCE (S256)</dt><dd>Proof Key for Code Exchange: hashes a random <code>code_verifier</code> with SHA-256 into a <code>code_challenge</code> so intercepted authorization codes cannot be redeemed.</dd>
+            <dt>JWE (A256GCM)</dt><dd>JSON Web Encryption using AES-256-GCM authenticated encryption so cookie contents remain confidential and tamper-proof.</dd>
+            <dt>__Host- Cookie</dt><dd>A strict browser cookie prefix requiring <code>Secure</code>, <code>Path=/</code>, <code>HttpOnly</code>, and no <code>Domain</code> attribute—preventing subdomain hijacking.</dd>
+          </dl>
+        </div>
+
+        <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-3">
+          <h2>03 · RBAC &amp; Self-Contained MinIO Storage</h2>
+          <p><strong>Report Summary:</strong> Document permissions and binary file uploads are enforced on the server before any database mutation or storage URL is signed. Because Wireflow runs as a self-contained Docker stack without AWS, we replaced AWS S3 SDK assumptions with a local MinIO container and HMAC-signed capability URLs.</p>
+          <ul>
+            <li><strong>Document Authorization Policy:</strong> Centralized <code>read</code>, <code>edit</code>, <code>delete</code>, and <code>share</code> checks in <code>document-authz.ts</code>, enforcing <code>OWNER</code>, <code>wireflow-admin</code> override, <code>EDITOR</code> write access, and <code>VIEWER</code> read-only access.</li>
+            <li><strong>Integrity &amp; Local Presigning:</strong> Scoped every object key to <code>ajaia/docs/&lt;documentId&gt;/</code>, verified object byte lengths and constant-time <code>SHA-256</code> digests, and minted short-lived HMAC-SHA256 tokens for <code>/api/storage/upload</code> (<code>PUT</code>) and <code>/api/storage/download</code> (<code>GET</code>) backed by MinIO (<code>:9000</code>).</li>
+          </ul>
+          <h2>Definitions &amp; Glossary</h2>
+          <dl class="bio-specs">
+            <dt>RBAC</dt><dd>Role-Based Access Control: gating actions based on a user's workspace role (<code>OWNER</code>, <code>EDITOR</code>, <code>VIEWER</code>) or global admin claim (<code>wireflow-admin</code>).</dd>
+            <dt>MinIO</dt><dd>A self-hosted, S3-compatible object storage server running in Docker for storing binary attachments, exports, and snapshots locally.</dd>
+            <dt>Capability URL</dt><dd>A short-lived URL carrying an HMAC-SHA256 signature that authorizes one specific <code>PUT</code> or <code>GET</code> operation on a single bucket key until <code>exp</code>.</dd>
+            <dt>SHA-256 Digest</dt><dd>A 64-character cryptographic fingerprint stored in PostgreSQL (<code>AssetRef.sha256</code>) to detect corrupted or tampered files in object storage.</dd>
+          </dl>
+        </div>
+
+        <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-4">
+          <h2>04 · Parallel Isolated Vitest Suite</h2>
+          <p><strong>Report Summary:</strong> Testing against a real PostgreSQL container eliminates mock drift, but parallel test files sharing one schema will collide. We built a Vitest <code>globalSetup</code> harness that provisions a dedicated pool of 8 pre-pushed schemas inside a separate <code>wireflow_test</code> database.</p>
+          <ul>
+            <li><strong>Deterministic Worker Isolation:</strong> <code>global-setup.ts</code> pushes the Prisma schema once per worker slot (<code>vitest_worker_1..8</code>) before tests start and drops all test schemas on teardown. Capping <code>maxWorkers: 8</code> and mapping numeric <code>VITEST_WORKER_ID</code> directly guarantees zero cross-file collisions.</li>
+            <li><strong>Verified Coverage:</strong> Each test truncates only its own worker schema in <code>afterEach</code> (<code>TRUNCATE ... RESTART IDENTITY CASCADE</code>). The suite passes 16 test files (54 tests) covering PKCE, JWE cookies, replay races, user provisioning, RBAC, SHA-256 checks, and MinIO presigning.</li>
+          </ul>
+          <h2>Definitions &amp; Glossary</h2>
+          <dl class="bio-specs">
+            <dt>globalSetup</dt><dd>A Vitest lifecycle hook that runs once before all worker processes spawn and returns a teardown function that runs once after all workers finish.</dd>
+            <dt>Worker Schema Pool</dt><dd>Pre-provisioned PostgreSQL schemas (<code>vitest_worker_1..8</code>) inside <code>wireflow_test</code> so parallel test files never overwrite each other's rows.</dd>
+            <dt>TRUNCATE ... CASCADE</dt><dd>A fast PostgreSQL reset statement executed between tests to wipe a worker schema's tables cleanly without dropping table definitions.</dd>
+            <dt>Mock Drift</dt><dd>Bugs that slip past unit tests because mocked databases behave differently from real PostgreSQL constraints, cascades, and race conditions.</dd>
+          </dl>
+        </div>
+
+        <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-5">
+          <h2>05 · Enterprise Skills, TypeScript Discipline &amp; Marbles</h2>
+          <p><strong>Report Summary:</strong> Once the PostgreSQL, OIDC/PKCE, MinIO, and parallel Vitest layers were verified, we codified those exact patterns into reusable agent skills and interactive portfolio marbles so both human developers and AI agents share a single source of truth as <strong>Ajaia Text Editor</strong> and <strong>NutriScan360</strong> evolve.</p>
+          <ul>
+            <li><strong>Repo-Specific Skill (<code>wireflow-systems-architecture</code>):</strong> Documents the single-stack Docker Compose topology, schema upgrades (<code>User.keycloakSub</code>, <code>AssetRef</code>, <code>ConsumedPkceAttempt</code>), security invariants, and 8-worker Vitest harness inside <code>.agents/skills/</code>.</li>
+            <li><strong>TypeScript &amp; Header Discipline (<code>typescript-effectiveness</code> + <code>ts-file-headers</code>):</strong> Standardized JSDoc headers across all 47 <code>.ts</code> files with model attribution, skills used, and date, and enforced <code>tsc --noEmit</code> strictness (separating <code>SessionClaims</code> from <code>JWTPayload</code> index signatures).</li>
+            <li><strong>Interactive Portfolio Marbles:</strong> Added dedicated <strong>Docker</strong> (BuildKit, namespaces, multi-stage hardening) and <strong>Postgres</strong> (MVCC, schemas, ACID invariants) drawers to the glass marble dock.</li>
+          </ul>
+          <h2>Definitions &amp; Glossary</h2>
+          <dl class="bio-specs">
+            <dt>Agent Skill (SKILL.md)</dt><dd>A structured markdown specification that teaches coding agents the exact architecture, file boundaries, and verification commands for a project.</dd>
+            <dt>tsc --noEmit</dt><dd>Runs the TypeScript compiler in type-checking mode without emitting JS files, catching type regressions before runtime or tests.</dd>
+            <dt>JSDoc File Header</dt><dd>A standardized top-of-file comment block recording <code>@file</code>, <code>@description</code>, <code>@author</code>, <code>@skills</code>, and <code>@date</code>.</dd>
+            <dt>Single Source of Truth</dt><dd>Keeping schemas, tokens, and invariants defined in one canonical place so UI tiles, backend services, and tests stay aligned.</dd>
+          </dl>
+        </div>
       </article>
+    </div>
+
+    <!-- Tile 6: Wireflow Schema Upgrades Deep-Dive -->
+    <div class="deck-tile" data-component="deck-tile" data-deck-index="6" data-tab="wireflow-schema">
+      <nav class="vertical-tabs" aria-label="Section tabs">
+        <button type="button" class="vtab-btn" data-target="0">About</button>
+        <button type="button" class="vtab-btn" data-target="1">Skills</button>
+        <button type="button" class="vtab-btn" data-target="2">Github</button>
+        <button type="button" class="vtab-btn" data-target="3">Blog</button>
+        <button type="button" class="vtab-btn" data-target="4">Decks</button>
+        <button type="button" class="vtab-btn is-active" data-target="5">Wireflow</button>
+      </nav>
+      <section class="deck-body">
+        <div class="article-meta">
+          <button type="button" class="game-btn" data-open-deck-tile="5">← Back to Wireflow</button>
+          <span class="article-tag">Schema Upgrades — Code &amp; Glossary</span>
+          <span class="article-hint">prisma/schema.prisma</span>
+        </div>
+        <div class="writing-area">
+          <h2>1. Optional <code>keycloakSub</code> on <code>User</code> (SSO Linking)</h2>
+          <p>When a user logs in via Keycloak, Keycloak gives us a permanent subject ID (<code>sub</code>). Storing <code>keycloakSub</code> as an optional <code>@unique</code> column lets us link existing email accounts to Keycloak without creating duplicate users, while still allowing local seed users that don't have a Keycloak ID yet.</p>
+          <pre><code>model User {
+  id          String   @id @default(uuid())
+  keycloakSub String?  @unique // Links this local user to Keycloak's permanent "sub" ID
+  name        String
+  email       String   @unique
+  ownedDocuments Document[]
+  shares         Share[]
+}</code></pre>
+
+          <h2>2. <code>AssetRef</code> (MinIO Object Metadata &amp; Cascading Deletes)</h2>
+          <p>Instead of storing large images or PDFs directly inside PostgreSQL, we upload the raw file bytes to <strong>MinIO</strong> (object storage) and save a small pointer row (<code>AssetRef</code>) in PostgreSQL. If the parent <code>Document</code> is deleted, <code>onDelete: Cascade</code> tells PostgreSQL to automatically delete its <code>AssetRef</code> rows too.</p>
+          <pre><code>model AssetRef {
+  id         String   @id @default(uuid())
+  documentId String
+  s3Key      String   @unique // Path in MinIO, e.g. "ajaia/docs/&lt;docId&gt;/diagram.png"
+  sha256     String            // 64-char cryptographic fingerprint to detect tampering
+  sizeBytes  Int
+  createdAt  DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+}</code></pre>
+
+          <h2>3. <code>ConsumedPkceAttempt</code> (Blocking Replayed OAuth Logins)</h2>
+          <p>An OAuth login callback should only ever work <strong>once</strong>. If someone intercepts the callback URL and tries to replay it, PostgreSQL rejects the duplicate insert because <code>keyHash</code> is <code>@unique</code> (throwing error <code>P2002</code>).</p>
+          <pre><code>model ConsumedPkceAttempt {
+  id        String   @id @default(cuid())
+  keyHash   String   @unique // SHA-256 hash of (state + code_challenge + code)
+  expiresAt DateTime          // When this lock expires so old rows can be pruned
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
+}</code></pre>
+
+          <h2>Definitions &amp; Glossary</h2>
+          <dl class="bio-specs">
+            <dt>keycloakSub</dt><dd>The unique Subject ID (<code>sub</code> claim) assigned by Keycloak to a user account; stays constant even if the user changes their email.</dd>
+            <dt>SSO (Single Sign-On)</dt><dd>Logging in once with Keycloak to access both Ajaia Text Editor and NutriScan360 without separate passwords.</dd>
+            <dt>AssetRef</dt><dd>A lightweight PostgreSQL table row that tracks where a file lives in MinIO (<code>s3Key</code>), its byte size, and its <code>sha256</code> hash.</dd>
+            <dt>MinIO</dt><dd>Self-hosted, S3-compatible object storage running in Docker for binary files (images, PDFs, exports).</dd>
+            <dt>onDelete: Cascade</dt><dd>A database rule ensuring child rows (<code>AssetRef</code>, <code>Share</code>) are automatically deleted when their parent <code>Document</code> is deleted.</dd>
+            <dt>ConsumedPkceAttempt</dt><dd>A database table that records used OAuth login attempts so a captured callback URL can never be replayed a second time.</dd>
+            <dt>keyHash</dt><dd>A one-way SHA-256 hash of the OAuth <code>state</code>, <code>code_verifier</code> challenge, and authorization <code>code</code>, marked <code>@unique</code> so Postgres blocks duplicates.</dd>
+            <dt>@@index([expiresAt])</dt><dd>A database index on the expiration timestamp so cleanup queries can delete expired rows quickly without scanning the whole table.</dd>
+            <dt>P2002</dt><dd>Prisma's error code when PostgreSQL rejects a duplicate value in a <code>@unique</code> column.</dd>
+          </dl>
+          <div style="margin-top: 12px;">
+            <button type="button" class="game-btn" data-open-deck-tile="5">← Back to Wireflow</button>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -634,6 +803,32 @@
         </div>
       </div>
       <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Linux</div></div>
+    </div>
+
+    <div class="marble-holder" data-category="docker" aria-label="Docker marble drawer">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
+        <div class="holder-slots">
+          <button type="button" class="marble-orb orb-docker" id="orbDocker" title="Wireflow Docker Compose Orchestration" aria-label="Toggle Docker Compose Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">DOCKER</span>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Docker</div></div>
+    </div>
+
+    <div class="marble-holder" data-category="postgres" aria-label="PostgreSQL marble drawer">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
+        <div class="holder-slots">
+          <button type="button" class="marble-orb orb-postgres" id="orbPostgres" title="Wireflow PostgreSQL Schemas &amp; Test Isolation" aria-label="Toggle PostgreSQL Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">POSTGRES</span>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Postgres</div></div>
     </div>
   </div>
 
@@ -1305,6 +1500,113 @@ ls -la ~/.local/share/keyrings/ &amp;&amp; ps -ef | grep -E "keyring|kwallet|gre
       </div>
     </div>
   </section>
+  <section class="dns-section is-hidden" id="dockerAppSection" data-component="visualizer" data-entity="interactive-demo" aria-label="Docker Containerization Explorer">
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span class="game-badge" style="color:#38bdf8;">Docker — Linux Containers, OCI Runtime &amp; Compose</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.72rem;font-family:ui-monospace,Consolas,monospace;">
+            <a href="https://docs.docker.com/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;font-weight:600;">(Docker Docs)</a>
+            <a href="https://opencontainers.org/" target="_blank" rel="noopener noreferrer" style="color:#a5b4fc;text-decoration:underline;font-weight:600;">(OCI Spec)</a>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="game-btn" id="dockerMinimizeBtn">○ Minimize</button>
+      </div>
+    </div>
+    <div class="dns-main-box">
+      <div class="cpp-scale-row">
+        <button type="button" class="cpp-scale-btn" id="dockerBuildBtn">1. Build Image (BuildKit)</button>
+        <button type="button" class="cpp-scale-btn" id="dockerRunBtn">2. Run Container (namespaces)</button>
+        <button type="button" class="cpp-scale-btn" id="dockerComposeBtn">3. Compose Multi-Service</button>
+        <button type="button" class="cpp-scale-btn" id="dockerCleanBtn">4. Stop &amp; Prune</button>
+      </div>
+      <div class="cpp-metrics-row">
+        <div class="cpp-metric">Stage<strong id="dockerStageOut">idle</strong></div>
+        <div class="cpp-metric">Isolation<strong>PID · NET · MNT · Cgroups</strong></div>
+        <div class="cpp-metric">Runtime<strong id="dockerRuntimeOut">containerd + runc</strong></div>
+        <div class="cpp-metric">Container State<strong id="dockerStateOut" style="color:#94a3b8;">STOPPED</strong></div>
+      </div>
+      <div class="linux-proc-log" id="dockerLog">[dockerd] Waiting for CLI command (build / run / compose up)...</div>
+    </div>
+    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
+      <div class="cpp-lesson-text"><strong>What Docker Is:</strong> Docker packages an application and its runtime dependencies into a layered, immutable <strong>OCI image</strong> and runs it inside isolated Linux kernel <strong>namespaces</strong> (PID, network, mount, UTS) with <strong>cgroup</strong> CPU/memory limits—sharing the host kernel without full VM overhead.</div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
+        <div><strong style="color:#38bdf8;">History (2013 → Today)</strong> — Debuted by Solomon Hykes (dotCloud) at PyCon 2013 on top of LXC, later replaced by Go-based <code>libcontainer</code>/<code>runc</code>, the Open Container Initiative (OCI) standard, and BuildKit.</div>
+        <div><strong style="color:#38bdf8;">Core Use Cases</strong> — Identical dev-to-prod environments, isolated microservices, deterministic CI/CD build runners, and one-command local databases or caches.</div>
+        <div><strong style="color:#38bdf8;">Images vs. Containers</strong> — An <em>image</em> is a read-only stack of UnionFS layers; a <em>container</em> is a live process with a thin writable copy-on-write layer on top.</div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
+        <div style="font-size:0.76rem;font-weight:700;color:#e2e8f0;margin-bottom:4px;">Basic Examples (Run, Build &amp; Compose)</div>
+        <pre style="margin:0;padding:8px 10px;border-radius:8px;background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.12);font-size:0.71rem;line-height:1.45;color:#e2e8f0;overflow-x:auto;"># Run an ephemeral PostgreSQL 16 container with a named volume
+docker run -d --name pg-dev -e POSTGRES_PASSWORD=dev -v pgdata:/var/lib/postgresql/data -p 5432:5432 postgres:16-alpine
+
+# Build a local image from a Dockerfile and inspect running containers
+docker build -t myapp:1.0 . &amp;&amp; docker ps -a</pre>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
+        <div style="font-size:0.76rem;font-weight:700;color:#e2e8f0;margin-bottom:4px;">Advanced Examples (Multi-Stage Builds, Non-Root Hardening &amp; BuildKit Cache)</div>
+        <pre style="margin:0;padding:8px 10px;border-radius:8px;background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.12);font-size:0.71rem;line-height:1.45;color:#e2e8f0;overflow-x:auto;"># Multi-stage Dockerfile: compile in builder, ship minimal non-root runtime
+FROM node:22-alpine AS builder
+WORKDIR /app
+RUN --mount=type=cache,target=/root/.npm npm ci
+COPY . . &amp;&amp; npm run build
+
+FROM node:22-alpine AS runner
+RUN addgroup -S app &amp;&amp; adduser -S app -G app
+USER app
+COPY --from=builder --chown=app:app /app/dist ./dist
+CMD ["node", "dist/server.js"]
+
+# Run with read-only root filesystem, dropped capabilities, and memory cap
+docker run --read-only --tmpfs /tmp --cap-drop=ALL --memory=256m myapp:1.0</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="dns-section is-hidden" id="postgresAppSection" data-component="visualizer" data-entity="interactive-demo" aria-label="PostgreSQL Architecture Explorer">
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span class="game-badge" style="color:#818cf8;">PostgreSQL — MVCC, Schemas &amp; Relational Integrity</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.72rem;font-family:ui-monospace,Consolas,monospace;">
+            <a href="https://www.postgresql.org/docs/current/" target="_blank" rel="noopener noreferrer" style="color:#818cf8;text-decoration:underline;font-weight:600;">(PostgreSQL Docs)</a>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="game-btn" id="postgresMinimizeBtn">○ Minimize</button>
+      </div>
+    </div>
+    <div class="dns-main-box">
+      <div class="cpp-metrics-row">
+        <div class="cpp-metric">Concurrency<strong>MVCC (Snapshot Isolation)</strong></div>
+        <div class="cpp-metric">Namespaces<strong>Databases &amp; Schemas</strong></div>
+        <div class="cpp-metric">Integrity<strong>ACID · FKs · Unique Indexes</strong></div>
+        <div class="cpp-metric">Extensions<strong>JSONB · pgvector · GIN</strong></div>
+      </div>
+    </div>
+    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
+      <div class="cpp-lesson-text"><strong>How PostgreSQL Works:</strong> Originating from UC Berkeley's POSTGRES project (1986), PostgreSQL uses <strong>Multi-Version Concurrency Control (MVCC)</strong> so readers never block writers and writers never block readers, backed by Write-Ahead Logging (WAL) for crash-safe ACID durability.</div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
+        <div><strong style="color:#818cf8;">Schemas &amp; Isolation</strong> — Logical namespaces inside one database let multiple apps or parallel test workers isolate tables cleanly.</div>
+        <div><strong style="color:#818cf8;">Atomic Upserts &amp; Locks</strong> — <code>INSERT ... ON CONFLICT DO UPDATE</code> and unique constraints prevent race conditions under concurrent requests.</div>
+        <div><strong style="color:#818cf8;">Relational + JSONB</strong> — Combines strict foreign-key cascades with indexed <code>JSONB</code> columns for semi-structured document payloads.</div>
+      </div>
+    </div>
+  </section>
+
   <script defer src="scripts/core.js"></script>
   <script defer src="scripts/visualizers/linux.js"></script>
   <script defer src="scripts/visualizers/marble-game.js"></script>

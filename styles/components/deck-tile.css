@@ -265,6 +265,63 @@
       margin: 0;
     }
 
+    .wireflow-inner-tabs {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .wireflow-tab-btn {
+      appearance: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--color-text-muted);
+      font-family: "JetBrains Mono", Consolas, ui-monospace, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .wireflow-tab-btn:hover {
+      background: rgba(107, 163, 140, 0.22);
+      border-color: rgba(134, 239, 172, 0.45);
+      color: var(--color-text);
+    }
+
+    .wireflow-tab-btn.is-active {
+      background: rgba(107, 163, 140, 0.34);
+      border-color: var(--color-emerald-300);
+      color: var(--color-text);
+      box-shadow: 0 0 12px rgba(134, 239, 172, 0.22);
+    }
+
+    .wireflow-tab-panel {
+      display: none;
+    }
+
+    .wireflow-tab-panel.is-active {
+      display: block;
+    }
+
+    .writing-area pre {
+      margin: 10px 0 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(6, 10, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow-x: auto;
+      font-family: "JetBrains Mono", Consolas, ui-monospace, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--color-text);
+    }
+
     .link-copper { color: var(--color-orange-300); }
     .link-sky { color: var(--color-sky-300); }
     .link-emerald { color: var(--color-emerald-300); }

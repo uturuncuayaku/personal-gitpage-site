@@ -120,9 +120,11 @@
     const orbLinuxPam = document.getElementById("orbLinuxPam");
     const orbLinuxKeyring = document.getElementById("orbLinuxKeyring");
     const orbJava = document.getElementById("orbJava");
+    const orbDocker = document.getElementById("orbDocker");
+    const orbPostgres = document.getElementById("orbPostgres");
 
     // Wait 250ms after load so tiles settle, then drop & bounce each marble off the glass tiles
-    const allOrbs = [orbGame, orbCpp, orbDns, orbRbac, orbTls, orbThreads, orbLinuxPerms, orbLinuxProc, orbLinuxPam, orbLinuxKeyring, orbJava];
+    const allOrbs = [orbGame, orbCpp, orbDns, orbRbac, orbTls, orbThreads, orbLinuxPerms, orbLinuxProc, orbLinuxPam, orbLinuxKeyring, orbJava, orbDocker, orbPostgres];
     allOrbs.forEach((orb) => orb.classList.add("is-pre-drop"));
     setTimeout(() => {
       allOrbs.forEach((orb, idx) => {
@@ -146,6 +148,8 @@
     const linuxProcSection = document.getElementById("linuxProcAppSection");
     const linuxPamSection = document.getElementById("linuxPamAppSection");
     const linuxKeyringSection = document.getElementById("linuxKeyringAppSection");
+    const dockerSection = document.getElementById("dockerAppSection");
+    const postgresSection = document.getElementById("postgresAppSection");
 
     const gameMinimizeBtn = document.getElementById("gameMinimizeBtn");
     const cppMinimizeBtn = document.getElementById("cppMinimizeBtn");
@@ -157,6 +161,8 @@
     const linuxProcMinimizeBtn = document.getElementById("linuxProcMinimizeBtn");
     const linuxPamMinimizeBtn = document.getElementById("linuxPamMinimizeBtn");
     const linuxKeyringMinimizeBtn = document.getElementById("linuxKeyringMinimizeBtn");
+    const dockerMinimizeBtn = document.getElementById("dockerMinimizeBtn");
+    const postgresMinimizeBtn = document.getElementById("postgresMinimizeBtn");
 
     let activeInnerApp = null; // "game" | "cpp" | "dns" | "rbac" | "tls" | "threads" | null
     let onResetGameHook = null;
@@ -182,6 +188,8 @@
       document.body.classList.toggle("is-linux-proc-fullscreen", activeInnerApp === "linuxProc");
       document.body.classList.toggle("is-linux-pam-fullscreen", activeInnerApp === "linuxPam");
       document.body.classList.toggle("is-linux-keyring-fullscreen", activeInnerApp === "linuxKeyring");
+      document.body.classList.toggle("is-docker-fullscreen", activeInnerApp === "docker");
+      document.body.classList.toggle("is-postgres-fullscreen", activeInnerApp === "postgres");
 
       gameSection.classList.toggle("is-hidden", activeInnerApp !== "game");
       cppSection.classList.toggle("is-hidden", activeInnerApp !== "cpp");
@@ -193,6 +201,8 @@
       linuxProcSection.classList.toggle("is-hidden", activeInnerApp !== "linuxProc");
       linuxPamSection.classList.toggle("is-hidden", activeInnerApp !== "linuxPam");
       linuxKeyringSection.classList.toggle("is-hidden", activeInnerApp !== "linuxKeyring");
+      dockerSection.classList.toggle("is-hidden", activeInnerApp !== "docker");
+      postgresSection.classList.toggle("is-hidden", activeInnerApp !== "postgres");
 
       orbGame.classList.toggle("is-active-app", activeInnerApp === "game");
       orbCpp.classList.toggle("is-active-app", activeInnerApp === "cpp");
@@ -204,6 +214,8 @@
       orbLinuxProc.classList.toggle("is-active-app", activeInnerApp === "linuxProc");
       orbLinuxPam.classList.toggle("is-active-app", activeInnerApp === "linuxPam");
       orbLinuxKeyring.classList.toggle("is-active-app", activeInnerApp === "linuxKeyring");
+      orbDocker.classList.toggle("is-active-app", activeInnerApp === "docker");
+      orbPostgres.classList.toggle("is-active-app", activeInnerApp === "postgres");
 
       if (activeInnerApp !== "game") {
         closeGameHelp();
@@ -258,9 +270,34 @@
     orbLinuxProc.addEventListener("click", () => launchMarbleToApp(orbLinuxProc, "linuxProc"));
     orbLinuxPam.addEventListener("click", () => launchMarbleToApp(orbLinuxPam, "linuxPam"));
     orbLinuxKeyring.addEventListener("click", () => launchMarbleToApp(orbLinuxKeyring, "linuxKeyring"));
+    orbDocker.addEventListener("click", () => launchMarbleToApp(orbDocker, "docker"));
+    orbPostgres.addEventListener("click", () => launchMarbleToApp(orbPostgres, "postgres"));
 
-    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn, linuxPamMinimizeBtn, linuxKeyringMinimizeBtn].forEach((btn) => {
+    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn, linuxPamMinimizeBtn, linuxKeyringMinimizeBtn, dockerMinimizeBtn, postgresMinimizeBtn].forEach((btn) => {
       btn.addEventListener("click", () => setActiveInnerApp(null));
+    });
+
+    // Docker interactive lifecycle buttons
+    const dockerStageOut = document.getElementById("dockerStageOut");
+    const dockerStateOut = document.getElementById("dockerStateOut");
+    const dockerLog = document.getElementById("dockerLog");
+    const dockerSteps = {
+      dockerBuildBtn: { stage: "build", state: "IMAGE READY", color: "#38bdf8", log: "[BuildKit] Cached npm ci layer -> built multi-stage OCI image sha256:9f4c... (48 MB)" },
+      dockerRunBtn: { stage: "run", state: "RUNNING", color: "#4ade80", log: "[runc] Created PID/NET/MNT namespaces + cgroup mem=256m -> container up (:5432)" },
+      dockerComposeBtn: { stage: "compose up", state: "HEALTHY", color: "#4ade80", log: "[compose] postgres (healthy) -> minio (healthy) -> app (running on :3000)" },
+      dockerCleanBtn: { stage: "prune", state: "STOPPED", color: "#94a3b8", log: "[dockerd] Stopped containers and pruned dangling layers; named volumes preserved." }
+    };
+    Object.entries(dockerSteps).forEach(([btnId, info]) => {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        if (dockerStageOut) dockerStageOut.textContent = info.stage;
+        if (dockerStateOut) {
+          dockerStateOut.textContent = info.state;
+          dockerStateOut.style.color = info.color;
+        }
+        if (dockerLog) dockerLog.textContent = info.log;
+      });
     });
 
 
@@ -673,6 +710,30 @@
         deckBrowserView.style.display = "";
       });
     }
+
+    // Wireflow Systems inner tabs
+    const wireflowTabBtns = Array.from(document.querySelectorAll("[data-wireflow-tab]"));
+    const wireflowTabPanels = Array.from(document.querySelectorAll("[data-wireflow-panel]"));
+    wireflowTabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.wireflowTab;
+        wireflowTabBtns.forEach((b) => {
+          const active = b.dataset.wireflowTab === target;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        wireflowTabPanels.forEach((panel) => {
+          panel.classList.toggle("is-active", panel.dataset.wireflowPanel === target);
+        });
+      });
+    });
+
+    document.querySelectorAll("[data-open-deck-tile]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDeckIndex = Number(btn.dataset.openDeckTile);
+        renderDeck();
+      });
+    });
 
     document.querySelectorAll(".close-standing-btn").forEach((btn) => {
       btn.addEventListener("click", (e) => {
