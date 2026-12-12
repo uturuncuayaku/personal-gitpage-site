@@ -1390,6 +1390,20 @@
         radial-gradient(circle at 40% 44%, rgba(16, 185, 129, 0.48) 0%, rgba(14, 52, 42, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
     }
 
+    .marble-orb.orb-linux-pam {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(134, 239, 172, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(34, 197, 94, 0.48) 0%, rgba(14, 58, 32, 0.72) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-linux-keyring {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(56, 189, 248, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(14, 165, 233, 0.48) 0%, rgba(16, 48, 70, 0.72) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
     .marble-orb.orb-java {
       background:
         radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
@@ -1548,7 +1562,9 @@
     body.is-tls-fullscreen .hero-viewport,
     body.is-threads-fullscreen .hero-viewport,
     body.is-linux-perms-fullscreen .hero-viewport,
-    body.is-linux-proc-fullscreen .hero-viewport {
+    body.is-linux-proc-fullscreen .hero-viewport,
+    body.is-linux-pam-fullscreen .hero-viewport,
+    body.is-linux-keyring-fullscreen .hero-viewport {
       display: none;
     }
 
@@ -2234,7 +2250,9 @@
 
     #threadsAppSection,
     #linuxPermsAppSection,
-    #linuxProcAppSection {
+    #linuxProcAppSection,
+    #linuxPamAppSection,
+    #linuxKeyringAppSection {
       padding: 10px 0 28px;
       gap: 8px;
     }
@@ -2244,12 +2262,20 @@
     #linuxPermsAppSection .cpp-lesson-pane,
     #linuxProcAppSection .cpp-top-bar,
     #linuxProcAppSection .dns-main-box,
-    #linuxProcAppSection .cpp-lesson-pane {
+    #linuxProcAppSection .cpp-lesson-pane,
+    #linuxPamAppSection .cpp-top-bar,
+    #linuxPamAppSection .dns-main-box,
+    #linuxPamAppSection .cpp-lesson-pane,
+    #linuxKeyringAppSection .cpp-top-bar,
+    #linuxKeyringAppSection .dns-main-box,
+    #linuxKeyringAppSection .cpp-lesson-pane {
       width: min(980px, 88vw);
     }
 
     #linuxPermsAppSection .dns-main-box,
-    #linuxProcAppSection .dns-main-box {
+    #linuxProcAppSection .dns-main-box,
+    #linuxPamAppSection .dns-main-box,
+    #linuxKeyringAppSection .dns-main-box {
       display: flex;
       flex-direction: column;
       flex: 0 1 auto;
@@ -2277,7 +2303,9 @@
 
     #threadsAppSection .cpp-lesson-pane,
     #linuxPermsAppSection .cpp-lesson-pane,
-    #linuxProcAppSection .cpp-lesson-pane {
+    #linuxProcAppSection .cpp-lesson-pane,
+    #linuxPamAppSection .cpp-lesson-pane,
+    #linuxKeyringAppSection .cpp-lesson-pane {
       padding: 10px 16px;
       font-size: 0.78rem;
     }
@@ -2866,6 +2894,7 @@
             <button type="button" class="stack-filter-btn" data-stack="db">SQL / NoSQL / SQLite</button>
             <button type="button" class="stack-filter-btn" data-stack="java">Android / Java</button>
             <button type="button" class="stack-filter-btn" data-stack="cpp">C++ / OpenDOSBox</button>
+            <button type="button" class="stack-filter-btn" data-stack="linux">Linux / Security</button>
             <button type="button" class="stack-filter-btn" data-stack="py">Python / ML</button>
           </div>
 
@@ -2963,6 +2992,18 @@
               <div class="deck-card-footer">
                 <div class="deck-card-tags"><span class="deck-mini-tag">Python</span><span class="deck-mini-tag">ML</span></div>
                 <button type="button" class="deck-open-btn" data-deck-src="decks/python-ml-embedded.html" data-deck-title="CS-370 &amp; CS-350 Python ML &amp; Thermostat">View Deck</button>
+              </div>
+            </article>
+
+            <article class="deck-project-card" data-stacks="cpp linux">
+              <div>
+                <div class="deck-card-title">PAM Wallet &amp; Keyring Evolution</div>
+                <div class="deck-card-course">Linux Security · Funtoo, GNOME, KDE → Omarchy</div>
+                <p class="deck-card-desc" style="margin-top:6px;">Architectural history of PAM keyring unlocking (PAM_AUTHTOK, salted hashes, SO_PEERCRED, Argon2id).</p>
+              </div>
+              <div class="deck-card-footer">
+                <div class="deck-card-tags"><span class="deck-mini-tag">Linux</span><span class="deck-mini-tag">PAM</span><span class="deck-mini-tag">C</span></div>
+                <button type="button" class="deck-open-btn" data-deck-src="decks/pam-wallet-evolution.html" data-deck-title="Linux PAM Wallet &amp; Keyring Evolution">View Deck</button>
               </div>
             </article>
           </div>
@@ -3063,6 +3104,14 @@
           <button type="button" class="marble-orb orb-linux-proc" id="orbLinuxProc" title="Linux Process Lifecycle, Signals &amp; systemd Visualizer" aria-label="Toggle Linux Process &amp; Signals Visualizer">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">SYSTEMD</span>
+          </button>
+          <button type="button" class="marble-orb orb-linux-pam" id="orbLinuxPam" title="Omarchy PAM Vault Unlock &amp; Zero-Trust Crypto Blueprint" aria-label="Toggle PAM Vault Blueprint">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">PAM VAULT</span>
+          </button>
+          <button type="button" class="marble-orb orb-linux-keyring" id="orbLinuxKeyring" title="Funtoo-Style Agent, SO_PEERCRED &amp; Password Manager Blueprint" aria-label="Toggle Keyring Agent Blueprint">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">KEYRING</span>
           </button>
         </div>
       </div>
@@ -3564,6 +3613,124 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
     </div>
   </section>
 
+  <!-- Omarchy PAM Vault Unlock & Zero-Trust Crypto Blueprint -->
+  <section class="dns-section is-hidden" id="linuxPamAppSection" aria-label="PAM Vault Blueprint">
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span class="game-badge" style="color:#4ade80;">Omarchy — PAM Wallet Module (pam_vault.so)</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.72rem;font-family:ui-monospace,Consolas,monospace;">
+            <a href="https://cdn.kernel.org/pub/linux/libs/pam/pre/doc/draft-morgan-pam-08.txt" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;font-weight:600;">(PAM Draft / RFC)</a>
+            <a href="https://pubs.opengroup.org/onlinepubs/8329799/toc.htm" target="_blank" rel="noopener noreferrer" style="color:#a5b4fc;text-decoration:underline;font-weight:600;">(XSSO P702)</a>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="deck-open-btn" data-deck-src="decks/pam-wallet-evolution.html" data-deck-title="Linux PAM Wallet &amp; Keyring Evolution">PAM Evolution Deck</button>
+        <button type="button" class="game-btn" id="linuxPamMinimizeBtn">○ Minimize</button>
+      </div>
+    </div>
+    <div class="dns-main-box">
+      <div class="cpp-scale-row">
+        <button type="button" class="cpp-scale-btn" id="pamLoginBtn">1. Login (PAM_AUTHTOK)</button>
+        <button type="button" class="cpp-scale-btn" id="pamDeriveBtn">2. Argon2id Derive</button>
+        <button type="button" class="cpp-scale-btn" id="pamUnwrapBtn">3. Unwrap Master Key</button>
+        <button type="button" class="cpp-scale-btn" id="pamLogoutBtn">4. Logout / Wipe (memzero)</button>
+      </div>
+      <div class="cpp-metrics-row">
+        <div class="cpp-metric">PAM Hook<strong id="pamHookOut">idle</strong></div>
+        <div class="cpp-metric">KDF / AEAD<strong>Argon2id + XChaCha20</strong></div>
+        <div class="cpp-metric">RAM Guard<strong id="pamRamOut">mlock() armed</strong></div>
+        <div class="cpp-metric">Vault State<strong id="pamStateOut" style="color:#ef4444;">LOCKED</strong></div>
+      </div>
+      <div class="linux-proc-log" id="linuxPamLog">[pam_vault.so] Waiting for /etc/pam.d/system-auth login session...</div>
+    </div>
+    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
+      <div class="cpp-lesson-text"><strong>How PAM Auto-Unlock Works:</strong> On Omarchy/Arch login, <code>pam_sm_authenticate()</code> captures <code>PAM_AUTHTOK</code> in <code>mlock()</code>'d memory, derives a Key Encryption Key via <code>Argon2id</code>, unwraps the <code>XChaCha20-Poly1305</code> vault master key in <code>pam_sm_open_session()</code>, and immediately calls <code>sodium_memzero()</code> on logout.</div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
+        <div><strong style="color:#4ade80;">Single-Sign-On Desktop</strong> — Log into Omarchy once and your password vault, API tokens, and SSH keys unlock automatically—no second popup.</div>
+        <div><strong style="color:#4ade80;">Anti-Forensic RAM Guard</strong> — Prevents passwords from leaking to disk swap or hibernation files via <code>mlock()</code>, and wipes them on logout.</div>
+        <div><strong style="color:#4ade80;">Minimal &amp; Auditable</strong> — Replaces heavy desktop keyrings (GNOME/KDE) with a small, standalone C PAM module tailored for Hyprland/Arch.</div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
+        <div><strong style="color:#fde047;"><code>PAM_AUTHTOK</code></strong> — Your login password passed temporarily in RAM to PAM modules so you don't type it twice.</div>
+        <div><strong style="color:#fde047;"><code>Argon2id</code></strong> — Memory-hard key derivation function that slows down GPU/ASIC brute-force cracking.</div>
+        <div><strong style="color:#fde047;"><code>mlock()</code> + <code>sodium_memzero()</code></strong> — Locks key pages out of disk swap and scrubs RAM bytes before freeing.</div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
+        <div style="font-size:0.76rem;font-weight:700;color:#e2e8f0;margin-bottom:6px;">Modern Auth Beyond <code>/etc/passwd</code> &amp; Hardware Devices</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.74rem;color:#cbd5e1;">
+          <div><strong style="color:#38bdf8;"><code>systemd-homed</code></strong> — Replaces <code>/etc/passwd</code> + <code>/etc/shadow</code> with signed JSON user records and LUKS2-encrypted home directories mounted on login.</div>
+          <div><strong style="color:#38bdf8;">SSSD / LDAP / Kerberos</strong> — Centralizes enterprise identity &amp; SSO tickets (Active Directory, FreeIPA) via <code>pam_sss.so</code> + <code>pam_krb5.so</code>.</div>
+          <div><strong style="color:#38bdf8;">FIDO2 &amp; Smart Cards</strong> — Hardware keys (<code>pam_u2f</code>) &amp; PIV smart cards (<code>pam_pkcs11</code>); leaves <code>PAM_AUTHTOK</code> empty unless paired with TPM sealing.</div>
+          <div><strong style="color:#38bdf8;">Biometrics &amp; MFA</strong> — Fingerprint readers (<code>pam_fprintd.so</code>) and TOTP tokens (<code>pam_oath</code> / <code>pam_google_authenticator</code>) stacked in <code>/etc/pam.d/</code>.</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
+        <div style="font-size:0.76rem;font-weight:700;color:#e2e8f0;margin-bottom:4px;">Inspect PAM &amp; Keyrings on Omarchy / Arch</div>
+        <pre style="margin:0;padding:8px 10px;border-radius:8px;background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.12);font-size:0.71rem;line-height:1.45;color:#e2e8f0;overflow-x:auto;">ls -la /etc/pam.d/ &amp;&amp; grep -rn "keyring\|kwallet\|fprintd" /etc/pam.d/
+cat /etc/pam.d/omarchy-login &amp;&amp; cat /etc/pam.d/omarchy-lock-password
+ls -la ~/.local/share/keyrings/ &amp;&amp; ps -ef | grep -E "keyring|kwallet|greetd" | grep -v grep</pre>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:0.73rem;">
+        <strong style="color:#e2e8f0;">Docs:</strong>
+        <a href="https://wiki.archlinux.org/title/PAM" target="_blank" rel="noopener noreferrer" style="color:#4ade80;text-decoration:underline;">Arch Wiki: PAM</a>
+        <a href="https://wiki.archlinux.org/title/GNOME/Keyring" target="_blank" rel="noopener noreferrer" style="color:#4ade80;text-decoration:underline;">Arch Wiki: GNOME/Keyring</a>
+        <a href="https://wiki.archlinux.org/title/Greetd" target="_blank" rel="noopener noreferrer" style="color:#4ade80;text-decoration:underline;">Arch Wiki: greetd</a>
+        <a href="https://github.com/linux-pam/linux-pam" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">Linux-PAM Guides</a>
+        <a href="https://man7.org/linux/man-pages/man8/pam.8.html" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">man7: pam(8)</a>
+        <a href="https://man7.org/linux/man-pages/man7/unix.7.html" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">man7: unix(7) SO_PEERCRED</a>
+        <a href="https://doc.libsodium.org/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">Libsodium Docs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Funtoo-Style Keyring Agent & Password Manager Blueprint -->
+  <section class="dns-section is-hidden" id="linuxKeyringAppSection" aria-label="Keyring Agent &amp; Password Manager Blueprint">
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <span class="game-badge" style="color:#38bdf8;">Omarchy — vault-agent &amp; Password Manager</span>
+      </div>
+      <button type="button" class="game-btn" id="linuxKeyringMinimizeBtn">○ Minimize</button>
+    </div>
+    <div class="dns-main-box">
+      <div class="cpp-scale-row">
+        <button type="button" class="cpp-scale-btn" id="krStartBtn">1. Start vault-agent (0700/0600)</button>
+        <button type="button" class="cpp-scale-btn" id="krFetchBtn">2. vaultctl get github (UID 1000)</button>
+        <button type="button" class="cpp-scale-btn" id="krRogueBtn">3. Rogue Peer (UID 1001)</button>
+        <button type="button" class="cpp-scale-btn" id="krTtlBtn">4. Idle TTL Expire</button>
+      </div>
+      <div class="cpp-metrics-row">
+        <div class="cpp-metric">UNIX Socket<strong id="krSockOut">/run/user/1000/vault.sock</strong></div>
+        <div class="cpp-metric">SO_PEERCRED<strong id="krPeerOut">idle</strong></div>
+        <div class="cpp-metric">Wayland Clipboard<strong id="krClipOut">empty</strong></div>
+        <div class="cpp-metric">Agent Status<strong id="krStateOut" style="color:#94a3b8;">STOPPED</strong></div>
+      </div>
+      <div class="linux-proc-log" id="linuxKeyringLog">[vault-agent] Not running. Start agent to bind 0600 UNIX socket inside 0700 runtime dir.</div>
+    </div>
+    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="cpp-lesson-badge" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.14);">Zero-Trust Agent</span>
+        <div class="cpp-lesson-text"><strong>Funtoo Keychain + Least Privilege:</strong> Like <code>keychain</code>, <code>vault-agent</code> keeps your session unlocked across Hyprland terminals—but instead of trusting ambient env vars, it verifies every client via kernel <code>SO_PEERCRED</code> (<code>cred.uid == getuid()</code>), copies secrets via Wayland <code>wl-copy</code>, and wipes them after a 15s TTL.</div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
+        <div><strong style="color:#38bdf8;">Share One Unlock Across Shells</strong> — Open new terminals, tmux panes, or deploy scripts without re-typing your master passphrase every time.</div>
+        <div><strong style="color:#38bdf8;">Self-Destructing Clipboard</strong> — Run <code>vaultctl get github</code> to copy a secret via <code>wl-copy</code>; it auto-clears after 15 seconds so passwords don't linger.</div>
+        <div><strong style="color:#38bdf8;">Kernel-Verified Access</strong> — <code>SO_PEERCRED</code> checks the caller's UID inside the Linux kernel, rejecting rogue users or unauthorized local processes.</div>
+      </div>
+    </div>
+  </section>
+
   <script>
     const stage = document.getElementById("wheelStage");
     const helpHintWrap = document.getElementById("helpHintWrap");
@@ -3681,10 +3848,12 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
     const orbThreads = document.getElementById("orbThreads");
     const orbLinuxPerms = document.getElementById("orbLinuxPerms");
     const orbLinuxProc = document.getElementById("orbLinuxProc");
+    const orbLinuxPam = document.getElementById("orbLinuxPam");
+    const orbLinuxKeyring = document.getElementById("orbLinuxKeyring");
     const orbJava = document.getElementById("orbJava");
 
     // Wait 250ms after load so tiles settle, then drop & bounce each marble off the glass tiles
-    const allOrbs = [orbGame, orbCpp, orbDns, orbRbac, orbTls, orbThreads, orbLinuxPerms, orbLinuxProc, orbJava];
+    const allOrbs = [orbGame, orbCpp, orbDns, orbRbac, orbTls, orbThreads, orbLinuxPerms, orbLinuxProc, orbLinuxPam, orbLinuxKeyring, orbJava];
     allOrbs.forEach((orb) => orb.classList.add("is-pre-drop"));
     setTimeout(() => {
       allOrbs.forEach((orb, idx) => {
@@ -3706,6 +3875,8 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
     const threadsSection = document.getElementById("threadsAppSection");
     const linuxPermsSection = document.getElementById("linuxPermsAppSection");
     const linuxProcSection = document.getElementById("linuxProcAppSection");
+    const linuxPamSection = document.getElementById("linuxPamAppSection");
+    const linuxKeyringSection = document.getElementById("linuxKeyringAppSection");
 
     const gameMinimizeBtn = document.getElementById("gameMinimizeBtn");
     const cppMinimizeBtn = document.getElementById("cppMinimizeBtn");
@@ -3715,6 +3886,8 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
     const threadsMinimizeBtn = document.getElementById("threadsMinimizeBtn");
     const linuxPermsMinimizeBtn = document.getElementById("linuxPermsMinimizeBtn");
     const linuxProcMinimizeBtn = document.getElementById("linuxProcMinimizeBtn");
+    const linuxPamMinimizeBtn = document.getElementById("linuxPamMinimizeBtn");
+    const linuxKeyringMinimizeBtn = document.getElementById("linuxKeyringMinimizeBtn");
 
     let activeInnerApp = null; // "game" | "cpp" | "dns" | "rbac" | "tls" | "threads" | null
     let onResetGameHook = null;
@@ -3738,6 +3911,8 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
       document.body.classList.toggle("is-threads-fullscreen", activeInnerApp === "threads");
       document.body.classList.toggle("is-linux-perms-fullscreen", activeInnerApp === "linuxPerms");
       document.body.classList.toggle("is-linux-proc-fullscreen", activeInnerApp === "linuxProc");
+      document.body.classList.toggle("is-linux-pam-fullscreen", activeInnerApp === "linuxPam");
+      document.body.classList.toggle("is-linux-keyring-fullscreen", activeInnerApp === "linuxKeyring");
 
       gameSection.classList.toggle("is-hidden", activeInnerApp !== "game");
       cppSection.classList.toggle("is-hidden", activeInnerApp !== "cpp");
@@ -3747,6 +3922,8 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
       threadsSection.classList.toggle("is-hidden", activeInnerApp !== "threads");
       linuxPermsSection.classList.toggle("is-hidden", activeInnerApp !== "linuxPerms");
       linuxProcSection.classList.toggle("is-hidden", activeInnerApp !== "linuxProc");
+      linuxPamSection.classList.toggle("is-hidden", activeInnerApp !== "linuxPam");
+      linuxKeyringSection.classList.toggle("is-hidden", activeInnerApp !== "linuxKeyring");
 
       orbGame.classList.toggle("is-active-app", activeInnerApp === "game");
       orbCpp.classList.toggle("is-active-app", activeInnerApp === "cpp");
@@ -3756,6 +3933,8 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
       orbThreads.classList.toggle("is-active-app", activeInnerApp === "threads");
       orbLinuxPerms.classList.toggle("is-active-app", activeInnerApp === "linuxPerms");
       orbLinuxProc.classList.toggle("is-active-app", activeInnerApp === "linuxProc");
+      orbLinuxPam.classList.toggle("is-active-app", activeInnerApp === "linuxPam");
+      orbLinuxKeyring.classList.toggle("is-active-app", activeInnerApp === "linuxKeyring");
 
       if (activeInnerApp !== "game") {
         closeGameHelp();
@@ -3808,10 +3987,107 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
     orbThreads.addEventListener("click", () => launchMarbleToApp(orbThreads, "threads"));
     orbLinuxPerms.addEventListener("click", () => launchMarbleToApp(orbLinuxPerms, "linuxPerms"));
     orbLinuxProc.addEventListener("click", () => launchMarbleToApp(orbLinuxProc, "linuxProc"));
+    orbLinuxPam.addEventListener("click", () => launchMarbleToApp(orbLinuxPam, "linuxPam"));
+    orbLinuxKeyring.addEventListener("click", () => launchMarbleToApp(orbLinuxKeyring, "linuxKeyring"));
 
-    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn].forEach((btn) => {
+    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn, linuxPamMinimizeBtn, linuxKeyringMinimizeBtn].forEach((btn) => {
       btn.addEventListener("click", () => setActiveInnerApp(null));
     });
+
+    // Omarchy PAM Vault Blueprint Visualizer
+    (function initLinuxPam() {
+      const hookEl = document.getElementById("pamHookOut");
+      const ramEl = document.getElementById("pamRamOut");
+      const stateEl = document.getElementById("pamStateOut");
+      const logEl = document.getElementById("linuxPamLog");
+      let stage = 0;
+
+      function log(msg) {
+        logEl.textContent += `\n${msg}`;
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      document.getElementById("pamLoginBtn").addEventListener("click", () => {
+        stage = 1;
+        hookEl.textContent = "pam_sm_authenticate";
+        ramEl.textContent = "mlock() active";
+        stateEl.textContent = "AUTH_CAPTURED";
+        stateEl.style.color = "#fde047";
+        log("[pam_sm_authenticate] Read PAM_AUTHTOK into mlock()-pinned page (no swap).");
+      });
+
+      document.getElementById("pamDeriveBtn").addEventListener("click", () => {
+        if (stage < 1) return log("[warn] Run step 1 (Login) first to capture PAM_AUTHTOK.");
+        stage = 2;
+        hookEl.textContent = "Argon2id KDF";
+        log("[libsodium] crypto_pwhash(Argon2id, 64 MiB, ops=3) derived 32-byte KEK.");
+      });
+
+      document.getElementById("pamUnwrapBtn").addEventListener("click", () => {
+        if (stage < 2) return log("[warn] Derive KEK with Argon2id (step 2) before unwrapping.");
+        stage = 3;
+        hookEl.textContent = "pam_sm_open_session";
+        stateEl.textContent = "UNLOCKED";
+        stateEl.style.color = "#4ade80";
+        log("[pam_sm_open_session] Unwrapped vault master key via XChaCha20-Poly1305; handed to vault-agent.");
+      });
+
+      document.getElementById("pamLogoutBtn").addEventListener("click", () => {
+        stage = 0;
+        hookEl.textContent = "pam_sm_close_session";
+        ramEl.textContent = "sodium_memzero()";
+        stateEl.textContent = "LOCKED";
+        stateEl.style.color = "#ef4444";
+        log("[pam_sm_close_session] Scrubbed master key & KEK with sodium_memzero(); munlock() complete.");
+      });
+    })();
+
+    // Omarchy Keyring Agent & Password Manager Blueprint Visualizer
+    (function initLinuxKeyring() {
+      const peerEl = document.getElementById("krPeerOut");
+      const clipEl = document.getElementById("krClipOut");
+      const stateEl = document.getElementById("krStateOut");
+      const logEl = document.getElementById("linuxKeyringLog");
+      let running = false;
+
+      function log(msg) {
+        logEl.textContent += `\n${msg}`;
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      document.getElementById("krStartBtn").addEventListener("click", () => {
+        running = true;
+        peerEl.textContent = "listening";
+        stateEl.textContent = "UNLOCKED";
+        stateEl.style.color = "#38bdf8";
+        log("[vault-agent] mkdir 0700 /run/user/1000/vault && bind 0600 vault.sock (Funtoo-style session agent).");
+      });
+
+      document.getElementById("krFetchBtn").addEventListener("click", () => {
+        if (!running) return log("[error] Agent stopped. Start vault-agent first.");
+        peerEl.textContent = "UID 1000 == OK";
+        peerEl.style.color = "#4ade80";
+        clipEl.textContent = "wl-copy (15s TTL)";
+        log("[SO_PEERCRED] Verified caller pid=4812 uid=1000 gid=1000 -> decrypted 'github' entry -> wl-copy (auto-wipe 15s).");
+      });
+
+      document.getElementById("krRogueBtn").addEventListener("click", () => {
+        if (!running) return log("[error] Agent stopped. Start vault-agent first.");
+        peerEl.textContent = "UID 1001 != 1000";
+        peerEl.style.color = "#ef4444";
+        log("[SECURITY DENY] getsockopt(SO_PEERCRED) saw uid=1001 != 1000 -> rejected with -EACCES & logged.");
+      });
+
+      document.getElementById("krTtlBtn").addEventListener("click", () => {
+        running = false;
+        peerEl.textContent = "locked";
+        peerEl.style.color = "#94a3b8";
+        clipEl.textContent = "cleared";
+        stateEl.textContent = "LOCKED (TTL)";
+        stateEl.style.color = "#fde047";
+        log("[auto-lock] Idle TTL expired -> zeroized cached master key & cleared Wayland clipboard.");
+      });
+    })();
 
     // Linux Permissions (CHMOD) Interactive Visualizer
     (function initLinuxPerms() {
@@ -4132,6 +4408,8 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
         const src = btn.dataset.deckSrc;
         if (!src) return;
         const title = btn.dataset.deckTitle || "Architecture Deck";
+        if (typeof setActiveInnerApp === "function") setActiveInnerApp(null);
+        if (expandedIndex !== 3) openSlab(3);
         deckViewerTitle.textContent = title;
         deckViewerFrame.src = src;
         deckViewerExtLink.href = src;

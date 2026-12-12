@@ -69,12 +69,14 @@ self.collection = self.database[COL]</pre></div>
     const slides = Array.from(document.querySelectorAll(".slide"));
     const progressFill = document.getElementById("progressFill");
     const slideCounter = document.getElementById("slideCounter");
+    const nextBtn = document.getElementById("nextBtn");
     let current = 0;
     function showSlide(idx) {
       current = Math.max(0, Math.min(slides.length - 1, idx));
       slides.forEach((s, i) => s.classList.toggle("is-active", i === current));
       slideCounter.textContent = `Slide ${current + 1} / ${slides.length}`;
       progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      nextBtn.textContent = current === slides.length - 1 ? "Done" : "Next →";
     }
     document.getElementById("prevBtn").addEventListener("click", () => showSlide(current - 1));
     document.getElementById("nextBtn").addEventListener("click", () => showSlide(current + 1));

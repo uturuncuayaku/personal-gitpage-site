@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux PAM Wallet &amp; Keyring Evolution — Architecture Deck</title>
+  <style>
+    :root { --bg:#0b0d10; --card:#14171d; --border:#262b36; --text:#e2e8f0; --muted:#94a3b8; --accent:#6ba38c; --accent2:#86efac; --blue:#60a5fa; --amber:#d48c62; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); height:100vh; overflow:hidden; display:flex; flex-direction:column; }
+    .progress-bar { height:3px; background:#1a1f29; width:100%; }
+    .progress-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); width:0%; transition:width 0.25s ease; }
+    main.deck-stage { flex:1; display:flex; align-items:center; justify-content:center; padding:24px 36px; }
+    .slide { display:none; width:min(1040px,100%); max-height:calc(100vh - 110px); overflow-y:auto; flex-direction:column; gap:18px; }
+    .slide.is-active { display:flex; }
+    .kicker { font-family:ui-monospace,Consolas,monospace; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent2); }
+    h1 { font-size:clamp(1.9rem,3.6vw,2.8rem); line-height:1.15; color:#f8fafc; }
+    h2 { font-size:clamp(1.35rem,2.4vw,1.8rem); color:#f8fafc; }
+    p, li { color:#cbd5e1; line-height:1.58; font-size:0.94rem; }
+    .badges { display:flex; flex-wrap:wrap; gap:8px; }
+    .badge { font-family:ui-monospace,Consolas,monospace; font-size:0.78rem; padding:4px 10px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:var(--blue); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:8px; }
+    pre, code { font-family:ui-monospace,Consolas,monospace; font-size:0.81rem; }
+    pre { background:#07090c; border:1px solid var(--border); border-radius:10px; padding:12px 14px; overflow-x:auto; color:#cbd5e1; line-height:1.5; }
+    ul { padding-left:18px; display:flex; flex-direction:column; gap:6px; }
+    li strong { color:#f8fafc; }
+    .flow-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .flow-box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:0.84rem; color:#f8fafc; }
+    .flow-arrow { color:var(--accent2); font-weight:700; }
+    footer.controls { display:flex; align-items:center; justify-content:space-between; padding:12px 28px; border-top:1px solid var(--border); background:#0d1015; }
+    .ctrl-btn { appearance:none; background:var(--card); border:1px solid var(--border); color:#f8fafc; padding:7px 14px; border-radius:8px; font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .ctrl-btn:hover { border-color:var(--accent2); }
+    .counter { font-family:ui-monospace,Consolas,monospace; font-size:0.82rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-stage">
+    <!-- Slide 1 -->
+    <section class="slide is-active">
+      <div class="kicker">Linux Security Architecture · GitHub Open-Source Evolution</div>
+      <h1>Evolution of PAM Wallet &amp; Keyring Modules</h1>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:0.86rem;font-family:ui-monospace,Consolas,monospace;">
+        <a href="https://cdn.kernel.org/pub/linux/libs/pam/pre/doc/draft-morgan-pam-08.txt" target="_blank" rel="noopener noreferrer" style="color:var(--accent2);text-decoration:underline;font-weight:600;">(PAM IETF Draft / RFC)</a>
+        <a href="https://pubs.opengroup.org/onlinepubs/8329799/toc.htm" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline;font-weight:600;">(XSSO P702)</a>
+      </div>
+      <p>Architectural study of how Linux credential unlocking evolved across open-source GitHub repositories—from <strong>danielrobbins/keychain</strong> (2001) to <strong>GNOME/gnome-keyring</strong>, <strong>KDE/kwallet-pam</strong>, and a modern zero-trust <strong>Omarchy PAM Vault</strong>.</p>
+      <div class="badges">
+        <span class="badge">danielrobbins/keychain</span>
+        <span class="badge">GNOME/gnome-keyring</span>
+        <span class="badge">KDE/kwallet-pam</span>
+        <span class="badge">Linux PAM</span>
+        <span class="badge">Argon2id + AEAD</span>
+        <span class="badge">SO_PEERCRED</span>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="kicker">01 · Timeline Overview</div>
+      <h2>Four Architectural Eras</h2>
+      <div class="grid-4">
+        <div class="card"><strong>Era 1 · 2001–Present</strong><p><code>danielrobbins/keychain</code> — Singleton shell/Python coordinator for <code>ssh-agent</code> &amp; <code>gpg-agent</code>.</p></div>
+        <div class="card"><strong>Era 2 · Desktop Pipe</strong><p><code>GNOME/gnome-keyring</code> — <code>pam_gnome_keyring.so</code> forks daemon &amp; pipes <code>PAM_AUTHTOK</code>.</p></div>
+        <div class="card"><strong>Era 3 · Salted Pre-Hash</strong><p><code>KDE/kwallet-pam</code> — Salts &amp; hashes password in PAM before passing to <code>ksecretd</code>.</p></div>
+        <div class="card"><strong>Era 4 · Zero-Trust Vault</strong><p><code>pam_vault.so</code> + <code>vault-agent</code> — <code>Argon2id</code>, <code>mlock()</code>, <code>SO_PEERCRED</code>, Wayland TTL.</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="kicker">02 · Era 1 — Funtoo Keychain (danielrobbins/keychain)</div>
+      <h2>Solving the Per-Terminal Agent Problem</h2>
+      <div class="grid-2">
+        <div class="card">
+          <strong>Core Mechanism</strong>
+          <ul>
+            <li>Writes agent PID &amp; socket metadata into <code>~/.keychain/</code> so new shells reuse one long-lived <code>ssh-agent</code> / <code>gpg-agent</code>.</li>
+            <li>Uses <code>--lockwait</code> file locking so parallel IDE/terminal startups don't race-spawn duplicate agents.</li>
+            <li>Keychain 3 modernized from Bourne shell into a zero-dependency Python 3 zipapp.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Security Boundary</strong>
+          <ul>
+            <li>Intentionally separates SSH and GPG agents to avoid <code>gpg-agent</code> duplicating/re-encrypting imported SSH keys on disk.</li>
+            <li><strong>Gap:</strong> Relies on ambient env vars (<code>SSH_AUTH_SOCK</code>) and doesn't auto-unlock at PAM login.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div class="kicker">03 · Era 2 — GNOME Keyring (pam/gkr-pam-module.c)</div>
+      <h2>PAM Transaction Lifecycle &amp; Pipe Handoff</h2>
+      <div class="flow-row">
+        <div class="flow-box">1. <code>pam_sm_authenticate</code><br><small>Caches <code>PAM_AUTHTOK</code></small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">2. <code>pam_sm_open_session</code><br><small>Forks <code>gnome-keyring-daemon --login</code></small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">3. Secure Pipe<br><small>Writes token to unlock <code>login.keyring</code></small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">4. <code>pam_sm_chauthtok</code><br><small>Syncs on <code>passwd</code></small></div>
+      </div>
+      <div class="card">
+        <strong>Architectural Bottleneck (FIDO2 / Biometrics)</strong>
+        <p>Passwordless modules (<code>pam_fprintd</code>, FIDO2) never populate <code>PAM_AUTHTOK</code>, causing <code>pam_gnome_keyring</code> to return <code>PAM_IGNORE</code> and prompt post-login—leading to community workarounds like <code>pam_tpm_keyring_authtok.so</code>.</p>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="kicker">04 · Era 3 — KDE Wallet (KDE/kwallet-pam)</div>
+      <h2>Salted Pre-Hashing Before Daemon Handoff</h2>
+      <div class="grid-2">
+        <div class="card">
+          <strong>What Improved Over Raw Pipe</strong>
+          <ul>
+            <li>Reads or generates a per-user random <strong>salt</strong> file in user config/data paths.</li>
+            <li>Hashes the login password against the salt inside <code>pam_sm_authenticate</code> instead of forwarding raw plaintext <code>PAM_AUTHTOK</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Session Hand-Off</strong>
+          <ul>
+            <li><code>pam_sm_open_session</code> forks <code>kwalletd</code> / <code>ksecretd</code> and transmits the pre-hashed key over a private FD + local UNIX socket.</li>
+            <li><code>plasma-kwallet-pam.service</code> triggers <code>pam_kwallet_init</code> during graphical startup.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div class="kicker">05 · Era 4 — Modern Zero-Trust Omarchy Vault</div>
+      <h2>Synthesizing PAM + Agent + Modern Crypto</h2>
+      <div class="grid-2">
+        <div class="card">
+          <strong>PAM &amp; Memory Hygiene (<code>pam_vault.so</code>)</strong>
+          <ul>
+            <li>Captures <code>PAM_AUTHTOK</code> into <code>mlock()</code>-pinned RAM (never swapped to disk).</li>
+            <li>Derives KEK with <code>Argon2id</code> (64 MiB), unwraps vault master key via <code>XChaCha20-Poly1305</code> AEAD.</li>
+            <li>Calls <code>sodium_memzero()</code> in <code>pam_sm_close_session</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Least-Privilege Agent (<code>vault-agent</code> + <code>vaultctl</code>)</strong>
+          <ul>
+            <li>Binds <code>0600</code> UNIX socket inside <code>0700</code> <code>/run/user/$UID/vault/</code>.</li>
+            <li>Verifies every client via kernel <code>getsockopt(SO_PEERCRED)</code> (<code>cred.uid == getuid()</code>).</li>
+            <li>Copies secrets via Wayland <code>wl-copy</code> with 15s auto-clear &amp; idle TTL lock.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div class="kicker">06 · Comparison Matrix</div>
+      <h2>Security Evolution at a Glance</h2>
+      <pre>Feature              | keychain (2001) | pam_gnome_keyring | kwallet-pam      | pam_vault (Modern)
+---------------------+-----------------+-------------------+------------------+-------------------
+Auto-unlock at login | No (shell eval) | Yes (PAM_AUTHTOK) | Yes (Salted hash)| Yes (Argon2id KEK)
+Swap / RAM scrubbing | Agent-managed   | Daemon-managed    | Daemon-managed   | mlock + memzero
+Caller verification  | Socket perms    | D-Bus / peer UID  | Socket perms     | SO_PEERCRED + audit
+Idle / clip auto-wipe| Manual (-k)     | Session lock      | Optional         | Built-in 15s TTL</pre>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <button type="button" class="ctrl-btn" id="prevBtn">← Prev</button>
+    <span class="counter" id="slideCounter">Slide 1 / 7</span>
+    <button type="button" class="ctrl-btn" id="nextBtn">Next →</button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const progressFill = document.getElementById("progressFill");
+    const slideCounter = document.getElementById("slideCounter");
+    const nextBtn = document.getElementById("nextBtn");
+    let current = 0;
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === current));
+      slideCounter.textContent = `Slide ${current + 1} / ${slides.length}`;
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      nextBtn.textContent = current === slides.length - 1 ? "Done" : "Next →";
+    }
+    document.getElementById("prevBtn").addEventListener("click", () => showSlide(current - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => showSlide(current + 1));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); showSlide(current + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); showSlide(current - 1); }
+    });
+    showSlide(0);
+  </script>
+</body>
+</html>
