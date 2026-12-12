@@ -1,0 +1,232 @@
+    @property --border-wave-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    @property --border-breathe {
+      syntax: "<number>";
+      inherits: false;
+      initial-value: 0.36;
+    }
+
+    @property --marble-ring-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    @property --project-pulse-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    @keyframes marbleRingSpin {
+      to { --marble-ring-angle: 360deg; }
+    }
+
+    @keyframes marbleSpotSweep {
+      0%, 100% {
+        background-position: 0 0, 145% -20%;
+        opacity: 0.72;
+      }
+      50% {
+        background-position: 0 0, -45% 120%;
+        opacity: 1;
+      }
+    }
+
+    @keyframes projectElectricSpin {
+      to { --project-pulse-angle: 360deg; }
+    }
+
+    @keyframes projectElectricGlow {
+      0%, 100% {
+        opacity: 0.45;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes borderWaveSpin {
+      to { --border-wave-angle: 360deg; }
+    }
+
+    @keyframes borderBreathe {
+      0%   { --border-breathe: 0.30; }
+      100% { --border-breathe: 0.78; }
+    }
+
+    /* Right-side vertical breathing along the tile edge (up and down) */
+    @keyframes borderRightBreathe {
+      0% {
+        background-position: 122% 8%;
+        opacity: 0.35;
+      }
+      100% {
+        background-position: 122% 92%;
+        opacity: 0.90;
+      }
+    }
+
+    @keyframes viewportPulse {
+      0%   { opacity: 0.16; }
+      100% { opacity: 0.72; }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      padding: 16px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg-elevated);
+      overflow: hidden;
+      color: var(--color-text-soft);
+      user-select: none;
+      -webkit-user-select: none;
+      transition: padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-viewport {
+      position: relative;
+      z-index: var(--z-layer-1);
+      width: 100%;
+      flex: 1;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-viewport--bottom {
+      flex: 1;
+      min-height: 145px;
+      margin-top: 0;
+      padding: 6px 16px 12px;
+      justify-content: center;
+    }
+
+    body.is-expanded .hero-viewport.is-hidden-stack {
+      display: none;
+    }
+
+    body.has-open-game .hero-viewport--bottom {
+      display: none;
+    }
+
+    body.has-open-game .hero-viewport {
+      height: 25vh;
+      min-height: 170px;
+      padding: 6px 0;
+    }
+
+    body.has-open-game .glass-slab {
+      width: min(320px, 52vw, 28vh);
+    }
+
+    body.has-open-game .app-dock {
+      transform: scale(0.68);
+      transform-origin: bottom center;
+    }
+
+    body.is-expanded {
+      height: 100vh;
+      min-height: 100vh;
+      overflow: hidden;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    body.is-expanded .hero-viewport {
+      flex: none;
+      height: auto;
+      justify-content: flex-start;
+      padding: 14px 0 10px;
+    }
+
+    /* 1. SOFT NATURAL ABSTRACT BACKGROUND (DEEP BLACK + SAGE GREEN, SLATE BLUE, TERRACOTTA ORANGE) */
+    .ice-background {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-base);
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, var(--color-bg-slate) 0%, var(--color-bg-elevated) 55%, var(--color-bg-night) 100%);
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.62;
+      will-change: transform;
+    }
+
+    .bubble-1 {
+      width: 52vw;
+      height: 52vw;
+      background: radial-gradient(circle, var(--color-emerald-mid) 0%, var(--color-emerald-dark) 60%, transparent 100%);
+      top: -18%;
+      left: -12%;
+      animation: drift-1 18s ease-in-out infinite alternate;
+    }
+
+    .bubble-2 {
+      width: 48vw;
+      height: 48vw;
+      background: radial-gradient(circle, var(--color-sky-500) 0%, var(--color-sky-700) 62%, transparent 100%);
+      bottom: -22%;
+      right: -10%;
+      animation: drift-2 22s ease-in-out infinite alternate;
+    }
+
+    .bubble-3 {
+      width: 38vw;
+      height: 38vw;
+      background: radial-gradient(circle, var(--color-copper-400) 0%, var(--color-copper-700) 62%, transparent 100%);
+      top: 26%;
+      left: 34%;
+      opacity: 0.52;
+      animation: drift-3 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift-1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(26vw, 22vh) scale(1.15); }
+    }
+
+    @keyframes drift-2 {
+      0%   { transform: translate(0, 0) scale(1.1); }
+      100% { transform: translate(-24vw, -18vh) scale(0.92); }
+    }
+
+    @keyframes drift-3 {
+      0%   { transform: translate(0, 0) scale(0.95); }
+      100% { transform: translate(-14vw, 18vh) scale(1.2); }
+    }
+
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

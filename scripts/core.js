@@ -1,0 +1,694 @@
+    const stage = document.getElementById("wheelStage");
+    const helpHintWrap = document.getElementById("helpHintWrap");
+    const helpHintBtn = document.getElementById("helpHintBtn");
+    const helpHintTerminal = document.getElementById("helpHintTerminal");
+    const helpHintTyped = document.getElementById("helpHintTyped");
+    const gameHelpWrap = document.getElementById("gameHelpWrap");
+    const gameHelpBtn = document.getElementById("gameHelpBtn");
+    const gameConsoleHint = document.getElementById("gameConsoleHint");
+    const gameConsoleTyped = document.getElementById("gameConsoleTyped");
+    const GAME_CONSOLE_TEXT = "F/J Steer • D/K Fire • E/I Spread • A/; Dash • S/L Brake/Boost • Space Hop — You can only fire on the left side with the left fire button, and you can only fire on the right side with the right fire button.";
+    let currentHintText = "Drag, scroll, hold ▲/▼, or double-click a tile — Front: About Me";
+    let helpTypeTimer = null;
+    let gameConsoleTimer = null;
+
+    function startConsoleTypewriter(targetEl, text, getTimer, setTimer, shouldContinue) {
+      const prev = getTimer();
+      if (prev) {
+        clearTimeout(prev);
+        setTimer(null);
+      }
+      targetEl.textContent = "";
+      let idx = 0;
+      const msPerChar = 150; // ~80 WPM (400 chars/min)
+      function typeNext() {
+        if (!shouldContinue()) return;
+        idx += 1;
+        targetEl.textContent = text.slice(0, idx);
+        if (idx < text.length) {
+          setTimer(setTimeout(typeNext, msPerChar));
+        } else {
+          setTimer(null);
+        }
+      }
+      setTimer(setTimeout(typeNext, msPerChar));
+    }
+
+    function closeHelpHint() {
+      if (helpTypeTimer) {
+        clearTimeout(helpTypeTimer);
+        helpTypeTimer = null;
+      }
+      helpHintTerminal.hidden = true;
+      helpHintBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function openHelpHint() {
+      helpHintTerminal.hidden = false;
+      helpHintBtn.setAttribute("aria-expanded", "true");
+      startConsoleTypewriter(
+        helpHintTyped,
+        currentHintText,
+        () => helpTypeTimer,
+        (t) => { helpTypeTimer = t; },
+        () => !helpHintTerminal.hidden
+      );
+    }
+
+    helpHintBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (helpHintTerminal.hidden) openHelpHint();
+      else closeHelpHint();
+    });
+
+    function closeGameHelp() {
+      if (gameConsoleTimer) {
+        clearTimeout(gameConsoleTimer);
+        gameConsoleTimer = null;
+      }
+      gameConsoleHint.hidden = true;
+      gameHelpBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function openGameHelp() {
+      gameConsoleHint.hidden = false;
+      gameHelpBtn.setAttribute("aria-expanded", "true");
+      startConsoleTypewriter(
+        gameConsoleTyped,
+        GAME_CONSOLE_TEXT,
+        () => gameConsoleTimer,
+        (t) => { gameConsoleTimer = t; },
+        () => !gameConsoleHint.hidden && activeInnerApp === "game"
+      );
+    }
+
+    gameHelpBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (gameConsoleHint.hidden) openGameHelp();
+      else closeGameHelp();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!helpHintTerminal.hidden && !helpHintWrap.contains(e.target)) {
+        closeHelpHint();
+      }
+      if (!gameConsoleHint.hidden && !gameHelpWrap.contains(e.target)) {
+        closeGameHelp();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!helpHintTerminal.hidden) closeHelpHint();
+        if (!gameConsoleHint.hidden) closeGameHelp();
+      }
+    });
+    const topStage = document.getElementById("wheelStage");
+    const bottomStage = document.getElementById("wheelStageBottom");
+    const heroTop = document.getElementById("heroTop");
+    const heroBottom = document.getElementById("heroBottom");
+
+    // Inner-App Dock Manager (Game resets on minimize; C++ Visualizer keeps state in background)
+    const orbGame = document.getElementById("orbGame");
+    const orbCpp = document.getElementById("orbCpp");
+    const orbDns = document.getElementById("orbDns");
+    const orbRbac = document.getElementById("orbRbac");
+    const orbTls = document.getElementById("orbTls");
+    const orbThreads = document.getElementById("orbThreads");
+    const orbLinuxPerms = document.getElementById("orbLinuxPerms");
+    const orbLinuxProc = document.getElementById("orbLinuxProc");
+    const orbLinuxPam = document.getElementById("orbLinuxPam");
+    const orbLinuxKeyring = document.getElementById("orbLinuxKeyring");
+    const orbJava = document.getElementById("orbJava");
+
+    // Wait 250ms after load so tiles settle, then drop & bounce each marble off the glass tiles
+    const allOrbs = [orbGame, orbCpp, orbDns, orbRbac, orbTls, orbThreads, orbLinuxPerms, orbLinuxProc, orbLinuxPam, orbLinuxKeyring, orbJava];
+    allOrbs.forEach((orb) => orb.classList.add("is-pre-drop"));
+    setTimeout(() => {
+      allOrbs.forEach((orb, idx) => {
+        setTimeout(() => {
+          orb.classList.remove("is-pre-drop");
+          orb.classList.add("is-dropping");
+          orb.addEventListener("animationend", () => {
+            orb.classList.remove("is-dropping");
+          }, { once: true });
+        }, idx * 70);
+      });
+    }, 250);
+
+    const gameSection = document.getElementById("marbleGameSection");
+    const cppSection = document.getElementById("cppAppSection");
+    const dnsSection = document.getElementById("dnsAppSection");
+    const rbacSection = document.getElementById("rbacAppSection");
+    const tlsSection = document.getElementById("tlsAppSection");
+    const threadsSection = document.getElementById("threadsAppSection");
+    const linuxPermsSection = document.getElementById("linuxPermsAppSection");
+    const linuxProcSection = document.getElementById("linuxProcAppSection");
+    const linuxPamSection = document.getElementById("linuxPamAppSection");
+    const linuxKeyringSection = document.getElementById("linuxKeyringAppSection");
+
+    const gameMinimizeBtn = document.getElementById("gameMinimizeBtn");
+    const cppMinimizeBtn = document.getElementById("cppMinimizeBtn");
+    const dnsMinimizeBtn = document.getElementById("dnsMinimizeBtn");
+    const rbacMinimizeBtn = document.getElementById("rbacMinimizeBtn");
+    const tlsMinimizeBtn = document.getElementById("tlsMinimizeBtn");
+    const threadsMinimizeBtn = document.getElementById("threadsMinimizeBtn");
+    const linuxPermsMinimizeBtn = document.getElementById("linuxPermsMinimizeBtn");
+    const linuxProcMinimizeBtn = document.getElementById("linuxProcMinimizeBtn");
+    const linuxPamMinimizeBtn = document.getElementById("linuxPamMinimizeBtn");
+    const linuxKeyringMinimizeBtn = document.getElementById("linuxKeyringMinimizeBtn");
+
+    let activeInnerApp = null; // "game" | "cpp" | "dns" | "rbac" | "tls" | "threads" | null
+    let onResetGameHook = null;
+    let onResizeGameHook = null;
+    let onResizeCppHook = null;
+    let onResizeDnsHook = null;
+    let onResizeRbacHook = null;
+    let onResizeTlsHook = null;
+    let onResizeThreadsHook = null;
+
+    function setActiveInnerApp(nextApp) {
+      if (activeInnerApp === "game" && nextApp !== "game" && typeof onResetGameHook === "function") {
+        onResetGameHook(); // Only the game restarts new when minimized
+      }
+      activeInnerApp = nextApp;
+      document.body.classList.toggle("has-open-game", activeInnerApp === "game");
+      document.body.classList.toggle("is-cpp-fullscreen", activeInnerApp === "cpp");
+      document.body.classList.toggle("is-dns-fullscreen", activeInnerApp === "dns");
+      document.body.classList.toggle("is-rbac-fullscreen", activeInnerApp === "rbac");
+      document.body.classList.toggle("is-tls-fullscreen", activeInnerApp === "tls");
+      document.body.classList.toggle("is-threads-fullscreen", activeInnerApp === "threads");
+      document.body.classList.toggle("is-linux-perms-fullscreen", activeInnerApp === "linuxPerms");
+      document.body.classList.toggle("is-linux-proc-fullscreen", activeInnerApp === "linuxProc");
+      document.body.classList.toggle("is-linux-pam-fullscreen", activeInnerApp === "linuxPam");
+      document.body.classList.toggle("is-linux-keyring-fullscreen", activeInnerApp === "linuxKeyring");
+
+      gameSection.classList.toggle("is-hidden", activeInnerApp !== "game");
+      cppSection.classList.toggle("is-hidden", activeInnerApp !== "cpp");
+      dnsSection.classList.toggle("is-hidden", activeInnerApp !== "dns");
+      rbacSection.classList.toggle("is-hidden", activeInnerApp !== "rbac");
+      tlsSection.classList.toggle("is-hidden", activeInnerApp !== "tls");
+      threadsSection.classList.toggle("is-hidden", activeInnerApp !== "threads");
+      linuxPermsSection.classList.toggle("is-hidden", activeInnerApp !== "linuxPerms");
+      linuxProcSection.classList.toggle("is-hidden", activeInnerApp !== "linuxProc");
+      linuxPamSection.classList.toggle("is-hidden", activeInnerApp !== "linuxPam");
+      linuxKeyringSection.classList.toggle("is-hidden", activeInnerApp !== "linuxKeyring");
+
+      orbGame.classList.toggle("is-active-app", activeInnerApp === "game");
+      orbCpp.classList.toggle("is-active-app", activeInnerApp === "cpp");
+      orbDns.classList.toggle("is-active-app", activeInnerApp === "dns");
+      orbRbac.classList.toggle("is-active-app", activeInnerApp === "rbac");
+      orbTls.classList.toggle("is-active-app", activeInnerApp === "tls");
+      orbThreads.classList.toggle("is-active-app", activeInnerApp === "threads");
+      orbLinuxPerms.classList.toggle("is-active-app", activeInnerApp === "linuxPerms");
+      orbLinuxProc.classList.toggle("is-active-app", activeInnerApp === "linuxProc");
+      orbLinuxPam.classList.toggle("is-active-app", activeInnerApp === "linuxPam");
+      orbLinuxKeyring.classList.toggle("is-active-app", activeInnerApp === "linuxKeyring");
+
+      if (activeInnerApp !== "game") {
+        closeGameHelp();
+      }
+
+      const hooks = { game: onResizeGameHook, cpp: onResizeCppHook, dns: onResizeDnsHook, rbac: onResizeRbacHook, tls: onResizeTlsHook, threads: onResizeThreadsHook };
+      if (activeInnerApp && typeof hooks[activeInnerApp] === "function") {
+        requestAnimationFrame(hooks[activeInnerApp]);
+      }
+    }
+
+    document.querySelectorAll(".cpp-mini-logo-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tileIdx = Number(btn.dataset.homeTile);
+        setActiveInnerApp(null);
+        if (typeof bottomWheel !== "undefined") bottomWheel.snapToSlab(tileIdx);
+      });
+    });
+
+    let marbleLaunchTimer = null;
+
+    function launchMarbleToApp(orb, appName) {
+      if (activeInnerApp === appName) {
+        setActiveInnerApp(null);
+        return;
+      }
+      if (marbleLaunchTimer) {
+        clearTimeout(marbleLaunchTimer);
+        marbleLaunchTimer = null;
+      }
+      allOrbs.forEach((o) => o.classList.remove("is-launching"));
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setActiveInnerApp(appName);
+        return;
+      }
+      void orb.offsetWidth;
+      orb.classList.add("is-launching");
+      marbleLaunchTimer = setTimeout(() => {
+        marbleLaunchTimer = null;
+        orb.classList.remove("is-launching");
+        setActiveInnerApp(appName);
+      }, 340);
+    }
+
+    orbGame.addEventListener("click", () => launchMarbleToApp(orbGame, "game"));
+    orbCpp.addEventListener("click", () => launchMarbleToApp(orbCpp, "cpp"));
+    orbDns.addEventListener("click", () => launchMarbleToApp(orbDns, "dns"));
+    orbRbac.addEventListener("click", () => launchMarbleToApp(orbRbac, "rbac"));
+    orbTls.addEventListener("click", () => launchMarbleToApp(orbTls, "tls"));
+    orbThreads.addEventListener("click", () => launchMarbleToApp(orbThreads, "threads"));
+    orbLinuxPerms.addEventListener("click", () => launchMarbleToApp(orbLinuxPerms, "linuxPerms"));
+    orbLinuxProc.addEventListener("click", () => launchMarbleToApp(orbLinuxProc, "linuxProc"));
+    orbLinuxPam.addEventListener("click", () => launchMarbleToApp(orbLinuxPam, "linuxPam"));
+    orbLinuxKeyring.addEventListener("click", () => launchMarbleToApp(orbLinuxKeyring, "linuxKeyring"));
+
+    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn, linuxPamMinimizeBtn, linuxKeyringMinimizeBtn].forEach((btn) => {
+      btn.addEventListener("click", () => setActiveInnerApp(null));
+    });
+
+
+
+    let expandedWheel = null;
+    let expandedIndex = null;
+
+    // Snappy Glass physics (in "tab steps", where 1.0 = one folder tab)
+    const DRAG_SENSITIVITY = 0.0075;
+    const WHEEL_SPEED = 0.0011;
+    const FRICTION = 0.92;
+    const SNAP_SPEED = 0.22;
+
+    // Hold-to-spin tuning
+    const HOLD_DELAY = 160;
+    const HOLD_MAX_SPEED = 0.065;
+
+    const LOGO_OFFSET_RATIO = 0.055;
+    const TAB_STEP_Y_RATIO = 0.14;
+
+    const articleTag = document.getElementById("articleTag");
+    const deckTiles = Array.from(document.querySelectorAll(".deck-tile"));
+    let activeDeckIndex = 0;
+
+    function mod(n, m) {
+      return ((n % m) + m) % m;
+    }
+
+    function renderDeck() {
+      deckTiles.forEach((tile, i) => {
+        const rel = mod(i - activeDeckIndex, deckTiles.length);
+        const isActive = rel === 0;
+        tile.classList.toggle("is-active-tile", isActive);
+        tile.style.zIndex = 30 - rel * 10;
+        tile.style.opacity = rel === 0 ? "1" : rel === 1 ? "0.7" : "0.45";
+        tile.style.pointerEvents = isActive ? "auto" : "none";
+        tile.style.transform = `translate3d(${rel * 10}px, ${rel * 10}px, 0) scale(${1 - rel * 0.015})`;
+
+        tile.querySelectorAll(".vtab-btn").forEach((btn) => {
+          btn.classList.toggle("is-active", Number(btn.dataset.target) === activeDeckIndex);
+        });
+      });
+    }
+
+    document.querySelectorAll(".vtab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDeckIndex = Number(btn.dataset.target);
+        renderDeck();
+      });
+    });
+
+    renderDeck();
+
+    function createWheelController(stageEl, heroEl, otherHeroEl) {
+      const wheelSlabs = Array.from(stageEl.querySelectorAll(".glass-slab"));
+      const COUNT = wheelSlabs.length;
+      let currentStep = 0;
+      let velocity = 0;
+      let targetStep = null;
+      let lastMoveDir = 1;
+      let wheelNeedsRender = true;
+      let wheelTransitionUntil = 0;
+
+      let isDragging = false;
+      let lastY = 0;
+      let dragDistance = 0;
+      let pointerDownSlab = null;
+
+      let isHoldingArrow = false;
+      let holdDir = 0;
+      let holdStartTime = 0;
+      let activeArrowBtn = null;
+
+      const controller = {
+        stageEl,
+        slabs: wheelSlabs,
+        snapToSlab,
+        stepWheel,
+        renderWheel,
+        openSlabByIndex
+      };
+
+      function renderWheel() {
+        const isThisExpanded = expandedWheel === controller && expandedIndex !== null;
+        if (isThisExpanded) {
+          wheelSlabs.forEach((slab, i) => {
+            const isStanding = i === expandedIndex;
+            slab.classList.toggle("is-standing", isStanding);
+            slab.classList.toggle("is-front", isStanding);
+            if (isStanding) {
+              slab.style.zIndex = 300;
+              slab.style.opacity = "1";
+              slab.style.setProperty("--sheen", "50%");
+              slab.style.transform = "translate3d(0, 0, 0) perspective(1100px) rotateX(0deg) scale(1)";
+            } else {
+              slab.style.zIndex = 10;
+              slab.style.opacity = "0";
+              slab.style.pointerEvents = "none";
+            }
+          });
+          return;
+        }
+
+        wheelSlabs.forEach((slab) => {
+          slab.classList.remove("is-standing");
+          slab.style.pointerEvents = "";
+        });
+
+        const slabHeight = wheelSlabs[0].offsetHeight || 220;
+        const slabWidth = wheelSlabs[0].offsetWidth || 460;
+        const stepX = slabWidth * LOGO_OFFSET_RATIO;
+        const stepY = slabHeight * TAB_STEP_Y_RATIO;
+
+        let frontSlab = wheelSlabs[0];
+        let bestFrontDist = Infinity;
+        const maxVis = COUNT - 1;
+
+        wheelSlabs.forEach((slab, i) => {
+          const rawPos = mod(maxVis - (i - currentStep), COUNT);
+          let pos;
+          let zIndex;
+          let opacity;
+
+          if (rawPos <= maxVis) {
+            pos = maxVis > 0 ? (rawPos / maxVis) * 2 : 2;
+            zIndex = Math.round(100 + pos * 50);
+            opacity = 0.68 + (pos / 2) * 0.32;
+          } else {
+            const t = rawPos - maxVis;
+            const eased = t * t * (3 - 2 * t);
+            pos = 2 * (1 - eased);
+            if (lastMoveDir < 0) {
+              zIndex = Math.round(100 + pos * 50);
+              opacity = 0.68 + (pos / 2) * 0.32;
+            } else {
+              zIndex = 60;
+              opacity = 0.62;
+            }
+          }
+
+          const offsetFromCenter = pos - 1;
+          const x = offsetFromCenter * stepX;
+          const y = offsetFromCenter * stepY;
+          const scale = 0.86 + (pos / 2) * 0.14;
+          const tiltX = 56 - offsetFromCenter * 2;
+          const sheen = 50 + offsetFromCenter * 35;
+
+          slab.style.zIndex = zIndex;
+          slab.style.opacity = opacity.toFixed(3);
+          slab.style.setProperty("--sheen", `${sheen.toFixed(1)}%`);
+          slab.style.transform =
+            `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) perspective(1100px) rotateX(${tiltX.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+
+          const distToFront = Math.min(Math.abs(rawPos - maxVis), Math.abs(rawPos - maxVis + COUNT));
+          if (distToFront < bestFrontDist) {
+            bestFrontDist = distToFront;
+            frontSlab = slab;
+          }
+        });
+
+        wheelSlabs.forEach((slab) => {
+          slab.classList.toggle("is-front", slab === frontSlab);
+        });
+      }
+
+      function openSlabByIndex(index) {
+        if (typeof setActiveInnerApp === "function") setActiveInnerApp(null);
+        expandedWheel = controller;
+        expandedIndex = index;
+        snapToSlab(index);
+        currentStep = index;
+        targetStep = null;
+        velocity = 0;
+        if (otherHeroEl) otherHeroEl.classList.add("is-hidden-stack");
+        if (heroEl) heroEl.classList.remove("is-hidden-stack");
+        document.body.classList.add("is-expanded");
+        const targetSlab = wheelSlabs[index];
+        articleTag.textContent = `${targetSlab.dataset.name} — Article & Resume`;
+        if (targetSlab.dataset.tileTarget !== undefined) {
+          activeDeckIndex = Number(targetSlab.dataset.tileTarget);
+          renderDeck();
+        }
+        renderWheel();
+      }
+
+      function snapToSlab(index) {
+        let delta = mod(index - currentStep, COUNT);
+        if (delta > COUNT / 2) delta -= COUNT;
+        if (delta !== 0) lastMoveDir = delta > 0 ? 1 : -1;
+        targetStep = currentStep + delta;
+        velocity = 0;
+        wheelNeedsRender = true;
+      }
+
+      function stepWheel(dir) {
+        const base = targetStep !== null ? targetStep : Math.round(currentStep);
+        lastMoveDir = dir >= 0 ? 1 : -1;
+        targetStep = base + dir;
+        velocity = 0;
+        wheelNeedsRender = true;
+      }
+
+      function animate() {
+        const prevStep = currentStep;
+        if (isHoldingArrow) {
+          if (performance.now() - holdStartTime >= HOLD_DELAY) {
+            targetStep = null;
+            lastMoveDir = holdDir >= 0 ? 1 : -1;
+            velocity += (holdDir * HOLD_MAX_SPEED - velocity) * 0.14;
+            currentStep += velocity;
+            wheelNeedsRender = true;
+          }
+        } else if (!isDragging) {
+          if (targetStep !== null) {
+            const diff = targetStep - currentStep;
+            if (Math.abs(diff) > 0.0001) lastMoveDir = diff > 0 ? 1 : -1;
+            currentStep += diff * SNAP_SPEED;
+            if (Math.abs(diff) < 0.001) {
+              currentStep = targetStep;
+              targetStep = null;
+            }
+            wheelNeedsRender = true;
+          } else if (Math.abs(velocity) > 0.0005) {
+            lastMoveDir = velocity > 0 ? 1 : -1;
+            currentStep += velocity;
+            velocity *= FRICTION;
+            if (Math.abs(velocity) < 0.003) {
+              targetStep = Math.round(currentStep);
+              velocity = 0;
+            }
+            wheelNeedsRender = true;
+          }
+        } else {
+          wheelNeedsRender = true;
+        }
+
+        if (performance.now() < wheelTransitionUntil) {
+          wheelNeedsRender = true;
+        }
+
+        if (wheelNeedsRender || currentStep !== prevStep) {
+          renderWheel();
+          wheelNeedsRender = false;
+        }
+        requestAnimationFrame(animate);
+      }
+
+      stageEl.querySelectorAll(".arrow-btn").forEach((btn) => {
+        btn.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          isHoldingArrow = true;
+          holdDir = btn.dataset.dir === "up" ? -1 : 1;
+          holdStartTime = performance.now();
+          activeArrowBtn = btn;
+          btn.classList.add("holding");
+        });
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            stepWheel(btn.dataset.dir === "up" ? -1 : 1);
+          }
+        });
+      });
+
+      function releaseArrowHold() {
+        if (!isHoldingArrow) return;
+        const heldDuration = performance.now() - holdStartTime;
+        const dir = holdDir;
+        isHoldingArrow = false;
+        holdDir = 0;
+        if (activeArrowBtn) {
+          activeArrowBtn.classList.remove("holding");
+          activeArrowBtn = null;
+        }
+        if (heldDuration < HOLD_DELAY) stepWheel(dir);
+      }
+
+      window.addEventListener("pointerup", releaseArrowHold);
+      window.addEventListener("pointercancel", releaseArrowHold);
+
+      wheelSlabs.forEach((slab) => {
+        slab.addEventListener("dblclick", (e) => {
+          if (e.target.closest(".arrow-btn") || e.target.closest(".close-standing-btn")) return;
+          if (slab.dataset.url) {
+            window.open(slab.dataset.url, "_blank", "noopener,noreferrer");
+            return;
+          }
+          if (expandedIndex === null) {
+            openSlabByIndex(Number(slab.dataset.index));
+          }
+        });
+      });
+
+      stageEl.addEventListener("pointerdown", (e) => {
+        if (expandedIndex !== null) return;
+        if (e.target.closest(".arrow-btn") || e.target.closest(".close-standing-btn")) return;
+        isDragging = true;
+        targetStep = null;
+        velocity = 0;
+        lastY = e.clientY;
+        dragDistance = 0;
+        pointerDownSlab = e.target.closest(".glass-slab");
+        stageEl.classList.add("dragging");
+      });
+
+      stageEl.addEventListener("pointermove", (e) => {
+        if (!isDragging || expandedIndex !== null) return;
+        const dy = e.clientY - lastY;
+        lastY = e.clientY;
+        dragDistance += Math.abs(dy);
+        if (dragDistance > 4 && !stageEl.hasPointerCapture(e.pointerId)) {
+          stageEl.setPointerCapture(e.pointerId);
+        }
+        const deltaStep = dy * DRAG_SENSITIVITY;
+        if (deltaStep !== 0) lastMoveDir = deltaStep > 0 ? 1 : -1;
+        currentStep += deltaStep;
+        velocity = deltaStep;
+        wheelNeedsRender = true;
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        stageEl.classList.remove("dragging");
+        if (dragDistance < 6 && pointerDownSlab) {
+          snapToSlab(Number(pointerDownSlab.dataset.index));
+        } else if (Math.abs(velocity) < 0.003) {
+          targetStep = Math.round(currentStep);
+        }
+        pointerDownSlab = null;
+      }
+
+      stageEl.addEventListener("pointerup", endDrag);
+      stageEl.addEventListener("pointercancel", endDrag);
+
+      stageEl.addEventListener("wheel", (e) => {
+        if (expandedIndex !== null) return;
+        e.preventDefault();
+        targetStep = null;
+        velocity += -e.deltaY * WHEEL_SPEED;
+        if (velocity !== 0) lastMoveDir = velocity > 0 ? 1 : -1;
+        wheelNeedsRender = true;
+      }, { passive: false });
+
+      window.addEventListener("resize", () => {
+        wheelNeedsRender = true;
+      });
+
+      renderWheel();
+      requestAnimationFrame(animate);
+      return controller;
+    }
+
+    const topWheel = createWheelController(topStage, heroTop, heroBottom);
+    const bottomWheel = createWheelController(bottomStage, heroBottom, heroTop);
+
+    function closeSlab() {
+      if (expandedIndex === null) return;
+      const prevWheel = expandedWheel;
+      expandedWheel = null;
+      expandedIndex = null;
+      if (heroTop) heroTop.classList.remove("is-hidden-stack");
+      if (heroBottom) heroBottom.classList.remove("is-hidden-stack");
+      document.body.classList.remove("is-expanded");
+      if (prevWheel) prevWheel.renderWheel();
+      topWheel.renderWheel();
+      bottomWheel.renderWheel();
+    }
+
+    // Architecture Decks: Tech-stack filter badges & embedded slide viewer
+    const stackFilterBtns = Array.from(document.querySelectorAll(".stack-filter-btn"));
+    const deckProjectCards = Array.from(document.querySelectorAll(".deck-project-card"));
+    const deckBrowserView = document.getElementById("deckBrowserView");
+    const deckViewerPanel = document.getElementById("deckViewerPanel");
+    const deckViewerFrame = document.getElementById("deckViewerFrame");
+    const deckViewerTitle = document.getElementById("deckViewerTitle");
+    const deckViewerExtLink = document.getElementById("deckViewerExtLink");
+    const deckViewerBackBtn = document.getElementById("deckViewerBackBtn");
+
+    stackFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stack = btn.dataset.stack;
+        stackFilterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        deckProjectCards.forEach((card) => {
+          const stacks = (card.dataset.stacks || "").split(/\s+/);
+          card.classList.toggle("is-hidden-card", stack !== "all" && !stacks.includes(stack));
+        });
+      });
+    });
+
+    document.querySelectorAll(".deck-open-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.dataset.deckSrc;
+        if (!src) return;
+        const title = btn.dataset.deckTitle || "Architecture Deck";
+        if (typeof setActiveInnerApp === "function") setActiveInnerApp(null);
+        if (expandedIndex !== 1 || expandedWheel !== topWheel) topWheel.openSlabByIndex(1);
+        deckViewerTitle.textContent = title;
+        deckViewerFrame.src = src;
+        deckViewerExtLink.href = src;
+        deckBrowserView.style.display = "none";
+        deckViewerPanel.classList.add("is-open");
+      });
+    });
+
+    if (deckViewerBackBtn) {
+      deckViewerBackBtn.addEventListener("click", () => {
+        deckViewerPanel.classList.remove("is-open");
+        deckViewerFrame.src = "";
+        deckBrowserView.style.display = "";
+      });
+    }
+
+    document.querySelectorAll(".close-standing-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeSlab();
+      });
+    });
+
+    // Keyboard arrow & Escape support
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && expandedIndex !== null) {
+        closeSlab();
+        return;
+      }
+      if (expandedIndex !== null) return;
+      if (e.key === "ArrowUp") topWheel.stepWheel(-1);
+      if (e.key === "ArrowDown") topWheel.stepWheel(1);
+    });
+

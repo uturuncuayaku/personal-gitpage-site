@@ -1,0 +1,314 @@
+    /* 5. EXPANDED STACKED GLASS DECK WITH VERTICAL LEFT TABS */
+    .article-shell {
+      position: relative;
+      z-index: var(--z-layer-2);
+      align-self: flex-start;
+      width: calc(100% - 12px);
+      flex: 1;
+      min-height: calc(100vh - 240px);
+      margin-top: 8px;
+      margin-bottom: 6px;
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    body.is-expanded .article-shell {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .deck-tile {
+      position: absolute;
+      inset: 0;
+      min-height: 480px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
+      color: var(--color-text-soft);
+      transform-origin: top left;
+      will-change: transform, opacity;
+
+      background: linear-gradient(
+        135deg,
+        rgba(9, 14, 19, 0.76) 0%,
+        rgba(13, 19, 25, 0.68) 50%,
+        rgba(8, 13, 18, 0.78) 100%
+      );
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.38);
+      box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.24),
+        0 6px 0 rgba(107, 163, 140, 0.18),
+        0 28px 60px rgba(0, 0, 0, 0.62),
+        inset 0 1px 2px rgba(255, 255, 255, 0.42),
+        inset 0 -2px 10px rgba(0, 0, 0, 0.35);
+
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, border-color 0.25s ease;
+    }
+
+    .deck-tile.is-active-tile {
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    /* Left-hand vertical tabs: About | Skills | Github */
+    .vertical-tabs {
+      width: 54px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .vtab-btn {
+      flex: 1;
+      appearance: none;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: transparent;
+      color: rgba(226, 232, 240, 0.62);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .vtab-btn:first-child {
+      /* Since rotated 180deg, first-child's border-bottom is at the top visually; use border-top */
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .vtab-btn:last-child {
+      border-bottom: none;
+    }
+
+    .vtab-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--color-white);
+    }
+
+    .vtab-btn.is-active {
+      background: rgba(107, 163, 140, 0.22);
+      color: var(--color-text);
+      box-shadow: inset -3px 0 0 var(--color-emerald-mid);
+    }
+
+    .deck-body {
+      flex: 1;
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+    }
+
+    .article-meta {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 14px;
+    }
+
+    .article-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-emerald-mid);
+      font-weight: 700;
+    }
+
+    .article-hint {
+      font-size: 0.8rem;
+      color: var(--color-text-dim);
+    }
+
+    .writing-area {
+      flex: 1;
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      outline: none;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      color: var(--color-text-soft);
+    }
+
+    .writing-area h2 {
+      font-family: "JetBrains Mono", "Fira Code", Consolas, ui-monospace, monospace;
+      font-size: 1.18rem;
+      letter-spacing: -0.01em;
+      color: var(--color-emerald-300);
+      margin: 22px 0 10px;
+      font-weight: 600;
+    }
+
+    .writing-area h2:first-child {
+      margin-top: 0;
+    }
+
+    .writing-area p {
+      color: var(--color-text-soft);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
+      margin-bottom: 12px;
+    }
+
+    .writing-area ul {
+      list-style: none;
+      padding-left: 0;
+      display: grid;
+      gap: 10px;
+      color: var(--color-text-soft);
+      margin-bottom: 14px;
+    }
+
+    .writing-area li {
+      position: relative;
+      margin-bottom: 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(6, 10, 14, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 4px 14px rgba(0, 0, 0, 0.28);
+      color: var(--color-text-soft);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
+    }
+
+    .writing-area li strong {
+      color: var(--color-text);
+    }
+
+    /* Electric pulse around the border of each individual project tile */
+    .writing-area li::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      pointer-events: none;
+      background: conic-gradient(
+        from var(--project-pulse-angle),
+        transparent 0deg,
+        transparent 215deg,
+        rgba(16, 185, 129, 0.45) 255deg,
+        rgba(134, 239, 172, 0.92) 295deg,
+        rgba(255, 255, 255, 1) 324deg,
+        rgba(56, 189, 248, 0.85) 346deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(var(--color-white) 0 0) content-box, linear-gradient(var(--color-white) 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(var(--color-white) 0 0) content-box, linear-gradient(var(--color-white) 0 0);
+      mask-composite: exclude;
+      animation:
+        projectElectricSpin 3.4s linear infinite,
+        projectElectricGlow 1.7s ease-in-out infinite;
+    }
+
+    .writing-area li:nth-child(2n)::before {
+      animation-delay: -0.9s, -0.45s;
+    }
+
+    .writing-area li:nth-child(3n)::before {
+      animation-delay: -1.8s, -0.9s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .writing-area li::before {
+        animation: none;
+        opacity: 0.45;
+      }
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .bio-specs {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 14px;
+      margin: 8px 0 14px;
+      font-size: var(--text-md);
+    }
+
+    .bio-specs dt {
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .bio-specs dd {
+      margin: 0;
+    }
+
+    .link-copper { color: var(--color-orange-300); }
+    .link-sky { color: var(--color-sky-300); }
+    .link-emerald { color: var(--color-emerald-300); }
+
+    .skill-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      background: rgba(107, 163, 140, 0.16);
+      border: 1px solid rgba(107, 163, 140, 0.36);
+      color: var(--color-emerald-100);
+    }
+
+    .portfolio-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .portfolio-item {
+      display: block;
+      text-decoration: none;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .portfolio-item:hover {
+      background: rgba(94, 140, 168, 0.18);
+      border-color: rgba(94, 140, 168, 0.48);
+      transform: translateY(-2px);
+    }
+
+    .portfolio-item-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: 5px;
+    }
+
+    .portfolio-item-desc {
+      font-size: 0.84rem;
+      color: var(--color-text-dim);
+    }
+

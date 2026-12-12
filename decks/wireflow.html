@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireflow Systems — Enterprise Identity &amp; Document Platform Deck</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://uturuncuayaku.github.io/decks/wireflow.html#software",
+        "name": "Wireflow Systems",
+        "description": "Self-hosted enterprise identity and application ecosystem hosting Ajaia Text Editor and NutriScan360 with Keycloak OIDC/PKCE, TLS 1.3 clamping via mkcert, Prisma + PostgreSQL, S3-compatible object storage, and Mailpit SMTP verification.",
+        "programmingLanguage": ["TypeScript", "SQL", "HTML", "CSS"],
+        "runtimePlatform": "Node.js / Next.js / Docker",
+        "author": {
+          "@type": "Person",
+          "@id": "https://uturuncuayaku.github.io/#person",
+          "name": "Andres Trujillo"
+        }
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://uturuncuayaku.github.io/decks/wireflow.html#article",
+        "headline": "Wireflow Systems — Enterprise Identity & Document Platform Architecture",
+        "description": "12-slide technical architecture deck covering system boundaries, OIDC + PKCE authentication, TLS 1.3 clamping, dual-tier Prisma/S3 persistence, Mailpit SMTP testing, and security invariants.",
+        "about": { "@id": "https://uturuncuayaku.github.io/decks/wireflow.html#software" },
+        "author": {
+          "@type": "Person",
+          "@id": "https://uturuncuayaku.github.io/#person",
+          "name": "Andres Trujillo"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #14171d;
+      --card-deep: #0e1116;
+      --border: #262b36;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #6ba38c;
+      --accent2: #86efac;
+      --blue: #60a5fa;
+      --amber: #d48c62;
+      --rose: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .progress-bar { height: 3px; background: #1a1f29; width: 100%; flex-shrink: 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0%; transition: width 0.25s ease; }
+    main.deck-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 32px; min-height: 0; }
+    .slide { display: none; width: min(1060px, 100%); max-height: calc(100vh - 96px); overflow-y: auto; flex-direction: column; gap: 16px; padding-right: 4px; }
+    .slide.is-active { display: flex; }
+    .kicker { font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent2); }
+    h1 { font-size: clamp(1.85rem, 3.5vw, 2.7rem); line-height: 1.15; color: #f8fafc; }
+    h2 { font-size: clamp(1.3rem, 2.3vw, 1.75rem); color: #f8fafc; line-height: 1.25; }
+    p, li { color: #cbd5e1; line-height: 1.56; font-size: 0.92rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--blue); }
+    .badge.green { color: var(--accent2); }
+    .badge.amber { color: var(--amber); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 17px; display: flex; flex-direction: column; gap: 8px; }
+    .card-title { font-size: 0.94rem; font-weight: 700; color: #f8fafc; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stat-num { font-family: ui-monospace, Consolas, monospace; font-size: 1.7rem; font-weight: 700; color: var(--accent2); }
+    .stat-label { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+    pre, code { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
+    code { color: #e2e8f0; background: #0d1016; padding: 1px 5px; border-radius: 4px; border: 1px solid #1e2430; }
+    pre { background: #07090c; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; color: #cbd5e1; line-height: 1.48; }
+    ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    li strong { color: #f8fafc; }
+    .diagram-box { background: var(--card-deep); border: 1px solid var(--border); border-radius: 12px; padding: 12px; overflow-x: auto; }
+    .diagram-box svg { display: block; width: 100%; height: auto; min-width: 680px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent2); font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    td { color: #cbd5e1; }
+    .pill { font-family: ui-monospace, Consolas, monospace; font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); background: #0b0d10; color: var(--accent2); }
+    .pill.warn { color: var(--amber); }
+    .pill.sec { color: var(--blue); }
+    footer.controls { display: flex; align-items: center; justify-content: space-between; padding: 11px 28px; border-top: 1px solid var(--border); background: #0d1015; flex-shrink: 0; }
+    .ctrl-btn { appearance: none; background: var(--card); border: 1px solid var(--border); color: #f8fafc; padding: 7px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .ctrl-btn:hover { border-color: var(--accent2); }
+    .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; border-color: var(--border); }
+    .counter { font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="deck-stage">
+    <!-- Slide 1: Executive Overview -->
+    <section class="slide is-active">
+      <div class="kicker">Enterprise Infrastructure · Self-Hosted Identity &amp; App Ecosystem</div>
+      <h1>Wireflow Systems</h1>
+      <p>A self-hosted, zero-trust enterprise ecosystem powering two core web applications—<strong>Ajaia Text Editor</strong> and <strong>NutriScan360</strong>—behind unified Keycloak OIDC/PKCE SSO, strict TLS 1.3 transport clamping, Prisma + PostgreSQL, S3-compatible object storage, and isolated Mailpit SMTP verification.</p>
+      <div class="badges">
+        <span class="badge green">Ajaia Text Editor</span>
+        <span class="badge green">NutriScan360</span>
+        <span class="badge">Keycloak OIDC / PKCE</span>
+        <span class="badge">Prisma + PostgreSQL</span>
+        <span class="badge">S3-Compatible Storage</span>
+        <span class="badge amber">mkcert TLS 1.3</span>
+        <span class="badge">Mailpit SMTP</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-num">Zero-Trust</div>
+          <div class="stat-label">Every service boundary enforces TLS 1.3, OIDC/PKCE tokens, and least-privilege credentials—even on localhost.</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">5 Services</div>
+          <div class="stat-label">App Server, Keycloak IdP, PostgreSQL, S3 Object Store, and Mailpit SMTP orchestrated cleanly.</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">100% Local</div>
+          <div class="stat-label">Runs deterministically offline with zero external SaaS dependencies or secret leakage.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Ecosystem Applications -->
+    <section class="slide">
+      <div class="kicker">01 · Ecosystem Applications</div>
+      <h2>Two Web Apps, One Zero-Trust Identity &amp; Data Backbone</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Ajaia Text Editor <span class="pill">Workspace App</span></div>
+          <ul>
+            <li><strong>Stack:</strong> Next.js App Router + Tiptap rich-text canvas, collaborative sharing, and file import/export.</li>
+            <li><strong>Identity:</strong> Migrated from local <code>UserContext</code> switching to unified Keycloak OIDC/PKCE SSO.</li>
+            <li><strong>Persistence:</strong> Document metadata &amp; share ACLs in PostgreSQL; binary attachments &amp; exports in S3.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">NutriScan360 <span class="pill sec">Nutrition App</span></div>
+          <ul>
+            <li><strong>Stack:</strong> Nutrition &amp; barcode scanning web application integrated into the Wireflow SSO realm.</li>
+            <li><strong>Identity:</strong> Shares the same Keycloak realm, JWKS verification, and <code>HttpOnly</code> session boundaries.</li>
+            <li><strong>Persistence:</strong> Scan history &amp; nutrition logs in PostgreSQL; label/product media stored in private S3 buckets.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: System Architecture & Module Boundaries (SVG) -->
+    <section class="slide">
+      <div class="kicker">02 · System Architecture &amp; Module Boundaries</div>
+      <h2>Layered Service Topology &amp; Protocol Boundaries</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireflow Systems Architecture Diagram">
+          <defs>
+            <marker id="wf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#86efac" />
+            </marker>
+            <marker id="wf-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
+            </marker>
+            <marker id="wf-arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d48c62" />
+            </marker>
+          </defs>
+
+          <!-- Client -->
+          <rect x="20" y="120" width="150" height="90" rx="10" fill="#14171d" stroke="#60a5fa" stroke-width="1.5" />
+          <text x="95" y="152" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Browser Client</text>
+          <text x="95" y="172" text-anchor="middle" fill="#94a3b8" font-size="11">Tiptap Rich-Text UI</text>
+          <text x="95" y="190" text-anchor="middle" fill="#60a5fa" font-size="10" font-family="monospace">HTTPS · TLS 1.3</text>
+
+          <!-- Next.js App -->
+          <rect x="250" y="95" width="210" height="140" rx="10" fill="#14171d" stroke="#86efac" stroke-width="1.8" />
+          <text x="355" y="124" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Wireflow App (Next.js)</text>
+          <text x="355" y="144" text-anchor="middle" fill="#cbd5e1" font-size="11">App Router · API Routes</text>
+          <text x="355" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11">OIDC Callback &amp; RBAC Guard</text>
+          <rect x="272" y="178" width="166" height="40" rx="6" fill="#0b0d10" stroke="#262b36" />
+          <text x="355" y="196" text-anchor="middle" fill="#86efac" font-size="10" font-family="monospace">Prisma Client + AWS SDK v3</text>
+          <text x="355" y="210" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">app.wireflow.local:3000</text>
+
+          <!-- Keycloak -->
+          <rect x="570" y="20" width="210" height="90" rx="10" fill="#14171d" stroke="#60a5fa" stroke-width="1.5" />
+          <text x="675" y="48" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Keycloak IdP</text>
+          <text x="675" y="66" text-anchor="middle" fill="#cbd5e1" font-size="11">OIDC + PKCE · JWKS · RBAC</text>
+          <text x="675" y="86" text-anchor="middle" fill="#60a5fa" font-size="10" font-family="monospace">auth.wireflow.local:8443</text>
+
+          <!-- PostgreSQL -->
+          <rect x="570" y="130" width="210" height="82" rx="10" fill="#14171d" stroke="#86efac" stroke-width="1.5" />
+          <text x="675" y="158" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">PostgreSQL</text>
+          <text x="675" y="176" text-anchor="middle" fill="#cbd5e1" font-size="11">Docs · Shares · AssetRefs · Audit</text>
+          <text x="675" y="194" text-anchor="middle" fill="#86efac" font-size="10" font-family="monospace">postgres:5432 (Private Net)</text>
+
+          <!-- S3 Object Store -->
+          <rect x="570" y="232" width="210" height="82" rx="10" fill="#14171d" stroke="#d48c62" stroke-width="1.5" />
+          <text x="675" y="260" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">S3-Compatible Store</text>
+          <text x="675" y="278" text-anchor="middle" fill="#cbd5e1" font-size="11">Attachments · Exports · Snapshots</text>
+          <text x="675" y="296" text-anchor="middle" fill="#d48c62" font-size="10" font-family="monospace">s3.wireflow.local:9000</text>
+
+          <!-- Mailpit -->
+          <rect x="805" y="20" width="100" height="90" rx="10" fill="#14171d" stroke="#d48c62" stroke-width="1.5" />
+          <text x="855" y="50" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Mailpit</text>
+          <text x="855" y="68" text-anchor="middle" fill="#cbd5e1" font-size="10">SMTP :1025</text>
+          <text x="855" y="84" text-anchor="middle" fill="#d48c62" font-size="10">UI :8025</text>
+
+          <!-- Arrows -->
+          <line x1="170" y1="165" x2="246" y2="165" stroke="#86efac" stroke-width="1.8" marker-end="url(#wf-arrow)" />
+          <text x="208" y="156" text-anchor="middle" fill="#86efac" font-size="9" font-family="monospace">TLS 1.3</text>
+
+          <path d="M 460 125 L 515 125 L 515 65 L 566 65" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#wf-arrow-blue)" />
+          <text x="515" y="56" text-anchor="middle" fill="#60a5fa" font-size="9" font-family="monospace">OIDC</text>
+
+          <line x1="460" y1="171" x2="566" y2="171" stroke="#86efac" stroke-width="1.6" marker-end="url(#wf-arrow)" />
+          <text x="513" y="163" text-anchor="middle" fill="#86efac" font-size="9" font-family="monospace">Prisma</text>
+
+          <path d="M 460 205 L 515 205 L 515 273 L 566 273" fill="none" stroke="#d48c62" stroke-width="1.6" marker-end="url(#wf-arrow-amber)" />
+          <text x="515" y="288" text-anchor="middle" fill="#d48c62" font-size="9" font-family="monospace">S3 API</text>
+
+          <line x1="780" y1="65" x2="801" y2="65" stroke="#d48c62" stroke-width="1.6" marker-end="url(#wf-arrow-amber)" />
+        </svg>
+      </div>
+      <p>All external traffic enters over <strong>TLS 1.3</strong>; database and SMTP ports remain isolated on the internal bridge network.</p>
+    </section>
+
+    <!-- Slide 4: Identity & Auth Flow (OIDC + PKCE Sequence SVG) -->
+    <section class="slide">
+      <div class="kicker">03 · Identity &amp; Authentication Flow</div>
+      <h2>OIDC Authorization Code + PKCE (S256) Sequence</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OIDC PKCE Sequence Diagram">
+          <defs>
+            <marker id="seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#86efac" />
+            </marker>
+            <marker id="seq-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
+            </marker>
+          </defs>
+          <!-- Lifelines -->
+          <rect x="40" y="14" width="140" height="32" rx="6" fill="#14171d" stroke="#60a5fa" />
+          <text x="110" y="34" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Browser</text>
+          <line x1="110" y1="46" x2="110" y2="295" stroke="#262b36" stroke-dasharray="4 4" />
+
+          <rect x="380" y="14" width="160" height="32" rx="6" fill="#14171d" stroke="#86efac" />
+          <text x="460" y="34" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Wireflow App</text>
+          <line x1="460" y1="46" x2="460" y2="295" stroke="#262b36" stroke-dasharray="4 4" />
+
+          <rect x="730" y="14" width="150" height="32" rx="6" fill="#14171d" stroke="#60a5fa" />
+          <text x="805" y="34" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Keycloak IdP</text>
+          <line x1="805" y1="46" x2="805" y2="295" stroke="#262b36" stroke-dasharray="4 4" />
+
+          <!-- Steps -->
+          <line x1="110" y1="74" x2="454" y2="74" stroke="#86efac" stroke-width="1.5" marker-end="url(#seq-arrow)" />
+          <text x="282" y="67" text-anchor="middle" fill="#cbd5e1" font-size="11">1. GET /api/auth/login</text>
+
+          <line x1="460" y1="108" x2="116" y2="108" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#seq-arrow-blue)" />
+          <text x="288" y="101" text-anchor="middle" fill="#60a5fa" font-size="10" font-family="monospace">2. Set HttpOnly state+code_verifier; 302 /auth?code_challenge=S256(...)</text>
+
+          <line x1="110" y1="144" x2="799" y2="144" stroke="#86efac" stroke-width="1.5" marker-end="url(#seq-arrow)" />
+          <text x="455" y="137" text-anchor="middle" fill="#cbd5e1" font-size="11">3. User authenticates at Keycloak (credentials / MFA / email verify)</text>
+
+          <line x1="805" y1="178" x2="116" y2="178" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#seq-arrow-blue)" />
+          <text x="460" y="171" text-anchor="middle" fill="#60a5fa" font-size="10" font-family="monospace">4. 302 /api/auth/callback?code=...&amp;state=...</text>
+
+          <line x1="110" y1="212" x2="454" y2="212" stroke="#86efac" stroke-width="1.5" marker-end="url(#seq-arrow)" />
+          <text x="282" y="205" text-anchor="middle" fill="#cbd5e1" font-size="11">5. Forward code + state; verify state cookie matches</text>
+
+          <line x1="460" y1="246" x2="799" y2="246" stroke="#86efac" stroke-width="1.5" marker-end="url(#seq-arrow)" />
+          <text x="630" y="239" text-anchor="middle" fill="#86efac" font-size="10" font-family="monospace">6. POST /token (code + code_verifier) -&gt; ID/Access JWT</text>
+
+          <line x1="460" y1="280" x2="116" y2="280" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#seq-arrow-blue)" />
+          <text x="288" y="273" text-anchor="middle" fill="#cbd5e1" font-size="11">7. Verify JWT via JWKS + nonce; mint HttpOnly session cookie</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Slide 5: RBAC & Session Enforcement -->
+    <section class="slide">
+      <div class="kicker">04 · Authorization &amp; RBAC</div>
+      <h2>Claims Mapping &amp; Fail-Closed Session Enforcement</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Token &amp; Session Contract</div>
+          <ul>
+            <li><strong>JWKS Verification:</strong> Access/ID tokens are verified against Keycloak's <code>/protocol/openid-connect/certs</code> endpoint with strict <code>iss</code>, <code>aud</code>, <code>exp</code>, and <code>nonce</code> checks.</li>
+            <li><strong>Role Extraction:</strong> Realm/client roles (<code>realm_access.roles</code>) map into Wireflow's internal RBAC context on every request.</li>
+            <li><strong>Zero Client Trust:</strong> The browser never holds raw bearer tokens in <code>localStorage</code>; API routes read only encrypted <code>HttpOnly</code> session cookies.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Document Permission Matrix</div>
+          <table>
+            <thead><tr><th>Role</th><th>Read</th><th>Edit</th><th>Share / ACL</th><th>Delete</th></tr></thead>
+            <tbody>
+              <tr><td><code>owner</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td><code>editor</code></td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+              <tr><td><code>viewer</code></td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+              <tr><td><code>auditor</code></td><td>Meta</td><td>No</td><td>Audit Log</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Transport Security & TLS 1.3 Clamping -->
+    <section class="slide">
+      <div class="kicker">05 · Transport Security</div>
+      <h2>Local CA Hierarchy &amp; TLS 1.3 Clamping (mkcert)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Why Clamp to TLS 1.3?</div>
+          <ul>
+            <li>Eliminates legacy cipher suites (RSA key exchange, CBC padding oracles, TLS 1.0/1.1/1.2 downgrade paths).</li>
+            <li>Enforces forward secrecy (ECDHE) and AEAD ciphers (<code>TLS_AES_256_GCM_SHA384</code> / <code>TLS_CHACHA20_POLY1305_SHA256</code>) across every local service boundary.</li>
+            <li>Browser-trusted via <code>mkcert -install</code> Root CA; Node.js trusts the same CA via <code>NODE_EXTRA_CA_CERTS</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Custom HTTPS Server Clamping</div>
+          <pre>import https from "node:https";
+import fs from "node:fs";
+
+const tlsOptions = {
+  key: fs.readFileSync("certs/app.wireflow.local-key.pem"),
+  cert: fs.readFileSync("certs/app.wireflow.local.pem"),
+  minVersion: "TLSv1.3",
+  maxVersion: "TLSv1.3",
+};
+
+https.createServer(tlsOptions, nextHandler).listen(3000);</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Document Storage & Persistence Layer -->
+    <section class="slide">
+      <div class="kicker">06 · Dual-Tier Persistence</div>
+      <h2>PostgreSQL Metadata + S3-Compatible Object Storage</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Tier 1 · Relational Metadata (Prisma + Postgres)</div>
+          <ul>
+            <li>Stores structured identity links (<code>keycloakSub</code>), workspaces, Tiptap JSON document state, share ACLs, and immutable audit events.</li>
+            <li>Indexed foreign keys and composite uniqueness prevent duplicate permission rows or orphaned shares.</li>
+            <li>Row-level ownership checks execute inside Prisma queries before any mutation or presigned URL issuance.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Tier 2 · Binary Assets (S3-Compatible Store)</div>
+          <ul>
+            <li>Offloads large attachments, Markdown/PDF exports, and versioned binary snapshots out of PostgreSQL.</li>
+            <li><strong>Private by Default:</strong> Bucket ACLs deny all public reads; clients receive short-lived (60s) presigned PUT/GET URLs only after RBAC authorization.</li>
+            <li>Every object records a <code>sha256</code> digest in Postgres for integrity verification.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Relational Schema & Transactional Isolation -->
+    <section class="slide">
+      <div class="kicker">07 · Data Model (prisma/schema.prisma)</div>
+      <h2>Schema Contracts &amp; Cascade Invariants</h2>
+      <pre>model User {
+  id          String   @id @default(uuid())
+  keycloakSub String   @unique
+  email       String   @unique
+  documents   Document[]
+  shares      Share[]
+}
+
+model Document {
+  id        String     @id @default(uuid())
+  title     String
+  content   Json
+  ownerId   String
+  owner     User       @relation(fields: [ownerId], references: [id])
+  shares    Share[]
+  assets    AssetRef[]
+}
+
+model Share {
+  id         String   @id @default(uuid())
+  documentId String
+  userId     String
+  role       String   @default("viewer") // viewer | editor
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([documentId, userId])
+}
+
+model AssetRef {
+  id         String   @id @default(uuid())
+  documentId String
+  s3Key      String   @unique
+  sha256     String
+  sizeBytes  Int
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+}</pre>
+    </section>
+
+    <!-- Slide 9: Email & Verification Pipeline (Mailpit) -->
+    <section class="slide">
+      <div class="kicker">08 · Email &amp; Verification Pipeline</div>
+      <h2>Isolated SMTP Capture &amp; Auth Testing via Mailpit</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Why Mailpit?</div>
+          <ul>
+            <li><strong>Zero External Leakage:</strong> Intercepts all outbound SMTP traffic from Keycloak (registration verify, password reset, MFA notices) and Wireflow (share invites) on port <code>1025</code>.</li>
+            <li><strong>Interactive Inspection:</strong> Web UI on <code>:8025</code> renders HTML/plain-text bodies, headers, and SPF/link targets without touching real inboxes.</li>
+            <li><strong>Deterministic CI/E2E:</strong> Integration tests poll Mailpit's JSON API (<code>GET /api/v1/messages</code>) to extract verification tokens automatically.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Automated Verification Flow</div>
+          <pre>// E2E test extracts Keycloak verification link from Mailpit
+const res = await fetch("http://mailpit:8025/api/v1/messages");
+const { messages } = await res.json();
+const latest = messages.find(m =&gt; m.To[0].Address === testEmail);
+const detail = await fetch(`http://mailpit:8025/api/v1/message/${latest.ID}`);
+// Parse verification URL -&gt; complete OIDC onboarding</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10: Security Invariants & Hardening -->
+    <section class="slide">
+      <div class="kicker">09 · Security Invariants &amp; Hardening</div>
+      <h2>Defense-in-Depth Across Service Boundaries</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Secret &amp; Cookie Boundaries</div>
+          <ul>
+            <li><strong>No <code>NEXT_PUBLIC_</code> Secrets:</strong> OIDC client secret, S3 access keys, and <code>DATABASE_URL</code> exist exclusively in server-side runtime env.</li>
+            <li><strong>Cookie Flags:</strong> Session &amp; PKCE state cookies enforce <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, and short TTLs.</li>
+            <li><strong>CSP &amp; Headers:</strong> Strict Content-Security-Policy, <code>X-Content-Type-Options: nosniff</code>, and <code>Strict-Transport-Security</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Service &amp; Dependency Discipline</div>
+          <ul>
+            <li><strong>Least-Privilege DB &amp; S3:</strong> Keycloak and Wireflow use separate PostgreSQL schemas/roles; S3 credentials are scoped to a single bucket prefix.</li>
+            <li><strong>Input &amp; Content Hygiene:</strong> Tiptap schema validation + server-side sanitization prevents stored XSS in collaborative documents.</li>
+            <li><strong>Zero-Bloat Stack:</strong> Minimal audited dependencies—no unverified auth wrappers or redundant ORMs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11: Deployment Topology & Orchestration -->
+    <section class="slide">
+      <div class="kicker">10 · Deployment Topology</div>
+      <h2>Containerized Local Orchestration &amp; Boot Order</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Service Dependency Graph</div>
+          <pre>postgres (5432, healthcheck: pg_isready)
+  ├──&gt; keycloak (8443 TLS, realm import + Mailpit SMTP)
+  └──&gt; wireflow-app (3000 TLS, Prisma migrate + Next.js)
+
+s3-store (9000 TLS, private bucket init)
+  └──&gt; wireflow-app (presigned URLs + asset cleanup)
+
+mailpit (1025 SMTP / 8025 UI)
+  └──&gt; keycloak &amp; wireflow-app (outbound SMTP sink)</pre>
+        </div>
+        <div class="card">
+          <div class="card-title">Operational Guardrails</div>
+          <ul>
+            <li><strong>Deterministic Seeding:</strong> Realm JSON export + idempotent Prisma migrations bootstrap a ready-to-test tenant on first <code>docker compose up</code>.</li>
+            <li><strong>Health-Gated Startup:</strong> App server waits for Postgres readiness and Keycloak OIDC discovery endpoint before accepting traffic.</li>
+            <li><strong>Clean Teardown:</strong> Named volumes isolate persistent state; ephemeral test runs wipe cleanly with <code>compose down -v</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12: Engineering Tradeoffs & Next Milestones -->
+    <section class="slide">
+      <div class="kicker">11 · Engineering Tradeoffs &amp; Roadmap</div>
+      <h2>Pragmatic Tradeoffs &amp; Next Architectural Steps</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Documented Tradeoffs</div>
+          <ul>
+            <li><strong>Keycloak vs. Lightweight Auth:</strong> Higher RAM footprint (~512MB) traded for battle-tested OIDC/PKCE, JWKS rotation, MFA, and enterprise SSO parity.</li>
+            <li><strong>Presigned S3 URLs vs. Proxy Uploads:</strong> Slightly more complex CORS/TLS setup, but keeps Node.js event loops free of multi-megabyte binary streams.</li>
+            <li><strong>mkcert Local CA vs. Self-Signed:</strong> Requires one-time local CA install, but eliminates browser TLS warnings and matches production TLS 1.3 behavior.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Next Milestones</div>
+          <ul>
+            <li><strong>CRDT Real-Time Sync:</strong> WebSocket Yjs provider authenticated via short-lived OIDC tokens for multi-cursor editing.</li>
+            <li><strong>WebAuthn / FIDO2 Step-Up:</strong> Require hardware key re-verification in Keycloak before destructive document or ACL actions.</li>
+            <li><strong>Automated CI Gate:</strong> Headless Playwright + Mailpit E2E suite verifying full PKCE login, S3 upload, and RBAC denial on every commit.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <button type="button" class="ctrl-btn" id="prevBtn">← Prev</button>
+    <span class="counter" id="slideCounter">Slide 1 / 12</span>
+    <button type="button" class="ctrl-btn" id="nextBtn">Next →</button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const progressFill = document.getElementById("progressFill");
+    const slideCounter = document.getElementById("slideCounter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let current = 0;
+
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === current));
+      slideCounter.textContent = `Slide ${current + 1} / ${slides.length}`;
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = current === 0;
+      nextBtn.textContent = current === slides.length - 1 ? "Done" : "Next →";
+      slides[current].scrollTop = 0;
+    }
+
+    prevBtn.addEventListener("click", () => showSlide(current - 1));
+    nextBtn.addEventListener("click", () => showSlide(current + 1));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        showSlide(current + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        showSlide(current - 1);
+      }
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>

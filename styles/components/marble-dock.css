@@ -1,0 +1,432 @@
+    /* 7. INNER-APP 3D LEAN-TO TENT GLASS MARBLE DRAWERS */
+    .app-dock {
+      position: relative;
+      z-index: var(--z-overlay);
+      margin: 6px 0;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0 12px;
+    }
+
+    body.is-expanded .app-dock {
+      display: none;
+    }
+
+    /* Lean-to tent drawer: sloped glass board into background + raised 3D ridge + front text face */
+    .marble-holder {
+      --drawer-accent: rgba(186, 255, 224, 0.85);
+      --drawer-glow: rgba(134, 239, 172, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .marble-holder[data-category="cpp"] { --drawer-accent: rgba(96, 165, 250, 0.92); --drawer-glow: rgba(96, 165, 250, 0.30); }
+    .marble-holder[data-category="java"] { --drawer-accent: rgba(251, 146, 60, 0.92); --drawer-glow: rgba(251, 146, 60, 0.30); }
+    .marble-holder[data-category="security"] { --drawer-accent: rgba(45, 212, 191, 0.92); --drawer-glow: rgba(45, 212, 191, 0.30); }
+    .marble-holder[data-category="games"] { --drawer-accent: rgba(134, 239, 172, 0.94); --drawer-glow: rgba(134, 239, 172, 0.32); }
+    .marble-holder[data-category="linux"] { --drawer-accent: rgba(163, 230, 53, 0.92); --drawer-glow: rgba(163, 230, 53, 0.30); }
+
+    .drawer-deck-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px 14px 8px;
+    }
+
+    .drawer-slope-board {
+      position: absolute;
+      inset: 0;
+      z-index: var(--z-layer-2);
+      pointer-events: none;
+      border-radius: 18px 18px 0 0;
+      background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%, rgba(255, 255, 255, 0.06) 100%),
+        linear-gradient(180deg, rgba(6, 10, 15, 0.32) 0%, rgba(14, 21, 28, 0.84) 100%);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-bottom: none;
+      box-shadow:
+        0 -12px 28px rgba(0, 0, 0, 0.52),
+        inset 0 1px 2px rgba(255, 255, 255, 0.34),
+        inset 0 -10px 20px rgba(0, 0, 0, 0.42);
+      transform-origin: bottom center;
+      transform: perspective(750px) rotateX(58deg);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .drawer-front-face {
+      position: relative;
+      z-index: var(--z-layer-4);
+      width: 100%;
+      margin-top: -1px;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px 7px;
+      border-radius: 0 0 14px 14px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(14, 20, 26, 0.88) 48%,
+        rgba(8, 12, 16, 0.94) 100%
+      );
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-top: 3px solid var(--drawer-accent);
+      box-shadow:
+        0 -3px 14px var(--drawer-glow),
+        0 2px 0 rgba(255, 255, 255, 0.20),
+        0 5px 0 rgba(107, 163, 140, 0.14),
+        0 16px 30px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transform-origin: top center;
+      transform: perspective(900px) rotateX(-12deg);
+      transition: box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .marble-holder:hover .drawer-slope-board {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .marble-holder:hover .drawer-front-face {
+      box-shadow:
+        0 -4px 18px var(--drawer-glow),
+        0 2px 0 rgba(255, 255, 255, 0.26),
+        0 5px 0 rgba(107, 163, 140, 0.20),
+        0 18px 34px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.68);
+    }
+
+    .holder-slots {
+      position: relative;
+      z-index: var(--z-layer-6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 2px;
+    }
+
+    .holder-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-text);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    }
+
+    .holder-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-sky-300);
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .marble-holder[data-category="cpp"] .holder-dot { background: var(--color-sky-400); color: var(--color-sky-400); }
+    .marble-holder[data-category="java"] .holder-dot { background: var(--color-orange-400); color: var(--color-orange-400); }
+    .marble-holder[data-category="security"] .holder-dot { background: var(--color-teal-400); color: var(--color-teal-400); }
+    .marble-holder[data-category="games"] .holder-dot { background: var(--color-emerald-300); color: var(--color-emerald-300); }
+    .marble-holder[data-category="linux"] .holder-dot { background: var(--color-lime-400); color: var(--color-lime-400); }
+
+    .marble-socket-empty {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px dashed rgba(251, 146, 60, 0.38);
+      background: radial-gradient(circle at 50% 55%, rgba(251, 146, 60, 0.08) 0%, rgba(8, 12, 16, 0.52) 72%);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.55);
+      color: rgba(253, 186, 116, 0.62);
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .marble-orb {
+      position: relative;
+      z-index: var(--z-layer-8);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      appearance: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+
+      /* 3D Bocce-Set Sphere Shading: sharp catchlight, rim bounce, deep core shadow */
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(212, 140, 98, 0.42) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(107, 163, 140, 0.52) 0%, rgba(40, 72, 80, 0.66) 54%, rgba(8, 12, 16, 0.94) 100%);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      box-shadow:
+        0 14px 22px rgba(0, 0, 0, 0.72),
+        0 4px 7px rgba(0, 0, 0, 0.65),
+        inset 4px 6px 10px rgba(255, 255, 255, 0.45),
+        inset -6px -12px 18px rgba(0, 0, 0, 0.72);
+
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.2s ease, opacity 0.25s ease;
+    }
+
+    .marble-orb::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: var(--z-layer-1);
+      background:
+        radial-gradient(circle at var(--spot-x, 30%) var(--spot-y, 24%), rgba(255, 255, 255, 0.75) 0%, rgba(186, 255, 224, 0.28) 18%, transparent 46%),
+        linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.28) 47%, rgba(186, 255, 224, 0.16) 53%, transparent 68%);
+      background-size: 100% 100%, 220% 220%;
+      background-position: 0 0, 145% -20%;
+      animation: marbleSpotSweep 4.6s ease-in-out infinite;
+    }
+
+    .holder-slots .marble-orb:nth-child(2)::before {
+      animation-delay: -1.5s;
+    }
+
+    .holder-slots .marble-orb:nth-child(3)::before {
+      animation-delay: -3.0s;
+    }
+
+    .marble-orb.orb-cpp {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(94, 140, 168, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(96, 165, 250, 0.52) 0%, rgba(26, 48, 70, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-dns {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(212, 140, 98, 0.52) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(234, 148, 96, 0.52) 0%, rgba(88, 46, 24, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-rbac {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(167, 139, 250, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(139, 148, 252, 0.50) 0%, rgba(40, 32, 74, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-tls {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(56, 189, 248, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(45, 212, 191, 0.50) 0%, rgba(18, 58, 64, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-threads {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(250, 204, 21, 0.45) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(234, 179, 8, 0.46) 0%, rgba(70, 52, 18, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-linux-perms {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(163, 230, 53, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(132, 204, 22, 0.48) 0%, rgba(36, 58, 18, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-linux-proc {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(52, 211, 153, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(16, 185, 129, 0.48) 0%, rgba(14, 52, 42, 0.68) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-linux-pam {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(134, 239, 172, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(34, 197, 94, 0.48) 0%, rgba(14, 58, 32, 0.72) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-linux-keyring {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(56, 189, 248, 0.48) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(14, 165, 233, 0.48) 0%, rgba(16, 48, 70, 0.72) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-orb.orb-java {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(251, 146, 60, 0.52) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(234, 88, 12, 0.48) 0%, rgba(76, 36, 14, 0.72) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
+    .marble-java-cup {
+      position: relative;
+      z-index: var(--z-layer-2);
+      width: 24px;
+      height: 24px;
+      margin-bottom: 2px;
+      stroke: var(--color-orange-200);
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.75));
+    }
+
+    .marble-orb:hover {
+      transform: translateY(2px);
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.72),
+        0 0 18px rgba(134, 239, 172, 0.28),
+        inset 0 4px 10px rgba(0, 0, 0, 0.55),
+        inset 0 -2px 4px rgba(255, 255, 255, 0.25);
+    }
+
+    .marble-orb:active {
+      transform: translateY(4px) scale(0.96);
+    }
+
+    .marble-orb.is-launching {
+      z-index: var(--z-top);
+      pointer-events: none;
+      animation: marbleLaunchOut 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes marbleLaunchOut {
+      0% {
+        transform: translateY(4px) scale(0.92);
+        opacity: 1;
+      }
+      45% {
+        transform: translateY(-38px) scale(1.75);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-56px) scale(2.35);
+        opacity: 0;
+      }
+    }
+
+    /* Home-load staggered drop & bounce off the glass tiles */
+    .marble-orb.is-pre-drop {
+      opacity: 0;
+      transform: translateY(-146px) scale(0.78);
+      pointer-events: none;
+    }
+
+    .marble-orb.is-dropping {
+      animation: marbleDropBounce 0.80s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes marbleDropBounce {
+      0% {
+        opacity: 0;
+        transform: translateY(-146px) scale(0.78) rotate(-16deg);
+      }
+      18% {
+        opacity: 1;
+      }
+      40% {
+        /* Single crisp bounce closer to the dock */
+        transform: translateY(-31px) scaleX(1.07) scaleY(0.93) rotate(6deg);
+      }
+      58% {
+        transform: translateY(-53px) scale(0.99) rotate(9deg);
+      }
+      80% {
+        /* Land cleanly in the dock */
+        transform: translateY(4px) scaleX(1.06) scaleY(0.94) rotate(-2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marble-orb.is-pre-drop { opacity: 1; transform: none; pointer-events: auto; }
+      .marble-orb.is-dropping { animation: none; }
+      .marble-orb.is-launching { animation: none; }
+      .marble-orb-ring { animation: none; }
+      .marble-orb::before { animation: none; opacity: 0.78; }
+    }
+
+    .marble-orb.is-active-app {
+      border-color: var(--color-emerald-300);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.6),
+        0 0 22px rgba(134, 239, 172, 0.42),
+        inset 0 2px 5px rgba(255, 255, 255, 0.75);
+    }
+
+    .marble-orb-ring {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      padding: 1.5px;
+      pointer-events: none;
+      background: conic-gradient(
+        from var(--marble-ring-angle),
+        rgba(116, 198, 157, 0.85) 0deg,
+        rgba(186, 255, 224, 0.96) 85deg,
+        rgba(94, 140, 168, 0.78) 175deg,
+        rgba(212, 140, 98, 0.74) 265deg,
+        rgba(116, 198, 157, 0.85) 360deg
+      );
+      -webkit-mask: linear-gradient(var(--color-white) 0 0) content-box, linear-gradient(var(--color-white) 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(var(--color-white) 0 0) content-box, linear-gradient(var(--color-white) 0 0);
+      mask-composite: exclude;
+      opacity: 0.82;
+      animation: marbleRingSpin 4.5s linear infinite;
+    }
+
+    .marble-orb-word {
+      position: relative;
+      z-index: var(--z-layer-2);
+      font-size: 0.52rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: rgba(13, 18, 22, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Inner-app visibility in bottom 50% */
+    .game-section.is-hidden,
+    .cpp-section.is-hidden,
+    .dns-section.is-hidden {
+      display: none;
+    }
+
