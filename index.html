@@ -575,7 +575,7 @@
           <button type="button" class="wireflow-tab-btn is-active" role="tab" aria-selected="true" data-wireflow-tab="overview">Overview &amp; Timeline</button>
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-1">01 · Docker &amp; Postgres</button>
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-2">02 · OIDC / PKCE &amp; Sessions</button>
-          <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-3">03 · RBAC &amp; MinIO Storage</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-3">03 · RBAC &amp; Garage Storage</button>
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-4">04 · Parallel Vitest Suite</button>
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-5">05 · Enterprise Skills &amp; Marbles</button>
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="sdlc-log">SDLC Log</button>
@@ -583,13 +583,13 @@
 
         <div class="writing-area wireflow-tab-panel is-active" data-wireflow-panel="overview">
           <h2>Wireflow Systems</h2>
-          <p><strong>Wireflow Systems</strong> is a self-hosted enterprise identity and application ecosystem powering two core web applications—<strong>Ajaia Text Editor</strong> (collaborative rich-text workspace) and <strong>NutriScan360</strong> (nutrition &amp; barcode scanning web app)—behind a unified Keycloak OIDC/PKCE SSO, TLS 1.3 transport clamping, PostgreSQL + MinIO persistence, and Mailpit SMTP verification.</p>
+          <p><strong>Wireflow Systems</strong> is a self-hosted enterprise identity and application ecosystem powering two core web applications—<strong>Ajaia Text Editor</strong> (collaborative rich-text workspace) and <strong>NutriScan360</strong> (nutrition &amp; barcode scanning web app)—behind a unified Keycloak OIDC/PKCE SSO, TLS 1.3 transport clamping, PostgreSQL + Garage S3 persistence, and Mailpit SMTP verification.</p>
 
           <dl class="bio-specs">
             <dt>Ecosystem Apps</dt><dd><strong>Ajaia Text Editor</strong> (Next.js + Tiptap) &amp; <strong>NutriScan360</strong> (Web App)</dd>
             <dt>Identity &amp; SSO</dt><dd>Keycloak OIDC Authorization Code + S256 PKCE, JWKS verification, shared RBAC</dd>
             <dt>Transport</dt><dd>Local CA via <code>mkcert</code> with strict TLS 1.3 clamping across service boundaries</dd>
-            <dt>Persistence</dt><dd>Prisma + PostgreSQL metadata paired with self-hosted MinIO private bucket storage</dd>
+            <dt>Persistence</dt><dd>Prisma + PostgreSQL metadata paired with self-hosted Garage S3 private bucket storage</dd>
             <dt>Email Pipeline</dt><dd>Mailpit isolated SMTP capture (<code>:1025</code>) and inspection API (<code>:8025</code>)</dd>
           </dl>
 
@@ -597,7 +597,7 @@
           <ul>
             <li><strong>01 · Docker &amp; PostgreSQL Foundation:</strong> Migrated Ajaia from single-file SQLite to a containerized PostgreSQL 16 instance (<code>wireflow?schema=ajaia</code>) with idempotent <code>upsert</code> seeding and a unique-hashed <code>ConsumedPkceAttempt</code> replay table.</li>
             <li><strong>02 · OIDC / PKCE &amp; Encrypted Sessions:</strong> Implemented S256 PKCE validation, <code>jose</code> <code>RS256</code> JWT verification, <code>A256GCM</code> encrypted <code>__Host-</code> session cookies, timeout-clamped token exchange, and idempotent <code>keycloakSub</code> user linking.</li>
-            <li><strong>03 · Document RBAC &amp; MinIO Storage:</strong> Added server-side <code>OWNER</code> / <code>ADMIN</code> / <code>EDITOR</code> / <code>VIEWER</code> enforcement, constant-time <code>SHA-256</code> asset verification, and HMAC-signed local MinIO presigned <code>PUT</code>/<code>GET</code> URLs with zero AWS SDK bloat.</li>
+            <li><strong>03 · Document RBAC &amp; Garage Storage:</strong> Added server-side <code>OWNER</code> / <code>ADMIN</code> / <code>EDITOR</code> / <code>VIEWER</code> enforcement, constant-time <code>SHA-256</code> asset verification, and HMAC-signed local Garage S3 presigned <code>PUT</code>/<code>GET</code> URLs with zero AWS SDK bloat.</li>
             <li><strong>04 · Parallel Isolated Vitest Suite:</strong> Built a <code>globalSetup</code> 8-worker schema pool in <code>wireflow_test</code> with per-test table truncation and deterministic pool-slot mapping—passing 18 test files (63 tests) in parallel.</li>
             <li><strong>05 · Enterprise Skills &amp; Portfolio Marbles:</strong> Standardized all 47 TypeScript files with JSDoc headers, codified the <code>wireflow-systems-architecture</code>, <code>typescript-effectiveness</code>, and <code>ts-file-headers</code> skills, and added interactive <strong>Docker</strong> and <strong>Postgres</strong> marbles to the portfolio dock.</li>
           </ul>
@@ -613,7 +613,7 @@
           <p><strong>Report Summary:</strong> For an enterprise multi-service platform handling concurrent collaborative edits, authentication state, and file metadata, an embedded single-file database introduces full-database write locking and cannot be shared cleanly across containers. In the Requirements &amp; Design phase, we selected containerized PostgreSQL 16 (<code>postgres:16-alpine</code>) inside <code>docker-compose.yml</code> with a persistent volume (<code>wireflow-pg-data</code>) and health check, isolating application tables inside a dedicated schema within the shared <code>wireflow</code> database.</p>
           <ul>
             <li>
-              <strong>Schema Design &amp; Guardrails:</strong> Defined optional <code>keycloakSub</code> on <code>User</code> for SSO linking, <code>AssetRef</code> for MinIO object metadata with cascading deletes, and <code>ConsumedPkceAttempt</code> with a unique <code>keyHash</code> index to block replayed OAuth callbacks at the database level.
+              <strong>Schema Design &amp; Guardrails:</strong> Defined optional <code>keycloakSub</code> on <code>User</code> for SSO linking, <code>AssetRef</code> for Garage S3 object metadata with cascading deletes, and <code>ConsumedPkceAttempt</code> with a unique <code>keyHash</code> index to block replayed OAuth callbacks at the database level.
               <div style="margin-top: 8px;">
                 <button type="button" class="wireflow-tab-btn is-active" data-open-deck-tile="6">Open Schema Deep-Dive &amp; Code →</button>
               </div>
@@ -647,16 +647,16 @@
         </div>
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-3">
-          <h2>03 · RBAC &amp; Self-Contained MinIO Storage</h2>
-          <p><strong>Report Summary:</strong> Document permissions and binary file uploads are enforced on the server before any database mutation or storage URL is signed. Because Wireflow runs as a self-contained Docker stack without AWS, we replaced AWS S3 SDK assumptions with a local MinIO container and HMAC-signed capability URLs.</p>
+          <h2>03 · RBAC &amp; Self-Contained Garage Storage</h2>
+          <p><strong>Report Summary:</strong> Document permissions and binary file uploads are enforced on the server before any database mutation or storage URL is signed. Because Wireflow runs as a self-contained Docker stack without AWS (and MinIO Community Edition was archived in 2026), we use a lightweight self-hosted <strong>Garage</strong> S3 container with HMAC-signed capability URLs.</p>
           <ul>
             <li><strong>Document Authorization Policy:</strong> Centralized <code>read</code>, <code>edit</code>, <code>delete</code>, and <code>share</code> checks in <code>document-authz.ts</code>, enforcing <code>OWNER</code>, <code>wireflow-admin</code> override, <code>EDITOR</code> write access, and <code>VIEWER</code> read-only access.</li>
-            <li><strong>Integrity &amp; Local Presigning:</strong> Scoped every object key to <code>ajaia/docs/&lt;documentId&gt;/</code>, verified object byte lengths and constant-time <code>SHA-256</code> digests, and minted short-lived HMAC-SHA256 tokens for <code>/api/storage/upload</code> (<code>PUT</code>) and <code>/api/storage/download</code> (<code>GET</code>) backed by MinIO (<code>:9000</code>).</li>
+            <li><strong>Integrity &amp; Local Presigning:</strong> Scoped every object key to <code>ajaia/docs/&lt;documentId&gt;/</code>, verified object byte lengths and constant-time <code>SHA-256</code> digests, and minted short-lived HMAC-SHA256 tokens for <code>/api/storage/upload</code> (<code>PUT</code>) and <code>/api/storage/download</code> (<code>GET</code>) backed by Garage (<code>:3900</code>).</li>
           </ul>
           <h2>Definitions &amp; Glossary</h2>
           <dl class="bio-specs">
             <dt>RBAC</dt><dd>Role-Based Access Control: gating actions based on a user's workspace role (<code>OWNER</code>, <code>EDITOR</code>, <code>VIEWER</code>) or global admin claim (<code>wireflow-admin</code>).</dd>
-            <dt>MinIO</dt><dd>A self-hosted, S3-compatible object storage server running in Docker for storing binary attachments, exports, and snapshots locally.</dd>
+            <dt>Garage</dt><dd>A lightweight, single-binary Rust S3-compatible object storage server running in Docker—actively maintained and replacing the archived MinIO Community Edition.</dd>
             <dt>Capability URL</dt><dd>A short-lived URL carrying an HMAC-SHA256 signature that authorizes one specific <code>PUT</code> or <code>GET</code> operation on a single bucket key until <code>exp</code>.</dd>
             <dt>SHA-256 Digest</dt><dd>A 64-character cryptographic fingerprint stored in PostgreSQL (<code>AssetRef.sha256</code>) to detect corrupted or tampered files in object storage.</dd>
           </dl>
@@ -667,7 +667,7 @@
           <p><strong>Report Summary:</strong> Testing against a real PostgreSQL container eliminates mock drift, but parallel test files sharing one schema will collide. We built a Vitest <code>globalSetup</code> harness that provisions a dedicated pool of 8 pre-pushed schemas inside a separate <code>wireflow_test</code> database.</p>
           <ul>
             <li><strong>Deterministic Worker Isolation:</strong> <code>global-setup.ts</code> pushes the Prisma schema once per worker slot (<code>vitest_worker_1..8</code>) before tests start and drops all test schemas on teardown. Capping <code>maxWorkers: 8</code> and mapping numeric <code>VITEST_WORKER_ID</code> directly guarantees zero cross-file collisions.</li>
-            <li><strong>Verified Coverage:</strong> Each test truncates only its own worker schema in <code>afterEach</code> (<code>TRUNCATE ... RESTART IDENTITY CASCADE</code>). The suite passes 18 test files (63 tests) covering PKCE, <code>nonce</code> binding, client-scoped roles, end-to-end OAuth callback replay &amp; unverified-email anti-squatting, JWE cookies, atomic user provisioning, RBAC, SHA-256 checks, and MinIO presigning.</li>
+            <li><strong>Verified Coverage:</strong> Each test truncates only its own worker schema in <code>afterEach</code> (<code>TRUNCATE ... RESTART IDENTITY CASCADE</code>). The suite passes 18 test files (63 tests) covering PKCE, <code>nonce</code> binding, client-scoped roles, end-to-end OAuth callback replay &amp; unverified-email anti-squatting, JWE cookies, atomic user provisioning, RBAC, SHA-256 checks, and Garage S3 presigning.</li>
           </ul>
           <h2>Definitions &amp; Glossary</h2>
           <dl class="bio-specs">
@@ -680,7 +680,7 @@
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-5">
           <h2>05 · Enterprise Skills, TypeScript Discipline &amp; Marbles</h2>
-          <p><strong>Report Summary:</strong> Once the PostgreSQL, OIDC/PKCE, MinIO, and parallel Vitest layers were verified, we codified those exact patterns into reusable agent skills and interactive portfolio marbles so both human developers and AI agents share a single source of truth as <strong>Ajaia Text Editor</strong> and <strong>NutriScan360</strong> evolve.</p>
+          <p><strong>Report Summary:</strong> Once the PostgreSQL, OIDC/PKCE, Garage S3, and parallel Vitest layers were verified, we codified those exact patterns into reusable agent skills and interactive portfolio marbles so both human developers and AI agents share a single source of truth as <strong>Ajaia Text Editor</strong> and <strong>NutriScan360</strong> evolve.</p>
           <ul>
             <li><strong>Repo-Specific Skill (<code>wireflow-systems-architecture</code>):</strong> Documents the single-stack Docker Compose topology, schema upgrades (<code>User.keycloakSub</code>, <code>AssetRef</code>, <code>ConsumedPkceAttempt</code>), security invariants, and 8-worker Vitest harness inside <code>.agents/skills/</code>.</li>
             <li><strong>TypeScript &amp; Header Discipline (<code>typescript-effectiveness</code> + <code>ts-file-headers</code>):</strong> Standardized JSDoc headers across all 47 <code>.ts</code> files with model attribution, skills used, and date, and enforced <code>tsc --noEmit</code> strictness (separating <code>SessionClaims</code> from <code>JWTPayload</code> index signatures).</li>
@@ -699,6 +699,12 @@
           <h2>SDLC Progress Log (Newest First)</h2>
           <p>Ongoing written changelog tracking each engineering decision, fix, and rationale across Wireflow Systems in standard Software Development Life Cycle terms (Requirements, Design, Implementation, Verification, Release).</p>
           <ul>
+            <li>
+              <span class="sdlc-entry-title">Replaced Archived MinIO CE with Lightweight Garage S3 Storage</span>
+              <span class="sdlc-entry-phase">Phase: Maintenance &amp; Migration</span>
+              Swapped out the archived MinIO Community Edition containers (<code>minio</code>, <code>minio-init</code>) in <em>docker-compose.yml</em> for single-binary <strong>Garage</strong> (<code>dxflrs/garage:v2.6.0</code>) configured via <em>garage.toml</em> so local S3 learning stays lightweight and actively maintained with no unpatched upstream image. Renamed <em>local-minio-presign.ts</em> and its test suite to <em>local-garage-presign.ts</em> / <em>local-garage-presign.test.ts</em> (updating mock endpoints in <em>presigned-urls.test.ts</em>), then synced <em>README.md</em> and <em>wireflow-systems-architecture/SKILL.md</em>. Verified with <code>tsc --noEmit</code> and 18/18 passing Vitest files (63 tests passed).
+              <time class="sdlc-entry-date" datetime="2026-12-12">2026-12-12</time>
+            </li>
             <li>
               <span class="sdlc-entry-title">Unverified-Email Anti-Squatting &amp; Pool-ID Isolation Fix</span>
               <span class="sdlc-entry-phase">Phase: Implementation &amp; Verification</span>
@@ -739,9 +745,13 @@
               <span class="sdlc-entry-title">Identity, PKCE &amp; Encrypted Session Layer</span>
               <span class="sdlc-entry-phase">Phase: Requirements &amp; Planning</span>
               <strong>Goal:</strong> Plan one shared Keycloak sign-in and session boundary for both Ajaia and NutriScan360 before migrating the text editor to multi-user access.<br />
+              <strong>Why Keycloak:</strong> Acts as a self-hosted identity provider handling login, registration, password hashing, email verification, roles, and signed OIDC tokens—keeping passwords out of app code while enabling SSO across Ajaia and NutriScan360 with no external auth SaaS.<br />
               <strong>PKCE &amp; Role Mapping:</strong> Planned S256 PKCE challenges (<em>oidc-pkce.ts</em>) so intercepted login codes cannot be exchanged, plus consistent Keycloak role/claim normalization (<em>keycloak-claims.ts</em>) so both apps read permissions the same way.<br />
               <strong>Token Checks &amp; Cookies:</strong> Planned asymmetric JWT verification (<em>jose-session.ts</em>) to confirm tokens truly came from Keycloak, paired with encrypted, host-only cookies (<em>session-cookie.ts</em>) so raw tokens and personal info stay out of browser storage.<br />
               <strong>Callback Safety &amp; Linking:</strong> Planned strict callback validation (<em>pkce-callback.ts</em>), Postgres-backed one-time replay blocking (<em>prisma-pkce-replay-store.ts</em>), bounded token-exchange timeouts (<em>pkce-token-callback.ts</em>) to avoid hanging logins, and verified-email account provisioning/linking (<em>provision-keycloak-user.ts</em>, <em>session-route.ts</em>, <em>route.ts</em>, <em>handlers.ts</em>) so accounts are never hijacked or duplicated.
+              <div style="margin-top: 8px;">
+                <button type="button" class="wireflow-tab-btn is-active" data-open-deck-tile="7">Open Keycloak &amp; OIDC Deep-Dive →</button>
+              </div>
               <time class="sdlc-entry-date" datetime="2026-12-11">2026-12-11</time>
             </li>
             <li>
@@ -786,12 +796,12 @@
   shares         Share[]
 }</code></pre>
 
-          <h2>2. <code>AssetRef</code> (MinIO Object Metadata &amp; Cascading Deletes)</h2>
-          <p>Instead of storing large images or PDFs directly inside PostgreSQL, we upload the raw file bytes to <strong>MinIO</strong> (object storage) and save a small pointer row (<code>AssetRef</code>) in PostgreSQL. If the parent <code>Document</code> is deleted, <code>onDelete: Cascade</code> tells PostgreSQL to automatically delete its <code>AssetRef</code> rows too.</p>
+          <h2>2. <code>AssetRef</code> (Garage S3 Object Metadata &amp; Cascading Deletes)</h2>
+          <p>Instead of storing large images or PDFs directly inside PostgreSQL, we upload the raw file bytes to <strong>Garage</strong> (lightweight S3-compatible object storage) and save a small pointer row (<code>AssetRef</code>) in PostgreSQL. If the parent <code>Document</code> is deleted, <code>onDelete: Cascade</code> tells PostgreSQL to automatically delete its <code>AssetRef</code> rows too.</p>
           <pre><code>model AssetRef {
   id         String   @id @default(uuid())
   documentId String
-  s3Key      String   @unique // Path in MinIO, e.g. "ajaia/docs/&lt;docId&gt;/diagram.png"
+  s3Key      String   @unique // Path in Garage, e.g. "ajaia/docs/&lt;docId&gt;/diagram.png"
   sha256     String            // 64-char cryptographic fingerprint to detect tampering
   sizeBytes  Int
   createdAt  DateTime @default(now())
@@ -814,13 +824,80 @@
           <dl class="bio-specs">
             <dt>keycloakSub</dt><dd>The unique Subject ID (<code>sub</code> claim) assigned by Keycloak to a user account; stays constant even if the user changes their email.</dd>
             <dt>SSO (Single Sign-On)</dt><dd>Logging in once with Keycloak to access both Ajaia Text Editor and NutriScan360 without separate passwords.</dd>
-            <dt>AssetRef</dt><dd>A lightweight PostgreSQL table row that tracks where a file lives in MinIO (<code>s3Key</code>), its byte size, and its <code>sha256</code> hash.</dd>
-            <dt>MinIO</dt><dd>Self-hosted, S3-compatible object storage running in Docker for binary files (images, PDFs, exports).</dd>
+            <dt>AssetRef</dt><dd>A lightweight PostgreSQL table row that tracks where a file lives in Garage (<code>s3Key</code>), its byte size, and its <code>sha256</code> hash.</dd>
+            <dt>Garage</dt><dd>Lightweight, self-hosted, S3-compatible object storage (single Rust binary) running in Docker for binary files (images, PDFs, exports).</dd>
             <dt>onDelete: Cascade</dt><dd>A database rule ensuring child rows (<code>AssetRef</code>, <code>Share</code>) are automatically deleted when their parent <code>Document</code> is deleted.</dd>
             <dt>ConsumedPkceAttempt</dt><dd>A database table that records used OAuth login attempts so a captured callback URL can never be replayed a second time.</dd>
             <dt>keyHash</dt><dd>A one-way SHA-256 hash of the OAuth <code>state</code>, <code>code_verifier</code> challenge, and authorization <code>code</code>, marked <code>@unique</code> so Postgres blocks duplicates.</dd>
             <dt>@@index([expiresAt])</dt><dd>A database index on the expiration timestamp so cleanup queries can delete expired rows quickly without scanning the whole table.</dd>
             <dt>P2002</dt><dd>Prisma's error code when PostgreSQL rejects a duplicate value in a <code>@unique</code> column.</dd>
+          </dl>
+          <div style="margin-top: 12px;">
+            <button type="button" class="game-btn" data-open-deck-tile="5">← Back to Wireflow</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tile 7: Wireflow Keycloak & OIDC Deep-Dive -->
+    <div class="deck-tile" data-component="deck-tile" data-deck-index="7" data-tab="wireflow-keycloak">
+      <nav class="vertical-tabs" aria-label="Section tabs">
+        <button type="button" class="vtab-btn" data-target="0">About</button>
+        <button type="button" class="vtab-btn" data-target="1">Skills</button>
+        <button type="button" class="vtab-btn" data-target="2">Github</button>
+        <button type="button" class="vtab-btn" data-target="3">Blog</button>
+        <button type="button" class="vtab-btn" data-target="4">Decks</button>
+        <button type="button" class="vtab-btn is-active" data-target="5">Wireflow</button>
+      </nav>
+      <section class="deck-body">
+        <div style="width: 100%; max-width: 72ch; margin: 0 auto 10px;">
+          <button type="button" class="game-btn" data-open-deck-tile="5">← Back</button>
+        </div>
+        <div class="article-meta">
+          <span class="article-tag">Keycloak &amp; OIDC — Flow &amp; Glossary</span>
+          <span class="article-hint">SDLC Log · Requirements &amp; Planning</span>
+        </div>
+        <div class="writing-area">
+          <h2>1. What Keycloak Is &amp; Why Wireflow Uses It</h2>
+          <p><strong>Keycloak</strong> is an open-source, self-hosted <strong>identity provider (IdP)</strong> that runs inside Wireflow Systems' Docker Compose stack alongside PostgreSQL and Garage. It owns the entire sign-in and account lifecycle—login screens, registration, password hashing, password resets, email verification, role management, and signed OpenID Connect (OIDC) tokens.</p>
+          <ul>
+            <li><strong>One login across both apps (SSO):</strong> <strong>Ajaia Text Editor</strong> and <strong>NutriScan360</strong> share one Keycloak realm and user directory instead of building and maintaining separate auth systems.</li>
+            <li><strong>No passwords in app code:</strong> Neither app ever receives, hashes, or stores a user's password—they only trust signed tokens issued by Keycloak.</li>
+            <li><strong>Zero SaaS lock-in:</strong> Runs entirely inside the local self-hosted stack with no external cloud auth vendor required.</li>
+            <li><strong>Standards-based:</strong> Uses OAuth 2.0, OIDC, and S256 PKCE, so the same identity setup covers web apps now and mobile clients like NutriScan360 later.</li>
+          </ul>
+
+          <h2>2. End-to-End Login Flow (TLS → Keycloak → Session)</h2>
+          <ul>
+            <li><strong>Local TLS 1.3 (<code>mkcert</code>):</strong> Encrypts traffic in transit between the browser, app, and Keycloak, and allows browsers to enforce <code>__Host-</code> / <code>Secure</code> cookies.</li>
+            <li><strong>Sign-in starts (<code>oidc-pkce.ts</code>):</strong> The app generates a random <code>code_verifier</code>, hashes it into an S256 <code>code_challenge</code>, and stores the secret with <code>state</code> in a temporary encrypted cookie.</li>
+            <li><strong>Keycloak authenticates the user:</strong> The user signs in or creates an account inside Keycloak. Keycloak redirects back with a short-lived authorization <code>code</code> and the original <code>state</code>.</li>
+            <li><strong>Callback checks &amp; replay lock (<code>pkce-callback.ts</code>, <code>prisma-pkce-replay-store.ts</code>):</strong> The app verifies <code>state</code> matches the cookie and records the attempt hash in PostgreSQL so the same callback URL can never be replayed.</li>
+            <li><strong>Bounded token exchange (<code>pkce-token-callback.ts</code>):</strong> The app sends the <code>code</code> and <code>code_verifier</code> directly to Keycloak with a strict timeout. Keycloak verifies the hash and returns signed tokens.</li>
+            <li><strong>Signature check &amp; role mapping (<code>jose-session.ts</code>, <code>keycloak-claims.ts</code>):</strong> Verifies Keycloak's asymmetric <code>RS256</code> signature and extracts roles strictly from the app's own client block.</li>
+            <li><strong>Safe account linking (<code>provision-keycloak-user.ts</code>):</strong> Matches returning users by <code>keycloakSub</code>, creates new users, or links an existing email only when Keycloak confirms <code>email_verified</code> is true.</li>
+            <li><strong>Encrypted cookie session (<code>session-cookie.ts</code>, <code>session-route.ts</code>, <code>route.ts</code>, <code>handlers.ts</code>):</strong> Seals a compact session inside an encrypted, host-only cookie (<code>__Host-</code>, <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>) so raw tokens and PII never sit in browser storage.</li>
+          </ul>
+
+          <h2>3. How This Differs from General Network Encryption (TLS)</h2>
+          <dl class="bio-specs">
+            <dt>TLS 1.3 (<code>mkcert</code>)</dt><dd>Protects bytes <strong>in transit</strong> on the network against eavesdropping and tampering between browser, app, and Keycloak. It does <em>not</em> stop replayed callback URLs, forged tokens, cross-client role confusion, or JS reading tokens from <code>localStorage</code>.</dd>
+            <dt>Auth &amp; Session Layer</dt><dd>Protects the <strong>login and identity logic</strong>: proves the same browser finished the login (<code>state</code>/<code>PKCE</code>), makes callbacks single-use (Postgres), verifies token origin (<code>jose</code>), links accounts safely, and keeps cookies unreadable to page scripts (<code>HttpOnly</code> + <code>A256GCM</code>).</dd>
+          </dl>
+
+          <h2>Definitions &amp; Glossary</h2>
+          <dl class="bio-specs">
+            <dt>Keycloak</dt><dd>Open-source, self-hosted identity and access management (IAM) server that handles authentication, SSO, and user roles.</dd>
+            <dt>Identity Provider (IdP)</dt><dd>A dedicated service that verifies who a user is and issues signed proof (tokens) to applications.</dd>
+            <dt>Realm &amp; Client</dt><dd>A <strong>realm</strong> is Wireflow's isolated user space in Keycloak; each app (Ajaia, NutriScan360) is registered as its own <strong>client</strong> inside that realm.</dd>
+            <dt>OIDC (OpenID Connect)</dt><dd>An identity layer on top of OAuth 2.0 that issues signed ID/Access tokens describing the authenticated user.</dd>
+            <dt>PKCE (S256)</dt><dd>Proof Key for Code Exchange: hashes a secret <code>code_verifier</code> with SHA-256 into a <code>code_challenge</code> so an intercepted login code cannot be redeemed.</dd>
+            <dt>state</dt><dd>A random value tying the login redirect back to the exact browser that started it, preventing login CSRF.</dd>
+            <dt>nonce</dt><dd>A one-time value tying the returned ID token to that specific login attempt so tokens from another login cannot be slipped in.</dd>
+            <dt>RS256 &amp; JWKS</dt><dd>Asymmetric signing: Keycloak signs tokens with its private key, and apps verify them with Keycloak's published public key set (JWKS).</dd>
+            <dt>resource_access[clientId].roles</dt><dd>The client-scoped role list inside a Keycloak token, ensuring an admin role on one app doesn't grant admin access on another.</dd>
+            <dt>__Host- Cookie &amp; A256GCM</dt><dd>A host-locked, <code>HttpOnly</code>, <code>Secure</code> browser cookie holding AES-256-GCM encrypted session claims that JavaScript cannot read or tamper with.</dd>
+            <dt>email_verified</dt><dd>Keycloak's flag confirming the user proved ownership of their email address—required before linking to an existing local account.</dd>
           </dl>
           <div style="margin-top: 12px;">
             <button type="button" class="game-btn" data-open-deck-tile="5">← Back to Wireflow</button>
