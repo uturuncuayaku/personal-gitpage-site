@@ -518,6 +518,7 @@
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-3">03 · RBAC &amp; MinIO Storage</button>
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-4">04 · Parallel Vitest Suite</button>
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-5">05 · Enterprise Skills &amp; Marbles</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="sdlc-log">SDLC Log</button>
         </div>
 
         <div class="writing-area wireflow-tab-panel is-active" data-wireflow-panel="overview">
@@ -537,7 +538,7 @@
             <li><strong>01 · Docker &amp; PostgreSQL Foundation:</strong> Migrated Ajaia from single-file SQLite to a containerized PostgreSQL 16 instance (<code>wireflow?schema=ajaia</code>) with idempotent <code>upsert</code> seeding and a unique-hashed <code>ConsumedPkceAttempt</code> replay table.</li>
             <li><strong>02 · OIDC / PKCE &amp; Encrypted Sessions:</strong> Implemented S256 PKCE validation, <code>jose</code> <code>RS256</code> JWT verification, <code>A256GCM</code> encrypted <code>__Host-</code> session cookies, timeout-clamped token exchange, and idempotent <code>keycloakSub</code> user linking.</li>
             <li><strong>03 · Document RBAC &amp; MinIO Storage:</strong> Added server-side <code>OWNER</code> / <code>ADMIN</code> / <code>EDITOR</code> / <code>VIEWER</code> enforcement, constant-time <code>SHA-256</code> asset verification, and HMAC-signed local MinIO presigned <code>PUT</code>/<code>GET</code> URLs with zero AWS SDK bloat.</li>
-            <li><strong>04 · Parallel Isolated Vitest Suite:</strong> Built a <code>globalSetup</code> 8-worker schema pool in <code>wireflow_test</code> with per-test table truncation and deterministic worker slot mapping—passing 16 test files (54 tests) in parallel.</li>
+            <li><strong>04 · Parallel Isolated Vitest Suite:</strong> Built a <code>globalSetup</code> 8-worker schema pool in <code>wireflow_test</code> with per-test table truncation and deterministic pool-slot mapping—passing 18 test files (63 tests) in parallel.</li>
             <li><strong>05 · Enterprise Skills &amp; Portfolio Marbles:</strong> Standardized all 47 TypeScript files with JSDoc headers, codified the <code>wireflow-systems-architecture</code>, <code>typescript-effectiveness</code>, and <code>ts-file-headers</code> skills, and added interactive <strong>Docker</strong> and <strong>Postgres</strong> marbles to the portfolio dock.</li>
           </ul>
 
@@ -572,9 +573,9 @@
           <h2>02 · OIDC / PKCE &amp; Encrypted Sessions</h2>
           <p><strong>Report Summary:</strong> Instead of trusting client-side user switchers or storing raw tokens in <code>localStorage</code>, Wireflow authenticates users through Keycloak using OAuth 2.1 Authorization Code + PKCE (<code>S256</code>) and seals session state inside encrypted <code>__Host-</code> cookies.</p>
           <ul>
-            <li><strong>Cryptographic Boundaries:</strong> Verified asymmetric <code>RS256</code> JWTs with <code>jose</code>, normalized <code>realm_access</code> and <code>resource_access</code> roles defensively, and encrypted session cookies using <code>A256GCM</code> JWE so user PII is unreadable to the browser.</li>
-            <li><strong>Callback &amp; Replay Hardening:</strong> Enforced constant-time <code>state</code>/<code>code_verifier</code> checks, one-time PostgreSQL replay consumption, <code>AbortController</code> timeouts (<code>504</code>/<code>502</code>/<code>400</code>) on Keycloak token exchange, and automatic <code>Max-Age=0</code> cookie clearing on logout or error.</li>
-            <li><strong>Idempotent User Linking:</strong> Matched returning logins by <code>keycloakSub</code>, linked legacy accounts only when <code>email_verified</code> is <code>true</code>, and handled concurrent first-login races without creating duplicate users.</li>
+            <li><strong>Cryptographic Boundaries:</strong> Verified asymmetric <code>RS256</code> JWTs with <code>jose</code> (pinned <code>requiredClaims: ["exp", "sub"]</code> + <code>nonce</code> binding), scoped role extraction strictly to <code>resource_access[clientId].roles</code>, and encrypted session cookies using <code>A256GCM</code> JWE with <code>requiredClaims: ["exp"]</code>.</li>
+            <li><strong>Callback &amp; Replay Hardening:</strong> Enforced constant-time <code>state</code>/<code>code_verifier</code> checks, one-time PostgreSQL replay consumption, <code>AbortController</code> timeouts (handling both <code>AbortError</code> and <code>TimeoutError</code>), and automatic <code>Max-Age=0</code> cookie clearing on logout or error.</li>
+            <li><strong>Atomic User Linking:</strong> Matched returning logins by <code>keycloakSub</code>, linked legacy accounts with atomic <code>updateMany({ where: { id, keycloakSub: null } })</code> only when <code>email_verified</code> is <code>true</code>, and handled concurrent first-login races without creating duplicate users.</li>
           </ul>
           <h2>Definitions &amp; Glossary</h2>
           <dl class="bio-specs">
@@ -606,7 +607,7 @@
           <p><strong>Report Summary:</strong> Testing against a real PostgreSQL container eliminates mock drift, but parallel test files sharing one schema will collide. We built a Vitest <code>globalSetup</code> harness that provisions a dedicated pool of 8 pre-pushed schemas inside a separate <code>wireflow_test</code> database.</p>
           <ul>
             <li><strong>Deterministic Worker Isolation:</strong> <code>global-setup.ts</code> pushes the Prisma schema once per worker slot (<code>vitest_worker_1..8</code>) before tests start and drops all test schemas on teardown. Capping <code>maxWorkers: 8</code> and mapping numeric <code>VITEST_WORKER_ID</code> directly guarantees zero cross-file collisions.</li>
-            <li><strong>Verified Coverage:</strong> Each test truncates only its own worker schema in <code>afterEach</code> (<code>TRUNCATE ... RESTART IDENTITY CASCADE</code>). The suite passes 16 test files (54 tests) covering PKCE, JWE cookies, replay races, user provisioning, RBAC, SHA-256 checks, and MinIO presigning.</li>
+            <li><strong>Verified Coverage:</strong> Each test truncates only its own worker schema in <code>afterEach</code> (<code>TRUNCATE ... RESTART IDENTITY CASCADE</code>). The suite passes 18 test files (63 tests) covering PKCE, <code>nonce</code> binding, client-scoped roles, end-to-end OAuth callback replay &amp; unverified-email anti-squatting, JWE cookies, atomic user provisioning, RBAC, SHA-256 checks, and MinIO presigning.</li>
           </ul>
           <h2>Definitions &amp; Glossary</h2>
           <dl class="bio-specs">
@@ -632,6 +633,45 @@
             <dt>JSDoc File Header</dt><dd>A standardized top-of-file comment block recording <code>@file</code>, <code>@description</code>, <code>@author</code>, <code>@skills</code>, and <code>@date</code>.</dd>
             <dt>Single Source of Truth</dt><dd>Keeping schemas, tokens, and invariants defined in one canonical place so UI tiles, backend services, and tests stay aligned.</dd>
           </dl>
+        </div>
+
+        <div class="writing-area wireflow-tab-panel" data-wireflow-panel="sdlc-log">
+          <h2>SDLC Progress Log (Newest First)</h2>
+          <p>Ongoing written changelog tracking each engineering decision, fix, and rationale across Wireflow Systems in standard Software Development Life Cycle terms (Requirements, Design, Implementation, Verification, Release).</p>
+          <ul>
+            <li>
+              <strong>2026-12-12 · Unverified-Email Anti-Squatting &amp; Pool-ID Isolation Fix</strong> — <em>Phase: Implementation &amp; Verification</em><br />
+              Hardened <em>provision-keycloak-user.ts</em> to reject unverified email matches against existing accounts with conflict errors before atomic linking, and to assign a synthetic subject-scoped fallback email for brand-new unverified logins rather than squatting on unclaimed real addresses. Added both unverified-email scenarios to <em>integrated-oauth-callback.test.ts</em>. Switched schema slot selection in <em>worker-db.ts</em> to prefer the bounded Vitest pool ID over the incrementing worker ID after running nine concurrent database test files exposed a wrap-around collision in <em>local-minio-presign.test.ts</em>.
+            </li>
+            <li>
+              <strong>2026-12-12 · End-to-End OAuth Callback Orchestrator &amp; Post-Login Replay Test</strong> — <em>Phase: Implementation &amp; Verification</em><br />
+              Wired PKCE state validation, PostgreSQL-backed replay consumption, timeout-bounded token exchange, ID token nonce verification, client-scoped role extraction, atomic user provisioning, and encrypted host-only session cookie minting into <em>integrated-oauth-callback.ts</em>. Added end-to-end coverage in <em>integrated-oauth-callback.test.ts</em> proving valid logins provision one user with scoped roles, mismatched nonces fail closed without creating records or cookies, and replaying the exact same callback request after a successful login returns HTTP 401 without issuing a second session or calling the identity provider again.
+            </li>
+            <li>
+              <strong>2026-12-12 · Verification &amp; Security Hardening</strong> — <em>Phase: Implementation &amp; Verification</em><br />
+              Added strict ID token nonce binding and client-scoped role extraction in <em>keycloak-oidc-verify.ts</em> and verified them in <em>keycloak-nonce-and-roles.test.ts</em> so a token from another login or an admin role on a sibling app cannot elevate privileges in Ajaia. Pinned expiration claim enforcement in <em>session-cookie.ts</em> to prevent claim-downgrade cookies without expiry. Updated <em>keycloak-token-exchange.ts</em> to recognize both timeout and abort errors and documented that a gateway timeout does not prove an authorization code went unused. Replaced the email-linking write in <em>provision-keycloak-user.ts</em> with an atomic null-slot conditional update to prevent concurrent account-link overwrites.
+            </li>
+            <li>
+              <strong>2026-12-12 · Documentation, Standards &amp; Release Governance</strong> — <em>Phase: Release &amp; Maintenance</em><br />
+              Replaced the inherited Ajaia overview in <em>README.md</em> with the Wireflow Systems handoff report so the private repository reflects the active Docker, PostgreSQL, MinIO, OIDC, and testing architecture. Standardized file headers across all 47 TypeScript files and fixed a strict type-checking mismatch between session input claims and JWT payload index signatures in <em>session-cookie.ts</em>. Codified project conventions in <em>wireflow-systems-architecture/SKILL.md</em>, <em>ts-file-headers/SKILL.md</em>, <em>typescript-effectiveness/SKILL.md</em>, and <em>wireflow-tile-sync/SKILL.md</em>.
+            </li>
+            <li>
+              <strong>2026-12-11 · Parallel Database Test Harness &amp; Race Fixes</strong> — <em>Phase: Verification</em><br />
+              Introduced a pre-pushed 8-schema pool in <em>global-setup.ts</em> and per-worker reset utilities in <em>worker-db.ts</em> backed by a dedicated test database so real PostgreSQL constraints are exercised without mock drift or cross-file corruption. Capped concurrency in <em>vitest.config.mjs</em> and switched worker assignment from hashed IDs to direct slot mapping after parallel test runs exposed a hash collision and foreign-key truncation race between <em>asset-ref.test.ts</em> and <em>local-minio-presign.test.ts</em>. Fixed a base64url trailing-padding-bit defect in <em>session-cookie.test.ts</em> and an async fake-timer race in <em>keycloak-token-exchange.test.ts</em>.
+            </li>
+            <li>
+              <strong>2026-12-11 · Authorization &amp; Self-Contained Object Storage</strong> — <em>Phase: Design &amp; Implementation</em><br />
+              Centralized owner, admin, editor, and viewer enforcement in <em>document-authz.ts</em> so every mutation and asset operation fails closed on the server. Added document-scoped key validation and constant-time digest verification in <em>asset-ref-service.ts</em> and <em>presigned-asset-urls.ts</em> to prevent path traversal and tampered file acceptance. Replaced AWS SDK assumptions with a local MinIO service in <em>docker-compose.yml</em> and HMAC-signed capability tokens in <em>local-minio-presign.ts</em> to keep the stack self-contained with zero external cloud dependencies.
+            </li>
+            <li>
+              <strong>2026-12-11 · Identity, PKCE &amp; Encrypted Session Layer</strong> — <em>Phase: Design &amp; Implementation</em><br />
+              Built S256 PKCE generation and role normalization in <em>oidc-pkce.ts</em> and <em>keycloak-claims.ts</em>, asymmetric signature checks in <em>jose-session.ts</em>, and encrypted host-only session and PKCE cookie builders in <em>session-cookie.ts</em> to keep raw tokens and PII out of browser storage. Added callback validation, database-backed replay prevention, timeout-bounded token exchange, and verified-email account linking across <em>pkce-callback.ts</em>, <em>prisma-pkce-replay-store.ts</em>, <em>pkce-token-callback.ts</em>, <em>provision-keycloak-user.ts</em>, <em>session-route.ts</em>, <em>route.ts</em>, and <em>handlers.ts</em>.
+            </li>
+            <li>
+              <strong>2026-12-11 · Infrastructure Migration &amp; Baseline Schema</strong> — <em>Phase: Requirements &amp; Design</em><br />
+              Replaced SQLite with a containerized PostgreSQL 16 service in <em>docker-compose.yml</em> to support concurrent multi-service access and per-app schema isolation. Updated <em>schema.prisma</em> with optional SSO subject linking, cascading object metadata references, and a unique replay-attempt table. Updated <em>prepare.ts</em> and <em>seed.ts</em> to preserve environment configuration and perform idempotent upserts instead of destructive wipes.
+            </li>
+          </ul>
         </div>
       </article>
     </div>

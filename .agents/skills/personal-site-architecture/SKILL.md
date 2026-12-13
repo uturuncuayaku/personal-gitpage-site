@@ -167,3 +167,16 @@ Embed a single `@graph` JSON-LD block in `index.html` `<head>` covering `WebSite
 }
 </script>
 ```
+
+---
+
+## 6. Wireflow Systems Tile, Dual Stacks & SDLC Log
+
+- **Dual Glass Stacks:** `#heroTop` / `#wheelStage` sits above `.app-dock` (`Wireflow Systems`, `Architecture Decks`); `#heroBottom` / `#wheelStageBottom` sits below `.app-dock` (`About Me`, `LinkedIn Profile`, `GitHub Profile`). Keep `body` padding aligned with `.viewport-frame` (`inset: 8px` + `6px` border) and preserve full rounded corners (`border-radius: 22px`) on `.deck-tile`.
+- **Wireflow Inner Tabs (`[data-tab="wireflow"]`):**
+  - `overview`: High-level ecosystem overview (**Ajaia Text Editor** + **NutriScan360**), **Evolutionary Timeline**, and Slide Deck links (`decks/wireflow.html`).
+  - `step-1`..`step-N`: Numbered milestone reports—each with a plain-English **Report Summary** and a **Definitions & Glossary** (`<dl class="bio-specs">`).
+  - `sdlc-log`: Ongoing reverse-chronological changelog written in SDLC terms (**Requirements, Design, Implementation, Verification, Release & Maintenance**) with **no code snippets**, explicitly naming each modified file, the fix/change made, and the reason/rationale.
+- **Schema Deep-Dive Tile (`[data-tab="wireflow-schema"]`):** Separate `.deck-tile` linked from `01 · Docker & Postgres` showing `prisma/schema.prisma` snippets and glossary definitions, with **← Back to Wireflow** controls at both top and bottom.
+- **Docker & Postgres Marbles:** `#dockerAppSection` and `#postgresAppSection` follow the shared `.dns-section` / `.cpp-top-bar` / `.dns-main-box` / `.cpp-lesson-pane` theme and remain general technology references (history, use cases, basic/advanced examples).
+- **Update Rule:** Whenever work completes in `/home/andres/Documents/wireflow-systems`, prepend a new entry to `[data-wireflow-panel="sdlc-log"]`, update affected numbered stage(s) and verified test counts, and confirm `0` duplicate IDs in `index.html`.
