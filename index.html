@@ -100,7 +100,8 @@
     <div class="help-hint-terminal" id="helpHintTerminal" role="status" aria-live="polite" hidden><span id="helpHintTyped"></span><span class="help-hint-cursor" aria-hidden="true">▌</span></div>
   </div>
 
-  <div class="hero-viewport" id="heroTop">
+  <div class="carousels-row" id="carouselsRow">
+    <div class="hero-viewport" id="heroTop">
     <h1 class="sr-only">Andres Trujillo — Software Engineer &amp; Systems Portfolio</h1>
     <main class="wheel-stage" id="wheelStage" aria-label="Top 3D glass tabletop carousel">
     <div class="glass-slab" data-component="glass-slab" data-index="0" data-name="Wireflow Systems" data-tile-target="5">
@@ -142,6 +143,65 @@
       <button type="button" class="close-standing-btn" aria-label="Return to stack">✕ Back</button>
     </div>
   </main>
+  </div>
+
+  <div class="hero-viewport hero-viewport--bottom" id="heroBottom">
+    <div class="wheel-stage" id="wheelStageBottom" aria-label="Bottom 3D glass tabletop carousel">
+      <div class="glass-slab" data-component="glass-slab" data-index="0" data-name="About Me" data-tile-target="0">
+        <div class="slab-content">
+          <div class="slab-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </div>
+          <span class="slab-title">About Me</span>
+          <span class="slab-subtitle">Andres Trujillo · B.S. Computer Science (SNHU 2026)</span>
+        </div>
+        <div class="etched-arrows">
+          <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
+          <button type="button" class="arrow-btn" data-dir="down" aria-label="Spin down">▼</button>
+        </div>
+        <button type="button" class="close-standing-btn" aria-label="Return to stack">✕ Back</button>
+      </div>
+
+      <div class="glass-slab" data-component="glass-slab" data-index="1" data-name="LinkedIn Profile" data-url="https://www.linkedin.com/in/andres-trujillo-3941b51a1">
+        <div class="slab-content">
+          <div class="slab-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </div>
+          <span class="slab-title">LinkedIn Profile</span>
+        </div>
+        <div class="etched-arrows">
+          <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
+          <button type="button" class="arrow-btn" data-dir="down" aria-label="Spin down">▼</button>
+        </div>
+        <button type="button" class="close-standing-btn" aria-label="Return to stack">✕ Back</button>
+      </div>
+
+      <div class="glass-slab" data-component="glass-slab" data-index="2" data-name="GitHub Profile" data-url="https://github.com/uturuncuayaku">
+        <div class="slab-content">
+          <div class="slab-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+          </div>
+          <span class="slab-title">GitHub Profile</span>
+        </div>
+        <div class="etched-arrows">
+          <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
+          <button type="button" class="arrow-btn" data-dir="down" aria-label="Spin down">▼</button>
+        </div>
+        <button type="button" class="close-standing-btn" aria-label="Return to stack">✕ Back</button>
+      </div>
+    </div>
+  </div>
   </div>
 
   <section class="article-shell" id="articleShell" aria-label="Stacked article, skills, and GitHub tiles">
@@ -549,16 +609,16 @@
         </div>
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-1">
-          <h2>01 · Docker &amp; PostgreSQL Foundation</h2>
-          <p><strong>Report Summary:</strong> The original Ajaia prototype stored all data in a local SQLite file, which cannot support concurrent multi-service writes or separate app schemas. We containerized PostgreSQL 16 (<code>postgres:16-alpine</code>) inside <code>docker-compose.yml</code> with a persistent volume (<code>wireflow-pg-data</code>) and health check, then updated Prisma to target the <code>ajaia</code> schema inside the shared <code>wireflow</code> database.</p>
+          <h2>01 · Docker &amp; PostgreSQL Requirements &amp; Design</h2>
+          <p><strong>Report Summary:</strong> For an enterprise multi-service platform handling concurrent collaborative edits, authentication state, and file metadata, an embedded single-file database introduces full-database write locking and cannot be shared cleanly across containers. In the Requirements &amp; Design phase, we selected containerized PostgreSQL 16 (<code>postgres:16-alpine</code>) inside <code>docker-compose.yml</code> with a persistent volume (<code>wireflow-pg-data</code>) and health check, isolating application tables inside a dedicated schema within the shared <code>wireflow</code> database.</p>
           <ul>
             <li>
-              <strong>Schema Upgrades:</strong> Added optional <code>keycloakSub</code> on <code>User</code> for SSO linking, <code>AssetRef</code> for MinIO object metadata with cascading deletes, and <code>ConsumedPkceAttempt</code> with a unique <code>keyHash</code> index to block replayed OAuth callbacks at the database level.
+              <strong>Schema Design &amp; Guardrails:</strong> Defined optional <code>keycloakSub</code> on <code>User</code> for SSO linking, <code>AssetRef</code> for MinIO object metadata with cascading deletes, and <code>ConsumedPkceAttempt</code> with a unique <code>keyHash</code> index to block replayed OAuth callbacks at the database level.
               <div style="margin-top: 8px;">
                 <button type="button" class="wireflow-tab-btn is-active" data-open-deck-tile="6">Open Schema Deep-Dive &amp; Code →</button>
               </div>
             </li>
-            <li><strong>Idempotent Seeding:</strong> Replaced destructive <code>deleteMany()</code> wipes in <code>prisma/seed.ts</code> with deterministic <code>upsert</code> operations so re-running seeds never fails with unique-constraint errors (<code>P2002</code>) or deletes active records.</li>
+            <li><strong>Non-Destructive Bootstrapping:</strong> Configured <code>prepare.ts</code> to preserve environment secrets and <code>prisma/seed.ts</code> to use deterministic <code>upsert</code> operations so container restarts and CI/CD runs never wipe active records or fail with unique-constraint errors (<code>P2002</code>).</li>
           </ul>
           <h2>Definitions &amp; Glossary</h2>
           <dl class="bio-specs">
@@ -640,36 +700,58 @@
           <p>Ongoing written changelog tracking each engineering decision, fix, and rationale across Wireflow Systems in standard Software Development Life Cycle terms (Requirements, Design, Implementation, Verification, Release).</p>
           <ul>
             <li>
-              <strong>2026-12-12 · Unverified-Email Anti-Squatting &amp; Pool-ID Isolation Fix</strong> — <em>Phase: Implementation &amp; Verification</em><br />
+              <span class="sdlc-entry-title">Unverified-Email Anti-Squatting &amp; Pool-ID Isolation Fix</span>
+              <span class="sdlc-entry-phase">Phase: Implementation &amp; Verification</span>
               Hardened <em>provision-keycloak-user.ts</em> to reject unverified email matches against existing accounts with conflict errors before atomic linking, and to assign a synthetic subject-scoped fallback email for brand-new unverified logins rather than squatting on unclaimed real addresses. Added both unverified-email scenarios to <em>integrated-oauth-callback.test.ts</em>. Switched schema slot selection in <em>worker-db.ts</em> to prefer the bounded Vitest pool ID over the incrementing worker ID after running nine concurrent database test files exposed a wrap-around collision in <em>local-minio-presign.test.ts</em>.
+              <time class="sdlc-entry-date" datetime="2026-12-12">2026-12-12</time>
             </li>
             <li>
-              <strong>2026-12-12 · End-to-End OAuth Callback Orchestrator &amp; Post-Login Replay Test</strong> — <em>Phase: Implementation &amp; Verification</em><br />
+              <span class="sdlc-entry-title">End-to-End OAuth Callback Orchestrator &amp; Post-Login Replay Test</span>
+              <span class="sdlc-entry-phase">Phase: Implementation &amp; Verification</span>
               Wired PKCE state validation, PostgreSQL-backed replay consumption, timeout-bounded token exchange, ID token nonce verification, client-scoped role extraction, atomic user provisioning, and encrypted host-only session cookie minting into <em>integrated-oauth-callback.ts</em>. Added end-to-end coverage in <em>integrated-oauth-callback.test.ts</em> proving valid logins provision one user with scoped roles, mismatched nonces fail closed without creating records or cookies, and replaying the exact same callback request after a successful login returns HTTP 401 without issuing a second session or calling the identity provider again.
+              <time class="sdlc-entry-date" datetime="2026-12-12">2026-12-12</time>
             </li>
             <li>
-              <strong>2026-12-12 · Verification &amp; Security Hardening</strong> — <em>Phase: Implementation &amp; Verification</em><br />
-              Added strict ID token nonce binding and client-scoped role extraction in <em>keycloak-oidc-verify.ts</em> and verified them in <em>keycloak-nonce-and-roles.test.ts</em> so a token from another login or an admin role on a sibling app cannot elevate privileges in Ajaia. Pinned expiration claim enforcement in <em>session-cookie.ts</em> to prevent claim-downgrade cookies without expiry. Updated <em>keycloak-token-exchange.ts</em> to recognize both timeout and abort errors and documented that a gateway timeout does not prove an authorization code went unused. Replaced the email-linking write in <em>provision-keycloak-user.ts</em> with an atomic null-slot conditional update to prevent concurrent account-link overwrites.
+              <span class="sdlc-entry-title">Verification &amp; Security Hardening</span>
+              <span class="sdlc-entry-phase">Phase: Implementation &amp; Verification</span>
+              Added strict ID token nonce binding and client-scoped role extraction in <em>keycloak-oidc-verify.ts</em> and verified them in <em>keycloak-nonce-and-roles.test.ts</em> so a token from another login or an admin role on another client cannot elevate privileges in Wireflow. Pinned expiration claim enforcement in <em>session-cookie.ts</em> to prevent claim-downgrade cookies without expiry. Updated <em>keycloak-token-exchange.ts</em> to recognize both timeout and abort errors and documented that a gateway timeout does not prove an authorization code went unused. Replaced the email-linking write in <em>provision-keycloak-user.ts</em> with an atomic null-slot conditional update to prevent concurrent account-link overwrites.
+              <time class="sdlc-entry-date" datetime="2026-12-12">2026-12-12</time>
             </li>
             <li>
-              <strong>2026-12-12 · Documentation, Standards &amp; Release Governance</strong> — <em>Phase: Release &amp; Maintenance</em><br />
+              <span class="sdlc-entry-title">Documentation, Standards &amp; Release Governance</span>
+              <span class="sdlc-entry-phase">Phase: Release &amp; Maintenance</span>
               Replaced the inherited Ajaia overview in <em>README.md</em> with the Wireflow Systems handoff report so the private repository reflects the active Docker, PostgreSQL, MinIO, OIDC, and testing architecture. Standardized file headers across all 47 TypeScript files and fixed a strict type-checking mismatch between session input claims and JWT payload index signatures in <em>session-cookie.ts</em>. Codified project conventions in <em>wireflow-systems-architecture/SKILL.md</em>, <em>ts-file-headers/SKILL.md</em>, <em>typescript-effectiveness/SKILL.md</em>, and <em>wireflow-tile-sync/SKILL.md</em>.
+              <time class="sdlc-entry-date" datetime="2026-12-12">2026-12-12</time>
             </li>
             <li>
-              <strong>2026-12-11 · Parallel Database Test Harness &amp; Race Fixes</strong> — <em>Phase: Verification</em><br />
+              <span class="sdlc-entry-title">Parallel Database Test Harness &amp; Race Fixes</span>
+              <span class="sdlc-entry-phase">Phase: Verification</span>
               Introduced a pre-pushed 8-schema pool in <em>global-setup.ts</em> and per-worker reset utilities in <em>worker-db.ts</em> backed by a dedicated test database so real PostgreSQL constraints are exercised without mock drift or cross-file corruption. Capped concurrency in <em>vitest.config.mjs</em> and switched worker assignment from hashed IDs to direct slot mapping after parallel test runs exposed a hash collision and foreign-key truncation race between <em>asset-ref.test.ts</em> and <em>local-minio-presign.test.ts</em>. Fixed a base64url trailing-padding-bit defect in <em>session-cookie.test.ts</em> and an async fake-timer race in <em>keycloak-token-exchange.test.ts</em>.
+              <time class="sdlc-entry-date" datetime="2026-12-11">2026-12-11</time>
             </li>
             <li>
-              <strong>2026-12-11 · Authorization &amp; Self-Contained Object Storage</strong> — <em>Phase: Design &amp; Implementation</em><br />
+              <span class="sdlc-entry-title">Authorization &amp; Self-Contained Object Storage</span>
+              <span class="sdlc-entry-phase">Phase: Design &amp; Implementation</span>
               Centralized owner, admin, editor, and viewer enforcement in <em>document-authz.ts</em> so every mutation and asset operation fails closed on the server. Added document-scoped key validation and constant-time digest verification in <em>asset-ref-service.ts</em> and <em>presigned-asset-urls.ts</em> to prevent path traversal and tampered file acceptance. Replaced AWS SDK assumptions with a local MinIO service in <em>docker-compose.yml</em> and HMAC-signed capability tokens in <em>local-minio-presign.ts</em> to keep the stack self-contained with zero external cloud dependencies.
+              <time class="sdlc-entry-date" datetime="2026-12-11">2026-12-11</time>
             </li>
             <li>
-              <strong>2026-12-11 · Identity, PKCE &amp; Encrypted Session Layer</strong> — <em>Phase: Design &amp; Implementation</em><br />
-              Built S256 PKCE generation and role normalization in <em>oidc-pkce.ts</em> and <em>keycloak-claims.ts</em>, asymmetric signature checks in <em>jose-session.ts</em>, and encrypted host-only session and PKCE cookie builders in <em>session-cookie.ts</em> to keep raw tokens and PII out of browser storage. Added callback validation, database-backed replay prevention, timeout-bounded token exchange, and verified-email account linking across <em>pkce-callback.ts</em>, <em>prisma-pkce-replay-store.ts</em>, <em>pkce-token-callback.ts</em>, <em>provision-keycloak-user.ts</em>, <em>session-route.ts</em>, <em>route.ts</em>, and <em>handlers.ts</em>.
+              <span class="sdlc-entry-title">Identity, PKCE &amp; Encrypted Session Layer</span>
+              <span class="sdlc-entry-phase">Phase: Requirements &amp; Planning</span>
+              <strong>Goal:</strong> Plan one shared Keycloak sign-in and session boundary for both Ajaia and NutriScan360 before migrating the text editor to multi-user access.<br />
+              <strong>PKCE &amp; Role Mapping:</strong> Planned S256 PKCE challenges (<em>oidc-pkce.ts</em>) so intercepted login codes cannot be exchanged, plus consistent Keycloak role/claim normalization (<em>keycloak-claims.ts</em>) so both apps read permissions the same way.<br />
+              <strong>Token Checks &amp; Cookies:</strong> Planned asymmetric JWT verification (<em>jose-session.ts</em>) to confirm tokens truly came from Keycloak, paired with encrypted, host-only cookies (<em>session-cookie.ts</em>) so raw tokens and personal info stay out of browser storage.<br />
+              <strong>Callback Safety &amp; Linking:</strong> Planned strict callback validation (<em>pkce-callback.ts</em>), Postgres-backed one-time replay blocking (<em>prisma-pkce-replay-store.ts</em>), bounded token-exchange timeouts (<em>pkce-token-callback.ts</em>) to avoid hanging logins, and verified-email account provisioning/linking (<em>provision-keycloak-user.ts</em>, <em>session-route.ts</em>, <em>route.ts</em>, <em>handlers.ts</em>) so accounts are never hijacked or duplicated.
+              <time class="sdlc-entry-date" datetime="2026-12-11">2026-12-11</time>
             </li>
             <li>
-              <strong>2026-12-11 · Infrastructure Migration &amp; Baseline Schema</strong> — <em>Phase: Requirements &amp; Design</em><br />
-              Replaced SQLite with a containerized PostgreSQL 16 service in <em>docker-compose.yml</em> to support concurrent multi-service access and per-app schema isolation. Updated <em>schema.prisma</em> with optional SSO subject linking, cascading object metadata references, and a unique replay-attempt table. Updated <em>prepare.ts</em> and <em>seed.ts</em> to preserve environment configuration and perform idempotent upserts instead of destructive wipes.
+              <span class="sdlc-entry-title">Database Selection &amp; Baseline Schema Architecture</span>
+              <span class="sdlc-entry-phase">Phase: Requirements &amp; Design</span>
+              <strong>Decision:</strong> Standardized Wireflow Systems on a single containerized PostgreSQL 16 database service in <em>docker-compose.yml</em> using separate per-app schemas (<em>ajaia</em>, <em>nutriscan</em>).<br />
+              <strong>Vs. SQLite:</strong> Avoids single-file write locking and multi-container file sharing limits by providing MVCC concurrent reads/writes and ACID durability.<br />
+              <strong>Vs. Separate DB Containers:</strong> Avoids multiplying containers, credentials, and startup overhead while keeping Ajaia and NutriScan360 logically isolated inside one portable stack.<br />
+              <strong>Setup Fit:</strong> Acts as a single, fast-to-spin-up database foundation in Docker Compose so the whole Wireflow Systems stack deploys cleanly across environments.
+              <time class="sdlc-entry-date" datetime="2026-12-11">2026-12-11</time>
             </li>
           </ul>
         </div>
@@ -869,64 +951,6 @@
         </div>
       </div>
       <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Postgres</div></div>
-    </div>
-  </div>
-
-  <div class="hero-viewport hero-viewport--bottom" id="heroBottom">
-    <div class="wheel-stage" id="wheelStageBottom" aria-label="Bottom 3D glass tabletop carousel">
-      <div class="glass-slab" data-component="glass-slab" data-index="0" data-name="About Me" data-tile-target="0">
-        <div class="slab-content">
-          <div class="slab-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="3" width="7" height="7" rx="1.5" />
-              <rect x="14" y="3" width="7" height="7" rx="1.5" />
-              <rect x="3" y="14" width="7" height="7" rx="1.5" />
-              <rect x="14" y="14" width="7" height="7" rx="1.5" />
-            </svg>
-          </div>
-          <span class="slab-title">About Me</span>
-          <span class="slab-subtitle">Andres Trujillo · B.S. Computer Science (SNHU 2026)</span>
-        </div>
-        <div class="etched-arrows">
-          <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
-          <button type="button" class="arrow-btn" data-dir="down" aria-label="Spin down">▼</button>
-        </div>
-        <button type="button" class="close-standing-btn" aria-label="Return to stack">✕ Back</button>
-      </div>
-
-      <div class="glass-slab" data-component="glass-slab" data-index="1" data-name="LinkedIn Profile" data-url="https://www.linkedin.com/in/andres-trujillo-3941b51a1">
-        <div class="slab-content">
-          <div class="slab-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-              <rect x="2" y="9" width="4" height="12" />
-              <circle cx="4" cy="4" r="2" />
-            </svg>
-          </div>
-          <span class="slab-title">LinkedIn Profile</span>
-        </div>
-        <div class="etched-arrows">
-          <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
-          <button type="button" class="arrow-btn" data-dir="down" aria-label="Spin down">▼</button>
-        </div>
-        <button type="button" class="close-standing-btn" aria-label="Return to stack">✕ Back</button>
-      </div>
-
-      <div class="glass-slab" data-component="glass-slab" data-index="2" data-name="GitHub Profile" data-url="https://github.com/uturuncuayaku">
-        <div class="slab-content">
-          <div class="slab-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-            </svg>
-          </div>
-          <span class="slab-title">GitHub Profile</span>
-        </div>
-        <div class="etched-arrows">
-          <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
-          <button type="button" class="arrow-btn" data-dir="down" aria-label="Spin down">▼</button>
-        </div>
-        <button type="button" class="close-standing-btn" aria-label="Return to stack">✕ Back</button>
-      </div>
     </div>
   </div>
 

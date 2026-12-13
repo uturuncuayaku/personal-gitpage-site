@@ -42,6 +42,30 @@
       padding: 12px 14px 8px;
     }
 
+    @media (max-width: 640px) {
+      .app-dock {
+        gap: 6px;
+        padding: 0 4px;
+        max-height: 44vh;
+        overflow-y: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .app-dock::-webkit-scrollbar {
+        display: none;
+      }
+
+      .drawer-deck-wrap {
+        padding: 6px 8px 4px;
+      }
+
+      .drawer-front-face {
+        padding: 3px 8px;
+        font-size: 0.62rem;
+      }
+    }
+
     .drawer-slope-board {
       position: absolute;
       inset: 0;
