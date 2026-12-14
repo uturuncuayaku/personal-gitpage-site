@@ -569,7 +569,7 @@
       <article class="deck-body" data-component="project-card" data-entity="project" data-id="wireflow" data-role="systems-architect" data-stack="nextjs,typescript,prisma,postgresql,keycloak,s3,tls13,mailpit" data-status="production" data-org="personal" data-deck="decks/wireflow.html">
         <div class="article-meta">
           <span class="article-tag">Wireflow Systems — Enterprise Ecosystem</span>
-          <span class="article-hint">Ajaia Text Editor &amp; NutriScan360 · Self-Hosted Infrastructure</span>
+          <span class="article-hint">Wireflow Text Editor &amp; NutriScan360 · Self-Hosted Infrastructure</span>
         </div>
         <div class="wireflow-inner-tabs" role="tablist" aria-label="Wireflow Systems progress reports">
           <button type="button" class="wireflow-tab-btn is-active" role="tab" aria-selected="true" data-wireflow-tab="overview">Overview &amp; Timeline</button>
@@ -583,29 +583,29 @@
 
         <div class="writing-area wireflow-tab-panel is-active" data-wireflow-panel="overview">
           <h2>Wireflow Systems</h2>
-          <p><strong>Wireflow Systems</strong> is a self-hosted enterprise identity and application ecosystem powering two core web applications—<strong>Ajaia Text Editor</strong> (collaborative rich-text workspace) and <strong>NutriScan360</strong> (nutrition &amp; barcode scanning web app)—behind a unified Keycloak OIDC/PKCE SSO, TLS 1.3 transport clamping, PostgreSQL + Garage S3 persistence, and Mailpit SMTP verification.</p>
+          <p><strong>Wireflow Systems</strong> is a self-hosted enterprise identity and application ecosystem powering two core web applications—<strong>Wireflow Text Editor</strong> (collaborative rich-text workspace) and <strong>NutriScan360</strong> (nutrition &amp; barcode scanning web app)—behind a unified Keycloak OIDC/PKCE SSO, TLS 1.3 transport clamping, PostgreSQL + Garage S3 persistence, and Mailpit SMTP verification.</p>
 
           <dl class="bio-specs">
-            <dt>Ecosystem Apps</dt><dd><strong>Ajaia Text Editor</strong> (Next.js + Tiptap) &amp; <strong>NutriScan360</strong> (Web App)</dd>
+            <dt>Ecosystem Apps</dt><dd><strong>Wireflow Text Editor</strong> (Next.js + Tiptap) &amp; <strong>NutriScan360</strong> (Web App)</dd>
             <dt>Identity &amp; SSO</dt><dd>Keycloak OIDC Authorization Code + S256 PKCE, JWKS verification, shared RBAC</dd>
             <dt>Transport</dt><dd>Local CA via <code>mkcert</code> with strict TLS 1.3 clamping across service boundaries</dd>
             <dt>Persistence</dt><dd>Prisma + PostgreSQL metadata paired with self-hosted Garage S3 private bucket storage</dd>
             <dt>Email Pipeline</dt><dd>Mailpit isolated SMTP capture (<code>:1025</code>) and inspection API (<code>:8025</code>)</dd>
           </dl>
 
+          <div class="deck-card-footer" style="margin-top: 8px; justify-content: flex-start; gap: 12px;">
+            <a href="decks/wireflow.html" target="_blank" rel="noopener noreferrer" class="deck-open-btn" style="text-decoration:none; display:inline-flex; align-items:center;">Open in New Tab ↗</a>
+            <button type="button" class="game-btn" data-deck-src="decks/wireflow.html" data-deck-title="Wireflow Systems — Architecture Slide Deck">Preview Here</button>
+          </div>
+
           <h2>Evolutionary Timeline</h2>
           <ul>
-            <li><strong>01 · Docker &amp; PostgreSQL Foundation:</strong> Migrated Ajaia from single-file SQLite to a containerized PostgreSQL 16 instance (<code>wireflow?schema=ajaia</code>) with idempotent <code>upsert</code> seeding and a unique-hashed <code>ConsumedPkceAttempt</code> replay table.</li>
-            <li><strong>02 · OIDC / PKCE &amp; Encrypted Sessions:</strong> Implemented S256 PKCE validation, <code>jose</code> <code>RS256</code> JWT verification, <code>A256GCM</code> encrypted <code>__Host-</code> session cookies, timeout-clamped token exchange, and idempotent <code>keycloakSub</code> user linking.</li>
-            <li><strong>03 · Document RBAC &amp; Garage Storage:</strong> Added server-side <code>OWNER</code> / <code>ADMIN</code> / <code>EDITOR</code> / <code>VIEWER</code> enforcement, constant-time <code>SHA-256</code> asset verification, and HMAC-signed local Garage S3 presigned <code>PUT</code>/<code>GET</code> URLs with zero AWS SDK bloat.</li>
-            <li><strong>04 · Parallel Isolated Vitest Suite:</strong> Built a <code>globalSetup</code> 8-worker schema pool in <code>wireflow_test</code> with per-test table truncation and deterministic pool-slot mapping—passing 18 test files (63 tests) in parallel.</li>
-            <li><strong>05 · Enterprise Skills &amp; Portfolio Marbles:</strong> Standardized all 47 TypeScript files with JSDoc headers, codified the <code>wireflow-systems-architecture</code>, <code>typescript-effectiveness</code>, and <code>ts-file-headers</code> skills, and added interactive <strong>Docker</strong> and <strong>Postgres</strong> marbles to the portfolio dock.</li>
+            <li><strong>01 · Requirements &amp; Design:</strong> PostgreSQL 16 schema isolation &amp; baseline guardrails.</li>
+            <li><strong>02 · Requirements &amp; Planning:</strong> Keycloak OIDC/PKCE SSO &amp; encrypted session model.</li>
+            <li><strong>03 · Design &amp; Implementation:</strong> Server-side RBAC &amp; self-contained Garage S3 storage.</li>
+            <li><strong>04 · Verification:</strong> Parallel 8-worker isolated Vitest database suite.</li>
+            <li><strong>05 · Release &amp; Maintenance:</strong> Enterprise skills, docs &amp; Garage/rebrand migrations.</li>
           </ul>
-
-          <div class="deck-card-footer" style="margin-top: 8px; justify-content: flex-start; gap: 12px;">
-            <button type="button" class="deck-open-btn" data-deck-src="decks/wireflow.html" data-deck-title="Wireflow Systems — Architecture Slide Deck">View Slide Deck</button>
-            <a href="decks/wireflow.html" target="_blank" rel="noopener noreferrer" class="game-btn" style="text-decoration:none;">Open Slide Deck ↗</a>
-          </div>
         </div>
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-1">
@@ -622,7 +622,7 @@
           </ul>
           <h2>Definitions &amp; Glossary</h2>
           <dl class="bio-specs">
-            <dt>PostgreSQL Schema</dt><dd>A named namespace inside one Postgres database (e.g., <code>ajaia</code>, <code>nutriscan360</code>, <code>keycloak</code>) that isolates each service's tables cleanly.</dd>
+            <dt>PostgreSQL Schema</dt><dd>A named namespace inside one Postgres database (e.g., <code>editor</code>, <code>nutriscan360</code>, <code>keycloak</code>) that isolates each service's tables cleanly.</dd>
             <dt>Idempotent Upsert</dt><dd>An insert-or-update operation keyed by a unique ID or email so running the same seed script multiple times always produces the exact same database state.</dd>
             <dt>Cascade Delete</dt><dd>A database rule (<code>onDelete: Cascade</code>) that automatically removes child rows (<code>Share</code>, <code>AssetRef</code>) when their parent <code>Document</code> is deleted.</dd>
             <dt>P2002</dt><dd>Prisma's unique-constraint violation error code, caught intentionally when two concurrent requests try to insert the same unique key.</dd>
@@ -651,7 +651,7 @@
           <p><strong>Report Summary:</strong> Document permissions and binary file uploads are enforced on the server before any database mutation or storage URL is signed. Because Wireflow runs as a self-contained Docker stack without AWS (and MinIO Community Edition was archived in 2026), we use a lightweight self-hosted <strong>Garage</strong> S3 container with HMAC-signed capability URLs.</p>
           <ul>
             <li><strong>Document Authorization Policy:</strong> Centralized <code>read</code>, <code>edit</code>, <code>delete</code>, and <code>share</code> checks in <code>document-authz.ts</code>, enforcing <code>OWNER</code>, <code>wireflow-admin</code> override, <code>EDITOR</code> write access, and <code>VIEWER</code> read-only access.</li>
-            <li><strong>Integrity &amp; Local Presigning:</strong> Scoped every object key to <code>ajaia/docs/&lt;documentId&gt;/</code>, verified object byte lengths and constant-time <code>SHA-256</code> digests, and minted short-lived HMAC-SHA256 tokens for <code>/api/storage/upload</code> (<code>PUT</code>) and <code>/api/storage/download</code> (<code>GET</code>) backed by Garage (<code>:3900</code>).</li>
+            <li><strong>Integrity &amp; Local Presigning:</strong> Scoped every object key to <code>editor/docs/&lt;documentId&gt;/</code>, verified object byte lengths and constant-time <code>SHA-256</code> digests, and minted short-lived HMAC-SHA256 tokens for <code>/api/storage/upload</code> (<code>PUT</code>) and <code>/api/storage/download</code> (<code>GET</code>) backed by Garage (<code>:3900</code>).</li>
           </ul>
           <h2>Definitions &amp; Glossary</h2>
           <dl class="bio-specs">
@@ -680,7 +680,7 @@
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-5">
           <h2>05 · Enterprise Skills, TypeScript Discipline &amp; Marbles</h2>
-          <p><strong>Report Summary:</strong> Once the PostgreSQL, OIDC/PKCE, Garage S3, and parallel Vitest layers were verified, we codified those exact patterns into reusable agent skills and interactive portfolio marbles so both human developers and AI agents share a single source of truth as <strong>Ajaia Text Editor</strong> and <strong>NutriScan360</strong> evolve.</p>
+          <p><strong>Report Summary:</strong> Once the PostgreSQL, OIDC/PKCE, Garage S3, and parallel Vitest layers were verified, we codified those exact patterns into reusable agent skills and interactive portfolio marbles so both human developers and AI agents share a single source of truth as <strong>Wireflow Text Editor</strong> and <strong>NutriScan360</strong> evolve.</p>
           <ul>
             <li><strong>Repo-Specific Skill (<code>wireflow-systems-architecture</code>):</strong> Documents the single-stack Docker Compose topology, schema upgrades (<code>User.keycloakSub</code>, <code>AssetRef</code>, <code>ConsumedPkceAttempt</code>), security invariants, and 8-worker Vitest harness inside <code>.agents/skills/</code>.</li>
             <li><strong>TypeScript &amp; Header Discipline (<code>typescript-effectiveness</code> + <code>ts-file-headers</code>):</strong> Standardized JSDoc headers across all 47 <code>.ts</code> files with model attribution, skills used, and date, and enforced <code>tsc --noEmit</code> strictness (separating <code>SessionClaims</code> from <code>JWTPayload</code> index signatures).</li>
@@ -699,6 +699,12 @@
           <h2>SDLC Progress Log (Newest First)</h2>
           <p>Ongoing written changelog tracking each engineering decision, fix, and rationale across Wireflow Systems in standard Software Development Life Cycle terms (Requirements, Design, Implementation, Verification, Release).</p>
           <ul>
+            <li>
+              <span class="sdlc-entry-title">Rebranded Internal Editor from Ajaia to Wireflow Text Editor</span>
+              <span class="sdlc-entry-phase">Phase: Maintenance &amp; Migration</span>
+              Removed inherited Ajaia branding inside the private <em>wireflow-systems</em> repo (while keeping the separate live Ajaia Vercel repo untouched). Renamed <em>AjaiaNavBar.tsx</em> to <em>WireflowNavBar.tsx</em> and updated package, Compose, Keycloak realm, Prisma schema/seed, storage prefix, and test identifiers to <em>editor</em> / <em>editor-web</em> / <em>wireflow-editor</em>. Synced <em>README.md</em>, the Wireflow Systems tile, and <em>decks/wireflow.html</em>.
+              <time class="sdlc-entry-date" datetime="2026-12-14">2026-12-14</time>
+            </li>
             <li>
               <span class="sdlc-entry-title">Replaced Archived MinIO CE with Lightweight Garage S3 Storage</span>
               <span class="sdlc-entry-phase">Phase: Maintenance &amp; Migration</span>
@@ -726,7 +732,7 @@
             <li>
               <span class="sdlc-entry-title">Documentation, Standards &amp; Release Governance</span>
               <span class="sdlc-entry-phase">Phase: Release &amp; Maintenance</span>
-              Replaced the inherited Ajaia overview in <em>README.md</em> with the Wireflow Systems handoff report so the private repository reflects the active Docker, PostgreSQL, MinIO, OIDC, and testing architecture. Standardized file headers across all 47 TypeScript files and fixed a strict type-checking mismatch between session input claims and JWT payload index signatures in <em>session-cookie.ts</em>. Codified project conventions in <em>wireflow-systems-architecture/SKILL.md</em>, <em>ts-file-headers/SKILL.md</em>, <em>typescript-effectiveness/SKILL.md</em>, and <em>wireflow-tile-sync/SKILL.md</em>.
+              Replaced the inherited Wireflow Text Editor overview in <em>README.md</em> with the Wireflow Systems handoff report so the private repository reflects the active Docker, PostgreSQL, MinIO, OIDC, and testing architecture. Standardized file headers across all 47 TypeScript files and fixed a strict type-checking mismatch between session input claims and JWT payload index signatures in <em>session-cookie.ts</em>. Codified project conventions in <em>wireflow-systems-architecture/SKILL.md</em>, <em>ts-file-headers/SKILL.md</em>, <em>typescript-effectiveness/SKILL.md</em>, and <em>wireflow-tile-sync/SKILL.md</em>.
               <time class="sdlc-entry-date" datetime="2026-12-12">2026-12-12</time>
             </li>
             <li>
@@ -744,8 +750,8 @@
             <li>
               <span class="sdlc-entry-title">Identity, PKCE &amp; Encrypted Session Layer</span>
               <span class="sdlc-entry-phase">Phase: Requirements &amp; Planning</span>
-              <strong>Goal:</strong> Plan one shared Keycloak sign-in and session boundary for both Ajaia and NutriScan360 before migrating the text editor to multi-user access.<br />
-              <strong>Why Keycloak:</strong> Acts as a self-hosted identity provider handling login, registration, password hashing, email verification, roles, and signed OIDC tokens—keeping passwords out of app code while enabling SSO across Ajaia and NutriScan360 with no external auth SaaS.<br />
+              <strong>Goal:</strong> Plan one shared Keycloak sign-in and session boundary for both Wireflow Text Editor and NutriScan360 before migrating the text editor to multi-user access.<br />
+              <strong>Why Keycloak:</strong> Acts as a self-hosted identity provider handling login, registration, password hashing, email verification, roles, and signed OIDC tokens—keeping passwords out of app code while enabling SSO across Wireflow Text Editor and NutriScan360 with no external auth SaaS.<br />
               <strong>PKCE &amp; Role Mapping:</strong> Planned S256 PKCE challenges (<em>oidc-pkce.ts</em>) so intercepted login codes cannot be exchanged, plus consistent Keycloak role/claim normalization (<em>keycloak-claims.ts</em>) so both apps read permissions the same way.<br />
               <strong>Token Checks &amp; Cookies:</strong> Planned asymmetric JWT verification (<em>jose-session.ts</em>) to confirm tokens truly came from Keycloak, paired with encrypted, host-only cookies (<em>session-cookie.ts</em>) so raw tokens and personal info stay out of browser storage.<br />
               <strong>Callback Safety &amp; Linking:</strong> Planned strict callback validation (<em>pkce-callback.ts</em>), Postgres-backed one-time replay blocking (<em>prisma-pkce-replay-store.ts</em>), bounded token-exchange timeouts (<em>pkce-token-callback.ts</em>) to avoid hanging logins, and verified-email account provisioning/linking (<em>provision-keycloak-user.ts</em>, <em>session-route.ts</em>, <em>route.ts</em>, <em>handlers.ts</em>) so accounts are never hijacked or duplicated.
@@ -757,9 +763,9 @@
             <li>
               <span class="sdlc-entry-title">Database Selection &amp; Baseline Schema Architecture</span>
               <span class="sdlc-entry-phase">Phase: Requirements &amp; Design</span>
-              <strong>Decision:</strong> Standardized Wireflow Systems on a single containerized PostgreSQL 16 database service in <em>docker-compose.yml</em> using separate per-app schemas (<em>ajaia</em>, <em>nutriscan</em>).<br />
+              <strong>Decision:</strong> Standardized Wireflow Systems on a single containerized PostgreSQL 16 database service in <em>docker-compose.yml</em> using separate per-app schemas (<em>editor</em>, <em>nutriscan</em>).<br />
               <strong>Vs. SQLite:</strong> Avoids single-file write locking and multi-container file sharing limits by providing MVCC concurrent reads/writes and ACID durability.<br />
-              <strong>Vs. Separate DB Containers:</strong> Avoids multiplying containers, credentials, and startup overhead while keeping Ajaia and NutriScan360 logically isolated inside one portable stack.<br />
+              <strong>Vs. Separate DB Containers:</strong> Avoids multiplying containers, credentials, and startup overhead while keeping Wireflow Text Editor and NutriScan360 logically isolated inside one portable stack.<br />
               <strong>Setup Fit:</strong> Acts as a single, fast-to-spin-up database foundation in Docker Compose so the whole Wireflow Systems stack deploys cleanly across environments.
               <time class="sdlc-entry-date" datetime="2026-12-11">2026-12-11</time>
             </li>
@@ -801,7 +807,7 @@
           <pre><code>model AssetRef {
   id         String   @id @default(uuid())
   documentId String
-  s3Key      String   @unique // Path in Garage, e.g. "ajaia/docs/&lt;docId&gt;/diagram.png"
+  s3Key      String   @unique // Path in Garage, e.g. "editor/docs/&lt;docId&gt;/diagram.png"
   sha256     String            // 64-char cryptographic fingerprint to detect tampering
   sizeBytes  Int
   createdAt  DateTime @default(now())
@@ -823,7 +829,7 @@
           <h2>Definitions &amp; Glossary</h2>
           <dl class="bio-specs">
             <dt>keycloakSub</dt><dd>The unique Subject ID (<code>sub</code> claim) assigned by Keycloak to a user account; stays constant even if the user changes their email.</dd>
-            <dt>SSO (Single Sign-On)</dt><dd>Logging in once with Keycloak to access both Ajaia Text Editor and NutriScan360 without separate passwords.</dd>
+            <dt>SSO (Single Sign-On)</dt><dd>Logging in once with Keycloak to access both Wireflow Text Editor and NutriScan360 without separate passwords.</dd>
             <dt>AssetRef</dt><dd>A lightweight PostgreSQL table row that tracks where a file lives in Garage (<code>s3Key</code>), its byte size, and its <code>sha256</code> hash.</dd>
             <dt>Garage</dt><dd>Lightweight, self-hosted, S3-compatible object storage (single Rust binary) running in Docker for binary files (images, PDFs, exports).</dd>
             <dt>onDelete: Cascade</dt><dd>A database rule ensuring child rows (<code>AssetRef</code>, <code>Share</code>) are automatically deleted when their parent <code>Document</code> is deleted.</dd>
@@ -861,7 +867,7 @@
           <h2>1. What Keycloak Is &amp; Why Wireflow Uses It</h2>
           <p><strong>Keycloak</strong> is an open-source, self-hosted <strong>identity provider (IdP)</strong> that runs inside Wireflow Systems' Docker Compose stack alongside PostgreSQL and Garage. It owns the entire sign-in and account lifecycle—login screens, registration, password hashing, password resets, email verification, role management, and signed OpenID Connect (OIDC) tokens.</p>
           <ul>
-            <li><strong>One login across both apps (SSO):</strong> <strong>Ajaia Text Editor</strong> and <strong>NutriScan360</strong> share one Keycloak realm and user directory instead of building and maintaining separate auth systems.</li>
+            <li><strong>One login across both apps (SSO):</strong> <strong>Wireflow Text Editor</strong> and <strong>NutriScan360</strong> share one Keycloak realm and user directory instead of building and maintaining separate auth systems.</li>
             <li><strong>No passwords in app code:</strong> Neither app ever receives, hashes, or stores a user's password—they only trust signed tokens issued by Keycloak.</li>
             <li><strong>Zero SaaS lock-in:</strong> Runs entirely inside the local self-hosted stack with no external cloud auth vendor required.</li>
             <li><strong>Standards-based:</strong> Uses OAuth 2.0, OIDC, and S256 PKCE, so the same identity setup covers web apps now and mobile clients like NutriScan360 later.</li>
@@ -889,7 +895,7 @@
           <dl class="bio-specs">
             <dt>Keycloak</dt><dd>Open-source, self-hosted identity and access management (IAM) server that handles authentication, SSO, and user roles.</dd>
             <dt>Identity Provider (IdP)</dt><dd>A dedicated service that verifies who a user is and issues signed proof (tokens) to applications.</dd>
-            <dt>Realm &amp; Client</dt><dd>A <strong>realm</strong> is Wireflow's isolated user space in Keycloak; each app (Ajaia, NutriScan360) is registered as its own <strong>client</strong> inside that realm.</dd>
+            <dt>Realm &amp; Client</dt><dd>A <strong>realm</strong> is Wireflow's isolated user space in Keycloak; each app (Wireflow Text Editor, NutriScan360) is registered as its own <strong>client</strong> inside that realm.</dd>
             <dt>OIDC (OpenID Connect)</dt><dd>An identity layer on top of OAuth 2.0 that issues signed ID/Access tokens describing the authenticated user.</dd>
             <dt>PKCE (S256)</dt><dd>Proof Key for Code Exchange: hashes a secret <code>code_verifier</code> with SHA-256 into a <code>code_challenge</code> so an intercepted login code cannot be redeemed.</dd>
             <dt>state</dt><dd>A random value tying the login redirect back to the exact browser that started it, preventing login CSRF.</dd>

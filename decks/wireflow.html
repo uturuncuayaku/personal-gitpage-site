@@ -12,7 +12,7 @@
         "@type": "SoftwareSourceCode",
         "@id": "https://uturuncuayaku.github.io/decks/wireflow.html#software",
         "name": "Wireflow Systems",
-        "description": "Self-hosted enterprise identity and application ecosystem hosting Ajaia Text Editor and NutriScan360 with Keycloak OIDC/PKCE, TLS 1.3 clamping via mkcert, Prisma + PostgreSQL, S3-compatible object storage, and Mailpit SMTP verification.",
+        "description": "Self-hosted enterprise identity and application ecosystem hosting Wireflow Text Editor and NutriScan360 with Keycloak OIDC/PKCE, TLS 1.3 clamping via mkcert, Prisma + PostgreSQL, S3-compatible object storage, and Mailpit SMTP verification.",
         "programmingLanguage": ["TypeScript", "SQL", "HTML", "CSS"],
         "runtimePlatform": "Node.js / Next.js / Docker",
         "author": {
@@ -109,9 +109,9 @@
     <section class="slide is-active">
       <div class="kicker">Enterprise Infrastructure · Self-Hosted Identity &amp; App Ecosystem</div>
       <h1>Wireflow Systems</h1>
-      <p>A self-hosted, zero-trust enterprise ecosystem powering two core web applications—<strong>Ajaia Text Editor</strong> and <strong>NutriScan360</strong>—behind unified Keycloak OIDC/PKCE SSO, strict TLS 1.3 transport clamping, Prisma + PostgreSQL, S3-compatible object storage, and isolated Mailpit SMTP verification.</p>
+      <p>A self-hosted, zero-trust enterprise ecosystem powering two core web applications—<strong>Wireflow Text Editor</strong> and <strong>NutriScan360</strong>—behind unified Keycloak OIDC/PKCE SSO, strict TLS 1.3 transport clamping, Prisma + PostgreSQL, S3-compatible object storage, and isolated Mailpit SMTP verification.</p>
       <div class="badges">
-        <span class="badge green">Ajaia Text Editor</span>
+        <span class="badge green">Wireflow Text Editor</span>
         <span class="badge green">NutriScan360</span>
         <span class="badge">Keycloak OIDC / PKCE</span>
         <span class="badge">Prisma + PostgreSQL</span>
@@ -141,7 +141,7 @@
       <h2>Two Web Apps, One Zero-Trust Identity &amp; Data Backbone</h2>
       <div class="grid-2">
         <div class="card">
-          <div class="card-title">Ajaia Text Editor <span class="pill">Workspace App</span></div>
+          <div class="card-title">Wireflow Text Editor <span class="pill">Workspace App</span></div>
           <ul>
             <li><strong>Stack:</strong> Next.js App Router + Tiptap rich-text canvas, collaborative sharing, and file import/export.</li>
             <li><strong>Identity:</strong> Migrated from local <code>UserContext</code> switching to unified Keycloak OIDC/PKCE SSO.</li>
@@ -189,7 +189,7 @@
           <text x="355" y="144" text-anchor="middle" fill="#cbd5e1" font-size="11">App Router · API Routes</text>
           <text x="355" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11">OIDC Callback &amp; RBAC Guard</text>
           <rect x="272" y="178" width="166" height="40" rx="6" fill="#0b0d10" stroke="#262b36" />
-          <text x="355" y="196" text-anchor="middle" fill="#86efac" font-size="10" font-family="monospace">Prisma Client + AWS SDK v3</text>
+          <text x="355" y="196" text-anchor="middle" fill="#86efac" font-size="10" font-family="monospace">Prisma + HMAC S3 Signer</text>
           <text x="355" y="210" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">app.wireflow.local:3000</text>
 
           <!-- Keycloak -->
@@ -206,9 +206,9 @@
 
           <!-- S3 Object Store -->
           <rect x="570" y="232" width="210" height="82" rx="10" fill="#14171d" stroke="#d48c62" stroke-width="1.5" />
-          <text x="675" y="260" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">S3-Compatible Store</text>
+          <text x="675" y="260" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">S3-Compatible (Garage)</text>
           <text x="675" y="278" text-anchor="middle" fill="#cbd5e1" font-size="11">Attachments · Exports · Snapshots</text>
-          <text x="675" y="296" text-anchor="middle" fill="#d48c62" font-size="10" font-family="monospace">s3.wireflow.local:9000</text>
+          <text x="675" y="296" text-anchor="middle" fill="#d48c62" font-size="10" font-family="monospace">garage:3900 (S3 API)</text>
 
           <!-- Mailpit -->
           <rect x="805" y="20" width="100" height="90" rx="10" fill="#14171d" stroke="#d48c62" stroke-width="1.5" />
@@ -359,10 +359,10 @@ https.createServer(tlsOptions, nextHandler).listen(3000);</pre>
           </ul>
         </div>
         <div class="card">
-          <div class="card-title">Tier 2 · Binary Assets (S3-Compatible Store)</div>
+          <div class="card-title">Tier 2 · Binary Assets (Garage · S3-Compatible)</div>
           <ul>
-            <li>Offloads large attachments, Markdown/PDF exports, and versioned binary snapshots out of PostgreSQL.</li>
-            <li><strong>Private by Default:</strong> Bucket ACLs deny all public reads; clients receive short-lived (60s) presigned PUT/GET URLs only after RBAC authorization.</li>
+            <li>Offloads large attachments, Markdown/PDF exports, and versioned binary snapshots out of PostgreSQL into a lightweight single-binary <strong>Garage</strong> container (no AWS SDK or cloud dependencies).</li>
+            <li><strong>Private by Default:</strong> Bucket ACLs deny all public reads; clients receive short-lived HMAC-signed PUT/GET capability URLs only after RBAC authorization.</li>
             <li>Every object records a <code>sha256</code> digest in Postgres for integrity verification.</li>
           </ul>
         </div>
@@ -375,7 +375,7 @@ https.createServer(tlsOptions, nextHandler).listen(3000);</pre>
       <h2>Schema Contracts &amp; Cascade Invariants</h2>
       <pre>model User {
   id          String   @id @default(uuid())
-  keycloakSub String   @unique
+  keycloakSub String?  @unique
   email       String   @unique
   documents   Document[]
   shares      Share[]
@@ -471,8 +471,8 @@ const detail = await fetch(`http://mailpit:8025/api/v1/message/${latest.ID}`);
   ├──&gt; keycloak (8443 TLS, realm import + Mailpit SMTP)
   └──&gt; wireflow-app (3000 TLS, Prisma migrate + Next.js)
 
-s3-store (9000 TLS, private bucket init)
-  └──&gt; wireflow-app (presigned URLs + asset cleanup)
+garage (3900 S3 API / 3903 admin, single Rust binary)
+  └──&gt; wireflow-app (HMAC-signed URLs + asset cleanup)
 
 mailpit (1025 SMTP / 8025 UI)
   └──&gt; keycloak &amp; wireflow-app (outbound SMTP sink)</pre>
