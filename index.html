@@ -700,6 +700,15 @@
           <p>Ongoing written changelog tracking each engineering decision, fix, and rationale across Wireflow Systems in standard Software Development Life Cycle terms (Requirements, Design, Implementation, Verification, Release).</p>
           <ul>
             <li>
+              <span class="sdlc-entry-title">Live Keycloak Login Loop &amp; Seed Email-Domain Mismatch Fix</span>
+              <span class="sdlc-entry-phase">Phase: Implementation &amp; Verification</span>
+              <strong>What Shipped:</strong> Wired the first live browser SSO loop across <em>auth-runtime.ts</em>, <em>login/route.ts</em>, <em>callback/route.ts</em>, <em>logout/route.ts</em>, and <em>session/route.ts</em>, then connected <em>UserContext.tsx</em> and <em>WireflowNavBar.tsx</em> so the demo persona switcher hides automatically once signed in via Keycloak.<br />
+              <strong>Blunder &amp; Fix (Duplicate Users):</strong> Seed scripts (<em>seedHelper.ts</em>, <em>prisma/seed.ts</em>, <em>UserContext.tsx</em>) used <em>@editor.com</em> emails while <em>wireflow-realm.json</em> used <em>@wireflow.local</em>. Signing in as <em>alice@wireflow.local</em> therefore created a second Alice row instead of linking to pre-seeded <em>user-alice</em>. Aligned all seeded emails to <em>@wireflow.local</em>, merged the duplicate row in PostgreSQL (preserving owned documents and Bob's share permissions), and linked <em>user-alice</em> to the live Keycloak <em>sub</em>.<br />
+              <strong>Lesson (Keycloak Realm Import):</strong> Keycloak's <code>--import-realm</code> skips overwriting an existing realm stored in PostgreSQL, which caused <em>Client not found</em> after renaming <em>ajaia-web</em> to <em>editor-web</em> until the <em>keycloak</em> schema was reset and re-imported.<br />
+              <strong>Lesson (App Logout vs. SSO Logout):</strong> Clearing only the app's <code>__Host-wireflow_session</code> cookie left Keycloak's own SSO cookie active, so clicking <em>Sign in</em> immediately logged Alice back in without prompting. Updated <em>logout/route.ts</em> to redirect to Keycloak's RP-initiated logout endpoint (<code>/protocol/openid-connect/logout</code>) with <code>client_id</code> and <code>post_logout_redirect_uri</code> so both sessions end cleanly.
+              <time class="sdlc-entry-date" datetime="2026-12-14">2026-12-14</time>
+            </li>
+            <li>
               <span class="sdlc-entry-title">Rebranded Internal Editor from Ajaia to Wireflow Text Editor</span>
               <span class="sdlc-entry-phase">Phase: Maintenance &amp; Migration</span>
               Removed inherited Ajaia branding inside the private <em>wireflow-systems</em> repo (while keeping the separate live Ajaia Vercel repo untouched). Renamed <em>AjaiaNavBar.tsx</em> to <em>WireflowNavBar.tsx</em> and updated package, Compose, Keycloak realm, Prisma schema/seed, storage prefix, and test identifiers to <em>editor</em> / <em>editor-web</em> / <em>wireflow-editor</em>. Synced <em>README.md</em>, the Wireflow Systems tile, and <em>decks/wireflow.html</em>.
