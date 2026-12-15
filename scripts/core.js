@@ -231,7 +231,7 @@
       btn.addEventListener("click", () => {
         const tileIdx = Number(btn.dataset.homeTile);
         setActiveInnerApp(null);
-        if (typeof bottomWheel !== "undefined") bottomWheel.snapToSlab(tileIdx);
+        if (typeof bottomWheel !== "undefined" && bottomWheel) bottomWheel.snapToSlab(tileIdx);
       });
     });
 
@@ -652,7 +652,7 @@
     }
 
     const topWheel = createWheelController(topStage, heroTop, heroBottom);
-    const bottomWheel = createWheelController(bottomStage, heroBottom, heroTop);
+    const bottomWheel = bottomStage && heroBottom ? createWheelController(bottomStage, heroBottom, heroTop) : null;
 
     function closeSlab() {
       if (expandedIndex === null) return;
@@ -664,7 +664,7 @@
       document.body.classList.remove("is-expanded");
       if (prevWheel) prevWheel.renderWheel();
       topWheel.renderWheel();
-      bottomWheel.renderWheel();
+      if (bottomWheel) bottomWheel.renderWheel();
     }
 
     // Architecture Decks: Tech-stack filter badges & embedded slide viewer
