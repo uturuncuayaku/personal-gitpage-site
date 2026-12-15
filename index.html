@@ -579,6 +579,7 @@
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-4">04 · Parallel Vitest Suite</button>
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-5">05 · Enterprise Skills &amp; Marbles</button>
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="sdlc-log">SDLC Log</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="nist">NIST Standards</button>
         </div>
 
         <div class="writing-area wireflow-tab-panel is-active" data-wireflow-panel="overview">
@@ -700,6 +701,12 @@
           <p>Ongoing written changelog tracking each engineering decision, fix, and rationale across Wireflow Systems in standard Software Development Life Cycle terms (Requirements, Design, Implementation, Verification, Release).</p>
           <ul>
             <li>
+              <span class="sdlc-entry-title">NIST SP 800-171 Rev. 3 Requirements Baseline</span>
+              <span class="sdlc-entry-phase">Phase: Requirements &amp; Design</span>
+              Added <em>docs/NIST_800_171_REV3.md</em> mapping all <strong>17 control families</strong> (97 requirements, including Rev. 3 additions <em>PL</em>, <em>SA</em>, and <em>SR</em>) to Wireflow Systems' actual implementation status across Keycloak, PostgreSQL, Garage S3, Vitest, and organizational policies. Recorded initial Organization-Defined Parameters (session TTL, PKCE TTL, upload limit, presign TTL, and token-exchange timeout) and prioritized the next three technical controls: append-only <em>AuditEvent</em> logging (<em>AU</em>), local <em>mkcert</em> TLS 1.3 (<em>SC</em>), and Keycloak MFA/brute-force protection (<em>IA</em>).
+              <time class="sdlc-entry-date" datetime="2026-12-14">2026-12-14</time>
+            </li>
+            <li>
               <span class="sdlc-entry-title">Live Keycloak Login Loop &amp; Seed Email-Domain Mismatch Fix</span>
               <span class="sdlc-entry-phase">Phase: Implementation &amp; Verification</span>
               <strong>What Shipped:</strong> Wired the first live browser SSO loop across <em>auth-runtime.ts</em>, <em>login/route.ts</em>, <em>callback/route.ts</em>, <em>logout/route.ts</em>, and <em>session/route.ts</em>, then connected <em>UserContext.tsx</em> and <em>WireflowNavBar.tsx</em> so the demo persona switcher hides automatically once signed in via Keycloak.<br />
@@ -778,6 +785,37 @@
               <strong>Setup Fit:</strong> Acts as a single, fast-to-spin-up database foundation in Docker Compose so the whole Wireflow Systems stack deploys cleanly across environments.
               <time class="sdlc-entry-date" datetime="2026-12-11">2026-12-11</time>
             </li>
+          </ul>
+        </div>
+
+        <div class="writing-area wireflow-tab-panel" data-wireflow-panel="nist">
+          <h2>NIST Standards Relevant to Wireflow Systems</h2>
+          <p>Wireflow Systems aligns its engineering, authentication, transport, and SDLC practices with these practical NIST publications. Rather than bloating AI agent skills with full PDFs, only the high-signal code-level rules live inside the global <code>nist-800-171-web-security</code> skill—while the complete 17-family mapping lives in <code>wireflow-systems/docs/NIST_800_171_REV3.md</code>.</p>
+
+          <dl class="bio-specs">
+            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r3.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-171 Rev. 3 (PDF) ↗</a></dt><dd><strong>Primary Baseline (May 2024):</strong> 17 control families, 97 requirements (including new Rev. 3 families <em>PL</em>, <em>SA</em>, and <em>SR</em>) guiding access control, audit logging, encryption, integrity, and supply chain hygiene.</dd>
+            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-63B (PDF) ↗</a></dt><dd><strong>Digital Identity &amp; Auth:</strong> Directly governs our Keycloak login layer—phishing-resistant MFA (WebAuthn/FIDO2), password length over arbitrary complexity, brute-force rate limiting, and absolute + idle session timeouts.</dd>
+            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-52 Rev. 2 (PDF) ↗</a></dt><dd><strong>TLS Implementations:</strong> Directly governs our local <code>mkcert</code> HTTPS plan—enforcing TLS 1.3, rejecting TLS 1.0/1.1 and weak ciphers, and sending HSTS headers.</dd>
+            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-218 SSDF (PDF) ↗</a></dt><dd><strong>Secure SDLC Framework:</strong> Maps directly to our workflow—protecting Git history, pinning dependencies, writing negative security tests, fixing root causes, and logging lessons learned.</dd>
+            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171Ar3.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-171A Rev. 3 (PDF) ↗</a></dt><dd><strong>Assessment Procedures:</strong> Companion guide showing <em>how to verify</em> each 800-171 Rev. 3 control—pairs naturally with our automated Vitest security suites.</dd>
+            <dt><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-92 (PDF) ↗</a></dt><dd><strong>Log Management:</strong> Practical blueprint for our planned append-only <code>AuditEvent</code> table in PostgreSQL (logins, failures, role changes, deletes) without ever storing secrets or raw tokens.</dd>
+            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-53 Rev. 5 (PDF) ↗</a></dt><dd><strong>Reference Only:</strong> The giant master control catalog that 800-171 Rev. 3 derives from—useful for occasional lookup, intentionally kept out of day-to-day AI skills.</dd>
+          </dl>
+
+          <h2>Initial Organization-Defined Parameters (ODPs)</h2>
+          <dl class="bio-specs">
+            <dt>Session TTL</dt><dd><code>3600s</code> (1 hour) · <code>auth-runtime.ts</code></dd>
+            <dt>PKCE Cookie TTL</dt><dd><code>300s</code> (5 minutes) · <code>login/route.ts</code></dd>
+            <dt>Max Asset Upload</dt><dd><code>10 MiB</code> · <code>asset-ref-service.ts</code></dd>
+            <dt>Presign URL Max TTL</dt><dd><code>900s</code> (15 minutes) · <code>presigned-asset-urls.ts</code></dd>
+            <dt>Token Exchange Timeout</dt><dd><code>5000ms</code> (5 seconds) · <code>keycloak-token-exchange.ts</code></dd>
+          </dl>
+
+          <h2>Next 3 Technical Controls</h2>
+          <ul>
+            <li><strong>AU · Audit Trail:</strong> Append-only <code>AuditEvent</code> table in PostgreSQL for logins, failures, share changes, and deletes.</li>
+            <li><strong>SC · Local TLS 1.3:</strong> Wire <code>mkcert</code> certificates into <code>wireflow-keycloak</code>, the app, and Garage.</li>
+            <li><strong>IA · MFA &amp; Lockout:</strong> Enable brute-force protection and optional WebAuthn/TOTP inside the <code>wireflow</code> realm.</li>
           </ul>
         </div>
       </article>
@@ -898,6 +936,16 @@
           <dl class="bio-specs">
             <dt>TLS 1.3 (<code>mkcert</code>)</dt><dd>Protects bytes <strong>in transit</strong> on the network against eavesdropping and tampering between browser, app, and Keycloak. It does <em>not</em> stop replayed callback URLs, forged tokens, cross-client role confusion, or JS reading tokens from <code>localStorage</code>.</dd>
             <dt>Auth &amp; Session Layer</dt><dd>Protects the <strong>login and identity logic</strong>: proves the same browser finished the login (<code>state</code>/<code>PKCE</code>), makes callbacks single-use (Postgres), verifies token origin (<code>jose</code>), links accounts safely, and keeps cookies unreadable to page scripts (<code>HttpOnly</code> + <code>A256GCM</code>).</dd>
+          </dl>
+
+          <h2>4. Active API Routes (What Each Request Does)</h2>
+          <dl class="bio-specs">
+            <dt><code>GET /api/auth/login</code></dt><dd>Returns <strong>302</strong> — generates PKCE <code>code_verifier</code>, <code>state</code>, and <code>nonce</code>, seals them in <code>__Host-wireflow_pkce</code>, and redirects to Keycloak's sign-in screen.</dd>
+            <dt><code>GET /api/auth/callback</code></dt><dd>Returns <strong>302</strong> — checks <code>state</code>, blocks replays in Postgres, swaps <code>code</code> for tokens, verifies <code>RS256</code> + <code>nonce</code>, links <code>editor.User</code>, sets <code>__Host-wireflow_session</code>, and clears the PKCE cookie.</dd>
+            <dt><code>GET /api/auth/session</code></dt><dd>Returns <strong>200</strong> with the signed-in user &amp; roles when a valid session cookie is present, or <strong>401</strong> when signed out (called automatically by the navbar on page load).</dd>
+            <dt><code>GET /api/auth/logout</code></dt><dd>Returns <strong>302</strong> — expires <code>__Host-wireflow_session</code> and redirects to Keycloak's RP-initiated logout endpoint so both app and SSO cookies end cleanly.</dd>
+            <dt><code>GET /api/users</code></dt><dd>Returns <strong>200</strong> — loads workspace users from PostgreSQL (runs first-time seeding if the DB is empty).</dd>
+            <dt><code>GET /api/documents</code></dt><dd>Returns <strong>200</strong> — fetches documents owned by or shared with the active user.</dd>
           </dl>
 
           <h2>Definitions &amp; Glossary</h2>
