@@ -192,6 +192,7 @@
       document.body.classList.toggle("is-linux-keyring-fullscreen", activeInnerApp === "linuxKeyring");
       document.body.classList.toggle("is-docker-fullscreen", activeInnerApp === "docker");
       document.body.classList.toggle("is-postgres-fullscreen", activeInnerApp === "postgres");
+      document.body.classList.toggle("is-java-fullscreen", activeInnerApp === "java");
 
       gameSection.classList.toggle("is-hidden", activeInnerApp !== "game");
       cppSection.classList.toggle("is-hidden", activeInnerApp !== "cpp");

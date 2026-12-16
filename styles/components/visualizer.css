@@ -125,7 +125,8 @@
     body.is-linux-pam-fullscreen .hero-viewport,
     body.is-linux-keyring-fullscreen .hero-viewport,
     body.is-docker-fullscreen .hero-viewport,
-    body.is-postgres-fullscreen .hero-viewport {
+    body.is-postgres-fullscreen .hero-viewport,
+    body.is-java-fullscreen .hero-viewport {
       display: none;
     }
 
