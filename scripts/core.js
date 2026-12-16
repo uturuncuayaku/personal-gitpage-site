@@ -693,7 +693,7 @@
       });
     });
 
-    document.querySelectorAll(".deck-open-btn").forEach((btn) => {
+    document.querySelectorAll("[data-deck-src]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const src = btn.dataset.deckSrc;
         if (!src) return;
