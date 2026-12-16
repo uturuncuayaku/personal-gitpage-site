@@ -150,6 +150,7 @@
     const linuxKeyringSection = document.getElementById("linuxKeyringAppSection");
     const dockerSection = document.getElementById("dockerAppSection");
     const postgresSection = document.getElementById("postgresAppSection");
+    const javaSection = document.getElementById("javaAppSection");
 
     const gameMinimizeBtn = document.getElementById("gameMinimizeBtn");
     const cppMinimizeBtn = document.getElementById("cppMinimizeBtn");
@@ -163,6 +164,7 @@
     const linuxKeyringMinimizeBtn = document.getElementById("linuxKeyringMinimizeBtn");
     const dockerMinimizeBtn = document.getElementById("dockerMinimizeBtn");
     const postgresMinimizeBtn = document.getElementById("postgresMinimizeBtn");
+    const javaMinimizeBtn = document.getElementById("javaMinimizeBtn");
 
     let activeInnerApp = null; // "game" | "cpp" | "dns" | "rbac" | "tls" | "threads" | null
     let onResetGameHook = null;
@@ -203,6 +205,7 @@
       linuxKeyringSection.classList.toggle("is-hidden", activeInnerApp !== "linuxKeyring");
       dockerSection.classList.toggle("is-hidden", activeInnerApp !== "docker");
       postgresSection.classList.toggle("is-hidden", activeInnerApp !== "postgres");
+      if (javaSection) javaSection.classList.toggle("is-hidden", activeInnerApp !== "java");
 
       orbGame.classList.toggle("is-active-app", activeInnerApp === "game");
       orbCpp.classList.toggle("is-active-app", activeInnerApp === "cpp");
@@ -216,6 +219,7 @@
       orbLinuxKeyring.classList.toggle("is-active-app", activeInnerApp === "linuxKeyring");
       orbDocker.classList.toggle("is-active-app", activeInnerApp === "docker");
       orbPostgres.classList.toggle("is-active-app", activeInnerApp === "postgres");
+      if (orbJava) orbJava.classList.toggle("is-active-app", activeInnerApp === "java");
 
       if (activeInnerApp !== "game") {
         closeGameHelp();
@@ -272,9 +276,10 @@
     orbLinuxKeyring.addEventListener("click", () => launchMarbleToApp(orbLinuxKeyring, "linuxKeyring"));
     orbDocker.addEventListener("click", () => launchMarbleToApp(orbDocker, "docker"));
     orbPostgres.addEventListener("click", () => launchMarbleToApp(orbPostgres, "postgres"));
+    if (orbJava) orbJava.addEventListener("click", () => launchMarbleToApp(orbJava, "java"));
 
-    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn, linuxPamMinimizeBtn, linuxKeyringMinimizeBtn, dockerMinimizeBtn, postgresMinimizeBtn].forEach((btn) => {
-      btn.addEventListener("click", () => setActiveInnerApp(null));
+    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn, linuxPamMinimizeBtn, linuxKeyringMinimizeBtn, dockerMinimizeBtn, postgresMinimizeBtn, javaMinimizeBtn].forEach((btn) => {
+      if (btn) btn.addEventListener("click", () => setActiveInnerApp(null));
     });
 
     // Docker interactive lifecycle buttons

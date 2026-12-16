@@ -950,7 +950,7 @@
       <div class="drawer-deck-wrap">
         <div class="drawer-slope-board" aria-hidden="true"></div>
         <div class="holder-slots">
-          <button type="button" class="marble-orb orb-java" id="orbJava" title="Java — Coming Soon" aria-label="Java Marble (Coming Soon)">
+          <button type="button" class="marble-orb orb-java" id="orbJava" title="NutriScan360 — Android / Java Mobile App" aria-label="Toggle NutriScan360 Java Mobile App Explorer">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <svg class="marble-java-cup" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M9 3c-.6 1 .6 1.8 0 2.8" />
@@ -1761,6 +1761,44 @@ docker run --read-only --tmpfs /tmp --cap-drop=ALL --memory=256m myapp:1.0</pre>
         <div><strong style="color:#818cf8;">Schemas &amp; Isolation</strong> — Logical namespaces inside one database let multiple apps or parallel test workers isolate tables cleanly.</div>
         <div><strong style="color:#818cf8;">Atomic Upserts &amp; Locks</strong> — <code>INSERT ... ON CONFLICT DO UPDATE</code> and unique constraints prevent race conditions under concurrent requests.</div>
         <div><strong style="color:#818cf8;">Relational + JSONB</strong> — Combines strict foreign-key cascades with indexed <code>JSONB</code> columns for semi-structured document payloads.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dns-section is-hidden" id="javaAppSection" data-component="visualizer" data-entity="interactive-demo" aria-label="NutriScan360 Android Java Mobile App">
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span class="game-badge" style="color:#f59e0b;">NutriScan360 — Android &amp; Java Mobile App</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.72rem;font-family:ui-monospace,Consolas,monospace;">
+            <a href="https://github.com/uturuncuayaku/wireflow-systems" target="_blank" rel="noopener noreferrer" style="color:#f59e0b;text-decoration:underline;font-weight:600;">(Wireflow Ecosystem)</a>
+            <a href="https://github.com/uturuncuayaku/SNHU-Portfolio" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;font-weight:600;">(Android / Java Repo)</a>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="game-btn" id="javaMinimizeBtn">○ Minimize</button>
+      </div>
+    </div>
+    <div class="dns-main-box">
+      <div class="cpp-metrics-row">
+        <div class="cpp-metric">Platform<strong>Android SDK (Java)</strong></div>
+        <div class="cpp-metric">Local Store<strong>SQLite Offline-First</strong></div>
+        <div class="cpp-metric">Workflow<strong>Barcode &amp; Macro Scan</strong></div>
+        <div class="cpp-metric">Sync Target<strong>Wireflow OIDC / Postgres</strong></div>
+      </div>
+    </div>
+    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
+      <div class="cpp-lesson-text"><strong>NutriScan360 Mobile Architecture:</strong> Built in Java on Android with an offline-first <code>SQLiteOpenHelper</code> persistence layer, barcode/camera scan workflows for instant nutrition logging, and clean separation between local device state and Wireflow Systems' OIDC/PKCE + PostgreSQL backend.</div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
+        <div><strong style="color:#f59e0b;">Offline-First SQLite</strong> — Parameterized <code>SQLiteDatabase</code> queries and local meal/scan tables keep logging instant without network dependency.</div>
+        <div><strong style="color:#f59e0b;">Barcode &amp; Nutrition Lookup</strong> — Camera barcode pipeline maps UPC/EAN scans to calorie, macro, and allergen breakdowns.</div>
+        <div><strong style="color:#f59e0b;">Wireflow SSO Ready</strong> — Designed to authenticate via Keycloak OAuth 2.0 + PKCE (S256) and sync into the isolated <code>nutriscan</code> schema.</div>
       </div>
     </div>
   </section>
