@@ -700,7 +700,9 @@
         if (!src) return;
         const title = btn.dataset.deckTitle || "Architecture Deck";
         if (typeof setActiveInnerApp === "function") setActiveInnerApp(null);
-        if (expandedIndex !== 1 || expandedWheel !== topWheel) topWheel.openSlabByIndex(1);
+        // Switch directly to Tile 4 (Architecture Decks) where deckViewerPanel lives
+        activeDeckIndex = 4;
+        renderDeck();
         deckViewerTitle.textContent = title;
         deckViewerFrame.src = src;
         deckViewerExtLink.href = src;
