@@ -130,18 +130,15 @@
       display: none;
     }
 
-    /* Keep body locked inside .viewport-frame bezel; scroll inside the active section */
-    body.is-docker-fullscreen,
-    body.is-postgres-fullscreen,
-    body.is-java-fullscreen {
+    /* Keep body locked inside .viewport-frame bezel; scroll inside any active marble section */
+    body[class*="-fullscreen"] {
       height: 100dvh;
       overflow: hidden;
       padding: 14px;
     }
 
-    body.is-docker-fullscreen #dockerAppSection,
-    body.is-postgres-fullscreen #postgresAppSection,
-    body.is-java-fullscreen #javaAppSection {
+    body[class*="-fullscreen"] .cpp-section:not(.is-hidden),
+    body[class*="-fullscreen"] .dns-section:not(.is-hidden) {
       flex: 1 1 0;
       height: calc(100dvh - 28px);
       max-height: calc(100dvh - 28px);
@@ -154,31 +151,27 @@
       scrollbar-color: rgba(134, 239, 172, 0.75) transparent;
     }
 
-    #dockerAppSection::-webkit-scrollbar,
-    #postgresAppSection::-webkit-scrollbar,
-    #javaAppSection::-webkit-scrollbar {
+    .cpp-section::-webkit-scrollbar,
+    .dns-section::-webkit-scrollbar {
       width: 8px;
     }
 
-    #dockerAppSection::-webkit-scrollbar-track,
-    #postgresAppSection::-webkit-scrollbar-track,
-    #javaAppSection::-webkit-scrollbar-track {
+    .cpp-section::-webkit-scrollbar-track,
+    .dns-section::-webkit-scrollbar-track {
       background: transparent;
       margin: 14px 0;
     }
 
-    #dockerAppSection::-webkit-scrollbar-thumb,
-    #postgresAppSection::-webkit-scrollbar-thumb,
-    #javaAppSection::-webkit-scrollbar-thumb {
+    .cpp-section::-webkit-scrollbar-thumb,
+    .dns-section::-webkit-scrollbar-thumb {
       border-radius: 999px;
       background: linear-gradient(180deg, rgba(134, 239, 172, 0.85), rgba(56, 189, 248, 0.85));
       border: 1px solid rgba(255, 255, 255, 0.35);
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
     }
 
-    #dockerAppSection::-webkit-scrollbar-thumb:hover,
-    #postgresAppSection::-webkit-scrollbar-thumb:hover,
-    #javaAppSection::-webkit-scrollbar-thumb:hover {
+    .cpp-section::-webkit-scrollbar-thumb:hover,
+    .dns-section::-webkit-scrollbar-thumb:hover {
       background: linear-gradient(180deg, #86efac, #38bdf8);
       box-shadow: 0 0 14px rgba(134, 239, 172, 0.9);
     }
