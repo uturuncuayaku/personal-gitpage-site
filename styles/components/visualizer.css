@@ -727,12 +727,11 @@
       overflow-x: hidden;
     }
 
-    .dns-main-box {
+    .dns-main-box,
+    .visualizer-stack-box {
       position: relative;
       z-index: var(--z-layer-2);
       width: 90vw;
-      flex: 1;
-      min-height: 310px;
       border-radius: 20px;
       background: rgba(14, 19, 24, 0.76);
       backdrop-filter: blur(18px);
@@ -740,9 +739,20 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       padding: 12px 16px;
+      gap: 14px;
+    }
+
+    .dns-main-box {
+      flex: 1;
+      min-height: 310px;
       display: grid;
       grid-template-columns: 1.55fr 1fr;
-      gap: 14px;
+    }
+
+    .visualizer-stack-box {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
     }
 
     [data-canvas="dns"],
