@@ -135,7 +135,7 @@
     body[class*="-fullscreen"] {
       height: 100dvh;
       overflow: hidden;
-      padding: 14px;
+      padding: 14px 8px 14px 14px;
     }
 
     body[class*="-fullscreen"] .cpp-section:not(.is-hidden),
@@ -152,13 +152,13 @@
 
     .cpp-section::-webkit-scrollbar,
     .dns-section::-webkit-scrollbar {
-      width: 8px;
+      width: 6px;
     }
 
     .cpp-section::-webkit-scrollbar-track,
     .dns-section::-webkit-scrollbar-track {
       background: transparent;
-      margin: 44px 0 20px;
+      margin: 16px 0;
     }
 
     .cpp-section::-webkit-scrollbar-thumb,
