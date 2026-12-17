@@ -648,9 +648,15 @@
         const accelX = 12.5; // fast, snappy steering with tight stopping control
 
         for (let s = 0; s < SUBSTEPS; s++) {
-          marbleVx += steer * accelX * subDt;
-          marbleVx *= Math.pow(0.018, subDt);
-          marbleX += marbleVx * subDt;
+          if (keySteer === 0 && mouseActive) {
+            const prevX = marbleX;
+            marbleX += (mouseTargetX - marbleX) * Math.min(1, 26 * subDt);
+            marbleVx = (marbleX - prevX) / subDt;
+          } else {
+            marbleVx += steer * accelX * subDt;
+            marbleVx *= Math.pow(0.018, subDt);
+            marbleX += marbleVx * subDt;
+          }
 
           // Spongy continuous side-rail walls (cushion instead of knocking across the ramp)
           if (marbleX < -RAMP_LIMIT) {

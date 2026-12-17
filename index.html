@@ -93,6 +93,11 @@
     <div class="help-hint-terminal" id="helpHintTerminal" role="status" aria-live="polite" hidden><span id="helpHintTyped"></span><span class="help-hint-cursor" aria-hidden="true">▌</span></div>
   </div>
 
+  <div id="synthWidget" style="position:fixed; bottom:18px; left:20px; z-index:45; display:inline-flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:rgba(14,19,24,0.72); border:1px solid rgba(255,255,255,0.16); backdrop-filter:blur(12px);">
+    <button type="button" id="synthPlayBtn" aria-pressed="false" title="Play procedural Web Audio synthwave" style="appearance:none; border:0; background:transparent; color:#86efac; font-size:0.74rem; font-weight:600; font-family:ui-monospace,Consolas,monospace; padding:4px 10px; border-radius:999px; cursor:pointer;">▶ Synth</button>
+    <button type="button" id="synthVolBtn" title="Mute synth" style="appearance:none; border:0; background:transparent; color:#94a3b8; font-size:0.76rem; padding:4px 7px; border-radius:999px; cursor:pointer;">🔊</button>
+  </div>
+
   <div class="carousels-row" id="carouselsRow">
     <div class="hero-viewport" id="heroTop">
     <h1 class="sr-only">Andres Trujillo — Software Engineer &amp; Systems Portfolio</h1>
@@ -2169,6 +2174,7 @@ client.newCall(new Request.Builder().url(url).build()).enqueue(new okhttp3.Callb
   <script defer src="scripts/visualizers/marble-game.js"></script>
   <script defer src="scripts/visualizers/cpp-mem.js"></script>
   <script defer src="scripts/visualizers/network-security.js"></script>
+  <script defer src="scripts/audio-synth.js"></script>
   <script>
     (function () {
       const frames = [
