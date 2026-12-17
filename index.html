@@ -591,11 +591,12 @@ USER nextjs
 EXPOSE 3000
 CMD ["node", "server.js"]</pre>
 
-          <h3>Dockerfile Deep-Dive</h3>
+          <h3>How the 4 Stages Work</h3>
           <ul>
-            <li><strong>4-Stage Layer Caching (<code>base → deps → builder → runner</code>):</strong> Installing dependencies in <code>deps</code> before copying source files means <code>npm install</code> is cached unless <code>package*.json</code> changes, while <code>runner</code> discards build tools and devDependencies to shrink the final image.</li>
-            <li><strong>Least-Privilege Runtime (<code>USER nextjs</code>):</strong> Creates a dedicated non-root system user (UID <code>1001</code>) and owns only <code>.next/standalone</code>, <code>.next/static</code>, and <code>prisma</code> so compromised app code cannot modify system binaries.</li>
-            <li><strong>Next.js Standalone Output:</strong> Copies only the traced production server bundle (<code>server.js</code>) rather than the entire <code>node_modules</code> tree.</li>
+            <li><strong><code>base</code>:</strong> Starts from a minimal Alpine Linux + Node 20 image and installs <code>openssl</code> so Prisma and TLS work cleanly.</li>
+            <li><strong><code>deps</code>:</strong> Copies only <code>package*.json</code> and runs <code>npm install</code> first, so Docker caches packages and skips re-downloading them when only your app code changes.</li>
+            <li><strong><code>builder</code>:</strong> Generates the Prisma client and compiles Next.js into a stripped-down <code>standalone</code> production bundle.</li>
+            <li><strong><code>runner</code>:</strong> Copies only the compiled bundle (leaving source code and build tools behind) and runs <code>node server.js</code> as a restricted non-root user (<code>nextjs</code>, UID <code>1001</code>) so the app cannot modify system files.</li>
           </ul>
 
           <h3>System Design Trade-Offs: Docker vs. Alternatives</h3>
