@@ -243,9 +243,10 @@
       position: relative;
       z-index: var(--z-layer-3);
       width: 90vw;
-      height: 36px;
+      min-height: 48px;
       flex-shrink: 0;
-      padding: 0 14px;
+      margin: 8px 0 12px;
+      padding: 8px 18px;
       border-radius: 999px;
       background: rgba(18, 24, 30, 0.62);
       backdrop-filter: blur(16px);
