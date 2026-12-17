@@ -736,6 +736,23 @@
       });
     });
 
+    // Java (NutriScan360) inner tabs
+    const javaTabBtns = Array.from(document.querySelectorAll("[data-java-tab]"));
+    const javaTabPanels = Array.from(document.querySelectorAll("[data-java-panel]"));
+    javaTabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.javaTab;
+        javaTabBtns.forEach((b) => {
+          const active = b.dataset.javaTab === target;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        javaTabPanels.forEach((panel) => {
+          panel.classList.toggle("is-active", panel.dataset.javaPanel === target);
+        });
+      });
+    });
+
     document.querySelectorAll("[data-open-deck-tile]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeDeckIndex = Number(btn.dataset.openDeckTile);

@@ -1772,7 +1772,12 @@ docker run --read-only --tmpfs /tmp --cap-drop=ALL --memory=256m myapp:1.0</pre>
     </div>
   </section>
 
-  <section class="dns-section is-hidden" id="javaAppSection" data-component="visualizer" data-entity="interactive-demo" aria-label="NutriScan360 Android Java Mobile App">
+  <section class="cpp-section is-hidden" id="javaAppSection" data-component="visualizer" data-entity="interactive-demo" aria-label="NutriScan360 Android Java Mobile App">
+    <div class="cpp-bg-orb" aria-hidden="true">
+      <span class="cpp-bg-orb-ring"></span>
+      <span class="cpp-bg-orb-title">JAVA</span>
+    </div>
+
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
@@ -1780,75 +1785,87 @@ docker run --read-only --tmpfs /tmp --cap-drop=ALL --memory=256m myapp:1.0</pre>
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <div style="display:flex;flex-direction:column;gap:2px;">
-          <span class="game-badge" style="color:#f59e0b;">NutriScan360 — Android &amp; Java Mobile App</span>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.72rem;font-family:ui-monospace,Consolas,monospace;">
-            <a href="https://github.com/uturuncuayaku/SNHU-Portfolio/tree/692ab8e4d080f339507091ec9b790d2e010bf3bd/UI%20UX%20Design%20and%20Development/Nutriscan%20Mobile%20App/NutriScan360" target="_blank" rel="noopener noreferrer" style="color:#f59e0b;text-decoration:underline;font-weight:600;">(NutriScan360 Source ↗)</a>
-            <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;font-weight:600;">(Open Food Facts API)</a>
-          </div>
-        </div>
+        <span class="game-badge" style="color: #93c5fd;">NutriScan360</span>
+        <span class="game-controls-hint" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Android Java · CameraX 1.3 + ML Kit + OkHttp</span>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div class="game-stats">
+        <a href="https://github.com/uturuncuayaku/SNHU-Portfolio/tree/692ab8e4d080f339507091ec9b790d2e010bf3bd/UI%20UX%20Design%20and%20Development/Nutriscan%20Mobile%20App/NutriScan360" target="_blank" rel="noopener noreferrer" class="game-btn" style="text-decoration:none;">Source ↗</a>
+        <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer" class="game-btn" style="text-decoration:none;">Open Food Facts ↗</a>
         <button type="button" class="game-btn" id="javaMinimizeBtn">○ Minimize</button>
       </div>
     </div>
-    <div class="writing-area" style="width: min(920px, calc(100% - 32px)); margin: 8px auto 24px; padding: 24px 28px; border-radius: 18px; background: rgba(8, 13, 24, 0.82); border: 1px solid rgba(245, 158, 11, 0.28); backdrop-filter: blur(16px); color: #e2e8f0; line-height: 1.6;">
-      <h2 style="margin-top:0; color:#f8fafc;">NutriScan360 — Repository Code Write-Up</h2>
-      <p><strong>NutriScan360</strong> is an Android (Java, <code>minSdk 24</code> / <code>targetSdk 35</code>) nutrition scanner that decodes product UPC/EAN barcodes from a live camera feed or gallery photo and fetches structured nutrition facts from the <strong>Open Food Facts v0 API</strong>.</p>
+    <div class="cpp-pane" style="position:relative; z-index:2; width: min(980px, calc(100% - 48px)); margin: 22px auto 48px; padding: 28px 32px; display:flex; flex-direction:column; gap:18px;">
+      <div class="wireflow-tabs" role="tablist" aria-label="NutriScan360 architecture tabs" style="margin-bottom: 16px;">
+        <button type="button" class="wireflow-tab-btn is-active" role="tab" aria-selected="true" data-java-tab="overview">Overview</button>
+        <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-java-tab="classes">Class Breakdown</button>
+        <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-java-tab="uml">UML Diagram</button>
+        <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-java-tab="flow">User Flow</button>
+        <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-java-tab="assets">UI &amp; Scripts</button>
+      </div>
 
-      <h3 style="color:#f59e0b; margin-top:18px;">1. End-to-End Pipeline</h3>
-      <p><code>MainActivity</code> → <code>ScannerActivity</code> (CameraX 1.3.0) or <code>ImagePickerActivity</code> → <code>BarcodeProcessor</code> (ML Kit 17.2.0) → <code>ProductApiClient</code> (OkHttp) → <code>ProductParser</code> (Gson) → <code>ProductData</code> → <code>NutritionFragment</code>.</p>
+      <!-- Tab 1: Overview -->
+      <div class="writing-area wireflow-tab-panel is-active" data-java-panel="overview">
+        <h2 style="margin-top:0;">NutriScan360 — Android Barcode &amp; Nutrition Scanner</h2>
+        <p><strong>NutriScan360</strong> is a native Android application written in <strong>Java</strong> (<code>minSdk 24</code>, <code>targetSdk 35</code>) that lets users scan product barcodes via a live CameraX viewfinder or pick an existing photo from their gallery, decode UPC/EAN codes on-device with Google ML Kit, and fetch real-time nutritional facts from the <strong>Open Food Facts v0 API</strong>.</p>
+        <dl class="bio-specs">
+          <dt>Language &amp; SDK</dt><dd>Java · Android SDK 35 (<code>minSdk 24</code>) · Material Components</dd>
+          <dt>Camera &amp; Vision</dt><dd>AndroidX <strong>CameraX 1.3.0</strong> (<code>camera-core</code>, <code>camera2</code>, <code>lifecycle</code>, <code>view</code>) + <strong>ML Kit Barcode Scanning 17.2.0</strong></dd>
+          <dt>Networking &amp; JSON</dt><dd><strong>OkHttp</strong> asynchronous <code>enqueue()</code> + <strong>Gson</strong> deserialization</dd>
+          <dt>External API</dt><dd>Open Food Facts (<code>https://world.openfoodfacts.org/api/v0/product/&lt;upc&gt;.json</code>)</dd>
+          <dt>Package</dt><dd><code>com.student.snhu.nutriscan360</code> (8 core Java classes)</dd>
+        </dl>
+      </div>
 
-      <h3 style="color:#f59e0b; margin-top:18px;">2. Class Breakdown</h3>
-      <table style="width:100%; border-collapse:collapse; font-size:0.84rem; margin:10px 0 16px;">
-        <thead>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.16); text-align:left; color:#fbbf24;">
-            <th style="padding:8px 10px;">Class</th>
-            <th style="padding:8px 10px;">Responsibility</th>
-            <th style="padding:8px 10px;">Key Libraries / APIs</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-            <td style="padding:8px 10px;"><code>MainActivity</code></td>
-            <td style="padding:8px 10px;">Entry point coordinating live scan vs. image upload and hosting fragments.</td>
-            <td style="padding:8px 10px;">AndroidX AppCompat, Material</td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-            <td style="padding:8px 10px;"><code>ScannerActivity</code></td>
-            <td style="padding:8px 10px;">Live camera viewfinder that streams frames for barcode detection.</td>
-            <td style="padding:8px 10px;">CameraX (<code>camera-core</code>, <code>camera2</code>, <code>lifecycle</code>, <code>view</code>)</td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-            <td style="padding:8px 10px;"><code>ImagePickerActivity</code></td>
-            <td style="padding:8px 10px;">Lets users pick a saved product photo and passes its <code>Uri</code> to the decoder.</td>
-            <td style="padding:8px 10px;">Android ContentResolver / MediaStore</td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-            <td style="padding:8px 10px;"><code>BarcodeProcessor</code></td>
-            <td style="padding:8px 10px;">Converts <code>Uri</code> → <code>Bitmap</code> → <code>InputImage</code> and invokes ML Kit barcode scanning.</td>
-            <td style="padding:8px 10px;"><code>com.google.mlkit:barcode-scanning:17.2.0</code></td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-            <td style="padding:8px 10px;"><code>ProductApiClient</code></td>
-            <td style="padding:8px 10px;">Non-blocking HTTP GET to Open Food Facts by UPC code.</td>
-            <td style="padding:8px 10px;">OkHttp (<code>newCall().enqueue()</code>)</td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-            <td style="padding:8px 10px;"><code>ProductParser</code> &amp; <code>ProductData</code></td>
-            <td style="padding:8px 10px;">Deserializes product JSON into typed nutrition fields (calories, macros, ingredients).</td>
-            <td style="padding:8px 10px;">Gson</td>
-          </tr>
-          <tr>
-            <td style="padding:8px 10px;"><code>NutritionFragment</code></td>
-            <td style="padding:8px 10px;">Renders the decoded product summary and nutritional breakdown in the UI.</td>
-            <td style="padding:8px 10px;">AndroidX Fragment</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3 style="color:#f59e0b; margin-top:18px;">3. Core Integration Points</h3>
-      <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:12px 14px; font-size:0.78rem; overflow-x:auto; color:#cbd5e1;">// BarcodeProcessor.java — decode UPC from selected image
+      <!-- Tab 2: Class Breakdown -->
+      <div class="writing-area wireflow-tab-panel" data-java-panel="classes">
+        <h2 style="margin-top:0;">Class Breakdown &amp; Integration Points</h2>
+        <table style="width:100%; border-collapse:collapse; font-size:0.84rem; margin:10px 0 16px;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.16); text-align:left; color:#86efac;">
+              <th style="padding:8px 10px;">Class</th>
+              <th style="padding:8px 10px;">Responsibility</th>
+              <th style="padding:8px 10px;">Key Libraries / APIs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:8px 10px;"><code>MainActivity</code></td>
+              <td style="padding:8px 10px;">Entry point coordinating live scan vs. gallery image upload and hosting UI fragments.</td>
+              <td style="padding:8px 10px;">AppCompat, Material</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:8px 10px;"><code>ScannerActivity</code></td>
+              <td style="padding:8px 10px;">Live camera viewfinder streaming frames to ML Kit for real-time barcode detection.</td>
+              <td style="padding:8px 10px;">CameraX 1.3.0</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:8px 10px;"><code>ImagePickerActivity</code></td>
+              <td style="padding:8px 10px;">Selects a saved product photo from storage and passes its <code>Uri</code> to <code>BarcodeProcessor</code>.</td>
+              <td style="padding:8px 10px;">ContentResolver / MediaStore</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:8px 10px;"><code>BarcodeProcessor</code></td>
+              <td style="padding:8px 10px;">Converts <code>Uri</code> → <code>Bitmap</code> → <code>InputImage</code> and extracts UPC strings via callback.</td>
+              <td style="padding:8px 10px;">ML Kit <code>BarcodeScanning</code></td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:8px 10px;"><code>ProductApiClient</code></td>
+              <td style="padding:8px 10px;">Executes non-blocking HTTP GET requests to Open Food Facts by UPC.</td>
+              <td style="padding:8px 10px;">OkHttp <code>enqueue()</code></td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:8px 10px;"><code>ProductParser</code> &amp; <code>ProductData</code></td>
+              <td style="padding:8px 10px;">Deserializes raw JSON into typed nutrition fields (calories, macros, ingredients).</td>
+              <td style="padding:8px 10px;">Gson</td>
+            </tr>
+            <tr>
+              <td style="padding:8px 10px;"><code>NutritionFragment</code></td>
+              <td style="padding:8px 10px;">Displays decoded product info and macro breakdown inside the UI.</td>
+              <td style="padding:8px 10px;">AndroidX Fragment</td>
+            </tr>
+          </tbody>
+        </table>
+        <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:12px 14px; font-size:0.78rem; overflow-x:auto; color:#cbd5e1;">// BarcodeProcessor.java — decode UPC from selected image
 Bitmap bitmap = MediaStore.Images.Media.getBitmap(context.getContentResolver(), uri);
 InputImage image = InputImage.fromBitmap(bitmap, 0);
 BarcodeScanning.getClient().process(image)
@@ -1857,6 +1874,206 @@ BarcodeScanning.getClient().process(image)
 // ProductApiClient.java — asynchronous Open Food Facts lookup
 String url = "https://world.openfoodfacts.org/api/v0/product/" + upc + ".json";
 client.newCall(new Request.Builder().url(url).build()).enqueue(new okhttp3.Callback() { ... });</pre>
+      </div>
+
+      <!-- Tab 3: UML Diagram -->
+      <div class="writing-area wireflow-tab-panel" data-java-panel="uml">
+        <h2 style="margin-top:0;">UML Class Diagram</h2>
+        <p style="font-size:0.84rem; color:#94a3b8;">Package <code>com.student.snhu.nutriscan360</code> — relationships across Activities, Vision/Network helpers, and Data models.</p>
+        <div style="overflow-x:auto; padding:8px 0;">
+          <svg viewBox="0 0 880 430" width="100%" style="max-width:880px; display:block; margin:0 auto; font-family:ui-monospace,Consolas,monospace;" role="img" aria-label="NutriScan360 UML Class Diagram">
+            <defs>
+              <marker id="umlArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+              </marker>
+              <marker id="umlDashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#86efac" />
+              </marker>
+            </defs>
+            <!-- MainActivity -->
+            <rect x="20" y="20" width="210" height="92" rx="8" fill="#0b1222" stroke="#93c5fd" stroke-width="1.5" />
+            <line x1="20" y1="48" x2="230" y2="48" stroke="#93c5fd" stroke-opacity="0.45" />
+            <text x="125" y="38" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700">MainActivity</text>
+            <text x="30" y="68" fill="#cbd5e1" font-size="10.5">+ onCreate(Bundle)</text>
+            <text x="30" y="85" fill="#cbd5e1" font-size="10.5">+ openScanner()</text>
+            <text x="30" y="102" fill="#cbd5e1" font-size="10.5">+ showNutrition(ProductData)</text>
+
+            <!-- ScannerActivity -->
+            <rect x="290" y="16" width="220" height="82" rx="8" fill="#0b1222" stroke="#38bdf8" stroke-width="1.5" />
+            <line x1="290" y1="44" x2="510" y2="44" stroke="#38bdf8" stroke-opacity="0.45" />
+            <text x="400" y="34" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">ScannerActivity</text>
+            <text x="300" y="64" fill="#cbd5e1" font-size="10.5">- CameraX Preview / Analyzer</text>
+            <text x="300" y="82" fill="#cbd5e1" font-size="10.5">+ startCamera() / returnUpc()</text>
+
+            <!-- ImagePickerActivity -->
+            <rect x="290" y="122" width="220" height="82" rx="8" fill="#0b1222" stroke="#38bdf8" stroke-width="1.5" />
+            <line x1="290" y1="150" x2="510" y2="150" stroke="#38bdf8" stroke-opacity="0.45" />
+            <text x="400" y="140" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">ImagePickerActivity</text>
+            <text x="300" y="170" fill="#cbd5e1" font-size="10.5">- ActivityResultLauncher&lt;Uri&gt;</text>
+            <text x="300" y="188" fill="#cbd5e1" font-size="10.5">+ onImagePicked(Uri)</text>
+
+            <!-- BarcodeProcessor -->
+            <rect x="570" y="65" width="285" height="96" rx="8" fill="#0b1222" stroke="#86efac" stroke-width="1.5" />
+            <line x1="570" y1="93" x2="855" y2="93" stroke="#86efac" stroke-opacity="0.45" />
+            <text x="712" y="83" text-anchor="middle" fill="#86efac" font-size="12" font-weight="700">BarcodeProcessor</text>
+            <text x="580" y="113" fill="#cbd5e1" font-size="10.5">+ «interface» BarcodeCallback</text>
+            <text x="580" y="131" fill="#cbd5e1" font-size="10.5">+ processImageFromUri(Ctx, Uri, Cb)</text>
+            <text x="580" y="149" fill="#94a3b8" font-size="10">uses ML Kit BarcodeScanning</text>
+
+            <!-- ProductApiClient -->
+            <rect x="570" y="210" width="285" height="92" rx="8" fill="#0b1222" stroke="#86efac" stroke-width="1.5" />
+            <line x1="570" y1="238" x2="855" y2="238" stroke="#86efac" stroke-opacity="0.45" />
+            <text x="712" y="228" text-anchor="middle" fill="#86efac" font-size="12" font-weight="700">ProductApiClient</text>
+            <text x="580" y="258" fill="#cbd5e1" font-size="10.5">- static OkHttpClient client</text>
+            <text x="580" y="276" fill="#cbd5e1" font-size="10.5">+ fetchProductByUPC(upc, Callback)</text>
+            <text x="580" y="294" fill="#94a3b8" font-size="10">GET openfoodfacts.org/api/v0/...</text>
+
+            <!-- ProductParser -->
+            <rect x="290" y="250" width="220" height="76" rx="8" fill="#0b1222" stroke="#a5b4fc" stroke-width="1.5" />
+            <line x1="290" y1="278" x2="510" y2="278" stroke="#a5b4fc" stroke-opacity="0.45" />
+            <text x="400" y="268" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="700">ProductParser</text>
+            <text x="300" y="298" fill="#cbd5e1" font-size="10.5">+ parse(json): ProductData</text>
+            <text x="300" y="316" fill="#94a3b8" font-size="10">uses Gson</text>
+
+            <!-- ProductData -->
+            <rect x="290" y="346" width="220" height="74" rx="8" fill="#0b1222" stroke="#a5b4fc" stroke-width="1.5" />
+            <line x1="290" y1="374" x2="510" y2="374" stroke="#a5b4fc" stroke-opacity="0.45" />
+            <text x="400" y="364" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="700">ProductData</text>
+            <text x="300" y="394" fill="#cbd5e1" font-size="10.5">+ name, brand, calories</text>
+            <text x="300" y="411" fill="#cbd5e1" font-size="10.5">+ macros, ingredients</text>
+
+            <!-- NutritionFragment -->
+            <rect x="20" y="250" width="210" height="86" rx="8" fill="#0b1222" stroke="#93c5fd" stroke-width="1.5" />
+            <line x1="20" y1="278" x2="230" y2="278" stroke="#93c5fd" stroke-opacity="0.45" />
+            <text x="125" y="268" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700">NutritionFragment</text>
+            <text x="30" y="298" fill="#cbd5e1" font-size="10.5">+ newInstance(ProductData)</text>
+            <text x="30" y="316" fill="#cbd5e1" font-size="10.5">+ onCreateView(...)</text>
+
+            <!-- Arrows -->
+            <line x1="230" y1="54" x2="288" y2="54" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#umlArrow)" />
+            <line x1="230" y1="90" x2="288" y2="150" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#umlArrow)" />
+            <line x1="510" y1="58" x2="568" y2="96" stroke="#86efac" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#umlDashed)" />
+            <line x1="510" y1="160" x2="568" y2="128" stroke="#86efac" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#umlDashed)" />
+            <line x1="712" y1="161" x2="712" y2="208" stroke="#86efac" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#umlDashed)" />
+            <line x1="570" y1="272" x2="512" y2="284" stroke="#86efac" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#umlDashed)" />
+            <line x1="400" y1="326" x2="400" y2="344" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#umlArrow)" />
+            <line x1="290" y1="292" x2="232" y2="292" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#umlArrow)" />
+            <line x1="125" y1="112" x2="125" y2="248" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#umlArrow)" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tab 4: User Flow -->
+      <div class="writing-area wireflow-tab-panel" data-java-panel="flow">
+        <h2 style="margin-top:0;">User Flow &amp; Error Handling</h2>
+        <p style="font-size:0.84rem; color:#94a3b8;">From launching NutriScan360 to displaying parsed nutrition facts (with fallback paths for unreadable barcodes and network errors).</p>
+        <div style="overflow-x:auto; padding:8px 0;">
+          <svg viewBox="0 0 880 300" width="100%" style="max-width:880px; display:block; margin:0 auto; font-family:ui-monospace,Consolas,monospace;" role="img" aria-label="NutriScan360 User Flow Diagram">
+            <defs>
+              <marker id="flowArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#86efac" />
+              </marker>
+              <marker id="flowErr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+              </marker>
+            </defs>
+
+            <rect x="16" y="105" width="128" height="54" rx="10" fill="#0b1222" stroke="#93c5fd" stroke-width="1.5" />
+            <text x="80" y="128" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700">1. Launch App</text>
+            <text x="80" y="145" text-anchor="middle" fill="#cbd5e1" font-size="10">MainActivity</text>
+
+            <rect x="184" y="34" width="144" height="52" rx="10" fill="#0b1222" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="256" y="56" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">2a. Live Scan</text>
+            <text x="256" y="72" text-anchor="middle" fill="#cbd5e1" font-size="10">ScannerActivity</text>
+
+            <rect x="184" y="176" width="144" height="52" rx="10" fill="#0b1222" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="256" y="198" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">2b. Pick Photo</text>
+            <text x="256" y="214" text-anchor="middle" fill="#cbd5e1" font-size="10">ImagePickerActivity</text>
+
+            <rect x="374" y="105" width="148" height="54" rx="10" fill="#0b1222" stroke="#86efac" stroke-width="1.5" />
+            <text x="448" y="128" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700">3. Decode UPC</text>
+            <text x="448" y="145" text-anchor="middle" fill="#cbd5e1" font-size="10">ML Kit BarcodeProcessor</text>
+
+            <rect x="562" y="105" width="144" height="54" rx="10" fill="#0b1222" stroke="#86efac" stroke-width="1.5" />
+            <text x="634" y="128" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700">4. Fetch JSON</text>
+            <text x="634" y="145" text-anchor="middle" fill="#cbd5e1" font-size="10">OkHttp OpenFoodFacts</text>
+
+            <rect x="744" y="105" width="124" height="54" rx="10" fill="#0b1222" stroke="#93c5fd" stroke-width="1.5" />
+            <text x="806" y="128" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700">5. Render UI</text>
+            <text x="806" y="145" text-anchor="middle" fill="#cbd5e1" font-size="10">NutritionFragment</text>
+
+            <!-- Error fallbacks -->
+            <rect x="374" y="230" width="148" height="44" rx="8" fill="#1f1118" stroke="#f87171" stroke-width="1.2" />
+            <text x="448" y="250" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="700">onBarcodeNotFound()</text>
+            <text x="448" y="264" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Prompt retry / rescan</text>
+
+            <rect x="562" y="230" width="144" height="44" rx="8" fill="#1f1118" stroke="#f87171" stroke-width="1.2" />
+            <text x="634" y="250" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="700">onFailure(Exception)</text>
+            <text x="634" y="264" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Show network/HTTP error</text>
+
+            <!-- Flow connectors -->
+            <line x1="144" y1="118" x2="182" y2="66" stroke="#86efac" stroke-width="1.5" marker-end="url(#flowArrow)" />
+            <line x1="144" y1="146" x2="182" y2="198" stroke="#86efac" stroke-width="1.5" marker-end="url(#flowArrow)" />
+            <line x1="328" y1="66" x2="372" y2="120" stroke="#86efac" stroke-width="1.5" marker-end="url(#flowArrow)" />
+            <line x1="328" y1="198" x2="372" y2="144" stroke="#86efac" stroke-width="1.5" marker-end="url(#flowArrow)" />
+            <line x1="522" y1="132" x2="560" y2="132" stroke="#86efac" stroke-width="1.5" marker-end="url(#flowArrow)" />
+            <line x1="706" y1="132" x2="742" y2="132" stroke="#86efac" stroke-width="1.5" marker-end="url(#flowArrow)" />
+            <line x1="448" y1="159" x2="448" y2="228" stroke="#f87171" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#flowErr)" />
+            <line x1="634" y1="159" x2="634" y2="228" stroke="#f87171" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#flowErr)" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tab 5: UI Assets, PowerShell Scripts & Sample API JSON -->
+      <div class="writing-area wireflow-tab-panel" data-java-panel="assets">
+        <h2 style="margin-top:0;">UI Mockups, Rating Badges &amp; API Tooling</h2>
+        <p style="font-size:0.84rem; color:#94a3b8;">Visual assets, PowerShell JSON-inspection scripts, and a real Open Food Facts payload captured during NutriScan360 development.</p>
+
+        <h3 style="color:#93c5fd; margin-top:20px;">1. App Screens, Icon &amp; Nutrition Rating Badges</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:12px 0 18px;">
+          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
+            <img src="assets/nutriscan/NutriScan360App_Icon.png" alt="NutriScan360 App Icon" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
+            <figcaption style="margin-top:6px; font-size:0.74rem; color:#cbd5e1;">App Icon</figcaption>
+          </figure>
+          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
+            <img src="assets/nutriscan/NutriScan360App_Loading_screen.png" alt="NutriScan360 Loading Screen" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
+            <figcaption style="margin-top:6px; font-size:0.74rem; color:#cbd5e1;">Loading Screen</figcaption>
+          </figure>
+          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
+            <img src="assets/nutriscan/login_screen2.png" alt="NutriScan360 Login Screen" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
+            <figcaption style="margin-top:6px; font-size:0.74rem; color:#cbd5e1;">Login Screen</figcaption>
+          </figure>
+          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
+            <img src="assets/nutriscan/EXCELLENT_W_TEXT.png" alt="Excellent Nutrition Rating Badge" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
+            <figcaption style="margin-top:6px; font-size:0.74rem; color:#86efac;">Rating: Excellent</figcaption>
+          </figure>
+          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
+            <img src="assets/nutriscan/NEUTRAL_W_TEXT.png" alt="Neutral Nutrition Rating Badge" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
+            <figcaption style="margin-top:6px; font-size:0.74rem; color:#fbbf24;">Rating: Neutral</figcaption>
+          </figure>
+          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
+            <img src="assets/nutriscan/BAD_W_TEXT.png" alt="Bad Nutrition Rating Badge" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
+            <figcaption style="margin-top:6px; font-size:0.74rem; color:#fca5a5;">Rating: Bad</figcaption>
+          </figure>
+          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
+            <img src="assets/nutriscan/THREE_ICONS_FINAL.png" alt="Three Rating Icons Set" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
+            <figcaption style="margin-top:6px; font-size:0.74rem; color:#cbd5e1;">Rating Icon Set</figcaption>
+          </figure>
+        </div>
+
+        <h3 style="color:#93c5fd; margin-top:20px;">2. PowerShell API Tooling &amp; Captured Sample Payload</h3>
+        <ul style="font-size:0.84rem; line-height:1.65;">
+          <li>
+            <strong><a href="assets/nutriscan/Get-Json.ps1" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Get-Json.ps1 ↗</a></strong> — Fetches live Open Food Facts JSON for any UPC (<code>Invoke-RestMethod</code> → <code>OFF_&lt;UPC&gt;.json</code>) to inspect fields before writing Java parsers.
+          </li>
+          <li>
+            <strong><a href="assets/nutriscan/Find-NovaGroup.ps1" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Find-NovaGroup.ps1 ↗</a></strong> — Recursive JSON tree walker (<code>Find-Key</code> across <code>PSCustomObject</code> and arrays) that pinpoints nested <code>nutriments</code> / NOVA paths and nesting depth.
+          </li>
+          <li>
+            <strong><a href="assets/nutriscan/OFF_0123456789104.json" target="_blank" rel="noopener noreferrer" style="color:#86efac;">OFF_0123456789104.json ↗</a></strong> — Captured 101 KB Open Food Facts payload for UPC <code>0123456789104</code> (<em>"Quinoa fluor"</em>, <code>nova_group: 3</code>, full <code>nutriments</code> dictionary).
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
