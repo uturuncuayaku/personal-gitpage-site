@@ -5,6 +5,7 @@
       const canvas = document.getElementById("marbleCanvas");
       const ctx = canvas.getContext("2d");
       const speedEl = document.getElementById("gameSpeed");
+      const levelEl = document.getElementById("gameLevel");
       const slotsEl = document.getElementById("gameSlots");
       const bugsEl = document.getElementById("gameBugs");
       const distEl = document.getElementById("gameDist");
@@ -55,6 +56,8 @@
       let distance = 0;
       let slotsCleared = 0;
       let bugsCleared = 0;
+      let level = 1;
+      let levelBannerTimer = 0;
       let stripeOffset = 0;
       let walls = [];
       let bridges = [];
@@ -344,11 +347,13 @@
         spawnApple();
       }
 
-      function fireSideBullet(side, isSpread = false) {
+      function fireSideBullet(side, isSpread = false, ignoreSideLock = false) {
         if (fireCooldown > 0) return;
         // 'd'/'e' only fire on left side (marbleX < 0); 'k'/'i' only fire on right side (marbleX >= 0)
-        if (side === "left" && marbleX >= 0) return;
-        if (side === "right" && marbleX < 0) return;
+        if (!ignoreSideLock) {
+          if (side === "left" && marbleX >= 0) return;
+          if (side === "right" && marbleX < 0) return;
+        }
         if (isSpread && slotsCleared < 3) return;
 
         const w = canvas.clientWidth;
@@ -410,6 +415,8 @@
         distance = 0;
         slotsCleared = 0;
         bugsCleared = 0;
+        level = 1;
+        levelBannerTimer = 1.6;
         walls = [];
         bridges = [];
         bullets = [];
@@ -453,6 +460,55 @@
         }
         if (e.shiftKey && k === "t") {
           debugSnakeTrack = !debugSnakeTrack;
+        }
+      });
+
+      // Mouse controls: follow cursor X, left-click shoots, hold right-click brakes, quick right/middle-click boosts
+      let mouseActive = false;
+      let mouseTargetX = 0;
+      let mouseRightDownAt = 0;
+      let mouseBoostTimer = 0;
+
+      canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      canvas.addEventListener("mousemove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const scale = FOV / (MARBLE_Z + FOV);
+        const worldX = (e.clientX - rect.left - rect.width * 0.5) / (rect.width * 1.04 * scale);
+        mouseTargetX = Math.max(-RAMP_LIMIT, Math.min(RAMP_LIMIT, worldX));
+        mouseActive = true;
+      });
+
+      canvas.addEventListener("mouseleave", () => {
+        mouseActive = false;
+        keys.brake = false;
+      });
+
+      canvas.addEventListener("mousedown", (e) => {
+        if (e.button === 0) {
+          // Left click shoots from whichever side the marble is currently on
+          fireSideBullet(marbleX < 0 ? "left" : "right", false, true);
+        } else if (e.button === 1) {
+          // Middle click triggers speed boost
+          e.preventDefault();
+          mouseBoostTimer = 0.85;
+          keys.boost = true;
+        } else if (e.button === 2) {
+          // Hold right click to brake; quick right-click tap speeds up
+          mouseRightDownAt = performance.now();
+          keys.brake = true;
+        }
+      });
+
+      window.addEventListener("mouseup", (e) => {
+        if (e.button === 2) {
+          keys.brake = false;
+          if (mouseRightDownAt && performance.now() - mouseRightDownAt < 180) {
+            mouseBoostTimer = 0.85;
+            keys.boost = true;
+          }
+          mouseRightDownAt = 0;
         }
       });
 
@@ -554,6 +610,10 @@
         }
 
         // Braking slows the marble briefly (< 0.75s), then gravity pulls it back down
+        if (mouseBoostTimer > 0) {
+          mouseBoostTimer = Math.max(0, mouseBoostTimer - dt);
+          if (mouseBoostTimer === 0) keys.boost = false;
+        }
         const brakeActive = keys.brake && brakeHoldTime < 0.75;
         const steerSlow = (keys.left || keys.right) ? 0.90 : 1.0;
         const speedMult = (brakeActive ? 0.55 : (keys.boost ? 1.65 : 1.0)) * steerSlow;
@@ -581,7 +641,10 @@
         // Sub-stepped physics so the marble never tunnels or bounces through walls
         const SUBSTEPS = 8;
         const subDt = dt / SUBSTEPS;
-        const steer = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+        const keySteer = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+        const steer = keySteer !== 0
+          ? keySteer
+          : (mouseActive ? Math.max(-1, Math.min(1, (mouseTargetX - marbleX) * 6.5)) : 0);
         const accelX = 12.5; // fast, snappy steering with tight stopping control
 
         for (let s = 0; s < SUBSTEPS; s++) {
@@ -760,16 +823,15 @@
                       });
                     }
 
-                    // Split in two if hit in the first 30% of the head (when >= 4 segments)
-                    const headZone = Math.max(1, Math.ceil(snake.segments.length * 0.3));
-                    if (k < headZone && snake.segments.length >= 4) {
-                      const splitAt = Math.max(1, k);
-                      const frontSegs = snake.segments.slice(0, splitAt);
-                      const backSegs = snake.segments.slice(splitAt + 1);
+                    // Split in two only if hit inside the front body (k >= 1 and < headZone, when >= 4 segments)
+                    const headZone = Math.max(2, Math.ceil(snake.segments.length * 0.3));
+                    if (k >= 1 && k < headZone && snake.segments.length >= 4) {
+                      const frontSegs = snake.segments.slice(0, k);
+                      const backSegs = snake.segments.slice(k + 1);
                       snake.segments = frontSegs;
                       if (backSegs.length > 0) {
                         snakes.push({
-                          headU: ((snake.headU - (splitAt + 1) * SEG_SPACING_U) % 1 + 1) % 1,
+                          headU: ((snake.headU - (k + 1) * SEG_SPACING_U) % 1 + 1) % 1,
                           speedU: Math.max(0.032, snake.speedU * 0.84),
                           segments: backSegs
                         });
@@ -796,9 +858,14 @@
           }
 
           if (snakes.length === 0) {
+            level += 1;
+            levelBannerTimer = 2.0;
+            baseSpeedZ = Math.min(18, baseSpeedZ + 0.7);
             spawnBugWave();
           }
         }
+
+        if (levelBannerTimer > 0) levelBannerTimer = Math.max(0, levelBannerTimer - dt);
 
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
@@ -808,6 +875,7 @@
           if (p.life <= 0) particles.splice(i, 1);
         }
 
+        if (levelEl) levelEl.textContent = String(level);
         speedEl.textContent = `${(speedZ / 5.4).toFixed(1)}x`;
         slotsEl.textContent = String(slotsCleared);
         bugsEl.textContent = String(bugsCleared);
@@ -1198,6 +1266,30 @@
           ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
         });
         ctx.globalAlpha = 1;
+
+        if (levelBannerTimer > 0) {
+          const w = canvas.clientWidth;
+          const h = canvas.clientHeight;
+          const alpha = Math.min(1, levelBannerTimer * 1.4);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.font = "700 22px 'JetBrains Mono', ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "rgba(8, 13, 24, 0.78)";
+          const pillW = 200;
+          const pillH = 42;
+          const px = w * 0.5 - pillW * 0.5;
+          const py = h * 0.16;
+          ctx.beginPath();
+          ctx.roundRect(px, py, pillW, pillH, 999);
+          ctx.fill();
+          ctx.strokeStyle = "#86efac";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = "#86efac";
+          ctx.fillText(`LEVEL ${level}`, w * 0.5, py + 28);
+          ctx.restore();
+        }
       }
 
       function gameLoop(now) {

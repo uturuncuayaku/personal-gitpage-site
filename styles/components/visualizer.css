@@ -111,6 +111,7 @@
       width: 100%;
       height: 100%;
       display: block;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='rgba(56,189,248,0.12)' stroke='%2386efac' stroke-width='1.5'/%3E%3Cpath d='M16 9v11M11.5 16.5L16 21l4.5-4.5' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16, crosshair;
     }
 
 
