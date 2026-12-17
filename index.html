@@ -1786,6 +1786,38 @@ CMD ["node", "dist/server.js"]
 # Run with read-only root filesystem, dropped capabilities, and memory cap
 docker run --read-only --tmpfs /tmp --cap-drop=ALL --memory=256m myapp:1.0</pre>
       </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
+        <div style="font-size:0.76rem;font-weight:700;color:#86efac;margin-bottom:4px;">Linux Quick-Start (Install, Auto-Start Service &amp; Project Init)</div>
+        <pre style="margin:0;padding:8px 10px;border-radius:8px;background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.12);font-size:0.71rem;line-height:1.45;color:#e2e8f0;overflow-x:auto;"># 1. Install Docker + Compose plugin
+# Arch Linux:       sudo pacman -S docker docker-compose
+# Ubuntu / Debian:  sudo apt update &amp;&amp; sudo apt install -y docker.io docker-compose-v2
+# Fedora:           sudo dnf install -y docker docker-compose-plugin
+
+# 2. Enable &amp; auto-start systemd service on boot + allow non-root usage
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER" &amp;&amp; newgrp docker
+
+# 3. Verify daemon &amp; launch any project with a compose file
+docker info --format '{{.ServerVersion}}' &amp;&amp; docker compose up -d</pre>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
+        <div style="font-size:0.76rem;font-weight:700;color:#38bdf8;margin-bottom:4px;">Hack The Box Style Networking Lab (Isolated Virtual Bridge)</div>
+        <pre style="margin:0;padding:8px 10px;border-radius:8px;background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.12);font-size:0.71rem;line-height:1.45;color:#e2e8f0;overflow-x:auto;"># 1. Create a private bridge network (no -p host ports exposed)
+docker network create htb-lab
+
+# 2. Start a target web service on the lab network
+docker run -d --name htb-target --network htb-lab nginx:alpine
+
+# 3. Launch an interactive attacker box on the same bridge &amp; enumerate
+docker run --rm -it --network htb-lab alpine sh -c "
+  apk add --no-cache nmap curl &amp;&amp;
+  nmap -sV -p 80 htb-target &amp;&amp;
+  curl -I http://htb-target
+"
+
+# 4. Tear down lab cleanly
+docker rm -f htb-target &amp;&amp; docker network rm htb-lab</pre>
+      </div>
     </div>
   </section>
 
