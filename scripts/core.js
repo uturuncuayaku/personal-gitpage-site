@@ -230,7 +230,36 @@
       if (activeInnerApp && typeof hooks[activeInnerApp] === "function") {
         requestAnimationFrame(hooks[activeInnerApp]);
       }
+
+      // Sync active marble with URL hash so browser Refresh stays on the same marble
+      const nextHash = activeInnerApp ? `#app=${encodeURIComponent(activeInnerApp)}` : "";
+      if (window.location.hash !== nextHash) {
+        if (nextHash) {
+          history.replaceState(null, "", nextHash);
+        } else {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      }
     }
+
+    const VALID_INNER_APPS = new Set([
+      "game", "cpp", "dns", "rbac", "tls", "threads",
+      "linuxPerms", "linuxProc", "linuxPam", "linuxKeyring",
+      "docker", "postgres", "java"
+    ]);
+
+    function restoreAppFromHash() {
+      const match = window.location.hash.match(/^#app=([A-Za-z0-9_-]+)$/);
+      const appName = match ? decodeURIComponent(match[1]) : null;
+      if (appName && VALID_INNER_APPS.has(appName)) {
+        setActiveInnerApp(appName);
+      } else if (!window.location.hash && activeInnerApp !== null) {
+        setActiveInnerApp(null);
+      }
+    }
+
+    restoreAppFromHash();
+    window.addEventListener("hashchange", restoreAppFromHash);
 
     document.querySelectorAll(".cpp-mini-logo-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
