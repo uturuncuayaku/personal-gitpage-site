@@ -1733,10 +1733,17 @@ ls -la ~/.local/share/keyrings/ &amp;&amp; ps -ef | grep -E "keyring|kwallet|gre
       </div>
     </div>
     <div class="visualizer-stack-box">
-      <div class="cpp-scale-row">
-        <button type="button" class="cpp-scale-btn" id="dockerBuildBtn">1. Build Image (BuildKit)</button>
-        <button type="button" class="cpp-scale-btn" id="dockerRunBtn">2. Run Container (namespaces)</button>
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <span style="font-size:0.74rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#93c5fd;">Lifecycle Pipeline — Click Steps 1 → 4 in Order</span>
+        <span id="dockerNextHint" style="font-size:0.74rem; color:#86efac; font-family:ui-monospace,Consolas,monospace;">Next: Step 1 (Build Image)</span>
+      </div>
+      <div class="cpp-scale-row" style="align-items:center; gap:6px;">
+        <button type="button" class="cpp-scale-btn is-active" id="dockerBuildBtn">1. Build Image</button>
+        <span aria-hidden="true" style="color:#64748b; font-weight:700;">→</span>
+        <button type="button" class="cpp-scale-btn" id="dockerRunBtn">2. Run Container</button>
+        <span aria-hidden="true" style="color:#64748b; font-weight:700;">→</span>
         <button type="button" class="cpp-scale-btn" id="dockerComposeBtn">3. Compose Multi-Service</button>
+        <span aria-hidden="true" style="color:#64748b; font-weight:700;">→</span>
         <button type="button" class="cpp-scale-btn" id="dockerCleanBtn">4. Stop &amp; Prune</button>
       </div>
       <div class="cpp-metrics-row">

@@ -130,6 +130,12 @@
       display: none;
     }
 
+    body.is-docker-fullscreen,
+    body.is-postgres-fullscreen,
+    body.is-java-fullscreen {
+      overflow-y: auto;
+    }
+
     .cpp-section {
       position: relative;
       z-index: var(--z-layer-1);

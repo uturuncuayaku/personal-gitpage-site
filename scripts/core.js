@@ -287,16 +287,24 @@
     const dockerStageOut = document.getElementById("dockerStageOut");
     const dockerStateOut = document.getElementById("dockerStateOut");
     const dockerLog = document.getElementById("dockerLog");
+    const dockerNextHint = document.getElementById("dockerNextHint");
+    const dockerOrder = ["dockerBuildBtn", "dockerRunBtn", "dockerComposeBtn", "dockerCleanBtn"];
     const dockerSteps = {
-      dockerBuildBtn: { stage: "build", state: "IMAGE READY", color: "#38bdf8", log: "[BuildKit] Cached npm ci layer -> built multi-stage OCI image sha256:9f4c... (48 MB)" },
-      dockerRunBtn: { stage: "run", state: "RUNNING", color: "#4ade80", log: "[runc] Created PID/NET/MNT namespaces + cgroup mem=256m -> container up (:5432)" },
-      dockerComposeBtn: { stage: "compose up", state: "HEALTHY", color: "#4ade80", log: "[compose] postgres (healthy) -> minio (healthy) -> app (running on :3000)" },
-      dockerCleanBtn: { stage: "prune", state: "STOPPED", color: "#94a3b8", log: "[dockerd] Stopped containers and pruned dangling layers; named volumes preserved." }
+      dockerBuildBtn: { stage: "build", state: "IMAGE READY", color: "#38bdf8", next: "Next: Step 2 (Run Container)", log: "[BuildKit] Cached npm ci layer -> built multi-stage OCI image sha256:9f4c... (48 MB)" },
+      dockerRunBtn: { stage: "run", state: "RUNNING", color: "#4ade80", next: "Next: Step 3 (Compose Multi-Service)", log: "[runc] Created PID/NET/MNT namespaces + cgroup mem=256m -> container up (:5432)" },
+      dockerComposeBtn: { stage: "compose up", state: "HEALTHY", color: "#4ade80", next: "Next: Step 4 (Stop & Prune)", log: "[compose] postgres (healthy) -> minio (healthy) -> app (running on :3000)" },
+      dockerCleanBtn: { stage: "prune", state: "STOPPED", color: "#94a3b8", next: "Cycle complete — restart at Step 1", log: "[dockerd] Stopped containers and pruned dangling layers; named volumes preserved." }
     };
     Object.entries(dockerSteps).forEach(([btnId, info]) => {
       const btn = document.getElementById(btnId);
       if (!btn) return;
       btn.addEventListener("click", () => {
+        const nextBtnId = dockerOrder[(dockerOrder.indexOf(btnId) + 1) % dockerOrder.length];
+        dockerOrder.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle("is-active", id === nextBtnId);
+        });
+        if (dockerNextHint) dockerNextHint.textContent = info.next;
         if (dockerStageOut) dockerStageOut.textContent = info.stage;
         if (dockerStateOut) {
           dockerStateOut.textContent = info.state;
