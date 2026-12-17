@@ -1792,21 +1792,71 @@ docker run --read-only --tmpfs /tmp --cap-drop=ALL --memory=256m myapp:1.0</pre>
         <button type="button" class="game-btn" id="javaMinimizeBtn">○ Minimize</button>
       </div>
     </div>
-    <div class="dns-main-box">
-      <div class="cpp-metrics-row">
-        <div class="cpp-metric">Platform<strong>Android SDK 35 (Java)</strong></div>
-        <div class="cpp-metric">Camera &amp; Vision<strong>CameraX 1.3 + ML Kit</strong></div>
-        <div class="cpp-metric">Networking<strong>OkHttp + Gson</strong></div>
-        <div class="cpp-metric">Data Source<strong>Open Food Facts v0</strong></div>
-      </div>
-    </div>
-    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
-      <div class="cpp-lesson-text"><strong>How NutriScan360 Works:</strong> Built in Java (`minSdk 24`, `targetSdk 35`) with Material UI and a modular 8-class pipeline: <code>ScannerActivity</code> (live CameraX preview) and <code>ImagePickerActivity</code> feed images into <code>BarcodeProcessor</code> (Google ML Kit 17.2.0) to extract UPC barcodes, then <code>ProductApiClient</code> (OkHttp async <code>enqueue</code>) queries Open Food Facts and hands JSON to <code>ProductParser</code> / <code>ProductData</code> for <code>NutritionFragment</code>.</div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
-        <div><strong style="color:#f59e0b;">CameraX + ML Kit</strong> — <code>BarcodeProcessor.processImageFromUri()</code> and live <code>ScannerActivity</code> decode UPC/EAN barcodes via <code>BarcodeScanning.getClient()</code>.</div>
-        <div><strong style="color:#f59e0b;">Async OkHttp + Gson</strong> — <code>ProductApiClient.fetchProductByUPC()</code> runs non-blocking HTTP calls to <code>/api/v0/product/&lt;upc&gt;.json</code> and parses macros into <code>ProductData</code>.</div>
-        <div><strong style="color:#f59e0b;">Fragment UI Flow</strong> — <code>MainActivity</code> coordinates capture vs. gallery pickers and renders parsed nutrition facts inside <code>NutritionFragment</code>.</div>
-      </div>
+    <div class="writing-area" style="width: min(920px, calc(100% - 32px)); margin: 8px auto 24px; padding: 24px 28px; border-radius: 18px; background: rgba(8, 13, 24, 0.82); border: 1px solid rgba(245, 158, 11, 0.28); backdrop-filter: blur(16px); color: #e2e8f0; line-height: 1.6;">
+      <h2 style="margin-top:0; color:#f8fafc;">NutriScan360 — Repository Code Write-Up</h2>
+      <p><strong>NutriScan360</strong> is an Android (Java, <code>minSdk 24</code> / <code>targetSdk 35</code>) nutrition scanner that decodes product UPC/EAN barcodes from a live camera feed or gallery photo and fetches structured nutrition facts from the <strong>Open Food Facts v0 API</strong>.</p>
+
+      <h3 style="color:#f59e0b; margin-top:18px;">1. End-to-End Pipeline</h3>
+      <p><code>MainActivity</code> → <code>ScannerActivity</code> (CameraX 1.3.0) or <code>ImagePickerActivity</code> → <code>BarcodeProcessor</code> (ML Kit 17.2.0) → <code>ProductApiClient</code> (OkHttp) → <code>ProductParser</code> (Gson) → <code>ProductData</code> → <code>NutritionFragment</code>.</p>
+
+      <h3 style="color:#f59e0b; margin-top:18px;">2. Class Breakdown</h3>
+      <table style="width:100%; border-collapse:collapse; font-size:0.84rem; margin:10px 0 16px;">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.16); text-align:left; color:#fbbf24;">
+            <th style="padding:8px 10px;">Class</th>
+            <th style="padding:8px 10px;">Responsibility</th>
+            <th style="padding:8px 10px;">Key Libraries / APIs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+            <td style="padding:8px 10px;"><code>MainActivity</code></td>
+            <td style="padding:8px 10px;">Entry point coordinating live scan vs. image upload and hosting fragments.</td>
+            <td style="padding:8px 10px;">AndroidX AppCompat, Material</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+            <td style="padding:8px 10px;"><code>ScannerActivity</code></td>
+            <td style="padding:8px 10px;">Live camera viewfinder that streams frames for barcode detection.</td>
+            <td style="padding:8px 10px;">CameraX (<code>camera-core</code>, <code>camera2</code>, <code>lifecycle</code>, <code>view</code>)</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+            <td style="padding:8px 10px;"><code>ImagePickerActivity</code></td>
+            <td style="padding:8px 10px;">Lets users pick a saved product photo and passes its <code>Uri</code> to the decoder.</td>
+            <td style="padding:8px 10px;">Android ContentResolver / MediaStore</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+            <td style="padding:8px 10px;"><code>BarcodeProcessor</code></td>
+            <td style="padding:8px 10px;">Converts <code>Uri</code> → <code>Bitmap</code> → <code>InputImage</code> and invokes ML Kit barcode scanning.</td>
+            <td style="padding:8px 10px;"><code>com.google.mlkit:barcode-scanning:17.2.0</code></td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+            <td style="padding:8px 10px;"><code>ProductApiClient</code></td>
+            <td style="padding:8px 10px;">Non-blocking HTTP GET to Open Food Facts by UPC code.</td>
+            <td style="padding:8px 10px;">OkHttp (<code>newCall().enqueue()</code>)</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+            <td style="padding:8px 10px;"><code>ProductParser</code> &amp; <code>ProductData</code></td>
+            <td style="padding:8px 10px;">Deserializes product JSON into typed nutrition fields (calories, macros, ingredients).</td>
+            <td style="padding:8px 10px;">Gson</td>
+          </tr>
+          <tr>
+            <td style="padding:8px 10px;"><code>NutritionFragment</code></td>
+            <td style="padding:8px 10px;">Renders the decoded product summary and nutritional breakdown in the UI.</td>
+            <td style="padding:8px 10px;">AndroidX Fragment</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="color:#f59e0b; margin-top:18px;">3. Core Integration Points</h3>
+      <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:12px 14px; font-size:0.78rem; overflow-x:auto; color:#cbd5e1;">// BarcodeProcessor.java — decode UPC from selected image
+Bitmap bitmap = MediaStore.Images.Media.getBitmap(context.getContentResolver(), uri);
+InputImage image = InputImage.fromBitmap(bitmap, 0);
+BarcodeScanning.getClient().process(image)
+    .addOnSuccessListener(barcodes -&gt; { /* extract raw UPC -&gt; callback.onBarcodeDetected(upc) */ });
+
+// ProductApiClient.java — asynchronous Open Food Facts lookup
+String url = "https://world.openfoodfacts.org/api/v0/product/" + upc + ".json";
+client.newCall(new Request.Builder().url(url).build()).enqueue(new okhttp3.Callback() { ... });</pre>
     </div>
   </section>
 
