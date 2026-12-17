@@ -231,8 +231,17 @@
         requestAnimationFrame(hooks[activeInnerApp]);
       }
 
-      // Sync active marble with URL hash so browser Refresh stays on the same marble
-      const nextHash = activeInnerApp ? `#app=${encodeURIComponent(activeInnerApp)}` : "";
+      // Sync active marble (and sub-tab if any) with URL hash so browser Refresh stays on the exact view
+      const currentParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      let nextHash = "";
+      if (activeInnerApp) {
+        const nextParams = new URLSearchParams();
+        nextParams.set("app", activeInnerApp);
+        if (activeInnerApp === "java" && currentParams.get("app") === "java" && currentParams.get("tab")) {
+          nextParams.set("tab", currentParams.get("tab"));
+        }
+        nextHash = `#${nextParams.toString()}`;
+      }
       if (window.location.hash !== nextHash) {
         if (nextHash) {
           history.replaceState(null, "", nextHash);
@@ -248,11 +257,35 @@
       "docker", "postgres", "java"
     ]);
 
+    function setJavaTab(target, syncHash = true) {
+      const btns = Array.from(document.querySelectorAll("[data-java-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-java-panel]"));
+      if (!btns.some((b) => b.dataset.javaTab === target)) return;
+      btns.forEach((b) => {
+        const active = b.dataset.javaTab === target;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((panel) => {
+        panel.classList.toggle("is-active", panel.dataset.javaPanel === target);
+      });
+      if (syncHash && activeInnerApp === "java") {
+        const params = new URLSearchParams();
+        params.set("app", "java");
+        params.set("tab", target);
+        history.replaceState(null, "", `#${params.toString()}`);
+      }
+    }
+
     function restoreAppFromHash() {
-      const match = window.location.hash.match(/^#app=([A-Za-z0-9_-]+)$/);
-      const appName = match ? decodeURIComponent(match[1]) : null;
+      const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const appName = params.get("app");
+      const tabName = params.get("tab");
       if (appName && VALID_INNER_APPS.has(appName)) {
         setActiveInnerApp(appName);
+        if (appName === "java" && tabName) {
+          setJavaTab(tabName, false);
+        }
       } else if (!window.location.hash && activeInnerApp !== null) {
         setActiveInnerApp(null);
       }
@@ -773,20 +806,10 @@
       });
     });
 
-    // Java (NutriScan360) inner tabs
-    const javaTabBtns = Array.from(document.querySelectorAll("[data-java-tab]"));
-    const javaTabPanels = Array.from(document.querySelectorAll("[data-java-panel]"));
-    javaTabBtns.forEach((btn) => {
+    // Java (NutriScan360) inner tabs (synced to #app=java&tab=...)
+    document.querySelectorAll("[data-java-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const target = btn.dataset.javaTab;
-        javaTabBtns.forEach((b) => {
-          const active = b.dataset.javaTab === target;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        javaTabPanels.forEach((panel) => {
-          panel.classList.toggle("is-active", panel.dataset.javaPanel === target);
-        });
+        setJavaTab(btn.dataset.javaTab, true);
       });
     });
 
