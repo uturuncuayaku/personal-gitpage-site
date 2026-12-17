@@ -627,6 +627,10 @@
             <dt>Worker Schema Pool</dt><dd>Pre-provisioned PostgreSQL schemas (<code>vitest_worker_1..8</code>) inside <code>wireflow_test</code> so parallel test files never overwrite each other's rows.</dd>
             <dt>TRUNCATE ... CASCADE</dt><dd>A fast PostgreSQL reset statement executed between tests to wipe a worker schema's tables cleanly without dropping table definitions.</dd>
             <dt>Mock Drift</dt><dd>Bugs that slip past unit tests because mocked databases behave differently from real PostgreSQL constraints, cascades, and race conditions.</dd>
+            <dt>tsc --noEmit</dt><dd>Runs the TypeScript compiler in type-checking mode without emitting JS files, catching type regressions before runtime or tests.</dd>
+            <dt>JSDoc File Header</dt><dd>A standardized top-of-file comment block recording <code>@file</code>, <code>@description</code>, <code>@author</code>, <code>@skills</code>, and <code>@date</code>.</dd>
+            <dt>Agent Skill (SKILL.md)</dt><dd>A structured markdown specification that teaches coding agents the exact architecture, file boundaries, and verification commands for a project.</dd>
+            <dt>Single Source of Truth</dt><dd>Keeping schemas, tokens, and invariants defined in one canonical place so UI tiles, backend services, and tests stay aligned.</dd>
           </dl>
         </div>
 
