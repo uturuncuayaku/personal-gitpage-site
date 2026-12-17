@@ -565,22 +565,27 @@
           <h2>01 · Docker &amp; Multi-Stage Container Architecture</h2>
           <p><strong>Why Docker:</strong> Docker packages the exact Node 20 runtime, native OpenSSL/<code>libc6-compat</code> libraries, and Next.js standalone build into one reproducible OCI image so local development, CI, and production behave identically.</p>
 
-          <h3>Wireflow Multi-Stage <code>Dockerfile</code></h3>
-          <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:12px 14px; font-size:0.76rem; overflow-x:auto; color:#cbd5e1; line-height:1.5;">FROM node:20-alpine AS base
+          <h3>Wireflow Multi-Stage <code>Dockerfile</code> — Stage by Stage</h3>
+
+          <p><strong>Stage 1 — <code>base</code> (Shared OS &amp; Node runtime):</strong> Starts from a minimal Alpine Linux + Node 20 image and installs <code>openssl</code> so Prisma and TLS work cleanly.</p>
+          <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 14px; font-size:0.76rem; overflow-x:auto; color:#cbd5e1; line-height:1.5;">FROM node:20-alpine AS base
 WORKDIR /app
-RUN apk add --no-cache libc6-compat openssl
+RUN apk add --no-cache libc6-compat openssl</pre>
 
-FROM base AS deps
+          <p><strong>Stage 2 — <code>deps</code> (Cached package install):</strong> Copies only <code>package*.json</code> and installs packages first, so Docker skips re-downloading them whenever only your app code changes.</p>
+          <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 14px; font-size:0.76rem; overflow-x:auto; color:#cbd5e1; line-height:1.5;">FROM base AS deps
 COPY package*.json .npmrc ./
-RUN npm install --legacy-peer-deps
+RUN npm install --legacy-peer-deps</pre>
 
-FROM base AS builder
+          <p><strong>Stage 3 — <code>builder</code> (Compile &amp; bundle):</strong> Copies your source code, generates the Prisma client, and compiles Next.js into a stripped-down <code>standalone</code> production bundle.</p>
+          <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 14px; font-size:0.76rem; overflow-x:auto; color:#cbd5e1; line-height:1.5;">FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production
-RUN npx prisma generate &amp;&amp; npm run build
+RUN npx prisma generate &amp;&amp; npm run build</pre>
 
-FROM base AS runner
+          <p><strong>Stage 4 — <code>runner</code> (Minimal non-root runtime):</strong> Copies only the compiled bundle from <code>builder</code> (leaving source code and build tools behind) and runs <code>node server.js</code> as a restricted non-root user (<code>nextjs</code>, UID <code>1001</code>).</p>
+          <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 14px; font-size:0.76rem; overflow-x:auto; color:#cbd5e1; line-height:1.5;">FROM base AS runner
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME="0.0.0.0"
 RUN addgroup --system --gid 1001 nodejs &amp;&amp; adduser --system --uid 1001 nextjs
 COPY --from=builder /app/public ./public
@@ -590,14 +595,6 @@ COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 USER nextjs
 EXPOSE 3000
 CMD ["node", "server.js"]</pre>
-
-          <h3>How the 4 Stages Work</h3>
-          <ul>
-            <li><strong><code>base</code>:</strong> Starts from a minimal Alpine Linux + Node 20 image and installs <code>openssl</code> so Prisma and TLS work cleanly.</li>
-            <li><strong><code>deps</code>:</strong> Copies only <code>package*.json</code> and runs <code>npm install</code> first, so Docker caches packages and skips re-downloading them when only your app code changes.</li>
-            <li><strong><code>builder</code>:</strong> Generates the Prisma client and compiles Next.js into a stripped-down <code>standalone</code> production bundle.</li>
-            <li><strong><code>runner</code>:</strong> Copies only the compiled bundle (leaving source code and build tools behind) and runs <code>node server.js</code> as a restricted non-root user (<code>nextjs</code>, UID <code>1001</code>) so the app cannot modify system files.</li>
-          </ul>
 
           <h3>System Design Trade-Offs: Docker vs. Alternatives</h3>
           <table style="width:100%; border-collapse:collapse; font-size:0.82rem; margin:10px 0 14px;">
