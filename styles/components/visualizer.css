@@ -146,7 +146,7 @@
       border-radius: 20px;
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: 12px 10px 110px;
+      padding: 12px 10px 28px;
       scrollbar-width: thin;
       scrollbar-color: rgba(134, 239, 172, 0.75) transparent;
     }

@@ -12,7 +12,8 @@
       padding: 0 12px;
     }
 
-    body.is-expanded .app-dock {
+    body.is-expanded .app-dock,
+    body[class*="-fullscreen"] .app-dock {
       display: none;
     }
 
