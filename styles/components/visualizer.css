@@ -160,7 +160,7 @@
     .cpp-section::-webkit-scrollbar-track,
     .dns-section::-webkit-scrollbar-track {
       background: transparent;
-      margin: 20px 0 18px;
+      margin: 40px 0 22px;
     }
 
     .cpp-section::-webkit-scrollbar-thumb,
