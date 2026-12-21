@@ -77,6 +77,8 @@
   <link rel="stylesheet" href="styles/components/project-card.css" />
   <link rel="stylesheet" href="styles/components/marble-dock.css" />
   <link rel="stylesheet" href="styles/components/visualizer.css" />
+  <link rel="stylesheet" href="styles/components/wood-glass-box.css" />
+  <link rel="stylesheet" href="styles/components/selection-popover.css" />
 </head>
 <body>
 
@@ -93,12 +95,23 @@
     <div class="help-hint-terminal" id="helpHintTerminal" role="status" aria-live="polite" hidden><span id="helpHintTyped"></span><span class="help-hint-cursor" aria-hidden="true">▌</span></div>
   </div>
 
-  <div id="synthWidget" style="position:fixed; bottom:18px; left:20px; z-index:45; display:inline-flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:rgba(14,19,24,0.72); border:1px solid rgba(255,255,255,0.16); backdrop-filter:blur(12px);">
-    <button type="button" id="synthPlayBtn" aria-pressed="false" title="Play procedural Web Audio synthwave" style="appearance:none; border:0; background:transparent; color:#86efac; font-size:0.74rem; font-weight:600; font-family:ui-monospace,Consolas,monospace; padding:4px 10px; border-radius:999px; cursor:pointer;">▶ Synth</button>
+  <div id="synthWidget" style="position:fixed; top:22px; left:24px; z-index:45; display:inline-flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:rgba(14,19,24,0.82); border:1px solid rgba(148,197,255,0.24); backdrop-filter:blur(12px);">
+    <button type="button" id="synthPlayBtn" aria-pressed="false" title="Play procedural Web Audio synthwave" style="appearance:none; border:0; background:transparent; color:#7dd3fc; font-size:0.74rem; font-weight:600; font-family:ui-monospace,Consolas,monospace; padding:4px 10px; border-radius:999px; cursor:pointer;"><span class="synth-icon" aria-hidden="true">♪</span><span class="synth-label"> Synth</span></button>
     <button type="button" id="synthVolBtn" title="Mute synth" style="appearance:none; border:0; background:transparent; color:#94a3b8; font-size:0.76rem; padding:4px 7px; border-radius:999px; cursor:pointer;">🔊</button>
   </div>
 
   <div class="carousels-row" id="carouselsRow">
+    <div class="wood-glass-box" id="woodGlassBox" aria-hidden="true">
+      <div class="wood-glass-face wood-glass-back"></div>
+      <div class="wood-glass-face wood-glass-left"></div>
+      <div class="wood-glass-face wood-glass-right"></div>
+      <div class="wood-glass-face wood-glass-bottom"></div>
+      <svg class="wood-glass-seams" viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <line x1="0" y1="600" x2="160" y2="444" />
+        <line x1="1000" y1="600" x2="840" y2="444" />
+      </svg>
+      <div class="wood-glass-front-glaze"></div>
+    </div>
     <div class="hero-viewport" id="heroTop">
     <h1 class="sr-only">Andres Trujillo — Software Engineer &amp; Systems Portfolio</h1>
     <main class="wheel-stage" id="wheelStage" aria-label="Top 3D glass tabletop carousel">
@@ -114,6 +127,9 @@
         </div>
         <span class="slab-title">Wireflow Systems</span>
         <span class="slab-subtitle">Enterprise Ecosystem · Text Editor &amp; NutriScan360</span>
+        <div class="slab-preview slab-preview--img" aria-hidden="true">
+          <img class="slab-preview-img" src="assets/previews/wireflow.png" alt="Wireflow Systems screenshot" loading="lazy" />
+        </div>
       </div>
       <div class="etched-arrows">
         <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
@@ -134,6 +150,9 @@
         </div>
         <span class="slab-title">About Me</span>
         <span class="slab-subtitle">Andres Trujillo · B.S. Computer Science (SNHU 2026)</span>
+        <div class="slab-preview slab-preview--img" aria-hidden="true">
+          <img class="slab-preview-img" src="assets/previews/about.png" alt="About Me screenshot" loading="lazy" />
+        </div>
       </div>
       <div class="etched-arrows">
         <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
@@ -152,6 +171,10 @@
           </svg>
         </div>
         <span class="slab-title">LinkedIn Profile</span>
+        <span class="slab-subtitle">Software Engineering · Systems, Security &amp; Cloud</span>
+        <div class="slab-preview slab-preview--img" aria-hidden="true">
+          <img class="slab-preview-img" src="assets/previews/linkedin.png" alt="LinkedIn profile screenshot" loading="lazy" />
+        </div>
       </div>
       <div class="etched-arrows">
         <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
@@ -168,6 +191,10 @@
           </svg>
         </div>
         <span class="slab-title">GitHub Profile</span>
+        <span class="slab-subtitle">@uturuncuayaku · Repositories &amp; Open Source</span>
+        <div class="slab-preview slab-preview--img" aria-hidden="true">
+          <img class="slab-preview-img" src="assets/previews/github.png" alt="GitHub profile screenshot" loading="lazy" />
+        </div>
       </div>
       <div class="etched-arrows">
         <button type="button" class="arrow-btn" data-dir="up" aria-label="Spin up">▲</button>
@@ -177,6 +204,135 @@
     </div>
   </main>
   </div>
+
+  <div class="app-dock" aria-label="Categorized marble holders">
+    <div class="marble-holder" data-category="cpp" aria-label="C++ marble drawer">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
+        <div class="holder-slots">
+          <button type="button" class="marble-orb orb-cpp" id="orbCpp" title="C++ Memory & Function Visualizer (keeps state in background)" aria-label="Toggle C++ Memory Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">C++ MEM</span>
+          </button>
+          <button type="button" class="marble-orb orb-dns" id="orbDns" title="DNS Server & Client-Server Visualizer (keeps state in background)" aria-label="Toggle DNS Server Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">DNS SRV</span>
+          </button>
+          <button type="button" class="marble-orb orb-threads" id="orbThreads" title="C++ Concurrency: Data Race vs Mutex vs Atomic" aria-label="Toggle Threads Concurrency Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">THREADS</span>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>C++</div></div>
+    </div>
+
+    <div class="marble-holder" data-category="java" aria-label="Java marble drawer">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
+        <div class="holder-slots">
+          <button type="button" class="marble-orb orb-java" id="orbJava" title="NutriScan360 — Android / Java Mobile App" aria-label="Toggle NutriScan360 Java Mobile App Explorer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <svg class="marble-java-cup" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 3c-.6 1 .6 1.8 0 2.8" />
+              <path d="M13 2.5c-.6 1 .6 1.8 0 2.8" />
+              <path d="M5 9h10v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z" />
+              <path d="M15 10h2a2 2 0 0 1 0 4h-2" />
+              <path d="M4 20h13" />
+            </svg>
+            <span class="marble-orb-word">JAVA</span>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Java</div></div>
+    </div>
+
+    <div class="marble-holder" data-category="security" aria-label="Security marble drawer">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
+        <div class="holder-slots">
+          <button type="button" class="marble-orb orb-rbac" id="orbRbac" title="RBAC / IdP & std::unordered_map Visualizer" aria-label="Toggle RBAC and IdP Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">RBAC IDP</span>
+          </button>
+          <button type="button" class="marble-orb orb-tls" id="orbTls" title="TLS 1.3 Handshake & Session Resumption Visualizer" aria-label="Toggle TLS 1.3 Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">TLS 1.3</span>
+          </button>
+          <button type="button" class="marble-orb orb-skill-census" id="orbSkillCensus" title="Agent Skill Verification — Code-Review Census (v2.1)" aria-label="Toggle Skill Census Report">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">CENSUS</span>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Security</div></div>
+    </div>
+
+    <div class="marble-holder" data-category="games" aria-label="Games marble drawer">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
+        <div class="holder-slots">
+          <button type="button" class="marble-orb" id="orbGame" title="Marble Run Shooter (resets on minimize)" aria-label="Toggle Antigravity Marble Run">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">ORBIT</span>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Games</div></div>
+    </div>
+
+    <div class="marble-holder" data-category="linux" aria-label="Linux marble drawer">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
+        <div class="holder-slots">
+          <button type="button" class="marble-orb orb-linux-perms" id="orbLinuxPerms" title="Linux Permissions, Octal Mode &amp; Special Bits Visualizer" aria-label="Toggle Linux Permissions Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">CHMOD</span>
+          </button>
+          <button type="button" class="marble-orb orb-linux-proc" id="orbLinuxProc" title="Linux Process Lifecycle, Signals &amp; systemd Visualizer" aria-label="Toggle Linux Process &amp; Signals Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">SYSTEMD</span>
+          </button>
+          <button type="button" class="marble-orb orb-linux-pam" id="orbLinuxPam" title="Omarchy PAM Vault Unlock &amp; Zero-Trust Crypto Blueprint" aria-label="Toggle PAM Vault Blueprint">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">PAM VAULT</span>
+          </button>
+          <button type="button" class="marble-orb orb-linux-keyring" id="orbLinuxKeyring" title="Funtoo-Style Agent, SO_PEERCRED &amp; Password Manager Blueprint" aria-label="Toggle Keyring Agent Blueprint">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">KEYRING</span>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Linux</div></div>
+    </div>
+
+    <div class="marble-holder" data-category="docker" aria-label="Docker marble drawer">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
+        <div class="holder-slots">
+          <button type="button" class="marble-orb orb-docker" id="orbDocker" title="Wireflow Docker Compose Orchestration" aria-label="Toggle Docker Compose Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">DOCKER</span>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Docker</div></div>
+    </div>
+
+    <div class="marble-holder" data-category="postgres" aria-label="PostgreSQL marble drawer">
+      <div class="drawer-deck-wrap">
+        <div class="drawer-slope-board" aria-hidden="true"></div>
+        <div class="holder-slots">
+          <button type="button" class="marble-orb orb-postgres" id="orbPostgres" title="Wireflow PostgreSQL Schemas &amp; Test Isolation" aria-label="Toggle PostgreSQL Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">POSTGRES</span>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Postgres</div></div>
+    </div>
+  </div>
+
   </div>
 
   <section class="article-shell" id="articleShell" aria-label="Stacked article, skills, and GitHub tiles">
@@ -568,6 +724,49 @@
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-1-docker">
           <h2>01 · Docker &amp; Multi-Stage Container Architecture</h2>
+
+          <details style="margin:8px 0 12px;border:1px solid rgba(125,211,252,0.28);border-radius:10px;background:rgba(15,23,42,0.52);padding:8px 12px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:0.86rem;color:#7dd3fc;">Install Docker (Linux · macOS · Windows)</summary>
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:0.82rem;">
+
+              <details style="border:1px solid rgba(255,255,255,0.12);border-radius:8px;background:rgba(2,6,23,0.45);padding:6px 10px;">
+                <summary style="cursor:pointer;font-weight:600;color:#86efac;">Linux (Native Engine — choose distro)</summary>
+                <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;">
+                  <details style="padding:4px 8px;border-left:2px solid rgba(134,239,172,0.5);">
+                    <summary style="cursor:pointer;color:#e2e8f0;">Arch / Omarchy</summary>
+                    <p style="margin:4px 0;"><code>sudo pacman -S docker docker-compose docker-buildx</code> · <a href="https://wiki.archlinux.org/title/Docker" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Arch Wiki ↗</a></p>
+                  </details>
+                  <details style="padding:4px 8px;border-left:2px solid rgba(134,239,172,0.5);">
+                    <summary style="cursor:pointer;color:#e2e8f0;">Ubuntu / Debian</summary>
+                    <p style="margin:4px 0;">Install <code>docker-ce</code> + <code>docker-compose-plugin</code> via Docker APT repo · <a href="https://docs.docker.com/engine/install/ubuntu/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Ubuntu ↗</a> · <a href="https://docs.docker.com/engine/install/debian/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Debian ↗</a></p>
+                  </details>
+                  <details style="padding:4px 8px;border-left:2px solid rgba(134,239,172,0.5);">
+                    <summary style="cursor:pointer;color:#e2e8f0;">Fedora / RHEL</summary>
+                    <p style="margin:4px 0;">Install <code>docker-ce</code> via DNF repo · <a href="https://docs.docker.com/engine/install/fedora/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Fedora ↗</a> · <a href="https://docs.docker.com/engine/install/rhel/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">RHEL ↗</a></p>
+                  </details>
+                  <details style="padding:4px 8px;border-left:2px solid rgba(134,239,172,0.5);">
+                    <summary style="cursor:pointer;color:#e2e8f0;">Alpine Linux / openSUSE / Rootless</summary>
+                    <p style="margin:4px 0;"><a href="https://wiki.alpinelinux.org/wiki/Docker" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Alpine ↗</a> · <a href="https://en.opensuse.org/Docker" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">openSUSE ↗</a> · <a href="https://docs.docker.com/engine/security/rootless/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Rootless Mode ↗</a> · <a href="https://docs.docker.com/engine/install/binaries/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Static Binaries ↗</a></p>
+                  </details>
+                  <div style="margin-top:4px;">
+                    <a href="guides/docker-linux-install.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(134,239,172,0.14);border:1px solid rgba(134,239,172,0.45);color:#86efac;text-decoration:none;font-family:ui-monospace,Consolas,monospace;font-size:0.74rem;">Open In-Depth Linux Docker Guide ↗</a>
+                  </div>
+                </div>
+              </details>
+
+              <details style="border:1px solid rgba(255,255,255,0.12);border-radius:8px;background:rgba(2,6,23,0.45);padding:6px 10px;">
+                <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">macOS</summary>
+                <p style="margin:5px 0 2px;"><a href="https://docs.docker.com/desktop/setup/install/mac-install/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Download Docker Desktop for Mac (Apple Silicon &amp; Intel) ↗</a></p>
+              </details>
+
+              <details style="border:1px solid rgba(255,255,255,0.12);border-radius:8px;background:rgba(2,6,23,0.45);padding:6px 10px;">
+                <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Windows</summary>
+                <p style="margin:5px 0 2px;"><a href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Download Docker Desktop for Windows (WSL 2) ↗</a></p>
+              </details>
+
+            </div>
+          </details>
+
           <p><strong>Why Docker:</strong> Docker packages the exact Node 20 runtime, native OpenSSL/<code>libc6-compat</code> libraries, and Next.js standalone build into one reproducible OCI image so local development, CI, and production behave identically.</p>
 
           <h3>Wireflow Multi-Stage <code>Dockerfile</code> — Stage by Stage</h3>
@@ -983,130 +1182,6 @@ CMD ["node", "server.js"]</pre>
     </div>
   </section>
 
-  <div class="app-dock" aria-label="Categorized marble holders">
-    <div class="marble-holder" data-category="cpp" aria-label="C++ marble drawer">
-      <div class="drawer-deck-wrap">
-        <div class="drawer-slope-board" aria-hidden="true"></div>
-        <div class="holder-slots">
-          <button type="button" class="marble-orb orb-cpp" id="orbCpp" title="C++ Memory & Function Visualizer (keeps state in background)" aria-label="Toggle C++ Memory Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">C++ MEM</span>
-          </button>
-          <button type="button" class="marble-orb orb-dns" id="orbDns" title="DNS Server & Client-Server Visualizer (keeps state in background)" aria-label="Toggle DNS Server Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">DNS SRV</span>
-          </button>
-          <button type="button" class="marble-orb orb-threads" id="orbThreads" title="C++ Concurrency: Data Race vs Mutex vs Atomic" aria-label="Toggle Threads Concurrency Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">THREADS</span>
-          </button>
-        </div>
-      </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>C++</div></div>
-    </div>
-
-    <div class="marble-holder" data-category="java" aria-label="Java marble drawer">
-      <div class="drawer-deck-wrap">
-        <div class="drawer-slope-board" aria-hidden="true"></div>
-        <div class="holder-slots">
-          <button type="button" class="marble-orb orb-java" id="orbJava" title="NutriScan360 — Android / Java Mobile App" aria-label="Toggle NutriScan360 Java Mobile App Explorer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <svg class="marble-java-cup" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 3c-.6 1 .6 1.8 0 2.8" />
-              <path d="M13 2.5c-.6 1 .6 1.8 0 2.8" />
-              <path d="M5 9h10v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z" />
-              <path d="M15 10h2a2 2 0 0 1 0 4h-2" />
-              <path d="M4 20h13" />
-            </svg>
-            <span class="marble-orb-word">JAVA</span>
-          </button>
-        </div>
-      </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Java</div></div>
-    </div>
-
-    <div class="marble-holder" data-category="security" aria-label="Security marble drawer">
-      <div class="drawer-deck-wrap">
-        <div class="drawer-slope-board" aria-hidden="true"></div>
-        <div class="holder-slots">
-          <button type="button" class="marble-orb orb-rbac" id="orbRbac" title="RBAC / IdP & std::unordered_map Visualizer" aria-label="Toggle RBAC and IdP Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">RBAC IDP</span>
-          </button>
-          <button type="button" class="marble-orb orb-tls" id="orbTls" title="TLS 1.3 Handshake & Session Resumption Visualizer" aria-label="Toggle TLS 1.3 Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">TLS 1.3</span>
-          </button>
-        </div>
-      </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Security</div></div>
-    </div>
-
-    <div class="marble-holder" data-category="games" aria-label="Games marble drawer">
-      <div class="drawer-deck-wrap">
-        <div class="drawer-slope-board" aria-hidden="true"></div>
-        <div class="holder-slots">
-          <button type="button" class="marble-orb" id="orbGame" title="Marble Run Shooter (resets on minimize)" aria-label="Toggle Antigravity Marble Run">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">ORBIT</span>
-          </button>
-        </div>
-      </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Games</div></div>
-    </div>
-
-    <div class="marble-holder" data-category="linux" aria-label="Linux marble drawer">
-      <div class="drawer-deck-wrap">
-        <div class="drawer-slope-board" aria-hidden="true"></div>
-        <div class="holder-slots">
-          <button type="button" class="marble-orb orb-linux-perms" id="orbLinuxPerms" title="Linux Permissions, Octal Mode &amp; Special Bits Visualizer" aria-label="Toggle Linux Permissions Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">CHMOD</span>
-          </button>
-          <button type="button" class="marble-orb orb-linux-proc" id="orbLinuxProc" title="Linux Process Lifecycle, Signals &amp; systemd Visualizer" aria-label="Toggle Linux Process &amp; Signals Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">SYSTEMD</span>
-          </button>
-          <button type="button" class="marble-orb orb-linux-pam" id="orbLinuxPam" title="Omarchy PAM Vault Unlock &amp; Zero-Trust Crypto Blueprint" aria-label="Toggle PAM Vault Blueprint">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">PAM VAULT</span>
-          </button>
-          <button type="button" class="marble-orb orb-linux-keyring" id="orbLinuxKeyring" title="Funtoo-Style Agent, SO_PEERCRED &amp; Password Manager Blueprint" aria-label="Toggle Keyring Agent Blueprint">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">KEYRING</span>
-          </button>
-        </div>
-      </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Linux</div></div>
-    </div>
-
-    <div class="marble-holder" data-category="docker" aria-label="Docker marble drawer">
-      <div class="drawer-deck-wrap">
-        <div class="drawer-slope-board" aria-hidden="true"></div>
-        <div class="holder-slots">
-          <button type="button" class="marble-orb orb-docker" id="orbDocker" title="Wireflow Docker Compose Orchestration" aria-label="Toggle Docker Compose Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">DOCKER</span>
-          </button>
-        </div>
-      </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Docker</div></div>
-    </div>
-
-    <div class="marble-holder" data-category="postgres" aria-label="PostgreSQL marble drawer">
-      <div class="drawer-deck-wrap">
-        <div class="drawer-slope-board" aria-hidden="true"></div>
-        <div class="holder-slots">
-          <button type="button" class="marble-orb orb-postgres" id="orbPostgres" title="Wireflow PostgreSQL Schemas &amp; Test Isolation" aria-label="Toggle PostgreSQL Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">POSTGRES</span>
-          </button>
-        </div>
-      </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Postgres</div></div>
-    </div>
-  </div>
-
   <section class="game-section is-hidden" id="marbleGameSection" aria-label="3D Marble Slope Game">
     <div class="game-hud">
       <div class="game-title-group">
@@ -1295,32 +1370,86 @@ CMD ["node", "server.js"]</pre>
       </div>
     </div>
 
-    <div class="dns-main-box">
-      <canvas id="dnsCanvas" data-canvas="dns"></canvas>
-      <div class="dns-controls-col">
-        <div class="cpp-pane-title"><span>DNS Query &amp; Wire Inspector</span></div>
-        <div class="cpp-scale-row" aria-label="DNS record type selector">
-          <button type="button" class="cpp-scale-btn dns-rtype-btn is-active" data-rtype="A">A</button>
-          <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="AAAA">AAAA</button>
-          <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="CNAME">CNAME</button>
-          <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="MX">MX</button>
-          <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="TXT">TXT</button>
-        </div>
-        <div class="dns-input-row">
-          <input type="text" class="dns-input" id="dnsQueryInput" value="api.wireflow.local" aria-label="Domain to resolve" />
-          <button type="button" class="game-btn" id="dnsResolveBtn">Resolve</button>
-        </div>
-        <div class="cpp-frame-card" id="dnsPacketBox" style="padding:7px 10px;">
-          <div class="cpp-var-row"><span>TxID / Flags</span><strong id="dnsPktFlags">0x0000 • IDLE</strong></div>
-          <div class="cpp-var-row"><span>UDP :53 Wire / RTT</span><strong id="dnsPktWire">0B → 0B • 0.0ms</strong></div>
-        </div>
-        <div class="dns-zone-list" id="dnsZoneList"></div>
+    <div class="cpp-pane" style="position:relative; z-index:2; width: min(980px, calc(100% - 48px)); margin: 12px auto 32px; padding: 24px 28px; display:flex; flex-direction:column; gap:16px;">
+      <div class="wireflow-tabs" role="tablist" aria-label="DNS Server tabs">
+        <button type="button" class="wireflow-tab-btn is-active" role="tab" aria-selected="true" data-dns-tab="report">DNS Resolution Report</button>
+        <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-dns-tab="visualizer">Interactive Visualizer</button>
       </div>
-    </div>
 
-    <div class="cpp-lesson-pane" id="dnsLessonPane" aria-live="polite">
-      <span class="cpp-lesson-badge" style="color:#fdba74;border-color:rgba(212,140,98,0.4);background:rgba(212,140,98,0.16);">DNS Protocol</span>
-      <div class="cpp-lesson-text" id="dnsLessonText"><strong>How DNS Works:</strong> A client sends a <code>UDP :53</code> query to a Recursive Resolver. On a cache miss, the resolver walks <code>Root (.) → TLD → Authoritative NS</code> and caches the resulting <code>A</code> record for its <code>TTL</code> seconds.</div>
+      <!-- Tab 1: DNS Resolution Report -->
+      <div class="writing-area wireflow-tab-panel is-active" data-dns-panel="report">
+        <h2 style="margin-top:0;">How DNS Resolution Works (UDP/TCP :53)</h2>
+        <p>The <strong>Domain Name System (DNS)</strong> translates hostnames into network records using a 12-byte binary header (RFC 1035) and length-prefixed labels over <code>UDP :53</code>. Below is a byte-level walkthrough of a cold lookup for <code>api.wireflow.dev</code> (<code>A</code> record).</p>
+
+        <h3 style="color:#fdba74; margin-top:16px;">1. Outgoing Fictitious Query Packet (Stub → Resolver)</h3>
+        <p>Client <code>192.168.1.42:51842</code> misses its local browser cache, <code>/etc/hosts</code>, and OS stub cache, so it sends a <strong>36-byte DNS payload</strong> inside a <code>UDP :53</code> datagram to recursive resolver <code>1.1.1.1:53</code>:</p>
+        <pre style="font-size:0.78rem; line-height:1.5; overflow-x:auto;"><code>Header (12 bytes):  a4 1f  01 00  00 01  00 00  00 00  00 00
+  ├─ ID      = 0xa41f        (random 16-bit TxID; matched on reply to stop spoofing)
+  ├─ Flags   = 0x0100        (QR=0 Query, Opcode=0 STD, TC=0, RD=1 Recursion Desired)
+  └─ Counts  = QD:1  AN:0  NS:0  AR:0
+
+Question (24 bytes):
+  ├─ QNAME   = 03 "api"  08 "wireflow"  03 "dev"  00   (length-prefixed labels + root 0x00)
+  ├─ QTYPE   = 0x0001        (A — IPv4 host address)
+  └─ QCLASS  = 0x0001        (IN — Internet)</code></pre>
+
+        <h3 style="color:#fdba74; margin-top:16px;">2. Iterative Hop-by-Hop Resolution (Cache Miss)</h3>
+        <ol style="line-height:1.65;">
+          <li><strong>Resolver → Root (<code>198.41.0.4:53</code>, <code>RD=0</code>):</strong> On a cache miss, <code>1.1.1.1</code> strips <code>RD=1</code> (<code>Flags=0x0000</code>) and queries <code>a.root-servers.net</code>. Root replies with <code>ANCOUNT=0</code> and a referral (<code>NSCOUNT=4</code>) to the <code>.dev</code> TLD nameservers, plus glue <code>A</code> records in <code>ARCOUNT=4</code> so the resolver knows their IPs immediately.</li>
+          <li><strong>Resolver → <code>.dev</code> TLD (<code>216.239.32.10:53</code>, <code>RD=0</code>):</strong> The <code>.dev</code> TLD server replies with <code>NSCOUNT=1</code> delegating <code>wireflow.dev</code> to <code>ns1.wireflow-dns.net</code> and an Additional glue record <code>203.0.113.53</code>.</li>
+          <li><strong>Resolver → Authoritative NS (<code>203.0.113.53:53</code>, <code>RD=0</code>):</strong> The authoritative server responds with <code>Flags=0x8400</code> (<code>QR=1</code> Response, <code>AA=1</code> Authoritative Answer, <code>RCODE=0</code> <code>NOERROR</code>) and <code>ANCOUNT=1</code>.</li>
+          <li><strong>Cache &amp; Client Reply:</strong> <code>1.1.1.1</code> caches the record for its <code>TTL</code> (300s) and returns the final packet to <code>192.168.1.42:51842</code> with <code>Flags=0x8180</code> (<code>QR=1, RD=1, RA=1</code>).</li>
+        </ol>
+
+        <h3 style="color:#fdba74; margin-top:16px;">3. Decoded Final Response &amp; Name Compression</h3>
+        <pre style="font-size:0.78rem; line-height:1.5; overflow-x:auto;"><code>Header (12 bytes):  a4 1f  81 80  00 01  00 01  00 00  00 00
+Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
+  ├─ NAME     = 0xc00c       (2-byte compression pointer → offset 12: "api.wireflow.dev")
+  ├─ TYPE/CLS = 0x0001/0001  (A / IN)
+  ├─ TTL      = 0x0000012c   (300 seconds remaining in resolver cache)
+  └─ RDLENGTH = 4  → RDATA   = cb 00 71 2a  (203.0.113.42)</code></pre>
+
+        <h3 style="color:#fdba74; margin-top:16px;">4. Common Record Types &amp; Transport Trade-Offs</h3>
+        <dl class="bio-specs">
+          <dt>A / AAAA</dt><dd>Maps a hostname to a 32-bit IPv4 (<code>A</code>) or 128-bit IPv6 (<code>AAAA</code>) address.</dd>
+          <dt>CNAME</dt><dd>Canonical Name alias pointing one hostname to another (e.g., <code>www.wireflow.dev → api.wireflow.dev</code>).</dd>
+          <dt>MX / TXT</dt><dd><code>MX</code> routes SMTP mail by priority; <code>TXT</code> carries SPF, DKIM, DMARC, and domain verification tokens.</dd>
+        </dl>
+        <ul>
+          <li><strong>UDP :53 vs. TCP :53:</strong> UDP avoids the 3-way handshake for single-packet lookups. If a reply exceeds 512 bytes (<code>TC=1</code> truncated) without EDNS0 or triggers zone transfers (<code>AXFR</code>), the client retries over TCP.</li>
+          <li><strong>DoT (:853), DoH (:443) &amp; DNSSEC:</strong> DoT/DoH encrypt queries inside TLS 1.3 to hide visited domains on-path; DNSSEC adds <code>RRSIG</code> signatures to prevent forged/poisoned answers.</li>
+        </ul>
+      </div>
+
+      <!-- Tab 2: Interactive Visualizer -->
+      <div class="wireflow-tab-panel" data-dns-panel="visualizer">
+        <div class="dns-main-box" style="width:100%; min-height:380px;">
+          <canvas id="dnsCanvas" data-canvas="dns" style="min-height:340px;"></canvas>
+          <div class="dns-controls-col">
+            <div class="cpp-pane-title"><span>DNS Query &amp; Wire Inspector</span></div>
+            <div class="cpp-scale-row" aria-label="DNS record type selector">
+              <button type="button" class="cpp-scale-btn dns-rtype-btn is-active" data-rtype="A">A</button>
+              <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="AAAA">AAAA</button>
+              <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="CNAME">CNAME</button>
+              <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="MX">MX</button>
+              <button type="button" class="cpp-scale-btn dns-rtype-btn" data-rtype="TXT">TXT</button>
+            </div>
+            <div class="dns-input-row">
+              <input type="text" class="dns-input" id="dnsQueryInput" value="api.wireflow.local" aria-label="Domain to resolve" />
+              <button type="button" class="game-btn" id="dnsResolveBtn">Resolve</button>
+            </div>
+            <div class="cpp-frame-card" id="dnsPacketBox" style="padding:7px 10px;">
+              <div class="cpp-var-row"><span>TxID / Flags</span><strong id="dnsPktFlags">0x0000 • IDLE</strong></div>
+              <div class="cpp-var-row"><span>UDP :53 Wire / RTT</span><strong id="dnsPktWire">0B → 0B • 0.0ms</strong></div>
+            </div>
+            <div class="dns-zone-list" id="dnsZoneList"></div>
+          </div>
+        </div>
+        <div class="cpp-lesson-pane" id="dnsLessonPane" aria-live="polite" style="width:100%; margin-top:12px;">
+          <span class="cpp-lesson-badge" style="color:#fdba74;border-color:rgba(212,140,98,0.4);background:rgba(212,140,98,0.16);">DNS Protocol</span>
+          <div class="cpp-lesson-text" id="dnsLessonText"><strong>How DNS Works:</strong> A client sends a <code>UDP :53</code> query to a Recursive Resolver. On a cache miss, the resolver walks <code>Root (.) → TLD → Authoritative NS</code> and caches the resulting <code>A</code> record for its <code>TTL</code> seconds.</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2169,12 +2298,168 @@ client.newCall(new Request.Builder().url(url).build()).enqueue(new okhttp3.Callb
     </div>
   </section>
 
+  <section class="dns-section is-hidden" id="skillCensusAppSection" data-component="visualizer" data-entity="interactive-demo" data-variant="security" aria-label="Agent Skill Verification — Code-Review Census Report">
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <span class="game-badge" style="color:#6ee7b7;">Agent Skill Verification — Census Report v2.1</span>
+      </div>
+      <button type="button" class="game-btn" id="skillCensusMinimizeBtn">○ Minimize</button>
+    </div>
+
+    <div class="dns-main-box" style="color:#e2e8f0;font-size:0.84rem;line-height:1.6;">
+      <header style="padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.12);">
+        <div style="font-family:ui-monospace,Consolas,monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#6ee7b7;margin-bottom:4px;">Research Brief · Iteration 2.1</div>
+        <h2 style="margin:0 0 6px;font-size:1.3rem;font-weight:700;color:#f8fafc;">Code-Review Skill &amp; AI-Defect Census</h2>
+        <p style="margin:0 0 12px;color:#cbd5e1;font-size:0.84rem;line-height:1.55;">Before writing our own code-review skill from scratch, we're studying how top engineering teams actually write theirs—what catches AI-generated bugs, what stops bad code in CI, and what's just fluff. The goal: distill real-world patterns into one battle-tested skill file of our own, collected safely outside any active agent workspace.</p>
+        <div class="wireflow-tabs" role="tablist" aria-label="Skill Census report tabs" style="margin:0;">
+          <button type="button" class="wireflow-tab-btn is-active" role="tab" aria-selected="true" data-census-tab="overview">Overview</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-census-tab="sdlc-log">SDLC Log</button>
+        </div>
+      </header>
+
+      <div data-census-panel="overview" class="wireflow-tab-panel is-active">
+      <div role="alert" style="margin:16px 0;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg, rgba(92,16,28,0.92) 0%, rgba(62,12,20,0.94) 100%);border:1.5px solid #facc15;box-shadow:0 0 18px rgba(250,204,21,0.16), inset 0 1px 0 rgba(255,255,255,0.16);color:#ffffff;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <span aria-hidden="true" style="font-size:1.15rem;line-height:1;color:#fde047;">⚠</span>
+          <span style="font-family:ui-monospace,Consolas,monospace;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fde047;">Warning — Untrusted External Content</span>
+        </div>
+        <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#ffffff;">Fetched third-party <code>SKILL.md</code> and <code>AGENTS.md</code> files are <strong style="color:#fde047;">untrusted</strong> and can trigger <strong>indirect prompt injection</strong> or be auto-loaded as live instructions if stored inside an active workspace. Never open fetched blobs inside an agent session.</p>
+      </div>
+
+      <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
+        <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">01</span>Initializing the Project (Scaffold-Only Setup)</h3>
+        <p style="margin:0 0 8px;color:#cbd5e1;">Set up the census in an isolated directory <strong>outside</strong> your active projects before running anything:</p>
+        <ol style="margin:0 0 10px;padding-left:20px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
+          <li><strong>Create the isolated workspace &amp; data folders:</strong> <code>mkdir -p /var/tmp/skill-census/data/blobs &amp;&amp; cd /var/tmp/skill-census</code></li>
+          <li><strong>Scaffold the 5 source files</strong> (agent-safe): <code>orgs.txt</code>, <code>Dockerfile</code>, <code>collector.py</code>, <code>classifier.py</code>, and <code>report.py</code>.</li>
+          <li><strong>Create a scoped GitHub PAT manually (human only):</strong> Fine-grained token, <strong>Public Repositories (read-only)</strong>, 7-day expiration.</li>
+          <li><strong>Store the token safely (human only):</strong> <code>printf 'GITHUB_PAT=github_pat_...\n' &gt; .env &amp;&amp; chmod 600 .env</code></li>
+          <li><strong>Strict boundary:</strong> Agents remain strictly in <strong>scaffold-only mode</strong>—never run <code>collector.py</code>, invoke Docker, handle PATs, create <code>.env</code>, or open <code>./data/blobs/</code>.</li>
+        </ol>
+      </section>
+
+      <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
+        <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">02</span>Scope &amp; Collection Strategy</h3>
+        <ul style="margin:0;padding-left:18px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
+          <li><strong>Defects studied:</strong> hallucinated packages/slopsquatting, reward hacking, dead code, unpinned dependencies, security flaws, and over-engineering.</li>
+          <li><strong>Why no Code Search API:</strong> avoids GitHub's 10 req/min limit, 1,000-result cap, and 4,000-repo ceiling by enumerating <code>GET /orgs/{org}/repos</code> + <code>git/trees/{branch}?recursive=1</code> (with a treeless <code>--no-checkout</code> clone fallback for truncated trees).</li>
+          <li><strong>Window &amp; orgs:</strong> 6-month cutoff (<code>pushed_at &gt;= 2026-06-21</code>; <code>--since 2026-08-21</code> for 4 months) across 9 orgs (<code>anthropics</code>, <code>agentskills</code>, <code>openai</code>, <code>google</code>, <code>google-deepmind</code>, <code>microsoft</code>, <code>NVIDIA</code>, <code>huggingface</code>, <code>modelcontextprotocol</code>), plus pinned baselines <code>anthropics/skills</code> and <code>agentskills/agentskills</code>.</li>
+        </ul>
+      </section>
+
+      <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
+        <h3 style="margin:0 0 10px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">03</span>Classification Model</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:0.79rem;color:#cbd5e1;">
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;width:165px;vertical-align:top;">Artifact Kinds</th>
+              <td style="padding:7px 0;"><code>review_skill</code>, <code>skill</code>, <code>repo_instructions</code>, <code>review_prompt</code>, <code>ci_review_gate</code>, <code>static_rules</code></td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Categories</th>
+              <td style="padding:7px 0;"><code>review_rubric_persona</code>, <code>ai_code_defects</code>, <code>static_security_gates</code>, <code>workflow_evidence</code></td>
+            </tr>
+            <tr>
+              <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Evidence Tiers</th>
+              <td style="padding:7px 0;"><code>declared</code> (exists) → <code>wired</code> (referenced by config) → <code>gating_capable</code> (<code>pull_request</code> workflow without <code>continue-on-error: true</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
+        <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">04</span>Isolation &amp; Runtime Baseline</h3>
+        <p style="margin:0;color:#cbd5e1;">Runs as non-root user <code>collector</code> in a <code>--read-only</code> container (<code>--cap-drop=ALL</code>, <code>--security-opt=no-new-privileges:true</code>) with <code>httpx==0.29.0</code>, <code>X-GitHub-Api-Version: 2026-03-10</code>, SQLite WAL coverage ledger (<code>census.db</code>), blobs stored strictly as <code>&lt;blob_sha&gt;.bin</code>, and a writable <code>tmpfs</code> at <code>/tmp</code> so truncated trees can clone safely.</p>
+      </section>
+
+      <section style="padding:16px 0 4px;">
+        <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">05</span>Operator Runbook (Run Manually Outside Antigravity)</h3>
+        <pre style="margin:0;padding:12px 14px;border-radius:10px;background:#04070b;border:1px solid rgba(255,255,255,0.12);font-size:0.73rem;line-height:1.5;color:#e2e8f0;overflow-x:auto;"># 1. Build image
+docker build -t skill-census:v2.1 .
+
+# 2. Discover repos &amp; trees (add --since 2026-08-21 for 4 months)
+docker run --rm -it --read-only --tmpfs /tmp:rw,noexec,nosuid,size=512m \
+  --cap-drop=ALL --security-opt=no-new-privileges:true \
+  --env-file /var/tmp/skill-census/.env \
+  -v /var/tmp/skill-census/orgs.txt:/app/orgs.txt:ro \
+  -v /var/tmp/skill-census/data:/data:rw \
+  skill-census:v2.1 collector.py --phase discover
+
+# 3. Fetch unique &lt;blob_sha&gt;.bin blobs
+docker run --rm -it --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+  --env-file /var/tmp/skill-census/.env -v /var/tmp/skill-census/data:/data:rw \
+  skill-census:v2.1 collector.py --phase fetch
+
+# 4. Classify &amp; export escaped report completely offline
+docker run --rm -it --read-only --network=none --cap-drop=ALL \
+  -v /var/tmp/skill-census/data:/data:rw skill-census:v2.1 classifier.py --export-unresolved
+docker run --rm -it --read-only --network=none --cap-drop=ALL \
+  -v /var/tmp/skill-census/data:/data:rw skill-census:v2.1 report.py</pre>
+      </section>
+      </div>
+
+      <div data-census-panel="sdlc-log" class="wireflow-tab-panel">
+        <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <h3 style="margin:0;font-size:0.9rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">LOG-01</span>Truncated-Tree Hang via <code>git ls-tree -l</code> Lazy Fetch</h3>
+            <span style="font-family:ui-monospace,Consolas,monospace;font-size:0.72rem;color:#94a3b8;">2026-12-21 · Phase 1B · Fixed</span>
+          </div>
+          <p style="margin:0 0 10px;color:#cbd5e1;">Live monitoring via <code>collector.py --phase summary</code> showed discovery stalled at <code>40 ok / 4,523 pending</code> for over 10 minutes. Inspecting the container with <code>docker top</code> caught the root cause immediately.</p>
+          <table style="width:100%;border-collapse:collapse;font-size:0.79rem;color:#cbd5e1;">
+            <tbody>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;width:155px;vertical-align:top;">Symptom</th>
+                <td style="padding:7px 0;"><code>summary</code> stuck at <code>40 ok / 4,523 pending</code>; container appeared silent because stdout was buffered without <code>PYTHONUNBUFFERED=1</code>.</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Root Cause</th>
+                <td style="padding:7px 0;">For truncated trees (specifically <code>microsoft/TypeScript</code>), <code>list_tree_via_git</code> ran <code>git ls-tree -r -l -z HEAD</code> on a <code>--filter=blob:none</code> clone without a timeout. Because <code>-l</code> requests byte sizes for every entry, Git triggered lazy HTTPS blob fetches across the repo and hung for 13 minutes.</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Fix Applied</th>
+                <td style="padding:7px 0;">Stopped the hung container (<code>task-43</code>); dropped <code>-l</code> from <code>git ls-tree -r -z HEAD</code> (storing <code>size_bytes=0</code> for truncated-tree entries); added <code>timeout=60</code> on <code>rev-parse</code> and <code>timeout=120</code> on <code>ls-tree</code>; enforced <code>MAX_BLOB_BYTES</code> (512 KB) post-download inside <code>phase_fetch</code>; added <code>--phase trees</code> to skip re-enumerating all 9 orgs.</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Verification</th>
+                <td style="padding:7px 0;">Rebuilt <code>skill-census:v2.1</code> (1.6s) and resumed with <code>-e PYTHONUNBUFFERED=1</code> (<code>task-66</code>), immediately printing <code>[1B] Scanning trees for 4523 repos...</code>.</td>
+              </tr>
+              <tr>
+                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Glass Website Check</th>
+                <td style="padding:7px 0;">Audited <code>research/agent-skill-verification/HANDOFF.md</code> and <code>index.html</code> for <code>ls-tree</code>: no affected <code>git ls-tree -r -l</code> snippet exists in this site repo (the defect lived only in the executed <code>collector.py</code> copy).</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section style="padding:16px 0 4px;">
+          <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">02</span>Lessons &amp; Guardrails</h3>
+          <ul style="margin:0;padding-left:18px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
+            <li>Always pass <code>-e PYTHONUNBUFFERED=1</code> (or <code>python -u</code>) for long-running background Docker collectors so phase logs stream in real time.</li>
+            <li>Never combine <code>git clone --filter=blob:none</code> with commands that request blob sizes/contents (<code>ls-tree -l</code>, <code>diff</code>, <code>grep</code>) without timeouts—treat every subprocess call as network-bound.</li>
+            <li>Separate resumable phases (<code>--phase discover</code> vs. <code>--phase trees</code>) so fixing a downstream bug never wastes API quota re-paginating completed org inventories.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="cpp-lesson-pane" style="justify-content:space-between;align-items:center;gap:12px;">
+      <span style="font-size:0.76rem;color:#94a3b8;font-family:ui-monospace,Consolas,monospace;">07 · Source: research/agent-skill-verification/HANDOFF.md</span>
+      <a href="research/agent-skill-verification/HANDOFF.md" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;font-size:0.76rem;text-decoration:underline;font-family:ui-monospace,Consolas,monospace;">Open full HANDOFF.md ↗</a>
+    </div>
+  </section>
+
   <script defer src="scripts/core.js"></script>
   <script defer src="scripts/visualizers/linux.js"></script>
   <script defer src="scripts/visualizers/marble-game.js"></script>
   <script defer src="scripts/visualizers/cpp-mem.js"></script>
   <script defer src="scripts/visualizers/network-security.js"></script>
   <script defer src="scripts/audio-synth.js"></script>
+  <script defer src="scripts/selection-lens.js"></script>
   <script>
     (function () {
       const frames = [

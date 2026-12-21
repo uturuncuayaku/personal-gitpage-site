@@ -1,0 +1,315 @@
+/* ==========================================================================
+   wood-glass-box.css — Rounded-Top Architectural Glass Showcase Box
+   Wide curved top corners (64px) + flat Precision Slate bottom floor,
+   with the marble drawers & marbles seated on the bottom inside the box.
+   ========================================================================== */
+
+.carousels-row {
+  position: relative;
+  margin: 10px 16px 10px;
+  width: calc(100% - 32px);
+  padding: 12px 18px 14px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  /* Open-top glass display tray: left, right, and flat bottom borders only */
+  border-radius: 0 0 18px 18px;
+  border: 6px solid rgba(148, 197, 255, 0.24);
+  border-top: none;
+  box-shadow:
+    0 26px 58px rgba(0, 0, 0, 0.68),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.16),
+    inset 2px 0 0 rgba(255, 255, 255, 0.14),
+    inset -2px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+body.is-expanded .carousels-row,
+body[class*="-fullscreen"] .carousels-row {
+  margin: 0;
+  width: 100%;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.wood-glass-box {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body.is-expanded .wood-glass-box,
+body[class*="-fullscreen"] .wood-glass-box {
+  display: none;
+}
+
+.wood-glass-face {
+  position: absolute;
+  pointer-events: none;
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+}
+
+/* Open-top side glass walls with vertical up-and-down brushed lines (clipped cleanly above floor) */
+.wood-glass-left {
+  inset: 0;
+  clip-path: polygon(0% 0%, 16% 0%, 16% 74%, 0% 100%);
+  background:
+    repeating-linear-gradient(90deg, rgba(226, 232, 240, 0.085) 0px 1px, transparent 1px 8px),
+    linear-gradient(90deg, rgba(226, 232, 240, 0.14) 0%, rgba(12, 16, 24, 0.38) 65%, transparent 100%);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
+    linear-gradient(to right, black 0%, black 55%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
+    linear-gradient(to right, black 0%, black 55%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.wood-glass-right {
+  inset: 0;
+  clip-path: polygon(84% 0%, 100% 0%, 100% 100%, 84% 74%);
+  background:
+    repeating-linear-gradient(90deg, rgba(226, 232, 240, 0.085) 0px 1px, transparent 1px 8px),
+    linear-gradient(-90deg, rgba(226, 232, 240, 0.14) 0%, rgba(12, 16, 24, 0.38) 65%, transparent 100%);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
+    linear-gradient(to left, black 0%, black 55%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
+    linear-gradient(to left, black 0%, black 55%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Deep recessed Frosted Titanium infinity-cove back wall (blurred edges dissolving into depth) */
+.wood-glass-back {
+  top: 0;
+  bottom: 20%;
+  left: 10%;
+  right: 10%;
+  border: none;
+  background:
+    linear-gradient(118deg, transparent 24%, rgba(226, 232, 240, 0.09) 44%, rgba(255, 255, 255, 0.07) 52%, transparent 66%),
+    radial-gradient(ellipse 72% 70% at 50% 48%, rgba(68, 78, 92, 0.56) 0%, rgba(20, 25, 34, 0.62) 55%, transparent 100%);
+  filter: blur(10px);
+  -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 48%, black 34%, rgba(0, 0, 0, 0.45) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 74% at 50% 48%, black 34%, rgba(0, 0, 0, 0.45) 70%, transparent 100%);
+}
+
+/* Flat bottom floor — Precision Slate fading softly into the infinity back */
+.wood-glass-bottom {
+  inset: 0;
+  z-index: 1;
+  clip-path: polygon(16% 74%, 84% 74%, 100% 100%, 0% 100%);
+  background:
+    repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.09) 0px, rgba(148, 163, 184, 0.09) 1px, transparent 1px, transparent 12px),
+    linear-gradient(0deg, rgba(71, 85, 105, 0.42) 0%, rgba(30, 41, 59, 0.58) 52%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, black 55%, transparent 100%);
+  mask-image: linear-gradient(to top, black 0%, black 55%, transparent 100%);
+}
+
+/* Softened floor corner seams fading into the infinity cove */
+.wood-glass-seams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 32%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 32%);
+}
+
+.wood-glass-seams line {
+  stroke: rgba(203, 213, 225, 0.34);
+  stroke-width: 1.75;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Open-top front beveled glass lip (left, right, bottom only — zero top border) */
+.wood-glass-front-glaze {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 3px solid rgba(148, 163, 184, 0.18);
+  border-top: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.02) 35%,
+    rgba(203, 213, 225, 0.05) 80%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
+
+.carousels-row .hero-viewport {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  flex: 1;
+}
+
+body:not(.is-expanded) .carousels-row .wheel-stage {
+  max-width: 780px;
+}
+
+body:not(.is-expanded) .carousels-row .glass-slab {
+  width: min(560px, 68vw, 54vh);
+  aspect-ratio: 60 / 34;
+}
+
+body:not(.is-expanded) .carousels-row .slab-content {
+  justify-content: flex-start;
+  padding: 14px 18px 14px 42px;
+}
+
+.slab-preview {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(9, 14, 24, 0.34);
+  border: 1px solid rgba(148, 197, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  opacity: 0.72;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  transition: opacity 0.22s ease;
+}
+
+.glass-slab:hover .slab-preview {
+  opacity: 0.88;
+}
+
+.slab-preview--img {
+  padding: 4px;
+  overflow: hidden;
+}
+
+.slab-preview-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 8px;
+}
+
+body.is-expanded .slab-preview {
+  display: none;
+}
+
+.slab-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+}
+
+.slab-preview-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-sky-400);
+  box-shadow: 0 0 8px var(--color-sky-400);
+  flex-shrink: 0;
+}
+
+.slab-preview-badge {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(96, 165, 250, 0.16);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  color: var(--color-sky-200);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.slab-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.slab-preview-cell {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.slab-preview-cell strong {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-copper-400);
+}
+
+.slab-preview-cell span {
+  font-size: 0.72rem;
+  color: var(--color-text-soft);
+}
+
+.slab-preview-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.slab-preview-tags span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--color-text-soft);
+}
+
+/* Marble drawers & marbles seated directly on the bottom floor inside the glass box */
+.carousels-row .app-dock {
+  position: relative;
+  z-index: 5;
+  margin: 0;
+  padding: 4px 6px 2px;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .carousels-row {
+    margin: 4px 8px;
+    padding: 8px 8px 10px;
+    width: calc(100% - 16px);
+    border-width: 4px;
+    border-radius: 36px 36px 12px 12px;
+  }
+
+  .wood-glass-box {
+    border-radius: 32px 32px 8px 8px;
+  }
+
+  .wood-glass-back {
+    border-radius: 24px 24px 6px 6px;
+  }
+}

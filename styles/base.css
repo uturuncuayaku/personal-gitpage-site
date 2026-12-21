@@ -211,20 +211,23 @@
       padding: 14px 0 10px;
     }
 
-    /* 1. SOFT NATURAL ABSTRACT BACKGROUND (DEEP BLACK + SAGE GREEN, SLATE BLUE, TERRACOTTA ORANGE) */
+    /* 1. INDUSTRIAL BLUEPRINT GRID + DISCIPLINED AMBIENT DEPTH */
     .ice-background {
       position: fixed;
       inset: 0;
       z-index: var(--z-base);
       overflow: hidden;
-      background: radial-gradient(circle at 20% 20%, var(--color-bg-slate) 0%, var(--color-bg-elevated) 55%, var(--color-bg-night) 100%);
+      background:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
+        radial-gradient(circle at 20% 20%, var(--color-bg-slate) 0%, var(--color-bg-elevated) 55%, var(--color-bg-night) 100%);
     }
 
     .bubble {
       position: absolute;
       border-radius: 50%;
-      filter: blur(95px);
-      opacity: 0.62;
+      filter: blur(110px);
+      opacity: 0.36;
       will-change: transform;
     }
 
@@ -282,4 +285,31 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Minimize synth button to a compact music icon inside marbles & sub-tiles */
+body.is-expanded #synthWidget:not(:hover):not(:focus-within),
+body[class*="-fullscreen"] #synthWidget:not(:hover):not(:focus-within),
+body.has-open-game #synthWidget:not(:hover):not(:focus-within) {
+  padding: 2px;
+  gap: 0;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+}
+
+body.is-expanded #synthWidget:not(:hover):not(:focus-within) .synth-label,
+body[class*="-fullscreen"] #synthWidget:not(:hover):not(:focus-within) .synth-label,
+body.has-open-game #synthWidget:not(:hover):not(:focus-within) .synth-label,
+body.is-expanded #synthWidget:not(:hover):not(:focus-within) #synthVolBtn,
+body[class*="-fullscreen"] #synthWidget:not(:hover):not(:focus-within) #synthVolBtn,
+body.has-open-game #synthWidget:not(:hover):not(:focus-within) #synthVolBtn {
+  display: none;
+}
+
+body.is-expanded #synthWidget:not(:hover):not(:focus-within) #synthPlayBtn,
+body[class*="-fullscreen"] #synthWidget:not(:hover):not(:focus-within) #synthPlayBtn,
+body.has-open-game #synthWidget:not(:hover):not(:focus-within) #synthPlayBtn {
+  padding: 4px 6px;
+  font-size: 0.92rem;
 }

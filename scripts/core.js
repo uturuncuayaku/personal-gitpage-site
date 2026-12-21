@@ -122,9 +122,10 @@
     const orbJava = document.getElementById("orbJava");
     const orbDocker = document.getElementById("orbDocker");
     const orbPostgres = document.getElementById("orbPostgres");
+    const orbSkillCensus = document.getElementById("orbSkillCensus");
 
     // Wait 250ms after load so tiles settle, then drop & bounce each marble off the glass tiles
-    const allOrbs = [orbGame, orbCpp, orbDns, orbRbac, orbTls, orbThreads, orbLinuxPerms, orbLinuxProc, orbLinuxPam, orbLinuxKeyring, orbJava, orbDocker, orbPostgres];
+    const allOrbs = [orbGame, orbCpp, orbDns, orbRbac, orbTls, orbThreads, orbLinuxPerms, orbLinuxProc, orbLinuxPam, orbLinuxKeyring, orbJava, orbDocker, orbPostgres, orbSkillCensus];
     allOrbs.forEach((orb) => orb.classList.add("is-pre-drop"));
     setTimeout(() => {
       allOrbs.forEach((orb, idx) => {
@@ -151,6 +152,7 @@
     const dockerSection = document.getElementById("dockerAppSection");
     const postgresSection = document.getElementById("postgresAppSection");
     const javaSection = document.getElementById("javaAppSection");
+    const skillCensusSection = document.getElementById("skillCensusAppSection");
 
     const gameMinimizeBtn = document.getElementById("gameMinimizeBtn");
     const cppMinimizeBtn = document.getElementById("cppMinimizeBtn");
@@ -165,6 +167,7 @@
     const dockerMinimizeBtn = document.getElementById("dockerMinimizeBtn");
     const postgresMinimizeBtn = document.getElementById("postgresMinimizeBtn");
     const javaMinimizeBtn = document.getElementById("javaMinimizeBtn");
+    const skillCensusMinimizeBtn = document.getElementById("skillCensusMinimizeBtn");
 
     let activeInnerApp = null; // "game" | "cpp" | "dns" | "rbac" | "tls" | "threads" | null
     let onResetGameHook = null;
@@ -193,6 +196,7 @@
       document.body.classList.toggle("is-docker-fullscreen", activeInnerApp === "docker");
       document.body.classList.toggle("is-postgres-fullscreen", activeInnerApp === "postgres");
       document.body.classList.toggle("is-java-fullscreen", activeInnerApp === "java");
+      document.body.classList.toggle("is-skill-census-fullscreen", activeInnerApp === "skillCensus");
 
       gameSection.classList.toggle("is-hidden", activeInnerApp !== "game");
       cppSection.classList.toggle("is-hidden", activeInnerApp !== "cpp");
@@ -207,6 +211,7 @@
       dockerSection.classList.toggle("is-hidden", activeInnerApp !== "docker");
       postgresSection.classList.toggle("is-hidden", activeInnerApp !== "postgres");
       if (javaSection) javaSection.classList.toggle("is-hidden", activeInnerApp !== "java");
+      if (skillCensusSection) skillCensusSection.classList.toggle("is-hidden", activeInnerApp !== "skillCensus");
 
       orbGame.classList.toggle("is-active-app", activeInnerApp === "game");
       orbCpp.classList.toggle("is-active-app", activeInnerApp === "cpp");
@@ -221,6 +226,7 @@
       orbDocker.classList.toggle("is-active-app", activeInnerApp === "docker");
       orbPostgres.classList.toggle("is-active-app", activeInnerApp === "postgres");
       if (orbJava) orbJava.classList.toggle("is-active-app", activeInnerApp === "java");
+      if (orbSkillCensus) orbSkillCensus.classList.toggle("is-active-app", activeInnerApp === "skillCensus");
 
       if (activeInnerApp !== "game") {
         closeGameHelp();
@@ -237,7 +243,7 @@
       if (activeInnerApp) {
         const nextParams = new URLSearchParams();
         nextParams.set("app", activeInnerApp);
-        if (activeInnerApp === "java" && currentParams.get("app") === "java" && currentParams.get("tab")) {
+        if ((activeInnerApp === "java" || activeInnerApp === "dns") && currentParams.get("app") === activeInnerApp && currentParams.get("tab")) {
           nextParams.set("tab", currentParams.get("tab"));
         }
         nextHash = `#${nextParams.toString()}`;
@@ -254,24 +260,35 @@
     const VALID_INNER_APPS = new Set([
       "game", "cpp", "dns", "rbac", "tls", "threads",
       "linuxPerms", "linuxProc", "linuxPam", "linuxKeyring",
-      "docker", "postgres", "java"
+      "docker", "postgres", "java", "skillCensus"
     ]);
 
-    function setJavaTab(target, syncHash = true) {
-      const btns = Array.from(document.querySelectorAll("[data-java-tab]"));
-      const panels = Array.from(document.querySelectorAll("[data-java-panel]"));
-      if (!btns.some((b) => b.dataset.javaTab === target)) return;
+    const TABBED_APPS = {
+      java: { btnSelector: "[data-java-tab]", panelSelector: "[data-java-panel]", dataKey: "javaTab", panelKey: "javaPanel" },
+      dns: { btnSelector: "[data-dns-tab]", panelSelector: "[data-dns-panel]", dataKey: "dnsTab", panelKey: "dnsPanel" },
+      skillCensus: { btnSelector: "[data-census-tab]", panelSelector: "[data-census-panel]", dataKey: "censusTab", panelKey: "censusPanel" },
+    };
+
+    function setAppTab(appName, target, syncHash = true) {
+      const cfg = TABBED_APPS[appName];
+      if (!cfg) return;
+      const btns = Array.from(document.querySelectorAll(cfg.btnSelector));
+      const panels = Array.from(document.querySelectorAll(cfg.panelSelector));
+      if (!btns.some((b) => b.dataset[cfg.dataKey] === target)) return;
       btns.forEach((b) => {
-        const active = b.dataset.javaTab === target;
+        const active = b.dataset[cfg.dataKey] === target;
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-selected", active ? "true" : "false");
       });
       panels.forEach((panel) => {
-        panel.classList.toggle("is-active", panel.dataset.javaPanel === target);
+        panel.classList.toggle("is-active", panel.dataset[cfg.panelKey] === target);
       });
-      if (syncHash && activeInnerApp === "java") {
+      if (appName === "dns" && target === "visualizer" && typeof onResizeDnsHook === "function") {
+        requestAnimationFrame(onResizeDnsHook);
+      }
+      if (syncHash && activeInnerApp === appName) {
         const params = new URLSearchParams();
-        params.set("app", "java");
+        params.set("app", appName);
         params.set("tab", target);
         history.replaceState(null, "", `#${params.toString()}`);
       }
@@ -283,8 +300,8 @@
       const tabName = params.get("tab");
       if (appName && VALID_INNER_APPS.has(appName)) {
         setActiveInnerApp(appName);
-        if (appName === "java" && tabName) {
-          setJavaTab(tabName, false);
+        if (TABBED_APPS[appName] && tabName) {
+          setAppTab(appName, tabName, false);
         }
       } else if (!window.location.hash && activeInnerApp !== null) {
         setActiveInnerApp(null);
@@ -340,8 +357,9 @@
     orbDocker.addEventListener("click", () => launchMarbleToApp(orbDocker, "docker"));
     orbPostgres.addEventListener("click", () => launchMarbleToApp(orbPostgres, "postgres"));
     if (orbJava) orbJava.addEventListener("click", () => launchMarbleToApp(orbJava, "java"));
+    if (orbSkillCensus) orbSkillCensus.addEventListener("click", () => launchMarbleToApp(orbSkillCensus, "skillCensus"));
 
-    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn, linuxPamMinimizeBtn, linuxKeyringMinimizeBtn, dockerMinimizeBtn, postgresMinimizeBtn, javaMinimizeBtn].forEach((btn) => {
+    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn, linuxPamMinimizeBtn, linuxKeyringMinimizeBtn, dockerMinimizeBtn, postgresMinimizeBtn, javaMinimizeBtn, skillCensusMinimizeBtn].forEach((btn) => {
       if (btn) btn.addEventListener("click", () => setActiveInnerApp(null));
     });
 
@@ -418,10 +436,45 @@
       });
     }
 
+    let activeWireflowTab = "overview";
+
+    function syncTileHash(deckIndex, wireflowTabOverride) {
+      const tile = deckTiles[deckIndex];
+      if (!tile) return;
+      const slug = tile.dataset.tab;
+      if (!slug) return;
+      const params = new URLSearchParams();
+      params.set("tile", slug);
+      if (slug === "wireflow") {
+        const tab = wireflowTabOverride || activeWireflowTab || "overview";
+        params.set("tab", tab);
+      }
+      history.replaceState(null, "", `#${params.toString()}`);
+    }
+
+    function setWireflowTab(target, syncHash = true) {
+      const btns = Array.from(document.querySelectorAll("[data-wireflow-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-wireflow-panel]"));
+      if (!btns.some((b) => b.dataset.wireflowTab === target)) return;
+      activeWireflowTab = target;
+      btns.forEach((b) => {
+        const active = b.dataset.wireflowTab === target;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((panel) => {
+        panel.classList.toggle("is-active", panel.dataset.wireflowPanel === target);
+      });
+      if (syncHash) {
+        syncTileHash(5, target);
+      }
+    }
+
     document.querySelectorAll(".vtab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeDeckIndex = Number(btn.dataset.target);
         renderDeck();
+        if (expandedIndex !== null) syncTileHash(activeDeckIndex);
       });
     });
 
@@ -555,6 +608,7 @@
         if (targetSlab.dataset.tileTarget !== undefined) {
           activeDeckIndex = Number(targetSlab.dataset.tileTarget);
           renderDeck();
+          syncTileHash(activeDeckIndex);
         }
         renderWheel();
       }
@@ -741,6 +795,9 @@
       if (prevWheel) prevWheel.renderWheel();
       topWheel.renderWheel();
       if (bottomWheel) bottomWheel.renderWheel();
+      if (window.location.hash.includes("tile=")) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
     }
 
     // Architecture Decks: Tech-stack filter badges & embedded slide viewer
@@ -789,27 +846,31 @@
       });
     }
 
-    // Wireflow Systems inner tabs
-    const wireflowTabBtns = Array.from(document.querySelectorAll("[data-wireflow-tab]"));
-    const wireflowTabPanels = Array.from(document.querySelectorAll("[data-wireflow-panel]"));
-    wireflowTabBtns.forEach((btn) => {
+    // Wireflow Systems inner tabs (synced to #tile=wireflow&tab=...)
+    document.querySelectorAll("[data-wireflow-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const target = btn.dataset.wireflowTab;
-        wireflowTabBtns.forEach((b) => {
-          const active = b.dataset.wireflowTab === target;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        wireflowTabPanels.forEach((panel) => {
-          panel.classList.toggle("is-active", panel.dataset.wireflowPanel === target);
-        });
+        setWireflowTab(btn.dataset.wireflowTab, true);
       });
     });
 
     // Java (NutriScan360) inner tabs (synced to #app=java&tab=...)
     document.querySelectorAll("[data-java-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        setJavaTab(btn.dataset.javaTab, true);
+        setAppTab("java", btn.dataset.javaTab, true);
+      });
+    });
+
+    // DNS Server inner tabs (synced to #app=dns&tab=...)
+    document.querySelectorAll("[data-dns-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setAppTab("dns", btn.dataset.dnsTab, true);
+      });
+    });
+
+    // Skill Census inner tabs (synced to #app=skillCensus&tab=...)
+    document.querySelectorAll("[data-census-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setAppTab("skillCensus", btn.dataset.censusTab, true);
       });
     });
 
@@ -817,8 +878,31 @@
       btn.addEventListener("click", () => {
         activeDeckIndex = Number(btn.dataset.openDeckTile);
         renderDeck();
+        syncTileHash(activeDeckIndex);
       });
     });
+
+    function restoreTileFromHash() {
+      const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const tileSlug = params.get("tile");
+      const tabName = params.get("tab");
+      if (!tileSlug) return;
+      const targetTile = deckTiles.find((t) => t.dataset.tab === tileSlug);
+      if (!targetTile) return;
+      const targetDeckIdx = Number(targetTile.dataset.deckIndex);
+      // Open the matching glass slab (Wireflow for tiles 5/6/7, About for tiles 0..4)
+      const slabIdx = targetDeckIdx >= 5 ? 0 : 1;
+      topWheel.openSlabByIndex(slabIdx);
+      activeDeckIndex = targetDeckIdx;
+      renderDeck();
+      if (tileSlug === "wireflow" && tabName) {
+        setWireflowTab(tabName, false);
+      }
+      syncTileHash(activeDeckIndex, tileSlug === "wireflow" ? tabName || activeWireflowTab : undefined);
+    }
+
+    restoreTileFromHash();
+    window.addEventListener("hashchange", restoreTileFromHash);
 
     document.querySelectorAll(".close-standing-btn").forEach((btn) => {
       btn.addEventListener("click", (e) => {

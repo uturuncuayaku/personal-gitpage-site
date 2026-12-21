@@ -244,7 +244,14 @@
   }
 
   function updateUI() {
-    playBtn.textContent = isPlaying ? "❚❚ Synth" : "▶ Synth";
+    const iconEl = playBtn.querySelector(".synth-icon");
+    const labelEl = playBtn.querySelector(".synth-label");
+    if (iconEl && labelEl) {
+      iconEl.textContent = isPlaying ? "♫" : "♪";
+      labelEl.textContent = isPlaying ? " Pause" : " Synth";
+    } else {
+      playBtn.textContent = isPlaying ? "❚❚ Synth" : "▶ Synth";
+    }
     playBtn.classList.toggle("is-playing", isPlaying);
     playBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
     if (volBtn) {

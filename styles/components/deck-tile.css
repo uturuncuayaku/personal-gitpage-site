@@ -201,13 +201,18 @@
       margin-bottom: 12px;
     }
 
-    .writing-area ul {
+    .writing-area ul,
+    .writing-area ol {
       list-style: none;
       padding-left: 0;
       display: grid;
       gap: 10px;
       color: var(--color-text-soft);
       margin-bottom: 14px;
+    }
+
+    .writing-area ol {
+      list-style: decimal inside;
     }
 
     .writing-area li {
@@ -240,10 +245,10 @@
         from var(--project-pulse-angle),
         transparent 0deg,
         transparent 215deg,
-        rgba(16, 185, 129, 0.45) 255deg,
-        rgba(134, 239, 172, 0.92) 295deg,
-        rgba(255, 255, 255, 1) 324deg,
-        rgba(56, 189, 248, 0.85) 346deg,
+        rgba(59, 130, 246, 0.45) 255deg,
+        rgba(125, 211, 252, 0.92) 295deg,
+        rgba(248, 250, 252, 0.98) 324deg,
+        rgba(212, 162, 76, 0.85) 346deg,
         transparent 360deg
       );
       -webkit-mask: linear-gradient(var(--color-white) 0 0) content-box, linear-gradient(var(--color-white) 0 0);
@@ -320,16 +325,16 @@
     }
 
     .wireflow-tab-btn:hover {
-      background: rgba(107, 163, 140, 0.22);
-      border-color: rgba(134, 239, 172, 0.45);
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(125, 211, 252, 0.45);
       color: var(--color-text);
     }
 
     .wireflow-tab-btn.is-active {
-      background: rgba(107, 163, 140, 0.34);
+      background: rgba(59, 130, 246, 0.28);
       border-color: var(--color-emerald-300);
       color: var(--color-text);
-      box-shadow: 0 0 12px rgba(134, 239, 172, 0.22);
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.26);
     }
 
     .wireflow-tab-panel {
