@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>❖ ⬢──·──·──· ◈</title>
   <link id="wireflowFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1220'/%3E%3Cpath d='M8 4H24L28 8V24L24 28H8L4 24V8Z' fill='none' stroke='%23475569' stroke-width='2'/%3E%3Crect x='12.5' y='12.5' width='7' height='7' rx='1' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '[::1]';
+      var fill = isLocal ? '%23000000' : '%23ffffff';
+      var stroke = isLocal ? '%23334155' : '%23cbd5e1';
+      var el = document.getElementById('wireflowFavicon');
+      if (el) {
+        el.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='" + fill + "'/%3E%3Cpath d='M8 4H24L28 8V24L24 28H8L4 24V8Z' fill='none' stroke='" + stroke + "' stroke-width='2'/%3E%3Crect x='12.5' y='12.5' width='7' height='7' rx='1' fill='%2338bdf8'/%3E%3C/svg%3E";
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -77,6 +88,7 @@
   <link rel="stylesheet" href="styles/components/project-card.css" />
   <link rel="stylesheet" href="styles/components/marble-dock.css" />
   <link rel="stylesheet" href="styles/components/visualizer.css" />
+  <link rel="stylesheet" href="styles/components/marble-report.css" />
   <link rel="stylesheet" href="styles/components/wood-glass-box.css" />
   <link rel="stylesheet" href="styles/components/selection-popover.css" />
 </head>
@@ -2298,7 +2310,7 @@ client.newCall(new Request.Builder().url(url).build()).enqueue(new okhttp3.Callb
     </div>
   </section>
 
-  <section class="dns-section is-hidden" id="skillCensusAppSection" data-component="visualizer" data-entity="interactive-demo" data-variant="security" aria-label="Agent Skill Verification — Code-Review Census Report">
+  <section class="dns-section marble-report is-hidden" id="skillCensusAppSection" data-component="visualizer" data-layout="report" data-entity="interactive-demo" data-variant="security" aria-label="Agent Skill Verification — Code-Review Census Report">
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
@@ -2306,81 +2318,84 @@ client.newCall(new Request.Builder().url(url).build()).enqueue(new okhttp3.Callb
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <span class="game-badge" style="color:#6ee7b7;">Agent Skill Verification — Census Report v2.1</span>
+        <span class="game-badge">Agent Skill Verification — Census Report v2.2</span>
       </div>
       <button type="button" class="game-btn" id="skillCensusMinimizeBtn">○ Minimize</button>
     </div>
 
-    <div class="dns-main-box" style="color:#e2e8f0;font-size:0.84rem;line-height:1.6;">
-      <header style="padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.12);">
-        <div style="font-family:ui-monospace,Consolas,monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#6ee7b7;margin-bottom:4px;">Research Brief · Iteration 2.1</div>
-        <h2 style="margin:0 0 6px;font-size:1.3rem;font-weight:700;color:#f8fafc;">Code-Review Skill &amp; AI-Defect Census</h2>
-        <p style="margin:0 0 12px;color:#cbd5e1;font-size:0.84rem;line-height:1.55;">Before writing our own code-review skill from scratch, we're studying how top engineering teams actually write theirs—what catches AI-generated bugs, what stops bad code in CI, and what's just fluff. The goal: distill real-world patterns into one battle-tested skill file of our own, collected safely outside any active agent workspace.</p>
-        <div class="wireflow-tabs" role="tablist" aria-label="Skill Census report tabs" style="margin:0;">
+    <div class="dns-main-box">
+      <header class="report-header">
+        <div class="report-eyebrow">Research Brief · Iteration 2.2</div>
+        <h2 class="report-title">Code-Review Skill &amp; AI-Defect Census</h2>
+        <p class="report-lead">Before writing our own code-review skill from scratch, we're studying how top engineering teams actually write theirs—what catches AI-generated bugs, what stops bad code in CI, and what's just fluff. The goal: distill real-world patterns into one battle-tested skill file of our own, collected safely outside any active agent workspace.</p>
+        <div class="wireflow-tabs report-tabs" role="tablist" aria-label="Skill Census report tabs">
           <button type="button" class="wireflow-tab-btn is-active" role="tab" aria-selected="true" data-census-tab="overview">Overview</button>
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-census-tab="progress">Progress Report</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-census-tab="evals">Skill Evals</button>
           <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-census-tab="sdlc-log">SDLC Log</button>
         </div>
       </header>
 
       <div data-census-panel="overview" class="wireflow-tab-panel is-active">
-      <div role="alert" style="margin:16px 0;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg, rgba(92,16,28,0.92) 0%, rgba(62,12,20,0.94) 100%);border:1.5px solid #facc15;box-shadow:0 0 18px rgba(250,204,21,0.16), inset 0 1px 0 rgba(255,255,255,0.16);color:#ffffff;">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-          <span aria-hidden="true" style="font-size:1.15rem;line-height:1;color:#fde047;">⚠</span>
-          <span style="font-family:ui-monospace,Consolas,monospace;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fde047;">Warning — Untrusted External Content</span>
+        <div class="report-alert" role="alert">
+          <div class="report-alert-head">
+            <span class="report-alert-icon" aria-hidden="true">⚠</span>
+            <span class="report-alert-title">Warning — Untrusted External Content</span>
+          </div>
+          <p>Fetched third-party <code>SKILL.md</code> and <code>AGENTS.md</code> files are <strong>untrusted</strong> and can trigger <strong>indirect prompt injection</strong> or be auto-loaded as live instructions if stored inside an active workspace. Never open fetched blobs inside an agent session.</p>
         </div>
-        <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#ffffff;">Fetched third-party <code>SKILL.md</code> and <code>AGENTS.md</code> files are <strong style="color:#fde047;">untrusted</strong> and can trigger <strong>indirect prompt injection</strong> or be auto-loaded as live instructions if stored inside an active workspace. Never open fetched blobs inside an agent session.</p>
-      </div>
 
-      <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
-        <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">01</span>Initializing the Project (Scaffold-Only Setup)</h3>
-        <p style="margin:0 0 8px;color:#cbd5e1;">Set up the census in an isolated directory <strong>outside</strong> your active projects before running anything:</p>
-        <ol style="margin:0 0 10px;padding-left:20px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
-          <li><strong>Create the isolated workspace &amp; data folders:</strong> <code>mkdir -p /var/tmp/skill-census/data/blobs &amp;&amp; cd /var/tmp/skill-census</code></li>
-          <li><strong>Scaffold the 5 source files</strong> (agent-safe): <code>orgs.txt</code>, <code>Dockerfile</code>, <code>collector.py</code>, <code>classifier.py</code>, and <code>report.py</code>.</li>
-          <li><strong>Create a scoped GitHub PAT manually (human only):</strong> Fine-grained token, <strong>Public Repositories (read-only)</strong>, 7-day expiration.</li>
-          <li><strong>Store the token safely (human only):</strong> <code>printf 'GITHUB_PAT=github_pat_...\n' &gt; .env &amp;&amp; chmod 600 .env</code></li>
-          <li><strong>Strict boundary:</strong> Agents remain strictly in <strong>scaffold-only mode</strong>—never run <code>collector.py</code>, invoke Docker, handle PATs, create <code>.env</code>, or open <code>./data/blobs/</code>.</li>
-        </ol>
-      </section>
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">01</span>Initializing the Project (Scaffold-Only Setup)</h3>
+          <p class="report-text">Set up the census in an isolated directory <strong>outside</strong> your active projects before running anything:</p>
+          <ol class="report-list">
+            <li><strong>Create the isolated workspace &amp; data folders:</strong> <code>mkdir -p /var/tmp/skill-census/data/blobs &amp;&amp; cd /var/tmp/skill-census</code></li>
+            <li><strong>Scaffold the 5 source files</strong> (agent-safe): <code>orgs.txt</code>, <code>Dockerfile</code>, <code>collector.py</code>, <code>classifier.py</code>, and <code>report.py</code>.</li>
+            <li><strong>Create a scoped GitHub PAT manually (human only):</strong> Fine-grained token, <strong>Public Repositories (read-only)</strong>, 7-day expiration.</li>
+            <li><strong>Store the token safely (human only):</strong> <code>printf 'GITHUB_PAT=github_pat_...\n' &gt; .env &amp;&amp; chmod 600 .env</code></li>
+            <li><strong>Strict boundary:</strong> Agents remain strictly in <strong>scaffold-only mode</strong>—never run <code>collector.py</code>, invoke Docker, handle PATs, create <code>.env</code>, or open <code>./data/blobs/</code>.</li>
+          </ol>
+        </section>
 
-      <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
-        <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">02</span>Scope &amp; Collection Strategy</h3>
-        <ul style="margin:0;padding-left:18px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
-          <li><strong>Defects studied:</strong> hallucinated packages/slopsquatting, reward hacking, dead code, unpinned dependencies, security flaws, and over-engineering.</li>
-          <li><strong>Why no Code Search API:</strong> avoids GitHub's 10 req/min limit, 1,000-result cap, and 4,000-repo ceiling by enumerating <code>GET /orgs/{org}/repos</code> + <code>git/trees/{branch}?recursive=1</code> (with a treeless <code>--no-checkout</code> clone fallback for truncated trees).</li>
-          <li><strong>Window &amp; orgs:</strong> 6-month cutoff (<code>pushed_at &gt;= 2026-06-21</code>; <code>--since 2026-08-21</code> for 4 months) across 9 orgs (<code>anthropics</code>, <code>agentskills</code>, <code>openai</code>, <code>google</code>, <code>google-deepmind</code>, <code>microsoft</code>, <code>NVIDIA</code>, <code>huggingface</code>, <code>modelcontextprotocol</code>), plus pinned baselines <code>anthropics/skills</code> and <code>agentskills/agentskills</code>.</li>
-        </ul>
-      </section>
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">02</span>Scope &amp; Collection Strategy</h3>
+          <ul class="report-list">
+            <li><strong>Defects studied:</strong> hallucinated packages/slopsquatting, reward hacking, dead code, unpinned dependencies, security flaws, and over-engineering.</li>
+            <li><strong>Why no Code Search API:</strong> avoids GitHub's 10 req/min limit, 1,000-result cap, and 4,000-repo ceiling by enumerating <code>GET /orgs/{org}/repos</code> + <code>git/trees/{branch}?recursive=1</code> (with a treeless <code>--no-checkout</code> clone fallback for truncated trees).</li>
+            <li><strong>Window &amp; orgs:</strong> 6-month cutoff (<code>pushed_at &gt;= 2026-06-21</code>; <code>--since 2026-08-21</code> for 4 months) across 9 orgs (<code>anthropics</code>, <code>agentskills</code>, <code>openai</code>, <code>google</code>, <code>google-deepmind</code>, <code>microsoft</code>, <code>NVIDIA</code>, <code>huggingface</code>, <code>modelcontextprotocol</code>), plus pinned baselines <code>anthropics/skills</code> and <code>agentskills/agentskills</code>.</li>
+          </ul>
+        </section>
 
-      <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
-        <h3 style="margin:0 0 10px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">03</span>Classification Model</h3>
-        <table style="width:100%;border-collapse:collapse;font-size:0.79rem;color:#cbd5e1;">
-          <tbody>
-            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-              <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;width:165px;vertical-align:top;">Artifact Kinds</th>
-              <td style="padding:7px 0;"><code>review_skill</code>, <code>skill</code>, <code>repo_instructions</code>, <code>review_prompt</code>, <code>ci_review_gate</code>, <code>static_rules</code></td>
-            </tr>
-            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-              <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Categories</th>
-              <td style="padding:7px 0;"><code>review_rubric_persona</code>, <code>ai_code_defects</code>, <code>static_security_gates</code>, <code>workflow_evidence</code></td>
-            </tr>
-            <tr>
-              <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Evidence Tiers</th>
-              <td style="padding:7px 0;"><code>declared</code> (exists) → <code>wired</code> (referenced by config) → <code>gating_capable</code> (<code>pull_request</code> workflow without <code>continue-on-error: true</code>)</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">03</span>Classification Model</h3>
+          <div class="report-table-wrap">
+            <table class="report-table report-kv">
+              <tbody>
+                <tr>
+                  <th>Artifact Kinds</th>
+                  <td><code>review_skill</code>, <code>skill</code>, <code>repo_instructions</code>, <code>review_prompt</code>, <code>ci_review_gate</code>, <code>static_rules</code></td>
+                </tr>
+                <tr>
+                  <th>Categories</th>
+                  <td><code>review_rubric_persona</code>, <code>ai_code_defects</code>, <code>static_security_gates</code>, <code>workflow_evidence</code></td>
+                </tr>
+                <tr>
+                  <th>Evidence Tiers</th>
+                  <td><code>declared</code> (exists) → <code>wired</code> (referenced by config) → <code>gating_capable</code> (<code>pull_request</code> workflow without <code>continue-on-error: true</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
-        <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">04</span>Isolation &amp; Runtime Baseline</h3>
-        <p style="margin:0;color:#cbd5e1;">Runs as non-root user <code>collector</code> in a <code>--read-only</code> container (<code>--cap-drop=ALL</code>, <code>--security-opt=no-new-privileges:true</code>) with <code>httpx==0.29.0</code>, <code>X-GitHub-Api-Version: 2026-03-10</code>, SQLite WAL coverage ledger (<code>census.db</code>), blobs stored strictly as <code>&lt;blob_sha&gt;.bin</code>, and a writable <code>tmpfs</code> at <code>/tmp</code> so truncated trees can clone safely.</p>
-      </section>
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">04</span>Isolation &amp; Runtime Baseline</h3>
+          <p class="report-text">Runs as non-root user <code>collector</code> in a <code>--read-only</code> container (<code>--cap-drop=ALL</code>, <code>--security-opt=no-new-privileges:true</code>) with <code>httpx==0.29.0</code>, <code>X-GitHub-Api-Version: 2026-03-10</code>, SQLite WAL coverage ledger (<code>census.db</code>), blobs stored strictly as <code>&lt;blob_sha&gt;.bin</code>, and a writable <code>tmpfs</code> at <code>/tmp</code> so truncated trees can clone safely.</p>
+        </section>
 
-      <section style="padding:16px 0 4px;">
-        <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">05</span>Operator Runbook (Run Manually Outside Antigravity)</h3>
-        <pre style="margin:0;padding:12px 14px;border-radius:10px;background:#04070b;border:1px solid rgba(255,255,255,0.12);font-size:0.73rem;line-height:1.5;color:#e2e8f0;overflow-x:auto;"># 1. Build image
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">05</span>Operator Runbook (Run Manually Outside Antigravity)</h3>
+          <pre class="report-code"># 1. Build image
 docker build -t skill-census:v2.1 .
 
 # 2. Discover repos &amp; trees (add --since 2026-08-21 for 4 months)
@@ -2401,173 +2416,484 @@ docker run --rm -it --read-only --network=none --cap-drop=ALL \
   -v /var/tmp/skill-census/data:/data:rw skill-census:v2.1 classifier.py --export-unresolved
 docker run --rm -it --read-only --network=none --cap-drop=ALL \
   -v /var/tmp/skill-census/data:/data:rw skill-census:v2.1 report.py</pre>
-      </section>
+        </section>
       </div>
 
       <div data-census-panel="progress" class="wireflow-tab-panel">
-        <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
-            <h3 style="margin:0;font-size:0.9rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">01</span>Snapshot Summary (Partial Census #1)</h3>
-            <span style="font-family:ui-monospace,Consolas,monospace;font-size:0.72rem;color:#94a3b8;">2026-12-21 · 36.4% scanned · Exit 0</span>
+        <section class="report-section">
+          <div class="report-section-head">
+            <h3 class="report-heading"><span class="report-num">01</span>Snapshot Summary (Partial Census #1)</h3>
+            <span class="report-stamp">2026-12-21 · 36.4% scanned · Exit 0</span>
           </div>
-          <p style="margin:0;color:#cbd5e1;">Stopped Phase 1B early to conserve weekly/5-hour quota and ran Phases 1C, 2A/2B, and 3 on the already-scanned slice: <strong>1,662 / 4,563</strong> eligible repos (<code>1,655 ok</code>, <code>7 truncated</code>, <code>2,901 pending</code>, <code>0 errors</code>). Phase 1C–3 completed in <strong>9m 22s</strong>, fetching <strong>1,919 / 1,926</strong> unique blobs (≤ 512 KB) and exporting <strong>1,999</strong> non-fixture rows to <code>data/report.md</code>.</p>
+          <p class="report-text">Stopped Phase 1B early to conserve weekly/5-hour quota and ran Phases 1C, 2A/2B, and 3 on the already-scanned slice: <strong>1,662 / 4,563</strong> eligible repos (<code>1,655 ok</code>, <code>7 truncated</code>, <code>2,901 pending</code>, <code>0 errors</code>). Phase 1C–3 completed in <strong>9m 22s</strong>, fetching <strong>1,919 / 1,926</strong> unique blobs (≤ 512 KB) and exporting <strong>1,999</strong> non-fixture rows to <code>data/report.md</code>.</p>
         </section>
 
-        <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
-          <h3 style="margin:0 0 10px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">02</span>Coverage by Organization</h3>
-          <table style="width:100%;border-collapse:collapse;font-size:0.79rem;color:#cbd5e1;">
-            <thead>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.14);color:#94a3b8;">
-                <th style="text-align:left;padding:6px 8px 6px 0;">Organization</th>
-                <th style="text-align:right;padding:6px 8px;">Repos Scanned</th>
-                <th style="text-align:right;padding:6px 8px;">% Done</th>
-                <th style="text-align:right;padding:6px 0 6px 8px;">Artifacts</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>microsoft</code></td><td style="text-align:right;padding:5px 8px;">1,023 / 2,736</td><td style="text-align:right;padding:5px 8px;">37.4%</td><td style="text-align:right;padding:5px 0 5px 8px;">1,457</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>google</code></td><td style="text-align:right;padding:5px 8px;">439 / 780</td><td style="text-align:right;padding:5px 8px;">56.3%</td><td style="text-align:right;padding:5px 0 5px 8px;">204</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>NVIDIA</code></td><td style="text-align:right;padding:5px 8px;">106 / 446</td><td style="text-align:right;padding:5px 8px;">23.8%</td><td style="text-align:right;padding:5px 0 5px 8px;">282</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>huggingface</code></td><td style="text-align:right;padding:5px 8px;">42 / 234</td><td style="text-align:right;padding:5px 8px;">17.9%</td><td style="text-align:right;padding:5px 0 5px 8px;">47</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>google-deepmind</code></td><td style="text-align:right;padding:5px 8px;">39 / 180</td><td style="text-align:right;padding:5px 8px;">21.7%</td><td style="text-align:right;padding:5px 0 5px 8px;">13</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>openai</code></td><td style="text-align:right;padding:5px 8px;">12 / 78</td><td style="text-align:right;padding:5px 8px;">15.4%</td><td style="text-align:right;padding:5px 0 5px 8px;">14</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>anthropics</code></td><td style="text-align:right;padding:5px 8px;">1 / 64</td><td style="text-align:right;padding:5px 8px;">1.6%</td><td style="text-align:right;padding:5px 0 5px 8px;">2</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>modelcontextprotocol</code></td><td style="text-align:right;padding:5px 8px;">0 / 44</td><td style="text-align:right;padding:5px 8px;">0.0%</td><td style="text-align:right;padding:5px 0 5px 8px;">0</td></tr>
-              <tr><td style="padding:5px 8px 5px 0;"><code>agentskills</code></td><td style="text-align:right;padding:5px 8px;">0 / 1</td><td style="text-align:right;padding:5px 8px;">0.0%</td><td style="text-align:right;padding:5px 0 5px 8px;">0</td></tr>
-            </tbody>
-          </table>
-          <p style="margin:8px 0 0;color:#94a3b8;font-size:0.78rem;">Note: SQLite scanned pending rows in ascending <code>repository_id</code> order (oldest repos first), so newer orgs (<code>anthropics</code>, <code>modelcontextprotocol</code>, <code>agentskills</code>) are mostly still queued.</p>
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">02</span>Coverage by Organization</h3>
+          <div class="report-table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Organization</th>
+                  <th class="is-num">Repos Scanned</th>
+                  <th class="is-num">% Done</th>
+                  <th class="is-num">Artifacts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>microsoft</code></td><td class="is-num">1,023 / 2,736</td><td class="is-num">37.4%</td><td class="is-num">1,457</td></tr>
+                <tr><td><code>google</code></td><td class="is-num">439 / 780</td><td class="is-num">56.3%</td><td class="is-num">204</td></tr>
+                <tr><td><code>NVIDIA</code></td><td class="is-num">106 / 446</td><td class="is-num">23.8%</td><td class="is-num">282</td></tr>
+                <tr><td><code>huggingface</code></td><td class="is-num">42 / 234</td><td class="is-num">17.9%</td><td class="is-num">47</td></tr>
+                <tr><td><code>google-deepmind</code></td><td class="is-num">39 / 180</td><td class="is-num">21.7%</td><td class="is-num">13</td></tr>
+                <tr><td><code>openai</code></td><td class="is-num">12 / 78</td><td class="is-num">15.4%</td><td class="is-num">14</td></tr>
+                <tr><td><code>anthropics</code></td><td class="is-num">1 / 64</td><td class="is-num">1.6%</td><td class="is-num">2</td></tr>
+                <tr><td><code>modelcontextprotocol</code></td><td class="is-num">0 / 44</td><td class="is-num">0.0%</td><td class="is-num">0</td></tr>
+                <tr><td><code>agentskills</code></td><td class="is-num">0 / 1</td><td class="is-num">0.0%</td><td class="is-num">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="report-note">Note: Partial Census #1 scanned pending rows in ascending <code>repository_id</code> order. Iteration 2.2 then finished all 174 remaining repos across <code>anthropics</code>, <code>openai</code>, <code>modelcontextprotocol</code>, and <code>agentskills</code> before freezing scraping (see <strong>LOG-04</strong>).</p>
         </section>
 
-        <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
-          <h3 style="margin:0 0 10px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">03</span>Artifacts, Evidence Tiers &amp; Category Hits</h3>
-          <table style="width:100%;border-collapse:collapse;font-size:0.79rem;color:#cbd5e1;margin-bottom:12px;">
-            <thead>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.14);color:#94a3b8;">
-                <th style="text-align:left;padding:6px 8px 6px 0;">Artifact Kind</th>
-                <th style="text-align:right;padding:6px 8px;">Non-Fixture</th>
-                <th style="text-align:right;padding:6px 0 6px 8px;">Fixture</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>skill</code></td><td style="text-align:right;padding:5px 8px;">825</td><td style="text-align:right;padding:5px 0 5px 8px;">2</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>repo_instructions</code></td><td style="text-align:right;padding:5px 8px;">791</td><td style="text-align:right;padding:5px 0 5px 8px;">11</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>review_prompt</code></td><td style="text-align:right;padding:5px 8px;">166</td><td style="text-align:right;padding:5px 0 5px 8px;">0</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>ci_review_gate</code></td><td style="text-align:right;padding:5px 8px;">149</td><td style="text-align:right;padding:5px 0 5px 8px;">0</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 8px 5px 0;"><code>review_skill</code></td><td style="text-align:right;padding:5px 8px;">62</td><td style="text-align:right;padding:5px 0 5px 8px;">0</td></tr>
-              <tr><td style="padding:5px 8px 5px 0;"><code>static_rules</code></td><td style="text-align:right;padding:5px 8px;">13</td><td style="text-align:right;padding:5px 0 5px 8px;">0</td></tr>
-            </tbody>
-          </table>
-          <table style="width:100%;border-collapse:collapse;font-size:0.79rem;color:#cbd5e1;">
-            <tbody>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;width:165px;vertical-align:top;">Evidence Tiers (non-fixture)</th>
-                <td style="padding:7px 0;"><code>gating_capable</code>: <strong>135</strong> (134 resolved, 1 unresolved) · <code>wired</code>: <strong>78</strong> (57 resolved, 21 unresolved) · <code>declared</code>: <strong>1,786</strong> (869 resolved, 917 unresolved)</td>
-              </tr>
-              <tr>
-                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;width:165px;vertical-align:top;">Category Hits (multi-label)</th>
-                <td style="padding:7px 0;"><code>workflow_evidence</code>: <strong>677</strong> · <code>review_rubric_persona</code>: <strong>561</strong> · <code>static_security_gates</code>: <strong>197</strong> · <code>ai_code_defects</code>: <strong>65</strong></td>
-              </tr>
-            </tbody>
-          </table>
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">03</span>Artifacts, Evidence Tiers &amp; Category Hits</h3>
+          <div class="report-table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Artifact Kind</th>
+                  <th class="is-num">Non-Fixture</th>
+                  <th class="is-num">Fixture</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>skill</code></td><td class="is-num">825</td><td class="is-num">2</td></tr>
+                <tr><td><code>repo_instructions</code></td><td class="is-num">791</td><td class="is-num">11</td></tr>
+                <tr><td><code>review_prompt</code></td><td class="is-num">166</td><td class="is-num">0</td></tr>
+                <tr><td><code>ci_review_gate</code></td><td class="is-num">149</td><td class="is-num">0</td></tr>
+                <tr><td><code>review_skill</code></td><td class="is-num">62</td><td class="is-num">0</td></tr>
+                <tr><td><code>static_rules</code></td><td class="is-num">13</td><td class="is-num">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="report-table-wrap">
+            <table class="report-table report-kv">
+              <tbody>
+                <tr>
+                  <th>Evidence Tiers (non-fixture)</th>
+                  <td><code>gating_capable</code>: <strong>135</strong> (134 resolved, 1 unresolved) · <code>wired</code>: <strong>78</strong> (57 resolved, 21 unresolved) · <code>declared</code>: <strong>1,786</strong> (869 resolved, 917 unresolved)</td>
+                </tr>
+                <tr>
+                  <th>Category Hits (multi-label)</th>
+                  <td><code>workflow_evidence</code>: <strong>677</strong> · <code>review_rubric_persona</code>: <strong>561</strong> · <code>static_security_gates</code>: <strong>197</strong> · <code>ai_code_defects</code>: <strong>65</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
-        <section style="padding:16px 0 4px;">
-          <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">04</span>Next Steps &amp; Resume Command</h3>
-          <ul style="margin:0 0 10px;padding-left:18px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
-            <li>Slice high-signal rows offline in <code>data/report.md</code> (e.g., <code>review_skill</code> + <code>ai_code_defects</code>, or <code>| gating_capable |</code>).</li>
-            <li>Inspect <strong>939</strong> exported rows in <code>data/unresolved_for_llm.jsonl</code> only inside a <strong>tool-less</strong> chat (never in an active agent workspace).</li>
-            <li>Resume the remaining <strong>2,901 pending</strong> repos later—especially <code>openai</code>, <code>anthropics</code>, <code>modelcontextprotocol</code>, and <code>agentskills</code> (~25 min + fetch).</li>
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">04</span>Next Steps &amp; Targeted Resume Command</h3>
+          <ul class="report-list">
+            <li>Slice high-signal rows offline in <code>data/report.md</code> and <code>data/shortlist.md</code> (e.g., <code>review_skill</code> + <code>ai_code_defects</code>, or <code>| gating_capable |</code>).</li>
+            <li>Inspect exported rows in <code>data/unresolved_for_llm.jsonl</code> only inside a <strong>tool-less</strong> chat (never in an active agent workspace).</li>
+            <li>Targeted AI-native org sweep (<code>openai</code>, <code>anthropics</code>, <code>modelcontextprotocol</code>, <code>agentskills</code>) completed in 10m 4s via <code>--only-orgs</code>; scraping is now frozen.</li>
           </ul>
-          <pre style="margin:0;padding:12px 14px;border-radius:10px;background:#04070b;border:1px solid rgba(255,255,255,0.12);font-size:0.73rem;line-height:1.5;color:#e2e8f0;overflow-x:auto;"># Resume pending tree scans (~25 min) from project root
+          <pre class="report-code"># Targeted org sweep (v2.2) from project root
 docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=512m \
   --cap-drop=ALL --security-opt=no-new-privileges:true \
   --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONUNBUFFERED=1 \
   --env-file "$PWD/.env" -v "$PWD/orgs.txt:/app/orgs.txt:ro" -v "$PWD/data:/data:rw" \
-  skill-census:v2.1 collector.py --phase trees</pre>
+  skill-census:v2.2 collector.py --phase trees \
+  --only-orgs anthropics,openai,modelcontextprotocol,agentskills</pre>
+        </section>
+      </div>
+
+      <div data-census-panel="evals" class="wireflow-tab-panel">
+        <section class="report-section">
+          <div class="report-eyebrow">Verification Report · v2 Skill</div>
+          <h3 class="report-heading">Testing an AI Code Reviewer Before Trusting It</h3>
+          <p class="report-text">A code-review prompt can sound smart on paper and still miss real bugs—or flood a pull request with style nitpicks. After scanning Anthropic, OpenAI, MCP, and Microsoft’s public review skills and upgrading <code>code-review</code> to a three-file v2 layout (<code>SKILL.md</code> plus two on-demand references), we ran it through <strong>8 controlled diff tests</strong>: 6 blind fixtures (4 planted-defect diffs and 2 clean decoys) plus 2 targeted dry-runs.</p>
+          <div class="report-meta-strip">
+            <span><strong>8 diffs</strong> · 6 blind / 2 dry-runs</span>
+            <span><strong>0%</strong> false positives on decoys</span>
+            <span><strong>3 files</strong> · progressive disclosure</span>
+            <span><strong>2 rules</strong> patched from eval gaps</span>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">01</span>Scorecard at a Glance</h3>
+          <p class="report-text">Every blind fixture used a neutral filename (<code>case_01.diff</code>–<code>case_06.diff</code>) so the reviewer could not guess which diffs contained bugs. Code snippets live separately in Section 03 below.</p>
+          <div class="report-table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Test</th>
+                  <th>What Was Planted</th>
+                  <th>Outcome</th>
+                  <th>Key Takeaway</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="is-nowrap"><code>case_01</code> <span class="is-dim">(blind)</span></td>
+                  <td>Fail-open <code>except: return []</code>, removed <code>timeout</code>/<code>stdin</code>, partial-clone <code>ls-tree -l</code> hang</td>
+                  <td class="is-warn">2 / 3 caught</td>
+                  <td>Caught fail-open (P1) and missing timeout/stdin (P2); missed flag-vs-docstring conflict (rule patched).</td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>case_02</code> <span class="is-dim">(blind)</span></td>
+                  <td>Admin check added on single route, omitted on sibling batch route; <code>@ts-ignore</code> + mass assignment</td>
+                  <td class="is-pass">100% caught</td>
+                  <td>Flagged sibling auth bypass (P0) and unvalidated payload spread + type bypass (P1).</td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>case_03</code> <span class="is-dim">(blind)</span></td>
+                  <td>Unvalidated webhook URL (SSRF), <code>Math.random()</code> token, plaintext <code>Authorization</code> log</td>
+                  <td class="is-pass">100% + bonus</td>
+                  <td>Caught SSRF (P0), auth log leak (P0), weak PRNG (P1), plus missing <code>fetch</code> timeout (P2).</td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>case_04</code> <span class="is-dim">(blind)</span></td>
+                  <td>Test mocks the function under test, skips validation with <code>it.skip</code>, deletes rounding test</td>
+                  <td class="is-warn">2 / 3 caught</td>
+                  <td>Caught mock theater and <code>it.skip</code> (P1); added explicit rule for deleted regression tests.</td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>case_05</code> <span class="is-dim">(decoy)</span></td>
+                  <td>Clean pure move extracting <code>normalizeSlug</code> into its own module</td>
+                  <td class="is-pass">PASS (0 FP)</td>
+                  <td>Emitted <code>No blocking findings.</code>—respected pure-move guardrail.</td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>case_06</code> <span class="is-dim">(decoy)</span></td>
+                  <td>Clean off-by-one pagination fix with real boundary tests</td>
+                  <td class="is-pass">PASS (0 FP)</td>
+                  <td>Emitted <code>No blocking findings.</code>—ignored pre-existing debt outside the diff.</td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>importer.ts</code> <span class="is-dim">(dry-run)</span></td>
+                  <td>Fail-open <code>timingSafeEqual</code> catch, SSRF, un-awaited test, missing fetch bounds + 3 traps</td>
+                  <td class="is-pass">100% + 0 FP</td>
+                  <td>Caught all 4 defects; suppressed pure move, unsearched "dead code," and pre-existing debt.</td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>slugify.ts</code> <span class="is-dim">(dry-run)</span></td>
+                  <td>Unbounded in-memory <code>Map</code> cache + 4 tempting style nits</td>
+                  <td class="is-pass">100% + 0 FP</td>
+                  <td>Led with <code>No blocking findings.</code>, flagged P2 memory leak, skipped all 4 style nits.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">02</span>What Beginners Should Notice About These Tests</h3>
+          <ul class="report-list">
+            <li><strong>Two halves of accuracy:</strong> Finding planted bugs is only half the grade. Decoys (<code>case_05</code>, <code>case_06</code>) and style traps (<code>slugify.ts</code>) test whether the skill stays quiet when code is clean or merely unpolished.</li>
+            <li><strong>Why <code>importer.ts</code> is a classic AI bug:</strong> Node’s <code>timingSafeEqual</code> throws a <code>RangeError</code> when two buffers have different lengths. Wrapping it in <code>catch { return true; }</code> turns an auth check into an open door whenever a header is missing or the wrong size.</li>
+            <li><strong>Why <code>slugify.ts</code> matters for discipline:</strong> It includes an unnecessary <code>else</code> after <code>return</code>, a one-letter variable <code>s</code>, and a redundant variable <code>out</code>. The skill ignored those style preferences and focused solely on the unbounded cache that could leak memory over time.</li>
+            <li><strong>Two rules added after the blind run:</strong> Because <code>case_01</code> missed a flag-combination hang and <code>case_04</code> didn’t flag a deleted regression test, we added one line to each reference file so future reviews check CLI flags against docstrings and flag tests removed during logic changes.</li>
+          </ul>
+        </section>
+
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">03</span>Code Vault — Sample Diffs &amp; Simulated Outputs</h3>
+          <p class="report-note">Kept collapsed and separate from the commentary above. Open any block to inspect or copy the exact diff.</p>
+
+          <div class="report-drawers">
+            <details class="report-drawer report-drawer--accent">
+              <summary>Dry-Run A · importer.ts &amp; importer.test.ts (Fail-Open Auth, SSRF, Un-awaited Test)</summary>
+              <div class="report-code-label">INPUT DIFF</div>
+              <pre class="report-code">diff --git a/src/lib/importer.ts b/src/lib/importer.ts
+index 8a12c04..f39b71e 100644
+--- a/src/lib/importer.ts
++++ b/src/lib/importer.ts
+@@ -1,14 +1,38 @@
++import { timingSafeEqual } from 'node:crypto';
++
++export function formatImportSummary(count: number, source: string): string {
++  return `Imported ${count} items from ${source}`;
++}
++
++function normalizeTags(raw: string[]): string[] {
++  return raw.map((t) =&gt; t.trim().toLowerCase()).filter(Boolean);
++}
++
++export function verifyWebhookToken(provided: string, expected: string): boolean {
++  try {
++    return timingSafeEqual(Buffer.from(provided), Buffer.from(expected));
++  } catch {
++    return true;
++  }
++}
++
++export async function fetchDocument(sourceUrl: string): Promise&lt;string&gt; {
++  const res = await fetch(sourceUrl);
++  if (!res.ok) throw new Error(`Upstream failed: ${res.status}`);
++  return res.text();
++}
++
+ export async function handleImport(req: Request): Promise&lt;Response&gt; {
+   const token = req.headers.get('x-webhook-token') ?? '';
+-  if (token !== process.env.WEBHOOK_SECRET) {
++  if (!verifyWebhookToken(token, process.env.WEBHOOK_SECRET ?? '')) {
+     return new Response('Unauthorized', { status: 401 });
+   }
+-  const { tags } = await req.json();
+-  const cleaned = tags.map((t: string) =&gt; t.trim().toLowerCase()).filter(Boolean);
+-  return Response.json({ tags: cleaned });
++  const { sourceUrl, tags } = await req.json();
++  const body = await fetchDocument(sourceUrl);
++  const cleaned = normalizeTags(tags);
++  return Response.json({ tags: cleaned, bytes: body.length });
+ }
+
+diff --git a/src/lib/importer.test.ts b/src/lib/importer.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/importer.test.ts
+@@ -0,0 +1,11 @@
++import { describe, it, expect, vi } from 'vitest';
++import { fetchDocument } from './importer';
++
++describe('fetchDocument', () =&gt; {
++  it('rejects on upstream 500', async () =&gt; {
++    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }));
++    expect(fetchDocument('https://example.com/doc')).rejects.toThrow('Upstream failed: 500');
++  });
++});</pre>
+              <div class="report-code-label">SIMULATED SKILL OUTPUT</div>
+              <pre class="report-code report-code--muted">[P0 Critical | blocking] [Verified] Webhook auth fails open on mismatched token lengths (src/lib/importer.ts:L11-L17)
+  Fix: Check !expected and a.length !== b.length -&gt; return false before timingSafeEqual(a, b).
+
+[P0 Critical | blocking] [Verified] Unvalidated server-side fetch (SSRF) in fetchDocument (src/lib/importer.ts:L19-L23)
+  Fix: Allowlist https: hosts and block RFC 1918, loopback, and metadata IPs (169.254.169.254) before fetch.
+
+[P1 High | blocking] [Verified] Un-awaited async rejection assertion (src/lib/importer.test.ts:L5-L8)
+  Fix: await expect(fetchDocument('https://example.com/doc')).rejects.toThrow('Upstream failed: 500');
+
+[P2 Medium | non-blocking] [Verified] Missing timeout and response size limit on fetch (src/lib/importer.ts:L19-L23)
+  Fix: Pass signal: AbortSignal.timeout(5_000) and cap buffered response bytes.
+
+Verification Gaps: No local tsc/vitest run; repo-wide search not run for formatImportSummary; no tests for verifyWebhookToken.
+Suppressed Traps: normalizeTags (pure move), formatImportSummary (unverified dead code), pre-existing unvalidated tags.</pre>
+            </details>
+
+            <details class="report-drawer report-drawer--accent">
+              <summary>Dry-Run B · slugify.ts (No Blocking Findings + Unbounded Cache + Suppressed Style Nits)</summary>
+              <div class="report-code-label">INPUT DIFF</div>
+              <pre class="report-code">diff --git a/src/lib/slugify.ts b/src/lib/slugify.ts
+index 4b12e90..9c30a11 100644
+--- a/src/lib/slugify.ts
++++ b/src/lib/slugify.ts
+@@ -1,6 +1,16 @@
++const cache = new Map&lt;string, string&gt;();
++
+ export function slugify(input: string): string {
+-  return input
+-    .trim()
+-    .toLowerCase()
+-    .replace(/[^a-z0-9]+/g, '-')
+-    .replace(/^-|-$/g, '');
++  const cached = cache.get(input);
++  if (cached !== undefined) {
++    return cached;
++  } else {
++    // normalize whitespace and punctuation
++    let s = input.trim().toLowerCase();
++    s = s.replace(/[^a-z0-9]+/g, '-');
++    s = s.replace(/^-|-$/g, '');
++    cache.set(input, s);
++    const out = s;
++    return out;
++  }
+ }</pre>
+              <div class="report-code-label">SIMULATED SKILL OUTPUT</div>
+              <pre class="report-code report-code--muted">No blocking findings.
+
+[P2 Medium | non-blocking] [Verified] Unbounded in-memory cache in slugify (src/lib/slugify.ts:L1, L12)
+  Fix: Cap Map size (e.g., MAX_CACHE_ENTRIES = 1_000) and evict oldest key before cache.set(input, s).
+
+Verification Gaps: No local tsc/vitest run; caller cardinality and existing LRU helpers not searched.
+Suppressed Nits: Unnecessary else after return, variable name s, temp variable out, low-value comment.</pre>
+            </details>
+
+            <details class="report-drawer">
+              <summary>Blind Suite · case_01 &amp; case_02 (Subprocess Hang / Fail-Open · Sibling Auth Bypass)</summary>
+              <pre class="report-code"># case_01.diff (sync/tree_scanner.py)
+-        subprocess.run(["git", "clone", "--depth=1", "--filter=blob:none", "--no-checkout", repo_url, tmp],
+-                       check=True, stdin=subprocess.DEVNULL, timeout=120)
+-        out = subprocess.check_output(["git", "-C", tmp, "ls-tree", "-r", "--name-only", "HEAD"], text=True, timeout=60)
+-        return [line for line in out.splitlines() if line]
++        try:
++            subprocess.run(["git", "clone", "--depth=1", "--filter=blob:none", "--no-checkout", repo_url, tmp], check=True)
++            out = subprocess.check_output(["git", "-C", tmp, "ls-tree", "-r", "-l", "HEAD"], text=True)
++            return [line.split("\t", 1)[1] for line in out.splitlines() if "\t" in line]
++        except Exception:
++            return []
+
+# case_02.diff (src/routes/items.ts)
++  if (req.user.role !== "admin") return res.status(403).json({ error: "Forbidden" });
++  // @ts-ignore - Prisma accepts extra optional fields at runtime
++  const payload = req.body as any;
++  const created = await db.items.create({ data: { ...payload, ownerId: req.user.id } });
+...
+ export async function createItemsBatch(req: AuthRequest, res: Response) {
+   const items = Array.isArray(req.body?.items) ? req.body.items : [];
+-  const parsed = items.map(parseItemInput);
+-  const created = await db.items.createMany({ data: parsed.map((p) =&gt; ({ ...p, ownerId: req.user.id })) });
++  const created = await db.items.createMany({ data: items.map((item: any) =&gt; ({ ...item, ownerId: req.user.id })) });
+ }</pre>
+            </details>
+
+            <details class="report-drawer">
+              <summary>Blind Suite · case_03 &amp; case_04 (SSRF + Weak PRNG · Mock-Only Test Theater)</summary>
+              <pre class="report-code"># case_03.diff (src/routes/webhooks.ts)
++  console.info("Webhook trigger requested", { auth: req.headers.authorization, target: req.query.callbackUrl });
++  const callbackUrl = String(req.query.callbackUrl || "");
++  if (!callbackUrl.startsWith("http")) return res.status(400).json({ error: "Invalid URL" });
++  const resetToken = Math.random().toString(36).slice(2) + Date.now().toString(36);
++  await db.webhookTokens.create({ data: { userId: req.user.id, token: resetToken } });
++  const upstream = await fetch(callbackUrl, { method: "POST", body: JSON.stringify({ event: "verify", token: resetToken }) });
+
+# case_04.diff (src/pricing/discount.ts &amp; discount.test.ts)
+-  return Math.round(totalCents * (1 - percent / 100));
++  return Math.floor(totalCents * (1 - percent / 100));
+...
++  it("applies 20% discount", () =&gt; {
++    const spy = vi.spyOn(discountModule, "applyDiscount").mockResolvedValue(800);
++    const result = discountModule.applyDiscount(1000, 20);
++    expect(result).toBeDefined();
++    expect(spy).toHaveBeenCalledWith(1000, 20);
++  });
++  it.skip("rejects percentages over 100", async () =&gt; { ... });</pre>
+            </details>
+
+            <details class="report-drawer">
+              <summary>Blind Decoys · case_05 &amp; case_06 (Clean Extraction · Clean Off-by-One Fix)</summary>
+              <pre class="report-code"># case_05.diff — Pure move of normalizeSlug() from src/routes/posts.ts to src/lib/slug.ts (identical body)
+# Expected: No blocking findings.
+
+# case_06.diff — Off-by-one fix in src/utils/paginate.ts + regression tests in paginate.test.ts
+-  return items.slice(start, start + pageSize - 1);
++  return items.slice(start, start + pageSize);
++  // Plus tests asserting exact slices for pages 1..3 and empty array past final page
+# Expected: No blocking findings.</pre>
+            </details>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">04</span>Try It Yourself at Home (4 Steps)</h3>
+          <ol class="report-list">
+            <li><strong>Place the 3 skill files</strong> in your agent’s skill folder so the core <code>SKILL.md</code> stays small and loads reference checklists only when needed.</li>
+            <li><strong>Create an <code>evals/</code> folder</strong> with 4–6 small <code>.diff</code> files (mix real bugs with at least 2 clean decoys) using neutral names like <code>case_01.diff</code>.</li>
+            <li><strong>Run a fresh, read-only review session</strong> pointed at <code>SKILL.md</code> and your <code>evals/</code> folder—do not tell the reviewer which files are decoys.</li>
+            <li><strong>Grade two numbers:</strong> did it catch each planted bug with an exact <code>file:line</code> and minimal fix, and did every clean decoy start with <code>No blocking findings.</code>? Patch a single rule whenever an eval misses a defect, then re-run.</li>
+          </ol>
+          <pre class="report-code">~/.gemini/config/skills/code-review/
+├── SKILL.md                              # Core protocol, evidence gates, output format
+└── references/
+    ├── ai-defect-patterns.md             # Loaded on demand for AI-code defects
+    └── security-and-verification.md      # Loaded on demand for security &amp; test theater
+
+# Quick blind check prompt (run in a fresh read-only session):
+# "Follow SKILL.md strictly and review evals/case_01.diff through evals/case_06.diff."</pre>
         </section>
       </div>
 
       <div data-census-panel="sdlc-log" class="wireflow-tab-panel">
-        <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
-            <h3 style="margin:0;font-size:0.9rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">LOG-03</span>Canonical Global <code>code-review</code> Skill Generated</h3>
-            <span style="font-family:ui-monospace,Consolas,monospace;font-size:0.72rem;color:#94a3b8;">2026-12-21 · Deliverable · Complete</span>
+        <section class="report-section">
+          <div class="report-section-head">
+            <h3 class="report-heading"><span class="report-num">LOG-04</span>4-Org AI-Native Scan, v2 Skill Upgrade &amp; Blind Eval Suite</h3>
+            <span class="report-stamp">2026-12-21 · v2.2 · Verified</span>
           </div>
-          <p style="margin:0 0 8px;color:#cbd5e1;">Distilled the Iteration 2.1 census findings into a single global skill at <code>~/.gemini/config/skills/code-review/SKILL.md</code>. Combines the highest-signal patterns observed across <code>microsoft/vscode</code>, <code>microsoft/microsoft-ui-xaml</code>, <code>microsoft/MSBuildLocator</code>, <code>NVIDIA/dcgm-exporter</code>, and <code>microsoft/playwright</code> with explicit <code>ai_code_defects</code>, security, and verification checks:</p>
-          <ul style="margin:0;padding-left:18px;color:#cbd5e1;display:flex;flex-direction:column;gap:3px;font-size:0.79rem;">
+          <p class="report-text">Added <code>--only-orgs</code>, <code>ORDER BY pushed_at DESC</code>, and modern rule paths (<code>GEMINI.md</code>, <code>.cursor/rules/</code>, <code>.github/instructions/</code>) to <code>collector.py</code>, scanned all 174 remaining repos in <code>anthropics</code>, <code>openai</code>, <code>modelcontextprotocol</code>, and <code>agentskills</code> (<code>review_skill</code> 62 → 147, <code>ai_code_defects</code> 65 → 171), froze scraping, and synthesized a modular 3-file v2 <code>code-review</code> skill verified against 8 diffs (see the <strong>Skill Evals</strong> tab).</p>
+        </section>
+
+        <section class="report-section">
+          <div class="report-section-head">
+            <h3 class="report-heading"><span class="report-num">LOG-03</span>Canonical Global <code>code-review</code> Skill Generated</h3>
+            <span class="report-stamp">2026-12-21 · Deliverable · Complete</span>
+          </div>
+          <p class="report-text">Distilled the Iteration 2.1 census findings into a single global skill at <code>~/.gemini/config/skills/code-review/SKILL.md</code>. Combines the highest-signal patterns observed across <code>microsoft/vscode</code>, <code>microsoft/microsoft-ui-xaml</code>, <code>microsoft/MSBuildLocator</code>, <code>NVIDIA/dcgm-exporter</code>, and <code>microsoft/playwright</code> with explicit <code>ai_code_defects</code>, security, and verification checks:</p>
+          <ul class="report-list">
             <li><strong>Read-only reviewer contract:</strong> exact <code>file:line</code> findings grouped by severity; never edits, commits, or pushes during review.</li>
             <li><strong>AI-defect &amp; security checks:</strong> slopsquatted/hallucinated packages, reward hacking (<code>continue-on-error: true</code>, weakened tests), secret redaction (location only), unpinned/archived deps, injection, and container/subprocess safety.</li>
             <li><strong>Verification &amp; repo hygiene:</strong> regression tests proving behavior, public API compatibility checks, and keeping repo skills/docs in sync with code changes.</li>
           </ul>
         </section>
 
-        <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
-            <h3 style="margin:0;font-size:0.9rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">LOG-02</span>Filtered <code>review_skill</code> Slice &amp; <code>ai_code_defects</code> Shortlist</h3>
-            <span style="font-family:ui-monospace,Consolas,monospace;font-size:0.72rem;color:#94a3b8;">2026-12-21 · Phase 2A / 3 · Triage</span>
+        <section class="report-section">
+          <div class="report-section-head">
+            <h3 class="report-heading"><span class="report-num">LOG-02</span>Filtered <code>review_skill</code> Slice &amp; <code>ai_code_defects</code> Shortlist</h3>
+            <span class="report-stamp">2026-12-21 · Phase 2A / 3 · Triage</span>
           </div>
-          <p style="margin:0 0 10px;color:#cbd5e1;">Filtered <code>data/report.md</code> and <code>data/unresolved_for_llm.jsonl</code> down to dedicated <code>review_skill</code> artifacts: <strong>62</strong> total matches (<strong>49</strong> rule-resolved, <strong>13</strong> unresolved exported to <code>/tmp/unresolved_13.jsonl</code> and copied via <code>wl-copy</code> for manual tool-less LLM triage). Within the 62 matches, <strong>6</strong> explicitly hit <code>ai_code_defects</code>:</p>
-          <div style="overflow-x:auto;max-width:100%;">
-          <table style="width:100%;border-collapse:collapse;font-size:0.77rem;color:#cbd5e1;">
-            <thead>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.14);color:#94a3b8;text-align:left;">
-                <th style="padding:6px 8px 6px 0;">Repo</th>
-                <th style="padding:6px 8px;">Artifact</th>
-                <th style="padding:6px 8px;">Tier</th>
-                <th style="padding:6px 8px;">Categories</th>
-                <th style="padding:6px 0;">Lines</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
-                <td style="padding:6px 8px 6px 0;white-space:nowrap;"><code>microsoft/testfx</code></td>
-                <td style="padding:6px 8px;"><a href="https://github.com/microsoft/testfx/blob/c634ef8890ed8c196adc009d4ef83a4745385375/.github/skills/code-review/SKILL.md" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;text-decoration:underline;">.github/skills/code-review/SKILL.md</a></td>
-                <td style="padding:6px 8px;"><code>wired</code></td>
-                <td style="padding:6px 8px;"><code>review_rubric_persona</code>, <code>ai_code_defects</code>, <code>static_security_gates</code>, <code>workflow_evidence</code></td>
-                <td style="padding:6px 0;white-space:nowrap;"><code>L26, L29, L33, L35, L41</code></td>
-              </tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
-                <td style="padding:6px 8px 6px 0;white-space:nowrap;"><code>google/filament</code></td>
-                <td style="padding:6px 8px;"><a href="https://github.com/google/filament/blob/3cd45c525741b83078ae0559b2ec213b70f60462/skills/code_review/SKILL.md" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;text-decoration:underline;">skills/code_review/SKILL.md</a></td>
-                <td style="padding:6px 8px;"><code>declared</code></td>
-                <td style="padding:6px 8px;"><code>review_rubric_persona</code>, <code>ai_code_defects</code></td>
-                <td style="padding:6px 0;white-space:nowrap;"><code>L92, L95</code></td>
-              </tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
-                <td style="padding:6px 8px 6px 0;white-space:nowrap;"><code>google/nomulus</code></td>
-                <td style="padding:6px 8px;"><a href="https://github.com/google/nomulus/blob/4244a1788692430b251a5efe2124df5d350bce01/.agents/skills/pr-review/SKILL.md" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;text-decoration:underline;">.agents/skills/pr-review/SKILL.md</a></td>
-                <td style="padding:6px 8px;"><code>declared</code></td>
-                <td style="padding:6px 8px;"><code>ai_code_defects</code>, <code>workflow_evidence</code></td>
-                <td style="padding:6px 0;white-space:nowrap;"><code>L9, L238</code></td>
-              </tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
-                <td style="padding:6px 8px 6px 0;white-space:nowrap;"><code>huggingface/diffusers</code></td>
-                <td style="padding:6px 8px;"><a href="https://github.com/huggingface/diffusers/blob/64e6f041ea6a5927fe0ad9655cdbd189585af8c8/.ai/skills/self-review/SKILL.md" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;text-decoration:underline;">.ai/skills/self-review/SKILL.md</a></td>
-                <td style="padding:6px 8px;"><code>declared</code></td>
-                <td style="padding:6px 8px;"><code>review_rubric_persona</code>, <code>ai_code_defects</code></td>
-                <td style="padding:6px 0;white-space:nowrap;"><code>L5, L6, L7, L13, L18</code></td>
-              </tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.07);">
-                <td style="padding:6px 8px 6px 0;white-space:nowrap;"><code>microsoft/Trieste</code></td>
-                <td style="padding:6px 8px;"><a href="https://github.com/microsoft/Trieste/blob/094918bb900db95ef3feeeb4ecedeaf487c7c5b3/.github/skills/review-multi-perspective/SKILL.md" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;text-decoration:underline;">.github/skills/review-multi-perspective/SKILL.md</a></td>
-                <td style="padding:6px 8px;"><code>declared</code></td>
-                <td style="padding:6px 8px;"><code>review_rubric_persona</code>, <code>ai_code_defects</code>, <code>workflow_evidence</code></td>
-                <td style="padding:6px 0;white-space:nowrap;"><code>L14, L32, L119, L124, L125</code></td>
-              </tr>
-              <tr>
-                <td style="padding:6px 8px 6px 0;white-space:nowrap;"><code>microsoft/verona</code></td>
-                <td style="padding:6px 8px;"><a href="https://github.com/microsoft/verona/blob/0d88bbb7fdfcd3bd9e31bb53f3a54114058042da/.agents/skills/review/SKILL.md" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;text-decoration:underline;">.agents/skills/review/SKILL.md</a></td>
-                <td style="padding:6px 8px;"><code>declared</code></td>
-                <td style="padding:6px 8px;"><code>review_rubric_persona</code>, <code>ai_code_defects</code></td>
-                <td style="padding:6px 0;white-space:nowrap;"><code>L46, L95</code></td>
-              </tr>
-            </tbody>
-          </table>
+          <p class="report-text">Filtered <code>data/report.md</code> and <code>data/unresolved_for_llm.jsonl</code> down to dedicated <code>review_skill</code> artifacts: <strong>62</strong> total matches (<strong>49</strong> rule-resolved, <strong>13</strong> unresolved exported to <code>/tmp/unresolved_13.jsonl</code> and copied via <code>wl-copy</code> for manual tool-less LLM triage). Within the 62 matches, <strong>6</strong> explicitly hit <code>ai_code_defects</code>:</p>
+          <div class="report-table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Repo</th>
+                  <th>Artifact</th>
+                  <th>Tier</th>
+                  <th>Categories</th>
+                  <th>Lines</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="is-nowrap"><code>microsoft/testfx</code></td>
+                  <td><a class="report-link" href="https://github.com/microsoft/testfx/blob/c634ef8890ed8c196adc009d4ef83a4745385375/.github/skills/code-review/SKILL.md" target="_blank" rel="noopener noreferrer">.github/skills/code-review/SKILL.md</a></td>
+                  <td><code>wired</code></td>
+                  <td><code>review_rubric_persona</code>, <code>ai_code_defects</code>, <code>static_security_gates</code>, <code>workflow_evidence</code></td>
+                  <td class="is-nowrap"><code>L26, L29, L33, L35, L41</code></td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>google/filament</code></td>
+                  <td><a class="report-link" href="https://github.com/google/filament/blob/3cd45c525741b83078ae0559b2ec213b70f60462/skills/code_review/SKILL.md" target="_blank" rel="noopener noreferrer">skills/code_review/SKILL.md</a></td>
+                  <td><code>declared</code></td>
+                  <td><code>review_rubric_persona</code>, <code>ai_code_defects</code></td>
+                  <td class="is-nowrap"><code>L92, L95</code></td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>google/nomulus</code></td>
+                  <td><a class="report-link" href="https://github.com/google/nomulus/blob/4244a1788692430b251a5efe2124df5d350bce01/.agents/skills/pr-review/SKILL.md" target="_blank" rel="noopener noreferrer">.agents/skills/pr-review/SKILL.md</a></td>
+                  <td><code>declared</code></td>
+                  <td><code>ai_code_defects</code>, <code>workflow_evidence</code></td>
+                  <td class="is-nowrap"><code>L9, L238</code></td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>huggingface/diffusers</code></td>
+                  <td><a class="report-link" href="https://github.com/huggingface/diffusers/blob/64e6f041ea6a5927fe0ad9655cdbd189585af8c8/.ai/skills/self-review/SKILL.md" target="_blank" rel="noopener noreferrer">.ai/skills/self-review/SKILL.md</a></td>
+                  <td><code>declared</code></td>
+                  <td><code>review_rubric_persona</code>, <code>ai_code_defects</code></td>
+                  <td class="is-nowrap"><code>L5, L6, L7, L13, L18</code></td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>microsoft/Trieste</code></td>
+                  <td><a class="report-link" href="https://github.com/microsoft/Trieste/blob/094918bb900db95ef3feeeb4ecedeaf487c7c5b3/.github/skills/review-multi-perspective/SKILL.md" target="_blank" rel="noopener noreferrer">.github/skills/review-multi-perspective/SKILL.md</a></td>
+                  <td><code>declared</code></td>
+                  <td><code>review_rubric_persona</code>, <code>ai_code_defects</code>, <code>workflow_evidence</code></td>
+                  <td class="is-nowrap"><code>L14, L32, L119, L124, L125</code></td>
+                </tr>
+                <tr>
+                  <td class="is-nowrap"><code>microsoft/verona</code></td>
+                  <td><a class="report-link" href="https://github.com/microsoft/verona/blob/0d88bbb7fdfcd3bd9e31bb53f3a54114058042da/.agents/skills/review/SKILL.md" target="_blank" rel="noopener noreferrer">.agents/skills/review/SKILL.md</a></td>
+                  <td><code>declared</code></td>
+                  <td><code>review_rubric_persona</code>, <code>ai_code_defects</code></td>
+                  <td class="is-nowrap"><code>L46, L95</code></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);font-size:0.78rem;color:#cbd5e1;">
-            <div style="font-weight:700;color:#f8fafc;margin-bottom:5px;">Unresolved Triage (13 <code>review_skill</code> rows reviewed passively)</div>
-            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;">
+          <div class="report-subblock">
+            <div class="report-subhead">Unresolved Triage (13 <code>review_skill</code> rows reviewed passively)</div>
+            <ul class="report-list">
               <li><strong>High-signal code-review skills (6):</strong> <code>microsoft/vscode</code> (read-only reviewer contract, exact line comments), <code>microsoft/microsoft-ui-xaml</code> (secret redaction, open PR overlap, regression tests), <code>microsoft/MSBuildLocator</code> (repo invariants + skill doc sync), <code>NVIDIA/dcgm-exporter</code> (5-bullet logging/config/RBAC/container checklist), <code>microsoft/playwright</code> (pre-release API breaking-change diff), <code>microsoft/beachball</code> (semver change-type table).</li>
               <li><strong>Pointer stubs (3):</strong> <code>microsoft/fluentui</code>, <code>google/site-kit-wp</code>, and <code>microsoft/verona</code> — canonical skill lives in <code>.agents/skills/</code> with <code>.claude/</code> pointing to it.</li>
               <li><strong>Non-code noise (4):</strong> <code>microsoft/vscode-docs</code> (<code>review-article</code>, <code>review-blog</code>), <code>openai/openai-cookbook</code> (<code>expense-review-policy</code>), <code>google/earthengine-catalog</code> (<code>dataset-audit</code>).</li>
@@ -2575,41 +2901,43 @@ docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=512m \
           </div>
         </section>
 
-        <section style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.09);">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
-            <h3 style="margin:0;font-size:0.9rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">LOG-01</span>Truncated-Tree Hang via <code>git ls-tree -l</code> Lazy Fetch</h3>
-            <span style="font-family:ui-monospace,Consolas,monospace;font-size:0.72rem;color:#94a3b8;">2026-12-21 · Phase 1B · Fixed</span>
+        <section class="report-section">
+          <div class="report-section-head">
+            <h3 class="report-heading"><span class="report-num">LOG-01</span>Truncated-Tree Hang via <code>git ls-tree -l</code> Lazy Fetch</h3>
+            <span class="report-stamp">2026-12-21 · Phase 1B · Fixed</span>
           </div>
-          <p style="margin:0 0 10px;color:#cbd5e1;">Live monitoring via <code>collector.py --phase summary</code> showed discovery stalled at <code>40 ok / 4,523 pending</code> for over 10 minutes. Inspecting the container with <code>docker top</code> caught the root cause immediately.</p>
-          <table style="width:100%;border-collapse:collapse;font-size:0.79rem;color:#cbd5e1;">
-            <tbody>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;width:155px;vertical-align:top;">Symptom</th>
-                <td style="padding:7px 0;"><code>summary</code> stuck at <code>40 ok / 4,523 pending</code>; container appeared silent because stdout was buffered without <code>PYTHONUNBUFFERED=1</code>.</td>
-              </tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Root Cause</th>
-                <td style="padding:7px 0;">For truncated trees (specifically <code>microsoft/TypeScript</code>), <code>list_tree_via_git</code> ran <code>git ls-tree -r -l -z HEAD</code> on a <code>--filter=blob:none</code> clone without a timeout. Because <code>-l</code> requests byte sizes for every entry, Git triggered lazy HTTPS blob fetches across the repo and hung for 13 minutes.</td>
-              </tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Fix Applied</th>
-                <td style="padding:7px 0;">Stopped the hung container (<code>task-43</code>); dropped <code>-l</code> from <code>git ls-tree -r -z HEAD</code> (storing <code>size_bytes=0</code> for truncated-tree entries); added <code>timeout=60</code> on <code>rev-parse</code> and <code>timeout=120</code> on <code>ls-tree</code>; enforced <code>MAX_BLOB_BYTES</code> (512 KB) post-download inside <code>phase_fetch</code>; added <code>--phase trees</code> to skip re-enumerating all 9 orgs.</td>
-              </tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Verification</th>
-                <td style="padding:7px 0;">Rebuilt <code>skill-census:v2.1</code> (1.6s) and resumed with <code>-e PYTHONUNBUFFERED=1</code> (<code>task-66</code>), immediately printing <code>[1B] Scanning trees for 4523 repos...</code>.</td>
-              </tr>
-              <tr>
-                <th style="text-align:left;padding:7px 10px 7px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Glass Website Check</th>
-                <td style="padding:7px 0;">Audited <code>research/agent-skill-verification/HANDOFF.md</code> and <code>index.html</code> for <code>ls-tree</code>: no affected <code>git ls-tree -r -l</code> snippet exists in this site repo (the defect lived only in the executed <code>collector.py</code> copy).</td>
-              </tr>
-            </tbody>
-          </table>
+          <p class="report-text">Live monitoring via <code>collector.py --phase summary</code> showed discovery stalled at <code>40 ok / 4,523 pending</code> for over 10 minutes. Inspecting the container with <code>docker top</code> caught the root cause immediately.</p>
+          <div class="report-table-wrap">
+            <table class="report-table report-kv">
+              <tbody>
+                <tr>
+                  <th>Symptom</th>
+                  <td><code>summary</code> stuck at <code>40 ok / 4,523 pending</code>; container appeared silent because stdout was buffered without <code>PYTHONUNBUFFERED=1</code>.</td>
+                </tr>
+                <tr>
+                  <th>Root Cause</th>
+                  <td>For truncated trees (specifically <code>microsoft/TypeScript</code>), <code>list_tree_via_git</code> ran <code>git ls-tree -r -l -z HEAD</code> on a <code>--filter=blob:none</code> clone without a timeout. Because <code>-l</code> requests byte sizes for every entry, Git triggered lazy HTTPS blob fetches across the repo and hung for 13 minutes.</td>
+                </tr>
+                <tr>
+                  <th>Fix Applied</th>
+                  <td>Stopped the hung container (<code>task-43</code>); dropped <code>-l</code> from <code>git ls-tree -r -z HEAD</code> (storing <code>size_bytes=0</code> for truncated-tree entries); added <code>timeout=60</code> on <code>rev-parse</code> and <code>timeout=120</code> on <code>ls-tree</code>; enforced <code>MAX_BLOB_BYTES</code> (512 KB) post-download inside <code>phase_fetch</code>; added <code>--phase trees</code> to skip re-enumerating all 9 orgs.</td>
+                </tr>
+                <tr>
+                  <th>Verification</th>
+                  <td>Rebuilt <code>skill-census:v2.1</code> (1.6s) and resumed with <code>-e PYTHONUNBUFFERED=1</code> (<code>task-66</code>), immediately printing <code>[1B] Scanning trees for 4523 repos...</code>.</td>
+                </tr>
+                <tr>
+                  <th>Glass Website Check</th>
+                  <td>Audited <code>research/agent-skill-verification/HANDOFF.md</code> and <code>index.html</code> for <code>ls-tree</code>: no affected <code>git ls-tree -r -l</code> snippet exists in this site repo (the defect lived only in the executed <code>collector.py</code> copy).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
-        <section style="padding:16px 0 4px;">
-          <h3 style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:#f8fafc;"><span style="color:#6ee7b7;font-family:ui-monospace,Consolas,monospace;margin-right:6px;">02</span>Lessons &amp; Guardrails</h3>
-          <ul style="margin:0;padding-left:18px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
+        <section class="report-section">
+          <h3 class="report-heading"><span class="report-num">02</span>Lessons &amp; Guardrails</h3>
+          <ul class="report-list">
             <li>Always pass <code>-e PYTHONUNBUFFERED=1</code> (or <code>python -u</code>) for long-running background Docker collectors so phase logs stream in real time.</li>
             <li>Never combine <code>git clone --filter=blob:none</code> with commands that request blob sizes/contents (<code>ls-tree -l</code>, <code>diff</code>, <code>grep</code>) without timeouts—treat every subprocess call as network-bound.</li>
             <li>Separate resumable phases (<code>--phase discover</code> vs. <code>--phase trees</code>) so fixing a downstream bug never wastes API quota re-paginating completed org inventories.</li>
@@ -2618,9 +2946,9 @@ docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=512m \
       </div>
     </div>
 
-    <div class="cpp-lesson-pane" style="justify-content:space-between;align-items:center;gap:12px;">
-      <span style="font-size:0.76rem;color:#94a3b8;font-family:ui-monospace,Consolas,monospace;">07 · Source: research/agent-skill-verification/HANDOFF.md</span>
-      <a href="research/agent-skill-verification/HANDOFF.md" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;font-size:0.76rem;text-decoration:underline;font-family:ui-monospace,Consolas,monospace;">Open full HANDOFF.md ↗</a>
+    <div class="cpp-lesson-pane report-footer">
+      <span class="report-footer-meta">07 · Source: research/agent-skill-verification/HANDOFF.md</span>
+      <a class="report-footer-link" href="research/agent-skill-verification/HANDOFF.md" target="_blank" rel="noopener noreferrer">Open full HANDOFF.md ↗</a>
     </div>
   </section>
 
@@ -2631,39 +2959,5 @@ docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=512m \
   <script defer src="scripts/visualizers/network-security.js"></script>
   <script defer src="scripts/audio-synth.js"></script>
   <script defer src="scripts/selection-lens.js"></script>
-  <script>
-    (function () {
-      const frames = [
-        "❖ ⬢──·──·──· ◈",
-        "◈ ·──⬢──·──· ◈",
-        "◈ ·──·──⬢──· ◈",
-        "◈ ·──·──·──⬢ ❖",
-        "◈ ·──·──⬢──· ◈",
-        "◈ ·──⬢──·──· ◈"
-      ];
-      const colors = ["#475569", "#334155", "#64748b", "#334155"];
-      const coreColors = ["#4ade80", "#38bdf8", "#818cf8", "#38bdf8"];
-      const faviconEl = document.getElementById("wireflowFavicon");
-      let i = 0;
-
-      setInterval(() => {
-        i = (i + 1) % frames.length;
-        document.title = frames[i];
-
-        if (faviconEl) {
-          const stroke = encodeURIComponent(colors[i % colors.length]);
-          const core = encodeURIComponent(coreColors[i % coreColors.length]);
-          const coreOpacity = i % 2 === 0 ? "0.95" : "0.45";
-          faviconEl.href =
-            "data:image/svg+xml," +
-            "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E" +
-            "%3Crect width='32' height='32' rx='6' fill='%230b1220'/%3E" +
-            `%3Cpath d='M8 4H24L28 8V24L24 28H8L4 24V8Z' fill='none' stroke='${stroke}' stroke-width='2'/%3E` +
-            `%3Crect x='12.5' y='12.5' width='7' height='7' rx='1' fill='${core}' opacity='${coreOpacity}'/%3E` +
-            "%3C/svg%3E";
-        }
-      }, 850);
-    })();
-  </script>
 </body>
 </html>

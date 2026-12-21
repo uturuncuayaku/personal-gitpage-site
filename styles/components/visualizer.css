@@ -794,37 +794,7 @@
       gap: 14px;
     }
 
-    /* Clean single-column scrollable layout for Agent Skill Census report */
-    #skillCensusAppSection {
-      height: calc(100dvh - 28px);
-      min-height: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
-      padding: 12px 12px 64px;
-    }
-
-    #skillCensusAppSection .cpp-top-bar,
-    #skillCensusAppSection .dns-main-box,
-    #skillCensusAppSection .cpp-lesson-pane {
-      width: min(840px, 92vw);
-      max-width: 100%;
-      flex: 0 0 auto;
-    }
-
-    #skillCensusAppSection .dns-main-box {
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      padding: 20px 24px;
-      gap: 0;
-      overflow-wrap: anywhere;
-    }
-
-    #skillCensusAppSection pre {
-      max-width: 100%;
-      overflow-x: auto;
-    }
+    /* Single-column report marble layout moved to styles/components/marble-report.css (.marble-report) */
 
     .dns-main-box {
       flex: 1;
