@@ -334,6 +334,13 @@
         radial-gradient(circle at 40% 44%, rgba(16, 185, 129, 0.46) 0%, rgba(12, 52, 46, 0.74) 54%, rgba(8, 12, 16, 0.94) 100%);
     }
 
+    .marble-orb.orb-cpp-skill {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(96, 165, 250, 0.54) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(59, 130, 246, 0.48) 0%, rgba(23, 37, 84, 0.74) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
     .marble-java-cup {
       position: relative;
       z-index: var(--z-layer-2);

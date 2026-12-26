@@ -226,6 +226,10 @@
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">C++ MEM</span>
           </button>
+          <button type="button" class="marble-orb orb-cpp-skill" id="orbCppSkill" title="Grounded C++23 Skill &amp; Local Reference Database" aria-label="Toggle Grounded C++23 Skill Report">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">C++23</span>
+          </button>
           <button type="button" class="marble-orb orb-dns" id="orbDns" title="DNS Server & Client-Server Visualizer (keeps state in background)" aria-label="Toggle DNS Server Visualizer">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">DNS SRV</span>
@@ -2949,6 +2953,108 @@ Suppressed Nits: Unnecessary else after return, variable name s, temp variable o
     <div class="cpp-lesson-pane report-footer">
       <span class="report-footer-meta">07 · Source: research/agent-skill-verification/HANDOFF.md</span>
       <a class="report-footer-link" href="research/agent-skill-verification/HANDOFF.md" target="_blank" rel="noopener noreferrer">Open full HANDOFF.md ↗</a>
+    </div>
+  </section>
+
+  <!-- Grounded C++23 Skill & Local Reference Database Report -->
+  <section class="dns-section marble-report is-hidden" id="cppSkillAppSection" data-component="visualizer" data-layout="report" data-entity="interactive-demo" data-variant="cpp" aria-label="Grounded C++23 Skill &amp; Local Reference Database">
+    <div class="cpp-top-bar">
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+        </div>
+        <span class="game-badge">Grounded C++23 Skill &amp; Local Reference DB</span>
+      </div>
+      <button type="button" class="game-btn" id="cppSkillMinimizeBtn">○ Minimize</button>
+    </div>
+
+    <div class="dns-main-box">
+      <header class="report-header">
+        <div class="report-eyebrow">Systems &amp; AI Engineering · C++23</div>
+        <h2 class="report-title">Grounded C++23 AI Skill &amp; Local Reference Engine</h2>
+        <p class="report-lead"><strong>Stack:</strong> Python (stdlib-only) &middot; SQLite FTS5 &middot; C++23 &middot; <code>g++</code> / <code>clang-tidy</code> &middot; ASan / UBSan</p>
+      </header>
+
+      <section class="report-section">
+        <h3 class="report-heading"><span class="report-num">01</span>The Problem &amp; The Solution</h3>
+        <p class="report-text">General-purpose AI coding assistants frequently mix legacy C++98/11 habits into modern code, invent non-existent standard library behavior, or emit subtle memory-safety and undefined-behavior bugs. Relying on raw LLM memory&mdash;or parsing bloated PDF specs&mdash;makes generated C++ unreliable.</p>
+        <p class="report-text">This project pairs a local, offline-first retrieval engine with an agent skill (<code>cpp-core-guidelines</code>) that forces every generated C++ answer and code snippet through two guardrails:</p>
+        <ol class="report-list">
+          <li><strong>Authoritative Grounding:</strong> Queries a custom 10.5&nbsp;MB SQLite FTS5 index built directly from the ISO C++23 standard draft (<code>N4950</code>) and the <em>C++ Core Guidelines</em>.</li>
+          <li><strong>Mechanical Verification:</strong> Automatically compiles and checks generated snippets with strict warnings, static analysis, and runtime sanitizers before accepting them.</li>
+        </ol>
+      </section>
+
+      <section class="report-section">
+        <h3 class="report-heading"><span class="report-num">02</span>How It Works</h3>
+        <ol class="report-list">
+          <li><strong>Retrieve:</strong> When given a C++ query, the CLI checks for an exact rule or standard section ID first, then falls back to SQLite&rsquo;s built-in full-text relevance search across 3,461 indexed entries&mdash;weighted so matches in IDs and titles rank above body text.</li>
+          <li><strong>Generate:</strong> The skill enforces a strict source-priority hierarchy so normative ISO C++23 rules always override older conventions, explaining any violations using a structured <em>Reason &rarr; Consequence &rarr; Remedy</em> format.</li>
+          <li><strong>Verify:</strong> Every snippet is compiled with <code>g++ -std=c++23</code> (<code>-Wall -Wextra -Wpedantic -Wconversion</code>), analyzed statically with <code>clang-tidy</code>, and executed under AddressSanitizer and UndefinedBehaviorSanitizer (ASan/UBSan).</li>
+        </ol>
+      </section>
+
+      <section class="report-section">
+        <h3 class="report-heading"><span class="report-num">03</span>Key Engineering Decisions</h3>
+        <div class="report-table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Decision</th>
+                <th>Why It Matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Parsed LaTeX sources over PDFs</strong></td>
+                <td>Shallow-cloned the official N4950 repo (47 <code>.tex</code> files) instead of scraping PDFs, preserving exact section markers, code blocks, and cross-references (<code>\iref{}</code> / <code>\tref{}</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Zero-dependency Python + SQLite FTS5</strong></td>
+                <td>Built <code>index_cpp.py</code> and <code>query_cpp.py</code> using only the Python standard library. Replaces slow raw <code>grep</code> across 400+&nbsp;MB of source files with a portable 10.5&nbsp;MB database.</td>
+              </tr>
+              <tr>
+                <td><strong>Tiered authority &amp; weighted ranking</strong></td>
+                <td>Assigned priority tiers (<code>P1</code> ISO C++23 normative, <code>P2</code> Core Guidelines, <code>P3</code> conceptual) and weighted BM25 scoring (<code>label</code> 8.0, <code>title</code> 5.0, <code>profiles</code> 2.0, <code>refs</code> 1.5, <code>body</code> 1.0) so exact contract rules surface first.</td>
+              </tr>
+              <tr>
+                <td><strong>Mandatory runtime sanitization</strong></td>
+                <td>Because static analysis only partially catches <strong>lifetime</strong> bugs (compared to <strong>type</strong> and <strong>bounds</strong> checks), the pipeline enforces ASan/UBSan execution as a hard gate.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="report-drawers">
+          <details class="report-drawer">
+            <summary>Mechanical Gatekeeper Commands &amp; CLI Flags</summary>
+            <div class="report-code-label">Compile + Sanitize + Static Analysis</div>
+            <pre class="report-code">g++ -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -fsanitize=address,undefined file.cpp -o /tmp/cpp_check &amp;&amp; /tmp/cpp_check
+clang-tidy -checks='cppcoreguidelines-*' file.cpp -- -std=c++23</pre>
+            <div class="report-code-label">Query CLI Flags</div>
+            <pre class="report-code">query_cpp.py &lt;query&gt; [--source n4950|core-guidelines] [--profile type|bounds|lifetime] [--limit N] [--full] [--refs]</pre>
+          </details>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <h3 class="report-heading"><span class="report-num">04</span>By the Numbers &amp; Roadmap</h3>
+        <ul class="report-list">
+          <li><strong>3,461</strong> indexed records (<code>2,949</code> ISO C++23 clauses + <code>512</code> Core Guidelines rules)</li>
+          <li><strong>10.5&nbsp;MB</strong> final SQLite FTS5 index (distilled from ~404&nbsp;MB of raw source repos)</li>
+          <li><strong>3</strong> enforced C++ Safety Profiles (<em>Type</em>, <em>Bounds</em>, and <em>Lifetime</em>)</li>
+          <li><strong>0</strong> external Python dependencies</li>
+        </ul>
+        <ol class="report-list">
+          <li><strong>C++26 Forward Compatibility:</strong> Schema-agnostic indexing allows cloning a C++26 draft tag and regenerating the database without modifying the agent skill logic.</li>
+          <li><strong>Automated Verification Benchmarks:</strong> Concrete end-to-end examples showing a query, the top returned clause, and a real bug caught by the sanitizer loop.</li>
+        </ol>
+      </section>
+
+      <footer class="report-footer">
+        <span class="report-stamp">Offline-First RAG &middot; ISO C++23 (N4950) &middot; C++ Core Guidelines</span>
+      </footer>
     </div>
   </section>
 

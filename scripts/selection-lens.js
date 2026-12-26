@@ -132,6 +132,14 @@
     { term: "Unpinned dependencies", definition: "Packages or base images specified without exact versions or digests (e.g., :latest), making builds non-reproducible and vulnerable to silent upstream changes." },
     { term: "Fine-grained PAT", definition: "A scoped GitHub Personal Access Token restricted to public read-only repositories with a short 7-day expiration." },
     { term: "Promisor / lazy fetch", definition: "In a partial Git clone (--filter=blob:none), running a command that needs missing object sizes (like ls-tree -l) silently triggers network fetches back to the remote to download blobs on demand." },
+    { term: "N4950", definition: "The May 2023 final working draft / DIS for the ISO C++23 standard, used as the P1 normative legal contract in cpp_ref.db." },
+    { term: "FTS5", definition: "SQLite's full-text search virtual table extension; configured with tokenize='porter unicode61' for stemmed keyword lookups." },
+    { term: "BM25", definition: "Best Matching 25: SQLite FTS5's relevance ranking function that weights label, title, profiles, refs, and body matches." },
+    { term: "Safety Profile", definition: "A C++ Core Guidelines rule group (type, bounds, or lifetime) targeting specific classes of bugs for static and runtime tools." },
+    { term: "ASan", definition: "AddressSanitizer (-fsanitize=address): a compiler runtime check that catches out-of-bounds accesses, use-after-free, and memory leaks." },
+    { term: "UBSan", definition: "UndefinedBehaviorSanitizer (-fsanitize=undefined): a compiler runtime check that catches signed overflow, null dereferences, and alignment bugs." },
+    { term: "RAII", definition: "Resource Acquisition Is Initialization: tying resource lifetime (memory, files, locks) to object scope so destructors clean up automatically." },
+    { term: "clang-tidy", definition: "An LLVM/Clang static analyzer that checks C++ code against cppcoreguidelines-* rules before execution." },
   ];
 
   function lookupGlossaryDefinition(term) {
