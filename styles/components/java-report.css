@@ -1,0 +1,129 @@
+/* ==========================================================================
+   java-report.css — Minimal Semantic Layout Classes for #javaAppSection
+   Backed by styles/tokens.css (:root). Reuses .report-table and .report-code
+   from styles/components/marble-report.css where possible.
+   ========================================================================== */
+
+#javaAppSection .cpp-pane {
+  position: relative;
+  z-index: var(--z-layer-2);
+  width: min(980px, calc(100% - 48px));
+  margin: 22px auto 48px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#javaAppSection .java-badge {
+  color: var(--color-sky-300);
+}
+
+#javaAppSection .java-hint {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#javaAppSection .java-top-link {
+  text-decoration: none;
+}
+
+#javaAppSection .java-tabs {
+  margin-bottom: var(--space-4);
+}
+
+#javaAppSection .java-panel-title {
+  margin-top: 0;
+}
+
+#javaAppSection .java-panel-lead {
+  font-size: var(--text-md);
+  color: var(--color-text-dim);
+}
+
+#javaAppSection .java-table thead tr {
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  color: #86efac;
+}
+
+#javaAppSection .java-table th,
+#javaAppSection .java-table td {
+  padding: var(--space-2) 10px;
+}
+
+#javaAppSection .java-table {
+  font-size: var(--text-md);
+  margin: 10px 0 var(--space-4);
+}
+
+#javaAppSection .java-diagram-wrap {
+  overflow-x: auto;
+  padding: var(--space-2) 0;
+}
+
+#javaAppSection .java-diagram-svg {
+  max-width: 880px;
+  display: block;
+  margin: 0 auto;
+  font-family: var(--font-mono);
+}
+
+#javaAppSection .java-subhead {
+  color: var(--color-sky-300);
+  margin-top: var(--space-5);
+}
+
+#javaAppSection .java-asset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0 18px;
+}
+
+#javaAppSection .java-asset-card {
+  margin: 0;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  background: rgba(15, 23, 42, 0.7);
+  border: var(--border-width) solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+#javaAppSection .java-asset-img {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+#javaAppSection .java-asset-caption {
+  margin-top: 6px;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+#javaAppSection .java-asset-caption--good {
+  color: #86efac;
+}
+
+#javaAppSection .java-asset-caption--neutral {
+  color: #fbbf24;
+}
+
+#javaAppSection .java-asset-caption--bad {
+  color: #fca5a5;
+}
+
+#javaAppSection .java-tooling-list {
+  font-size: var(--text-md);
+  line-height: 1.65;
+}
+
+#javaAppSection .java-tooling-link {
+  color: var(--color-teal-400);
+}
+
+#javaAppSection .java-tooling-link--json {
+  color: #86efac;
+}

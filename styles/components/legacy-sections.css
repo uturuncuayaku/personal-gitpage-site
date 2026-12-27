@@ -1,0 +1,317 @@
+/* ==========================================================================
+   legacy-sections.css — Minimal Semantic Classes for Legacy Panels
+   Scoped strictly to Wireflow [data-wireflow-panel="step-1-docker"] and
+   #linuxPamAppSection. Backed by styles/tokens.css (:root) and reusing
+   .report-table / .report-code from styles/components/marble-report.css.
+   ========================================================================== */
+
+/* ---- Wireflow step-1-docker ---- */
+[data-wireflow-panel="step-1-docker"] .docker-install-accordion {
+  margin: var(--space-2) 0 var(--space-3);
+  border: var(--border-width) solid rgba(125, 211, 252, 0.28);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.52);
+  padding: var(--space-2) var(--space-3);
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-install-summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--color-emerald-300);
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-install-body {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-os-drawer {
+  border: var(--border-width) solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  background: rgba(2, 6, 23, 0.45);
+  padding: 6px 10px;
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-os-summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-os-summary--linux {
+  color: #86efac;
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-distro-list {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-distro-item {
+  padding: var(--space-1) var(--space-2);
+  border-left: 2px solid rgba(134, 239, 172, 0.5);
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-distro-summary {
+  cursor: pointer;
+  color: var(--color-text-soft);
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-distro-copy {
+  margin: var(--space-1) 0;
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-os-copy {
+  margin: 5px 0 2px;
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-inline-link {
+  color: var(--color-emerald-300);
+  text-decoration: underline;
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-guide-wrap {
+  margin-top: var(--space-1);
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-guide-pill {
+  display: inline-block;
+  padding: var(--space-1) 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(134, 239, 172, 0.14);
+  border: var(--border-width) solid rgba(134, 239, 172, 0.45);
+  color: #86efac;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-code {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-tradeoff-table {
+  font-size: 0.82rem;
+  margin: 10px 0 14px;
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-tradeoff-table thead tr {
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  color: var(--color-sky-300);
+}
+
+[data-wireflow-panel="step-1-docker"] .docker-tradeoff-table th,
+[data-wireflow-panel="step-1-docker"] .docker-tradeoff-table td {
+  padding: var(--space-2) 10px;
+}
+
+/* ---- #linuxPamAppSection ---- */
+#linuxPamAppSection .pam-header-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#linuxPamAppSection .pam-badge {
+  color: #4ade80;
+}
+
+#linuxPamAppSection .pam-spec-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+}
+
+#linuxPamAppSection .pam-spec-link {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+#linuxPamAppSection .pam-spec-link--rfc {
+  color: var(--color-teal-400);
+}
+
+#linuxPamAppSection .pam-spec-link--xsso {
+  color: #a5b4fc;
+}
+
+#linuxPamAppSection .pam-top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+#linuxPamAppSection .pam-state-locked {
+  color: #ef4444;
+}
+
+#linuxPamAppSection .pam-lesson-pane {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+#linuxPamAppSection .pam-divider {
+  border-top: var(--border-width) solid rgba(255, 255, 255, 0.12);
+  padding-top: var(--space-2);
+}
+
+#linuxPamAppSection .pam-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-2);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+#linuxPamAppSection .pam-card-grid--auth {
+  font-size: 0.74rem;
+}
+
+#linuxPamAppSection .pam-grid-heading {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-text-soft);
+  margin-bottom: 6px;
+}
+
+#linuxPamAppSection .pam-code-heading {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-text-soft);
+  margin-bottom: var(--space-1);
+}
+
+#linuxPamAppSection .pam-accent-green {
+  color: #4ade80;
+}
+
+#linuxPamAppSection .pam-accent-yellow {
+  color: var(--color-yellow-300);
+}
+
+#linuxPamAppSection .pam-accent-cyan {
+  color: var(--color-teal-400);
+}
+
+#linuxPamAppSection .pam-code {
+  margin: 0;
+  padding: var(--space-2) 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(2, 6, 23, 0.72);
+  font-size: 0.71rem;
+  line-height: 1.45;
+  color: var(--color-text-soft);
+}
+
+#linuxPamAppSection .pam-docs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.73rem;
+}
+
+#linuxPamAppSection .pam-docs-label {
+  color: var(--color-text-soft);
+}
+
+#linuxPamAppSection .pam-doc-link {
+  text-decoration: underline;
+}
+
+#linuxPamAppSection .pam-doc-link--arch {
+  color: #4ade80;
+}
+
+#linuxPamAppSection .pam-doc-link--ref {
+  color: var(--color-teal-400);
+}
+
+/* ---- Synth Widget & Dynamic Bar Initial States ---- */
+#synthWidget { position:fixed; top:22px; left:24px; z-index:45; display:inline-flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:rgba(14,19,24,0.82); border:1px solid rgba(148,197,255,0.24); backdrop-filter:blur(12px); }
+#synthPlayBtn { appearance:none; border:0; background:transparent; color:#7dd3fc; font-size:0.74rem; font-weight:600; font-family:ui-monospace,Consolas,monospace; padding:4px 10px; border-radius:999px; cursor:pointer; }
+#synthVolBtn { appearance:none; border:0; background:transparent; color:#94a3b8; font-size:0.76rem; padding:4px 7px; border-radius:999px; cursor:pointer; }
+#cppCapBar { width:0%; }
+
+/* ---- Remaining Legacy Utility Classes (Pass 3) ---- */
+.ls-001 { text-decoration:none; }
+.ls-002 { margin-top: 10px; justify-content: flex-start; }
+.ls-003 { display:inline-flex; align-items:stretch; border-radius:999px; overflow:hidden; border:1px solid rgba(151,194,248,0.35); background:rgba(15,23,42,0.75); backdrop-filter:blur(8px); }
+.ls-004 { appearance:none; border:0; background:transparent; color:#e2e8f0; font-size:0.78rem; font-weight:600; padding:7px 14px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+.ls-005 { width:1px; background:rgba(151,194,248,0.25); }
+.ls-006 { text-decoration:none; color:#97c2f8; font-size:0.78rem; font-weight:600; padding:7px 14px; display:inline-flex; align-items:center; gap:4px; }
+.ls-007 { margin-top: 8px; }
+.ls-008 { color:inherit; text-decoration:underline; }
+.ls-009 { margin-top: 12px; }
+.ls-010 { width: 100%; max-width: 72ch; margin: 0 auto 10px; }
+.ls-011 { color: #93c5fd; }
+.ls-012 { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ls-013 { flex-direction:column; align-items:stretch; gap:4px; }
+.ls-014 { background:#60a5fa; }
+.ls-015 { background:#86efac; }
+.ls-016 { border:1px solid rgba(134,239,172,0.5); }
+.ls-017 { background:rgba(239,68,68,0.35);border:1px dashed #f87171; }
+.ls-018 { background:#fdba74; }
+.ls-019 { color: #fdba74; }
+.ls-020 { position:relative; z-index:2; width: min(980px, calc(100% - 48px)); margin: 12px auto 32px; padding: 24px 28px; display:flex; flex-direction:column; gap:16px; }
+.ls-021 { margin-top:0; }
+.ls-022 { color:#fdba74; margin-top:16px; }
+.ls-023 { font-size:0.78rem; line-height:1.5; overflow-x:auto; }
+.ls-024 { line-height:1.65; }
+.ls-025 { width:100%; min-height:380px; }
+.ls-026 { min-height:340px; }
+.ls-027 { padding:7px 10px; }
+.ls-028 { width:100%; margin-top:12px; }
+.ls-029 { color:#fdba74;border-color:rgba(212,140,98,0.4);background:rgba(212,140,98,0.16); }
+.ls-030 { color:#c4b5fd; }
+.ls-031 { color:#c4b5fd;border-color:rgba(167,139,250,0.4);background:rgba(167,139,250,0.16); }
+.ls-032 { color:#5eead4; }
+.ls-033 { padding:8px 10px; }
+.ls-034 { color:#5eead4;border-color:rgba(45,212,191,0.4);background:rgba(45,212,191,0.16); }
+.ls-035 { color:#fde047; }
+.ls-036 { color:#ef4444; }
+.ls-037 { color:#fde047;border-color:rgba(250,204,21,0.4);background:rgba(250,204,21,0.14); }
+.ls-038 { color:#a3e635; }
+.ls-039 { color:#a3e635;border-color:rgba(163,230,53,0.4);background:rgba(163,230,53,0.14); }
+.ls-040 { flex-direction:column;align-items:stretch;gap:8px; }
+.ls-041 { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+.ls-042 { color:#60a5fa;border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.14); }
+.ls-043 { color:#f8fafc;font-size:0.84rem; }
+.ls-044 { min-height:auto;max-height:none;color:#a3e635; }
+.ls-045 { font-size:0.78rem; }
+.ls-046 { border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1; }
+.ls-047 { color:#34d399; }
+.ls-048 { color:#34d399;border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.14); }
+.ls-049 { color:#38bdf8; }
+.ls-050 { color:#94a3b8; }
+.ls-051 { color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.14); }
+.ls-052 { border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1; }
+.ls-053 { display:flex;flex-direction:column;gap:2px; }
+.ls-054 { display:flex;flex-wrap:wrap;gap:10px;font-size:0.72rem;font-family:ui-monospace,Consolas,monospace; }
+.ls-055 { color:#38bdf8;text-decoration:underline;font-weight:600; }
+.ls-056 { color:#a5b4fc;text-decoration:underline;font-weight:600; }
+.ls-057 { display:flex;align-items:center;gap:8px; }
+.ls-058 { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.ls-059 { font-size:0.74rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#93c5fd; }
+.ls-060 { font-size:0.74rem; color:#86efac; font-family:ui-monospace,Consolas,monospace; }
+.ls-061 { align-items:center; gap:6px; }
+.ls-062 { color:#64748b; font-weight:700; }
+.ls-063 { border-top:1px solid rgba(255,255,255,0.12);padding-top:8px; }
+.ls-064 { font-size:0.76rem;font-weight:700;color:#e2e8f0;margin-bottom:4px; }
+.ls-065 { margin:0;padding:8px 10px;border-radius:8px;background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.12);font-size:0.71rem;line-height:1.45;color:#e2e8f0;overflow-x:auto; }
+.ls-066 { font-size:0.76rem;font-weight:700;color:#86efac;margin-bottom:4px; }
+.ls-067 { font-size:0.76rem;font-weight:700;color:#38bdf8;margin-bottom:4px; }
+.ls-068 { color:#818cf8; }
+.ls-069 { color:#818cf8;text-decoration:underline;font-weight:600; }

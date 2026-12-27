@@ -3,19 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>❖ ⬢──·──·──· ◈</title>
+  <title>❖ Andres Trujillo — Software Engineer</title>
+  <meta name="description" content="Software engineering portfolio of Andres Trujillo featuring Wireflow Systems, interactive C++, Linux, Docker, and security visualizers, and AI engineering research." />
+  <meta property="og:title" content="Andres Trujillo — Software Engineer" />
+  <meta property="og:description" content="Software engineering portfolio featuring Wireflow Systems, interactive C++, Linux, Docker, and security visualizers, and AI engineering research." />
+  <meta property="og:image" content="https://uturuncuayaku.github.io/assets/previews/about.png" />
   <link id="wireflowFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1220'/%3E%3Cpath d='M8 4H24L28 8V24L24 28H8L4 24V8Z' fill='none' stroke='%23475569' stroke-width='2'/%3E%3Crect x='12.5' y='12.5' width='7' height='7' rx='1' fill='%2338bdf8'/%3E%3C/svg%3E" />
-  <script>
-    (function () {
-      var isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '[::1]';
-      var fill = isLocal ? '%23000000' : '%23ffffff';
-      var stroke = isLocal ? '%23334155' : '%23cbd5e1';
-      var el = document.getElementById('wireflowFavicon');
-      if (el) {
-        el.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='" + fill + "'/%3E%3Cpath d='M8 4H24L28 8V24L24 28H8L4 24V8Z' fill='none' stroke='" + stroke + "' stroke-width='2'/%3E%3Crect x='12.5' y='12.5' width='7' height='7' rx='1' fill='%2338bdf8'/%3E%3C/svg%3E";
-      }
-    })();
-  </script>
+  <script defer src="scripts/favicon.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -89,6 +83,8 @@
   <link rel="stylesheet" href="styles/components/marble-dock.css" />
   <link rel="stylesheet" href="styles/components/visualizer.css" />
   <link rel="stylesheet" href="styles/components/marble-report.css" />
+  <link rel="stylesheet" href="styles/components/java-report.css" />
+  <link rel="stylesheet" href="styles/components/legacy-sections.css" />
   <link rel="stylesheet" href="styles/components/wood-glass-box.css" />
   <link rel="stylesheet" href="styles/components/selection-popover.css" />
 </head>
@@ -107,9 +103,9 @@
     <div class="help-hint-terminal" id="helpHintTerminal" role="status" aria-live="polite" hidden><span id="helpHintTyped"></span><span class="help-hint-cursor" aria-hidden="true">▌</span></div>
   </div>
 
-  <div id="synthWidget" style="position:fixed; top:22px; left:24px; z-index:45; display:inline-flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:rgba(14,19,24,0.82); border:1px solid rgba(148,197,255,0.24); backdrop-filter:blur(12px);">
-    <button type="button" id="synthPlayBtn" aria-pressed="false" title="Play procedural Web Audio synthwave" style="appearance:none; border:0; background:transparent; color:#7dd3fc; font-size:0.74rem; font-weight:600; font-family:ui-monospace,Consolas,monospace; padding:4px 10px; border-radius:999px; cursor:pointer;"><span class="synth-icon" aria-hidden="true">♪</span><span class="synth-label"> Synth</span></button>
-    <button type="button" id="synthVolBtn" title="Mute synth" style="appearance:none; border:0; background:transparent; color:#94a3b8; font-size:0.76rem; padding:4px 7px; border-radius:999px; cursor:pointer;">🔊</button>
+  <div id="synthWidget">
+    <button type="button" id="synthPlayBtn" aria-pressed="false" title="Play procedural Web Audio synthwave"><span class="synth-icon" aria-hidden="true">♪</span><span class="synth-label"> Synth</span></button>
+    <button type="button" id="synthVolBtn" title="Mute synth" aria-label="Mute synth" aria-pressed="false">🔊</button>
   </div>
 
   <div class="carousels-row" id="carouselsRow">
@@ -140,7 +136,7 @@
         <span class="slab-title">Wireflow Systems</span>
         <span class="slab-subtitle">Enterprise Ecosystem · Text Editor &amp; NutriScan360</span>
         <div class="slab-preview slab-preview--img" aria-hidden="true">
-          <img class="slab-preview-img" src="assets/previews/wireflow.png" alt="Wireflow Systems screenshot" loading="lazy" />
+          <img class="slab-preview-img" src="assets/previews/wireflow.png" alt="" loading="lazy" />
         </div>
       </div>
       <div class="etched-arrows">
@@ -163,7 +159,7 @@
         <span class="slab-title">About Me</span>
         <span class="slab-subtitle">Andres Trujillo · B.S. Computer Science (SNHU 2026)</span>
         <div class="slab-preview slab-preview--img" aria-hidden="true">
-          <img class="slab-preview-img" src="assets/previews/about.png" alt="About Me screenshot" loading="lazy" />
+          <img class="slab-preview-img" src="assets/previews/about.png" alt="" loading="lazy" />
         </div>
       </div>
       <div class="etched-arrows">
@@ -185,7 +181,7 @@
         <span class="slab-title">LinkedIn Profile</span>
         <span class="slab-subtitle">Software Engineering · Systems, Security &amp; Cloud</span>
         <div class="slab-preview slab-preview--img" aria-hidden="true">
-          <img class="slab-preview-img" src="assets/previews/linkedin.png" alt="LinkedIn profile screenshot" loading="lazy" />
+          <img class="slab-preview-img" src="assets/previews/linkedin.png" alt="" loading="lazy" />
         </div>
       </div>
       <div class="etched-arrows">
@@ -205,7 +201,7 @@
         <span class="slab-title">GitHub Profile</span>
         <span class="slab-subtitle">@uturuncuayaku · Repositories &amp; Open Source</span>
         <div class="slab-preview slab-preview--img" aria-hidden="true">
-          <img class="slab-preview-img" src="assets/previews/github.png" alt="GitHub profile screenshot" loading="lazy" />
+          <img class="slab-preview-img" src="assets/previews/github.png" alt="" loading="lazy" />
         </div>
       </div>
       <div class="etched-arrows">
@@ -275,7 +271,7 @@
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">TLS 1.3</span>
           </button>
-          <button type="button" class="marble-orb orb-skill-census" id="orbSkillCensus" title="Agent Skill Verification — Code-Review Census (v2.1)" aria-label="Toggle Skill Census Report">
+          <button type="button" class="marble-orb orb-skill-census" id="orbSkillCensus" title="Agent Skill Verification — Code-Review Census (v2.2)" aria-label="Toggle Skill Census Report">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">CENSUS</span>
           </button>
@@ -404,7 +400,7 @@
 
           <h2>Experience</h2>
           <ul>
-            <li><strong>Delivery Warehouse Associate — Amazon.com, LLC</strong> · <time datetime="2019">2019</time>–Present — Manage high-volume package sorting and delivery logistics in a fast-paced fulfillment center environment.</li>
+            <li><strong>Delivery Warehouse Associate — Amazon.com, LLC</strong> · <time datetime="2019">2019</time>–Present — Manage high-volume package sorting and delivery logistics in a fast-paced delivery station environment.</li>
             <li><strong>Independent Delivery Partner — Veho, Uber</strong> · <time datetime="2026">2026</time>–Present — Deliver packages and orders as a self-employed contractor, managing routes, schedule, and customer handoffs independently.</li>
           </ul>
 
@@ -540,6 +536,7 @@
         <button type="button" class="vtab-btn" data-target="2">Github</button>
         <button type="button" class="vtab-btn" data-target="3">Blog</button>
         <button type="button" class="vtab-btn is-active" data-target="4">Decks</button>
+        <button type="button" class="vtab-btn" data-target="5">Wireflow</button>
       </nav>
       <section class="deck-body">
         <div class="article-meta">
@@ -693,7 +690,7 @@
           <div class="deck-viewer-bar">
             <button type="button" class="game-btn" id="deckViewerBackBtn">← All Decks</button>
             <span class="article-tag" id="deckViewerTitle">Architecture Deck</span>
-            <a class="game-btn" id="deckViewerExtLink" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open Fullscreen ↗</a>
+            <a class="game-btn ls-001" id="deckViewerExtLink" href="#" target="_blank" rel="noopener noreferrer">Open Fullscreen ↗</a>
           </div>
           <iframe class="deck-viewer-frame" id="deckViewerFrame" title="Project Architecture Slide Deck"></iframe>
         </div>
@@ -738,13 +735,13 @@
             <dt>Email Pipeline</dt><dd>Mailpit isolated SMTP capture (<code>:1025</code>) and inspection API (<code>:8025</code>)</dd>
           </dl>
 
-          <div class="deck-card-footer" style="margin-top: 10px; justify-content: flex-start;">
-            <div role="group" aria-label="Wireflow Architecture Deck actions" style="display:inline-flex; align-items:stretch; border-radius:999px; overflow:hidden; border:1px solid rgba(151,194,248,0.35); background:rgba(15,23,42,0.75); backdrop-filter:blur(8px);">
-              <button type="button" data-deck-src="decks/wireflow.html" data-deck-title="Wireflow Systems — Architecture Slide Deck" style="appearance:none; border:0; background:transparent; color:#e2e8f0; font-size:0.78rem; font-weight:600; padding:7px 14px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+          <div class="deck-card-footer ls-002">
+            <div class="ls-003" role="group" aria-label="Wireflow Architecture Deck actions">
+              <button class="ls-004" type="button" data-deck-src="decks/wireflow.html" data-deck-title="Wireflow Systems — Architecture Slide Deck">
                 Preview Here
               </button>
-              <span aria-hidden="true" style="width:1px; background:rgba(151,194,248,0.25);"></span>
-              <a href="decks/wireflow.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:#97c2f8; font-size:0.78rem; font-weight:600; padding:7px 14px; display:inline-flex; align-items:center; gap:4px;">
+              <span class="ls-005" aria-hidden="true"></span>
+              <a class="ls-006" href="decks/wireflow.html" target="_blank" rel="noopener noreferrer">
                 New Tab ↗
               </a>
             </div>
@@ -754,43 +751,43 @@
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-1-docker">
           <h2>01 · Docker &amp; Multi-Stage Container Architecture</h2>
 
-          <details style="margin:8px 0 12px;border:1px solid rgba(125,211,252,0.28);border-radius:10px;background:rgba(15,23,42,0.52);padding:8px 12px;">
-            <summary style="cursor:pointer;font-weight:700;font-size:0.86rem;color:#7dd3fc;">Install Docker (Linux · macOS · Windows)</summary>
-            <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:0.82rem;">
+          <details class="docker-install-accordion">
+            <summary class="docker-install-summary">Install Docker (Linux · macOS · Windows)</summary>
+            <div class="docker-install-body">
 
-              <details style="border:1px solid rgba(255,255,255,0.12);border-radius:8px;background:rgba(2,6,23,0.45);padding:6px 10px;">
-                <summary style="cursor:pointer;font-weight:600;color:#86efac;">Linux (Native Engine — choose distro)</summary>
-                <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;">
-                  <details style="padding:4px 8px;border-left:2px solid rgba(134,239,172,0.5);">
-                    <summary style="cursor:pointer;color:#e2e8f0;">Arch / Omarchy</summary>
-                    <p style="margin:4px 0;"><code>sudo pacman -S docker docker-compose docker-buildx</code> · <a href="https://wiki.archlinux.org/title/Docker" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Arch Wiki ↗</a></p>
+              <details class="docker-os-drawer">
+                <summary class="docker-os-summary docker-os-summary--linux">Linux (Native Engine — choose distro)</summary>
+                <div class="docker-distro-list">
+                  <details class="docker-distro-item">
+                    <summary class="docker-distro-summary">Arch / Omarchy</summary>
+                    <p class="docker-distro-copy"><code>sudo pacman -S docker docker-compose docker-buildx</code> · <a class="docker-inline-link" href="https://wiki.archlinux.org/title/Docker" target="_blank" rel="noopener noreferrer">Arch Wiki ↗</a></p>
                   </details>
-                  <details style="padding:4px 8px;border-left:2px solid rgba(134,239,172,0.5);">
-                    <summary style="cursor:pointer;color:#e2e8f0;">Ubuntu / Debian</summary>
-                    <p style="margin:4px 0;">Install <code>docker-ce</code> + <code>docker-compose-plugin</code> via Docker APT repo · <a href="https://docs.docker.com/engine/install/ubuntu/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Ubuntu ↗</a> · <a href="https://docs.docker.com/engine/install/debian/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Debian ↗</a></p>
+                  <details class="docker-distro-item">
+                    <summary class="docker-distro-summary">Ubuntu / Debian</summary>
+                    <p class="docker-distro-copy">Install <code>docker-ce</code> + <code>docker-compose-plugin</code> via Docker APT repo · <a class="docker-inline-link" href="https://docs.docker.com/engine/install/ubuntu/" target="_blank" rel="noopener noreferrer">Ubuntu ↗</a> · <a class="docker-inline-link" href="https://docs.docker.com/engine/install/debian/" target="_blank" rel="noopener noreferrer">Debian ↗</a></p>
                   </details>
-                  <details style="padding:4px 8px;border-left:2px solid rgba(134,239,172,0.5);">
-                    <summary style="cursor:pointer;color:#e2e8f0;">Fedora / RHEL</summary>
-                    <p style="margin:4px 0;">Install <code>docker-ce</code> via DNF repo · <a href="https://docs.docker.com/engine/install/fedora/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Fedora ↗</a> · <a href="https://docs.docker.com/engine/install/rhel/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">RHEL ↗</a></p>
+                  <details class="docker-distro-item">
+                    <summary class="docker-distro-summary">Fedora / RHEL</summary>
+                    <p class="docker-distro-copy">Install <code>docker-ce</code> via DNF repo · <a class="docker-inline-link" href="https://docs.docker.com/engine/install/fedora/" target="_blank" rel="noopener noreferrer">Fedora ↗</a> · <a class="docker-inline-link" href="https://docs.docker.com/engine/install/rhel/" target="_blank" rel="noopener noreferrer">RHEL ↗</a></p>
                   </details>
-                  <details style="padding:4px 8px;border-left:2px solid rgba(134,239,172,0.5);">
-                    <summary style="cursor:pointer;color:#e2e8f0;">Alpine Linux / openSUSE / Rootless</summary>
-                    <p style="margin:4px 0;"><a href="https://wiki.alpinelinux.org/wiki/Docker" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Alpine ↗</a> · <a href="https://en.opensuse.org/Docker" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">openSUSE ↗</a> · <a href="https://docs.docker.com/engine/security/rootless/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Rootless Mode ↗</a> · <a href="https://docs.docker.com/engine/install/binaries/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Static Binaries ↗</a></p>
+                  <details class="docker-distro-item">
+                    <summary class="docker-distro-summary">Alpine Linux / openSUSE / Rootless</summary>
+                    <p class="docker-distro-copy"><a class="docker-inline-link" href="https://wiki.alpinelinux.org/wiki/Docker" target="_blank" rel="noopener noreferrer">Alpine ↗</a> · <a class="docker-inline-link" href="https://en.opensuse.org/Docker" target="_blank" rel="noopener noreferrer">openSUSE ↗</a> · <a class="docker-inline-link" href="https://docs.docker.com/engine/security/rootless/" target="_blank" rel="noopener noreferrer">Rootless Mode ↗</a> · <a class="docker-inline-link" href="https://docs.docker.com/engine/install/binaries/" target="_blank" rel="noopener noreferrer">Static Binaries ↗</a></p>
                   </details>
-                  <div style="margin-top:4px;">
-                    <a href="guides/docker-linux-install.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(134,239,172,0.14);border:1px solid rgba(134,239,172,0.45);color:#86efac;text-decoration:none;font-family:ui-monospace,Consolas,monospace;font-size:0.74rem;">Open In-Depth Linux Docker Guide ↗</a>
+                  <div class="docker-guide-wrap">
+                    <a class="docker-guide-pill" href="guides/docker-linux-install.html" target="_blank" rel="noopener noreferrer">Open In-Depth Linux Docker Guide ↗</a>
                   </div>
                 </div>
               </details>
 
-              <details style="border:1px solid rgba(255,255,255,0.12);border-radius:8px;background:rgba(2,6,23,0.45);padding:6px 10px;">
-                <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">macOS</summary>
-                <p style="margin:5px 0 2px;"><a href="https://docs.docker.com/desktop/setup/install/mac-install/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Download Docker Desktop for Mac (Apple Silicon &amp; Intel) ↗</a></p>
+              <details class="docker-os-drawer">
+                <summary class="docker-os-summary">macOS</summary>
+                <p class="docker-os-copy"><a class="docker-inline-link" href="https://docs.docker.com/desktop/setup/install/mac-install/" target="_blank" rel="noopener noreferrer">Download Docker Desktop for Mac (Apple Silicon &amp; Intel) ↗</a></p>
               </details>
 
-              <details style="border:1px solid rgba(255,255,255,0.12);border-radius:8px;background:rgba(2,6,23,0.45);padding:6px 10px;">
-                <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Windows</summary>
-                <p style="margin:5px 0 2px;"><a href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">Download Docker Desktop for Windows (WSL 2) ↗</a></p>
+              <details class="docker-os-drawer">
+                <summary class="docker-os-summary">Windows</summary>
+                <p class="docker-os-copy"><a class="docker-inline-link" href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank" rel="noopener noreferrer">Download Docker Desktop for Windows (WSL 2) ↗</a></p>
               </details>
 
             </div>
@@ -801,24 +798,24 @@
           <h3>Wireflow Multi-Stage <code>Dockerfile</code> — Stage by Stage</h3>
 
           <p><strong>Stage 1 — <code>base</code> (Shared OS &amp; Node runtime):</strong> Starts from a minimal Alpine Linux + Node 20 image and installs <code>openssl</code> so Prisma and TLS work cleanly.</p>
-          <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 14px; font-size:0.76rem; overflow-x:auto; color:#cbd5e1; line-height:1.5;">FROM node:20-alpine AS base
+          <pre class="report-code report-code--muted docker-code">FROM node:20-alpine AS base
 WORKDIR /app
 RUN apk add --no-cache libc6-compat openssl</pre>
 
           <p><strong>Stage 2 — <code>deps</code> (Cached package install):</strong> Copies only <code>package*.json</code> and installs packages first, so Docker skips re-downloading them whenever only your app code changes.</p>
-          <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 14px; font-size:0.76rem; overflow-x:auto; color:#cbd5e1; line-height:1.5;">FROM base AS deps
+          <pre class="report-code report-code--muted docker-code">FROM base AS deps
 COPY package*.json .npmrc ./
 RUN npm install --legacy-peer-deps</pre>
 
           <p><strong>Stage 3 — <code>builder</code> (Compile &amp; bundle):</strong> Copies your source code, generates the Prisma client, and compiles Next.js into a stripped-down <code>standalone</code> production bundle.</p>
-          <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 14px; font-size:0.76rem; overflow-x:auto; color:#cbd5e1; line-height:1.5;">FROM base AS builder
+          <pre class="report-code report-code--muted docker-code">FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production
 RUN npx prisma generate &amp;&amp; npm run build</pre>
 
           <p><strong>Stage 4 — <code>runner</code> (Minimal non-root runtime):</strong> Copies only the compiled bundle from <code>builder</code> (leaving source code and build tools behind) and runs <code>node server.js</code> as a restricted non-root user (<code>nextjs</code>, UID <code>1001</code>).</p>
-          <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 14px; font-size:0.76rem; overflow-x:auto; color:#cbd5e1; line-height:1.5;">FROM base AS runner
+          <pre class="report-code report-code--muted docker-code">FROM base AS runner
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME="0.0.0.0"
 RUN addgroup --system --gid 1001 nodejs &amp;&amp; adduser --system --uid 1001 nextjs
 COPY --from=builder /app/public ./public
@@ -830,34 +827,34 @@ EXPOSE 3000
 CMD ["node", "server.js"]</pre>
 
           <h3>System Design Trade-Offs: Docker vs. Alternatives</h3>
-          <table style="width:100%; border-collapse:collapse; font-size:0.82rem; margin:10px 0 14px;">
+          <table class="report-table docker-tradeoff-table">
             <thead>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.16); text-align:left; color:#93c5fd;">
-                <th style="padding:8px 10px;">Approach</th>
-                <th style="padding:8px 10px;">Strengths</th>
-                <th style="padding:8px 10px;">Trade-Offs</th>
+              <tr>
+                <th>Approach</th>
+                <th>Strengths</th>
+                <th>Trade-Offs</th>
               </tr>
             </thead>
             <tbody>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                <td style="padding:8px 10px;"><strong>Docker + Compose</strong> <em>(Chosen)</em></td>
-                <td style="padding:8px 10px;">Reproducible multi-service stack (Postgres, Keycloak, Garage S3, Mailpit, Next.js) with isolated networks and zero host pollution.</td>
-                <td style="padding:8px 10px;">Small container daemon/RAM overhead and requires Docker Engine on the host.</td>
-              </tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                <td style="padding:8px 10px;"><strong>Bare-Metal / systemd</strong></td>
-                <td style="padding:8px 10px;">Zero virtualization overhead and direct host filesystem/socket speed.</td>
-                <td style="padding:8px 10px;">Host Node/OpenSSL version drift and manual provisioning for Postgres, Keycloak, and S3.</td>
-              </tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                <td style="padding:8px 10px;"><strong>Full VMs (KVM / EC2)</strong></td>
-                <td style="padding:8px 10px;">Strongest kernel/hypervisor isolation boundary across tenants.</td>
-                <td style="padding:8px 10px;">Multi-gigabyte guest OS images, slower boot times, and heavier RAM footprint.</td>
+              <tr>
+                <td><strong>Docker + Compose</strong> <em>(Chosen)</em></td>
+                <td>Reproducible multi-service stack (Postgres, Keycloak, Garage S3, Mailpit, Next.js) with isolated networks and zero host pollution.</td>
+                <td>Small container daemon/RAM overhead and requires Docker Engine on the host.</td>
               </tr>
               <tr>
-                <td style="padding:8px 10px;"><strong>Serverless (Vercel / Lambda)</strong></td>
-                <td style="padding:8px 10px;">Zero server maintenance and automatic per-request scaling.</td>
-                <td style="padding:8px 10px;">Cannot co-host stateful Keycloak, Garage S3, or local PostgreSQL inside one self-contained stack.</td>
+                <td><strong>Bare-Metal / systemd</strong></td>
+                <td>Zero virtualization overhead and direct host filesystem/socket speed.</td>
+                <td>Host Node/OpenSSL version drift and manual provisioning for Postgres, Keycloak, and S3.</td>
+              </tr>
+              <tr>
+                <td><strong>Full VMs (KVM / EC2)</strong></td>
+                <td>Strongest kernel/hypervisor isolation boundary across tenants.</td>
+                <td>Multi-gigabyte guest OS images, slower boot times, and heavier RAM footprint.</td>
+              </tr>
+              <tr>
+                <td><strong>Serverless (Vercel / Lambda)</strong></td>
+                <td>Zero server maintenance and automatic per-request scaling.</td>
+                <td>Cannot co-host stateful Keycloak, Garage S3, or local PostgreSQL inside one self-contained stack.</td>
               </tr>
             </tbody>
           </table>
@@ -869,7 +866,7 @@ CMD ["node", "server.js"]</pre>
           <ul>
             <li>
               <strong>Schema Design &amp; Guardrails:</strong> Defined optional <code>keycloakSub</code> on <code>User</code> for SSO linking, <code>AssetRef</code> for Garage S3 object metadata with cascading deletes, and <code>ConsumedPkceAttempt</code> with a unique <code>keyHash</code> index to block replayed OAuth callbacks at the database level.
-              <div style="margin-top: 8px;">
+              <div class="ls-007">
                 <button type="button" class="wireflow-tab-btn is-active" data-open-deck-tile="6">Open Schema Deep-Dive &amp; Code →</button>
               </div>
             </li>
@@ -885,7 +882,7 @@ CMD ["node", "server.js"]</pre>
         </div>
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-2">
-          <h2>02 · OIDC / PKCE &amp; Encrypted Sessions</h2>
+          <h2>03 · OIDC / PKCE &amp; Encrypted Sessions</h2>
           <p><strong>Report Summary:</strong> Instead of trusting client-side user switchers or storing raw tokens in <code>localStorage</code>, Wireflow authenticates users through Keycloak using OAuth 2.1 Authorization Code + PKCE (<code>S256</code>) and seals session state inside encrypted <code>__Host-</code> cookies.</p>
           <ul>
             <li><strong>Cryptographic Boundaries:</strong> Verified asymmetric <code>RS256</code> JWTs with <code>jose</code> (pinned <code>requiredClaims: ["exp", "sub"]</code> + <code>nonce</code> binding), scoped role extraction strictly to <code>resource_access[clientId].roles</code>, and encrypted session cookies using <code>A256GCM</code> JWE with <code>requiredClaims: ["exp"]</code>.</li>
@@ -902,7 +899,7 @@ CMD ["node", "server.js"]</pre>
         </div>
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-3">
-          <h2>03 · RBAC &amp; Self-Contained Garage Storage</h2>
+          <h2>04 · RBAC &amp; Self-Contained Garage Storage</h2>
           <p><strong>Report Summary:</strong> Document permissions and binary file uploads are enforced on the server before any database mutation or storage URL is signed. Because Wireflow runs as a self-contained Docker stack without AWS (and MinIO Community Edition was archived in 2026), we use a lightweight self-hosted <strong>Garage</strong> S3 container with HMAC-signed capability URLs.</p>
           <ul>
             <li><strong>Document Authorization Policy:</strong> Centralized <code>read</code>, <code>edit</code>, <code>delete</code>, and <code>share</code> checks in <code>document-authz.ts</code>, enforcing <code>OWNER</code>, <code>wireflow-admin</code> override, <code>EDITOR</code> write access, and <code>VIEWER</code> read-only access.</li>
@@ -918,7 +915,7 @@ CMD ["node", "server.js"]</pre>
         </div>
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-4">
-          <h2>04 · Parallel Isolated Vitest Suite</h2>
+          <h2>05 · Parallel Isolated Vitest Suite</h2>
           <p><strong>Report Summary:</strong> Testing against a real PostgreSQL container eliminates mock drift, but parallel test files sharing one schema will collide. We built a Vitest <code>globalSetup</code> harness that provisions a dedicated pool of 8 pre-pushed schemas inside a separate <code>wireflow_test</code> database.</p>
           <ul>
             <li><strong>Deterministic Worker Isolation:</strong> <code>global-setup.ts</code> pushes the Prisma schema once per worker slot (<code>vitest_worker_1..8</code>) before tests start and drops all test schemas on teardown. Capping <code>maxWorkers: 8</code> and mapping numeric <code>VITEST_WORKER_ID</code> directly guarantees zero cross-file collisions.</li>
@@ -1012,7 +1009,7 @@ CMD ["node", "server.js"]</pre>
               <strong>PKCE &amp; Role Mapping:</strong> Planned S256 PKCE challenges (<em>oidc-pkce.ts</em>) so intercepted login codes cannot be exchanged, plus consistent Keycloak role/claim normalization (<em>keycloak-claims.ts</em>) so both apps read permissions the same way.<br />
               <strong>Token Checks &amp; Cookies:</strong> Planned asymmetric JWT verification (<em>jose-session.ts</em>) to confirm tokens truly came from Keycloak, paired with encrypted, host-only cookies (<em>session-cookie.ts</em>) so raw tokens and personal info stay out of browser storage.<br />
               <strong>Callback Safety &amp; Linking:</strong> Planned strict callback validation (<em>pkce-callback.ts</em>), Postgres-backed one-time replay blocking (<em>prisma-pkce-replay-store.ts</em>), bounded token-exchange timeouts (<em>pkce-token-callback.ts</em>) to avoid hanging logins, and verified-email account provisioning/linking (<em>provision-keycloak-user.ts</em>, <em>session-route.ts</em>, <em>route.ts</em>, <em>handlers.ts</em>) so accounts are never hijacked or duplicated.
-              <div style="margin-top: 8px;">
+              <div class="ls-007">
                 <button type="button" class="wireflow-tab-btn is-active" data-open-deck-tile="7">Open Keycloak &amp; OIDC Deep-Dive →</button>
               </div>
               <time class="sdlc-entry-date" datetime="2026-12-11">2026-12-11</time>
@@ -1034,13 +1031,13 @@ CMD ["node", "server.js"]</pre>
           <p>Wireflow Systems aligns its engineering, authentication, transport, and SDLC practices with these practical NIST publications. Rather than bloating AI agent skills with full PDFs, only the high-signal code-level rules live inside the global <code>nist-800-171-web-security</code> skill—while the complete 17-family mapping lives in <code>wireflow-systems/docs/NIST_800_171_REV3.md</code>.</p>
 
           <dl class="bio-specs">
-            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r3.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-171 Rev. 3 (PDF) ↗</a></dt><dd><strong>Primary Baseline (May 2024):</strong> 17 control families, 97 requirements (including new Rev. 3 families <em>PL</em>, <em>SA</em>, and <em>SR</em>) guiding access control, audit logging, encryption, integrity, and supply chain hygiene.</dd>
-            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-63B (PDF) ↗</a></dt><dd><strong>Digital Identity &amp; Auth:</strong> Directly governs our Keycloak login layer—phishing-resistant MFA (WebAuthn/FIDO2), password length over arbitrary complexity, brute-force rate limiting, and absolute + idle session timeouts.</dd>
-            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-52 Rev. 2 (PDF) ↗</a></dt><dd><strong>TLS Implementations:</strong> Directly governs our local <code>mkcert</code> HTTPS plan—enforcing TLS 1.3, rejecting TLS 1.0/1.1 and weak ciphers, and sending HSTS headers.</dd>
-            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-218 SSDF (PDF) ↗</a></dt><dd><strong>Secure SDLC Framework:</strong> Maps directly to our workflow—protecting Git history, pinning dependencies, writing negative security tests, fixing root causes, and logging lessons learned.</dd>
-            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171Ar3.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-171A Rev. 3 (PDF) ↗</a></dt><dd><strong>Assessment Procedures:</strong> Companion guide showing <em>how to verify</em> each 800-171 Rev. 3 control—pairs naturally with our automated Vitest security suites.</dd>
-            <dt><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-92 (PDF) ↗</a></dt><dd><strong>Log Management:</strong> Practical blueprint for our planned append-only <code>AuditEvent</code> table in PostgreSQL (logins, failures, role changes, deletes) without ever storing secrets or raw tokens.</dd>
-            <dt><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">SP 800-53 Rev. 5 (PDF) ↗</a></dt><dd><strong>Reference Only:</strong> The giant master control catalog that 800-171 Rev. 3 derives from—useful for occasional lookup, intentionally kept out of day-to-day AI skills.</dd>
+            <dt><a class="ls-008" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r3.pdf" target="_blank" rel="noopener noreferrer">SP 800-171 Rev. 3 (PDF) ↗</a></dt><dd><strong>Primary Baseline (May 2024):</strong> 17 control families, 97 requirements (including new Rev. 3 families <em>PL</em>, <em>SA</em>, and <em>SR</em>) guiding access control, audit logging, encryption, integrity, and supply chain hygiene.</dd>
+            <dt><a class="ls-008" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf" target="_blank" rel="noopener noreferrer">SP 800-63B (PDF) ↗</a></dt><dd><strong>Digital Identity &amp; Auth:</strong> Directly governs our Keycloak login layer—phishing-resistant MFA (WebAuthn/FIDO2), password length over arbitrary complexity, brute-force rate limiting, and absolute + idle session timeouts.</dd>
+            <dt><a class="ls-008" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf" target="_blank" rel="noopener noreferrer">SP 800-52 Rev. 2 (PDF) ↗</a></dt><dd><strong>TLS Implementations:</strong> Directly governs our local <code>mkcert</code> HTTPS plan—enforcing TLS 1.3, rejecting TLS 1.0/1.1 and weak ciphers, and sending HSTS headers.</dd>
+            <dt><a class="ls-008" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf" target="_blank" rel="noopener noreferrer">SP 800-218 SSDF (PDF) ↗</a></dt><dd><strong>Secure SDLC Framework:</strong> Maps directly to our workflow—protecting Git history, pinning dependencies, writing negative security tests, fixing root causes, and logging lessons learned.</dd>
+            <dt><a class="ls-008" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171Ar3.pdf" target="_blank" rel="noopener noreferrer">SP 800-171A Rev. 3 (PDF) ↗</a></dt><dd><strong>Assessment Procedures:</strong> Companion guide showing <em>how to verify</em> each 800-171 Rev. 3 control—pairs naturally with our automated Vitest security suites.</dd>
+            <dt><a class="ls-008" href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf" target="_blank" rel="noopener noreferrer">SP 800-92 (PDF) ↗</a></dt><dd><strong>Log Management:</strong> Practical blueprint for our planned append-only <code>AuditEvent</code> table in PostgreSQL (logins, failures, role changes, deletes) without ever storing secrets or raw tokens.</dd>
+            <dt><a class="ls-008" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf" target="_blank" rel="noopener noreferrer">SP 800-53 Rev. 5 (PDF) ↗</a></dt><dd><strong>Reference Only:</strong> The giant master control catalog that 800-171 Rev. 3 derives from—useful for occasional lookup, intentionally kept out of day-to-day AI skills.</dd>
           </dl>
 
           <h2>Initial Organization-Defined Parameters (ODPs)</h2>
@@ -1126,7 +1123,7 @@ CMD ["node", "server.js"]</pre>
             <dt>@@index([expiresAt])</dt><dd>A database index on the expiration timestamp so cleanup queries can delete expired rows quickly without scanning the whole table.</dd>
             <dt>P2002</dt><dd>Prisma's error code when PostgreSQL rejects a duplicate value in a <code>@unique</code> column.</dd>
           </dl>
-          <div style="margin-top: 12px;">
+          <div class="ls-009">
             <button type="button" class="game-btn" data-open-deck-tile="5">← Back to Wireflow</button>
           </div>
         </div>
@@ -1144,7 +1141,7 @@ CMD ["node", "server.js"]</pre>
         <button type="button" class="vtab-btn is-active" data-target="5">Wireflow</button>
       </nav>
       <section class="deck-body">
-        <div style="width: 100%; max-width: 72ch; margin: 0 auto 10px;">
+        <div class="ls-010">
           <button type="button" class="game-btn" data-open-deck-tile="5">← Back</button>
         </div>
         <div class="article-meta">
@@ -1203,7 +1200,7 @@ CMD ["node", "server.js"]</pre>
             <dt>__Host- Cookie &amp; A256GCM</dt><dd>A host-locked, <code>HttpOnly</code>, <code>Secure</code> browser cookie holding AES-256-GCM encrypted session claims that JavaScript cannot read or tamper with.</dd>
             <dt>email_verified</dt><dd>Keycloak's flag confirming the user proved ownership of their email address—required before linking to an existing local account.</dd>
           </dl>
-          <div style="margin-top: 12px;">
+          <div class="ls-009">
             <button type="button" class="game-btn" data-open-deck-tile="5">← Back to Wireflow</button>
           </div>
         </div>
@@ -1244,18 +1241,18 @@ CMD ["node", "server.js"]</pre>
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
           </button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Active Workspace">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills">
             <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg>
           </button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Archive &amp; History">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg>
           </button>
         </div>
-        <span class="game-badge" style="color: #93c5fd;">C++ Memory</span>
-        <span class="game-controls-hint" id="cppStepDesc" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">std::vector&lt;uint8_t&gt; + std::unique_ptr&lt;Packet&gt;</span>
+        <span class="game-badge ls-011">C++ Memory</span>
+        <span class="game-controls-hint ls-012" id="cppStepDesc">std::vector&lt;uint8_t&gt; + std::unique_ptr&lt;Packet&gt;</span>
       </div>
       <div class="game-stats">
         <button type="button" class="game-btn" id="cppRunScaleBtn">Run Scale Burst</button>
@@ -1307,9 +1304,9 @@ CMD ["node", "server.js"]</pre>
             <div class="cpp-var-row"><span>buf.elements</span><strong id="cppStackElems">0 × 1B</strong></div>
             <div class="cpp-var-row"><span>pkt (unique_ptr)</span><strong id="cppUniquePtr">nullptr</strong></div>
           </div>
-          <div class="cpp-heap-card" id="cppHeapBox" style="flex-direction:column; align-items:stretch; gap:4px;">
+          <div class="cpp-heap-card ls-013" id="cppHeapBox">
             <div class="cpp-var-row"><span>Heap Buffer (<span id="cppHeapAddr">0x55a000</span>)</span><strong id="cppHeapState">empty</strong></div>
-            <div class="cpp-cap-bar-wrap"><div class="cpp-cap-bar-fill" id="cppCapBar" style="width:0%"></div></div>
+            <div class="cpp-cap-bar-wrap"><div class="cpp-cap-bar-fill" id="cppCapBar"></div></div>
           </div>
           <div class="cpp-metrics-row">
             <div class="cpp-metric">Reallocs<strong id="cppReallocs">0</strong></div>
@@ -1326,11 +1323,11 @@ CMD ["node", "server.js"]</pre>
           </div>
           <div class="cpp-byte-rows" id="cppByteRows"></div>
           <div class="cpp-byte-legend">
-            <span class="cpp-legend-item"><i class="cpp-legend-dot" style="background:#60a5fa;"></i>Stack</span>
-            <span class="cpp-legend-item"><i class="cpp-legend-dot" style="background:#86efac;"></i>Used</span>
-            <span class="cpp-legend-item"><i class="cpp-legend-dot" style="border:1px solid rgba(134,239,172,0.5);"></i>Reserved</span>
-            <span class="cpp-legend-item"><i class="cpp-legend-dot" style="background:rgba(239,68,68,0.35);border:1px dashed #f87171;"></i>Freed</span>
-            <span class="cpp-legend-item"><i class="cpp-legend-dot" style="background:#fdba74;"></i>Packet</span>
+            <span class="cpp-legend-item"><i class="cpp-legend-dot ls-014"></i>Stack</span>
+            <span class="cpp-legend-item"><i class="cpp-legend-dot ls-015"></i>Used</span>
+            <span class="cpp-legend-item"><i class="cpp-legend-dot ls-016"></i>Reserved</span>
+            <span class="cpp-legend-item"><i class="cpp-legend-dot ls-017"></i>Freed</span>
+            <span class="cpp-legend-item"><i class="cpp-legend-dot ls-018"></i>Packet</span>
           </div>
         </div>
       </div>
@@ -1371,7 +1368,7 @@ CMD ["node", "server.js"]</pre>
 
   <!-- 9. DNS SERVER & CLIENT-SERVER ANIMATION APP -->
   <section class="dns-section is-hidden" id="dnsAppSection" aria-label="DNS Server Visualizer">
-    <div class="cpp-bg-orb" aria-hidden="true" style="background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(212,140,98,0.42) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(212,140,98,0.34) 0%, rgba(56,30,18,0.48) 60%, rgba(13,18,22,0.8) 100%);">
+    <div class="cpp-bg-orb cpp-bg-orb--dns" aria-hidden="true">
       <span class="cpp-bg-orb-ring"></span>
       <span class="cpp-bg-orb-title">DNS SRV</span>
     </div>
@@ -1379,17 +1376,17 @@ CMD ["node", "server.js"]</pre>
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
           </button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn Profile">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills">
             <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
           </button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub Profile">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github">
             <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
           </button>
         </div>
-        <span class="game-badge" style="color: #fdba74;">DNS Server (UDP :53)</span>
+        <span class="game-badge ls-019">DNS Server (UDP :53)</span>
         <span class="game-controls-hint" id="dnsStatusDesc">Ready — send a recursive DNS lookup from a client</span>
       </div>
       <div class="game-stats">
@@ -1399,7 +1396,7 @@ CMD ["node", "server.js"]</pre>
       </div>
     </div>
 
-    <div class="cpp-pane" style="position:relative; z-index:2; width: min(980px, calc(100% - 48px)); margin: 12px auto 32px; padding: 24px 28px; display:flex; flex-direction:column; gap:16px;">
+    <div class="cpp-pane ls-020">
       <div class="wireflow-tabs" role="tablist" aria-label="DNS Server tabs">
         <button type="button" class="wireflow-tab-btn is-active" role="tab" aria-selected="true" data-dns-tab="report">DNS Resolution Report</button>
         <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-dns-tab="visualizer">Interactive Visualizer</button>
@@ -1407,12 +1404,12 @@ CMD ["node", "server.js"]</pre>
 
       <!-- Tab 1: DNS Resolution Report -->
       <div class="writing-area wireflow-tab-panel is-active" data-dns-panel="report">
-        <h2 style="margin-top:0;">How DNS Resolution Works (UDP/TCP :53)</h2>
+        <h2 class="ls-021">How DNS Resolution Works (UDP/TCP :53)</h2>
         <p>The <strong>Domain Name System (DNS)</strong> translates hostnames into network records using a 12-byte binary header (RFC 1035) and length-prefixed labels over <code>UDP :53</code>. Below is a byte-level walkthrough of a cold lookup for <code>api.wireflow.dev</code> (<code>A</code> record).</p>
 
-        <h3 style="color:#fdba74; margin-top:16px;">1. Outgoing Fictitious Query Packet (Stub → Resolver)</h3>
+        <h3 class="ls-022">1. Outgoing Fictitious Query Packet (Stub → Resolver)</h3>
         <p>Client <code>192.168.1.42:51842</code> misses its local browser cache, <code>/etc/hosts</code>, and OS stub cache, so it sends a <strong>36-byte DNS payload</strong> inside a <code>UDP :53</code> datagram to recursive resolver <code>1.1.1.1:53</code>:</p>
-        <pre style="font-size:0.78rem; line-height:1.5; overflow-x:auto;"><code>Header (12 bytes):  a4 1f  01 00  00 01  00 00  00 00  00 00
+        <pre class="ls-023"><code>Header (12 bytes):  a4 1f  01 00  00 01  00 00  00 00  00 00
   ├─ ID      = 0xa41f        (random 16-bit TxID; matched on reply to stop spoofing)
   ├─ Flags   = 0x0100        (QR=0 Query, Opcode=0 STD, TC=0, RD=1 Recursion Desired)
   └─ Counts  = QD:1  AN:0  NS:0  AR:0
@@ -1422,23 +1419,23 @@ Question (24 bytes):
   ├─ QTYPE   = 0x0001        (A — IPv4 host address)
   └─ QCLASS  = 0x0001        (IN — Internet)</code></pre>
 
-        <h3 style="color:#fdba74; margin-top:16px;">2. Iterative Hop-by-Hop Resolution (Cache Miss)</h3>
-        <ol style="line-height:1.65;">
+        <h3 class="ls-022">2. Iterative Hop-by-Hop Resolution (Cache Miss)</h3>
+        <ol class="ls-024">
           <li><strong>Resolver → Root (<code>198.41.0.4:53</code>, <code>RD=0</code>):</strong> On a cache miss, <code>1.1.1.1</code> strips <code>RD=1</code> (<code>Flags=0x0000</code>) and queries <code>a.root-servers.net</code>. Root replies with <code>ANCOUNT=0</code> and a referral (<code>NSCOUNT=4</code>) to the <code>.dev</code> TLD nameservers, plus glue <code>A</code> records in <code>ARCOUNT=4</code> so the resolver knows their IPs immediately.</li>
           <li><strong>Resolver → <code>.dev</code> TLD (<code>216.239.32.10:53</code>, <code>RD=0</code>):</strong> The <code>.dev</code> TLD server replies with <code>NSCOUNT=1</code> delegating <code>wireflow.dev</code> to <code>ns1.wireflow-dns.net</code> and an Additional glue record <code>203.0.113.53</code>.</li>
           <li><strong>Resolver → Authoritative NS (<code>203.0.113.53:53</code>, <code>RD=0</code>):</strong> The authoritative server responds with <code>Flags=0x8400</code> (<code>QR=1</code> Response, <code>AA=1</code> Authoritative Answer, <code>RCODE=0</code> <code>NOERROR</code>) and <code>ANCOUNT=1</code>.</li>
           <li><strong>Cache &amp; Client Reply:</strong> <code>1.1.1.1</code> caches the record for its <code>TTL</code> (300s) and returns the final packet to <code>192.168.1.42:51842</code> with <code>Flags=0x8180</code> (<code>QR=1, RD=1, RA=1</code>).</li>
         </ol>
 
-        <h3 style="color:#fdba74; margin-top:16px;">3. Decoded Final Response &amp; Name Compression</h3>
-        <pre style="font-size:0.78rem; line-height:1.5; overflow-x:auto;"><code>Header (12 bytes):  a4 1f  81 80  00 01  00 01  00 00  00 00
+        <h3 class="ls-022">3. Decoded Final Response &amp; Name Compression</h3>
+        <pre class="ls-023"><code>Header (12 bytes):  a4 1f  81 80  00 01  00 01  00 00  00 00
 Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
   ├─ NAME     = 0xc00c       (2-byte compression pointer → offset 12: "api.wireflow.dev")
   ├─ TYPE/CLS = 0x0001/0001  (A / IN)
   ├─ TTL      = 0x0000012c   (300 seconds remaining in resolver cache)
   └─ RDLENGTH = 4  → RDATA   = cb 00 71 2a  (203.0.113.42)</code></pre>
 
-        <h3 style="color:#fdba74; margin-top:16px;">4. Common Record Types &amp; Transport Trade-Offs</h3>
+        <h3 class="ls-022">4. Common Record Types &amp; Transport Trade-Offs</h3>
         <dl class="bio-specs">
           <dt>A / AAAA</dt><dd>Maps a hostname to a 32-bit IPv4 (<code>A</code>) or 128-bit IPv6 (<code>AAAA</code>) address.</dd>
           <dt>CNAME</dt><dd>Canonical Name alias pointing one hostname to another (e.g., <code>www.wireflow.dev → api.wireflow.dev</code>).</dd>
@@ -1452,8 +1449,8 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
 
       <!-- Tab 2: Interactive Visualizer -->
       <div class="wireflow-tab-panel" data-dns-panel="visualizer">
-        <div class="dns-main-box" style="width:100%; min-height:380px;">
-          <canvas id="dnsCanvas" data-canvas="dns" style="min-height:340px;"></canvas>
+        <div class="dns-main-box ls-025">
+          <canvas class="ls-026" id="dnsCanvas" data-canvas="dns"></canvas>
           <div class="dns-controls-col">
             <div class="cpp-pane-title"><span>DNS Query &amp; Wire Inspector</span></div>
             <div class="cpp-scale-row" aria-label="DNS record type selector">
@@ -1467,15 +1464,15 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
               <input type="text" class="dns-input" id="dnsQueryInput" value="api.wireflow.local" aria-label="Domain to resolve" />
               <button type="button" class="game-btn" id="dnsResolveBtn">Resolve</button>
             </div>
-            <div class="cpp-frame-card" id="dnsPacketBox" style="padding:7px 10px;">
+            <div class="cpp-frame-card ls-027" id="dnsPacketBox">
               <div class="cpp-var-row"><span>TxID / Flags</span><strong id="dnsPktFlags">0x0000 • IDLE</strong></div>
               <div class="cpp-var-row"><span>UDP :53 Wire / RTT</span><strong id="dnsPktWire">0B → 0B • 0.0ms</strong></div>
             </div>
             <div class="dns-zone-list" id="dnsZoneList"></div>
           </div>
         </div>
-        <div class="cpp-lesson-pane" id="dnsLessonPane" aria-live="polite" style="width:100%; margin-top:12px;">
-          <span class="cpp-lesson-badge" style="color:#fdba74;border-color:rgba(212,140,98,0.4);background:rgba(212,140,98,0.16);">DNS Protocol</span>
+        <div class="cpp-lesson-pane ls-028" id="dnsLessonPane" aria-live="polite">
+          <span class="cpp-lesson-badge ls-029">DNS Protocol</span>
           <div class="cpp-lesson-text" id="dnsLessonText"><strong>How DNS Works:</strong> A client sends a <code>UDP :53</code> query to a Recursive Resolver. On a cache miss, the resolver walks <code>Root (.) → TLD → Authoritative NS</code> and caches the resulting <code>A</code> record for its <code>TTL</code> seconds.</div>
         </div>
       </div>
@@ -1484,18 +1481,18 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
 
   <!-- 10. RBAC / IDP & STD::UNORDERED_MAP VISUALIZER -->
   <section class="dns-section is-hidden" id="rbacAppSection" aria-label="RBAC and IdP Visualizer">
-    <div class="cpp-bg-orb" aria-hidden="true" style="background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(167,139,250,0.4) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(129,140,248,0.34) 0%, rgba(44,36,78,0.52) 60%, rgba(13,18,22,0.82) 100%);">
+    <div class="cpp-bg-orb cpp-bg-orb--rbac" aria-hidden="true">
       <span class="cpp-bg-orb-ring"></span>
       <span class="cpp-bg-orb-title">RBAC IDP</span>
     </div>
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <span class="game-badge" style="color:#c4b5fd;">RBAC / IdP — std::unordered_map</span>
+        <span class="game-badge ls-030">RBAC / IdP — std::unordered_map</span>
         <span class="game-controls-hint" id="rbacStatusDesc">Select a Role &amp; Endpoint, then send an OIDC/JWT request</span>
       </div>
       <div class="game-stats">
@@ -1518,7 +1515,7 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
           <button type="button" class="cpp-scale-btn rbac-act-btn" data-act="POST /docs">POST /docs</button>
           <button type="button" class="cpp-scale-btn rbac-act-btn" data-act="DELETE /users">DEL /users</button>
         </div>
-        <div class="cpp-frame-card" style="padding:7px 10px;">
+        <div class="cpp-frame-card ls-027">
           <div class="cpp-var-row"><span>std::hash(sub) % 8</span><strong id="rbacBucketInfo">Bucket #3 • O(1)</strong></div>
           <div class="cpp-var-row"><span>Auth Result</span><strong id="rbacResult">READY</strong></div>
         </div>
@@ -1526,25 +1523,25 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
       </div>
     </div>
     <div class="cpp-lesson-pane">
-      <span class="cpp-lesson-badge" style="color:#c4b5fd;border-color:rgba(167,139,250,0.4);background:rgba(167,139,250,0.16);">RBAC &amp; IdP</span>
+      <span class="cpp-lesson-badge ls-031">RBAC &amp; IdP</span>
       <div class="cpp-lesson-text" id="rbacLessonText"><strong>O(1) Access Control:</strong> An IdP signs a JWT (OIDC/PKCE) with your <code>sub</code> &amp; <code>role</code>. The API hashes <code>sub</code> into a <code>std::unordered_map</code> bucket in <code>O(1)</code> to enforce least-privilege RBAC before touching any database.</div>
     </div>
   </section>
 
   <!-- 11. TLS 1.3 HANDSHAKE & SESSION RESUMPTION -->
   <section class="dns-section is-hidden" id="tlsAppSection" aria-label="TLS 1.3 Visualizer">
-    <div class="cpp-bg-orb" aria-hidden="true" style="background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(45,212,191,0.4) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(56,189,248,0.34) 0%, rgba(20,62,68,0.52) 60%, rgba(13,18,22,0.82) 100%);">
+    <div class="cpp-bg-orb cpp-bg-orb--tls" aria-hidden="true">
       <span class="cpp-bg-orb-ring"></span>
       <span class="cpp-bg-orb-title">TLS 1.3</span>
     </div>
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <span class="game-badge" style="color:#5eead4;">TLS 1.3 — Handshake &amp; Framing</span>
+        <span class="game-badge ls-032">TLS 1.3 — Handshake &amp; Framing</span>
         <span class="game-controls-hint" id="tlsStatusDesc">Ready — run a 1-RTT Handshake or 0-RTT PSK Resumption</span>
       </div>
       <div class="game-stats">
@@ -1560,7 +1557,7 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
           <button type="button" class="cpp-scale-btn tls-mode-btn is-active" data-mode="1rtt">Full 1-RTT (ECDHE)</button>
           <button type="button" class="cpp-scale-btn tls-mode-btn" data-mode="0rtt">0-RTT Resumption (PSK)</button>
         </div>
-        <div class="cpp-frame-card" style="padding:8px 10px;">
+        <div class="cpp-frame-card ls-033">
           <div class="cpp-var-row"><span>Cipher Suite</span><strong>TLS_AES_256_GCM_SHA384</strong></div>
           <div class="cpp-var-row"><span>Key Exchange</span><strong id="tlsKex">X25519 (Forward Secrecy)</strong></div>
           <div class="cpp-var-row"><span>Handshake RTT</span><strong id="tlsRtt">1 RTT (~22ms)</strong></div>
@@ -1569,25 +1566,25 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
       </div>
     </div>
     <div class="cpp-lesson-pane">
-      <span class="cpp-lesson-badge" style="color:#5eead4;border-color:rgba(45,212,191,0.4);background:rgba(45,212,191,0.16);">TLS 1.3</span>
+      <span class="cpp-lesson-badge ls-034">TLS 1.3</span>
       <div class="cpp-lesson-text" id="tlsLessonText"><strong>Why TLS 1.3 is Faster:</strong> TLS 1.2 needed 2 RTTs before sending data. TLS 1.3 sends <code>ClientHello + X25519 KeyShare</code> together in <strong>1 RTT</strong> (or <strong>0 RTT</strong> with a cached PSK ticket) while encrypting certificates and headers.</div>
     </div>
   </section>
 
   <!-- 12. C++ CONCURRENCY (DATA RACE VS MUTEX VS ATOMIC) -->
   <section class="dns-section is-hidden" id="threadsAppSection" data-component="visualizer" data-entity="interactive-demo" data-variant="threads" aria-label="C++ Concurrency Visualizer">
-    <div class="cpp-bg-orb" aria-hidden="true" style="background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(250,204,21,0.36) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(234,179,8,0.34) 0%, rgba(74,56,20,0.52) 60%, rgba(13,18,22,0.82) 100%);">
+    <div class="cpp-bg-orb cpp-bg-orb--threads" aria-hidden="true">
       <span class="cpp-bg-orb-ring"></span>
       <span class="cpp-bg-orb-title">THREADS</span>
     </div>
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <span class="game-badge" style="color:#fde047;">C++ Concurrency — std::thread</span>
+        <span class="game-badge ls-035">C++ Concurrency — std::thread</span>
       </div>
     </div>
     <div class="dns-main-box">
@@ -1613,13 +1610,13 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
         <div class="cpp-metrics-row">
           <div class="cpp-metric">Expected Writes<strong id="thrExpected">0</strong></div>
           <div class="cpp-metric">Actual Heap Value<strong id="thrActual">0</strong></div>
-          <div class="cpp-metric">Lost Updates<strong id="thrLost" style="color:#ef4444;">0</strong></div>
+          <div class="cpp-metric">Lost Updates<strong class="ls-036" id="thrLost">0</strong></div>
           <div class="cpp-metric">Lock Stalls<strong id="thrStalls">0</strong></div>
         </div>
       </div>
     </div>
     <div class="cpp-lesson-pane">
-      <span class="cpp-lesson-badge" style="color:#fde047;border-color:rgba(250,204,21,0.4);background:rgba(250,204,21,0.14);">Concurrency</span>
+      <span class="cpp-lesson-badge ls-037">Concurrency</span>
       <div class="cpp-lesson-text" id="threadsLessonText"><strong>Data Race vs. Synchronization:</strong> When 3 <code>std::thread</code> workers read-modify-write the same Heap address without locking, updates overwrite each other. <code>std::mutex</code> serializes access (safe, with stalls); <code>std::atomic</code> uses CPU hardware CAS instructions (safe &amp; lock-free).</div>
     </div>
   </section>
@@ -1629,11 +1626,11 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <span class="game-badge" style="color:#a3e635;">Linux — POSIX Permissions &amp; Octal Mode</span>
+        <span class="game-badge ls-038">Linux — POSIX Permissions &amp; Octal Mode</span>
       </div>
       <button type="button" class="game-btn" id="linuxPermsMinimizeBtn">○ Minimize</button>
     </div>
@@ -1680,46 +1677,46 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
         </div>
       </div>
       <div class="cpp-metrics-row">
-        <div class="cpp-metric">Octal Mode<strong id="permOctalOut" style="color:#a3e635;">0755</strong></div>
+        <div class="cpp-metric">Octal Mode<strong class="ls-038" id="permOctalOut">0755</strong></div>
         <div class="cpp-metric">Symbolic<strong id="permSymbolicOut">-rwxr-xr-x</strong></div>
         <div class="cpp-metric">Command<strong id="permCmdOut">chmod 0755 app</strong></div>
         <div class="cpp-metric">umask 022 Dir<strong id="permUmaskOut">0755</strong></div>
       </div>
     </div>
     <div class="cpp-lesson-pane">
-      <span class="cpp-lesson-badge" style="color:#a3e635;border-color:rgba(163,230,53,0.4);background:rgba(163,230,53,0.14);">POSIX Security</span>
+      <span class="cpp-lesson-badge ls-039">POSIX Security</span>
       <div class="cpp-lesson-text" id="linuxPermsLesson"><strong>Least Privilege:</strong> Use <code>0600</code> for private SSH keys/secrets, <code>0755</code> for executables, and <code>1777</code> (Sticky Bit) on shared temp directories so users can only delete their own files.</div>
     </div>
-    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span class="cpp-lesson-badge" style="color:#60a5fa;border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.14);">Kernel Space VFS</span>
-        <strong style="color:#f8fafc;font-size:0.84rem;">How the Linux Kernel Blocks Modifying Another User's File (<code>fs/inode.c</code> &amp; <code>fs/namei.c</code>)</strong>
+    <div class="cpp-lesson-pane ls-040">
+      <div class="ls-041">
+        <span class="cpp-lesson-badge ls-042">Kernel Space VFS</span>
+        <strong class="ls-043">How the Linux Kernel Blocks Modifying Another User's File (<code>fs/inode.c</code> &amp; <code>fs/namei.c</code>)</strong>
       </div>
-      <div class="linux-proc-log" style="min-height:auto;max-height:none;color:#a3e635;">/* fs/inode.c — inode_owner_or_capable(): checks file ownership vs current_fsuid() */
+      <div class="linux-proc-log ls-044">/* fs/inode.c — inode_owner_or_capable(): checks file ownership vs current_fsuid() */
 vfsuid = i_uid_into_vfsuid(idmap, inode);
 if (vfsuid_eq_kuid(vfsuid, current_fsuid()))
     return true;
 if (capable_wrt_inode_uidgid(idmap, inode, CAP_FOWNER))
     return true;
 return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */</div>
-      <div class="cpp-lesson-text" style="font-size:0.78rem;">
+      <div class="cpp-lesson-text ls-045">
         <strong>Why the OS refuses non-owner modifications:</strong> Every syscall that alters a file (<code>open(O_WRONLY)</code>, <code>chmod</code>, <code>unlink</code>) crosses into VFS kernel space.
         For metadata changes, <code>setattr_prepare()</code> (<code>fs/attr.c</code>) calls <code>inode_owner_or_capable()</code>: it maps the inode's owner UID into the mount's namespace (<code>i_uid_into_vfsuid</code>) and checks <code>vfsuid_eq_kuid(vfsuid, current_fsuid())</code>—returning <code>-EPERM</code> if it doesn't match and the process lacks <code>CAP_FOWNER</code>.
         For content writes, <code>generic_permission()</code> (<code>fs/namei.c</code>) checks <code>MAY_WRITE</code> against owner/group/other bits (returning <code>-EACCES</code> without <code>CAP_DAC_OVERRIDE</code>), and <code>check_sticky()</code> blocks unlinking another user's file inside sticky directories (<code>1777</code>).
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
-        <div><strong style="color:#fde047;"><code>VFS (Virtual File System)</code></strong> — The kernel's universal traffic cop for files. Whether a file is on SSD, USB, or RAM, VFS checks your permissions the same way first.</div>
-        <div><strong style="color:#fde047;"><code>syscall</code></strong> — A request from a user program to the Linux kernel (like <code>open(O_WRONLY)</code> to write, <code>chmod</code> to change permissions, <code>chown</code> to change owner, <code>utimes</code> to change timestamps, or <code>unlink</code> to delete).</div>
-        <div><strong style="color:#fde047;"><code>inode</code></strong> — A file's ID card on disk. It stores who owns the file, its size, and its <code>rwx</code> permissions (not its name).</div>
-        <div><strong style="color:#fde047;"><code>current_fsuid()</code></strong> — "Who is asking right now?" The user ID of the running program making the request.</div>
-        <div><strong style="color:#fde047;"><code>vfsuid</code> / <code>idmap</code></strong> — Translates the file's owner ID so containers/mounts agree on who owns what.</div>
-        <div><strong style="color:#fde047;"><code>setattr_prepare()</code></strong> — Kernel gatekeeper in <code>fs/attr.c</code> that runs before changing file settings (<code>chmod</code>/<code>chown</code>/<code>utimes</code>).</div>
-        <div><strong style="color:#fde047;"><code>generic_permission()</code></strong> — Kernel check in <code>fs/namei.c</code> that verifies if you have <code>MAY_WRITE</code> (write) or read/exec access on a file.</div>
-        <div><strong style="color:#fde047;"><code>check_sticky()</code></strong> — Kernel rule in <code>fs/namei.c</code> for shared folders (<code>1777</code>) so you can't delete someone else's file.</div>
-        <div><strong style="color:#fde047;"><code>-EPERM</code> vs <code>-EACCES</code></strong> — <code>-EPERM</code> = "You aren't the owner." <code>-EACCES</code> = "Missing <code>r/w/x</code> permission."</div>
-        <div><strong style="color:#fde047;"><code>CAP_FOWNER</code> / <code>CAP_DAC_OVERRIDE</code></strong> — Admin "master override" badges (what <code>root</code>/<code>sudo</code> has) that bypass normal owner or <code>rwx</code> checks.</div>
-        <div><strong style="color:#fde047;"><code>SUID</code> / <code>SGID</code> / <code>Sticky</code></strong> — Special bits: <code>SUID</code> runs a program as its owner, <code>SGID</code> shares group ownership, and <code>Sticky (1777)</code> protects files in shared folders like <code>/tmp</code>.</div>
-        <div><strong style="color:#fde047;"><code>umask 022</code></strong> — Default subtraction mask when creating files/folders (removes write from Group &amp; Other: <code>777 - 022 = 755</code>).</div>
+      <div class="ls-046">
+        <div><strong class="ls-035"><code>VFS (Virtual File System)</code></strong> — The kernel's universal traffic cop for files. Whether a file is on SSD, USB, or RAM, VFS checks your permissions the same way first.</div>
+        <div><strong class="ls-035"><code>syscall</code></strong> — A request from a user program to the Linux kernel (like <code>open(O_WRONLY)</code> to write, <code>chmod</code> to change permissions, <code>chown</code> to change owner, <code>utimes</code> to change timestamps, or <code>unlink</code> to delete).</div>
+        <div><strong class="ls-035"><code>inode</code></strong> — A file's ID card on disk. It stores who owns the file, its size, and its <code>rwx</code> permissions (not its name).</div>
+        <div><strong class="ls-035"><code>current_fsuid()</code></strong> — "Who is asking right now?" The user ID of the running program making the request.</div>
+        <div><strong class="ls-035"><code>vfsuid</code> / <code>idmap</code></strong> — Translates the file's owner ID so containers/mounts agree on who owns what.</div>
+        <div><strong class="ls-035"><code>setattr_prepare()</code></strong> — Kernel gatekeeper in <code>fs/attr.c</code> that runs before changing file settings (<code>chmod</code>/<code>chown</code>/<code>utimes</code>).</div>
+        <div><strong class="ls-035"><code>generic_permission()</code></strong> — Kernel check in <code>fs/namei.c</code> that verifies if you have <code>MAY_WRITE</code> (write) or read/exec access on a file.</div>
+        <div><strong class="ls-035"><code>check_sticky()</code></strong> — Kernel rule in <code>fs/namei.c</code> for shared folders (<code>1777</code>) so you can't delete someone else's file.</div>
+        <div><strong class="ls-035"><code>-EPERM</code> vs <code>-EACCES</code></strong> — <code>-EPERM</code> = "You aren't the owner." <code>-EACCES</code> = "Missing <code>r/w/x</code> permission."</div>
+        <div><strong class="ls-035"><code>CAP_FOWNER</code> / <code>CAP_DAC_OVERRIDE</code></strong> — Admin "master override" badges (what <code>root</code>/<code>sudo</code> has) that bypass normal owner or <code>rwx</code> checks.</div>
+        <div><strong class="ls-035"><code>SUID</code> / <code>SGID</code> / <code>Sticky</code></strong> — Special bits: <code>SUID</code> runs a program as its owner, <code>SGID</code> shares group ownership, and <code>Sticky (1777)</code> protects files in shared folders like <code>/tmp</code>.</div>
+        <div><strong class="ls-035"><code>umask 022</code></strong> — Default subtraction mask when creating files/folders (removes write from Group &amp; Other: <code>777 - 022 = 755</code>).</div>
       </div>
     </div>
   </section>
@@ -1729,11 +1726,11 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <span class="game-badge" style="color:#34d399;">Linux — systemd, Signals &amp; /proc</span>
+        <span class="game-badge ls-047">Linux — systemd, Signals &amp; /proc</span>
       </div>
       <button type="button" class="game-btn" id="linuxProcMinimizeBtn">○ Minimize</button>
     </div>
@@ -1747,14 +1744,14 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
       </div>
       <div class="cpp-metrics-row">
         <div class="cpp-metric">PID / PPID<strong id="procPidOut">1042 / 1</strong></div>
-        <div class="cpp-metric">State (/proc/stat)<strong id="procStateOut" style="color:#34d399;">R (running)</strong></div>
+        <div class="cpp-metric">State (/proc/stat)<strong class="ls-047" id="procStateOut">R (running)</strong></div>
         <div class="cpp-metric">cgroup v2 Slice<strong>system.slice</strong></div>
         <div class="cpp-metric">Exit Code<strong id="procExitOut">—</strong></div>
       </div>
       <div class="linux-proc-log" id="linuxProcLog">[systemd PID 1] Spawned worker PID 1042 in system.slice/api.service (cgroup v2).</div>
     </div>
     <div class="cpp-lesson-pane">
-      <span class="cpp-lesson-badge" style="color:#34d399;border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.14);">Kernel &amp; systemd</span>
+      <span class="cpp-lesson-badge ls-048">Kernel &amp; systemd</span>
       <div class="cpp-lesson-text"><strong>Graceful vs. Forced Termination:</strong> <code>SIGTERM (15)</code> can be caught so a daemon flushes buffers and closes sockets before exiting; <code>SIGKILL (9)</code> is handled directly by the kernel and cannot be trapped. PID 1 (<code>systemd</code>) reaps exited children via <code>waitpid()</code> to prevent zombies.</div>
     </div>
   </section>
@@ -1764,19 +1761,19 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <div style="display:flex;flex-direction:column;gap:2px;">
-          <span class="game-badge" style="color:#4ade80;">Omarchy — PAM Wallet Module (pam_vault.so)</span>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.72rem;font-family:ui-monospace,Consolas,monospace;">
-            <a href="https://cdn.kernel.org/pub/linux/libs/pam/pre/doc/draft-morgan-pam-08.txt" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;font-weight:600;">(PAM Draft / RFC)</a>
-            <a href="https://pubs.opengroup.org/onlinepubs/8329799/toc.htm" target="_blank" rel="noopener noreferrer" style="color:#a5b4fc;text-decoration:underline;font-weight:600;">(XSSO P702)</a>
+        <div class="pam-header-stack">
+          <span class="game-badge pam-badge">Omarchy — PAM Wallet Module (pam_vault.so)</span>
+          <div class="pam-spec-links">
+            <a class="pam-spec-link pam-spec-link--rfc" href="https://cdn.kernel.org/pub/linux/libs/pam/pre/doc/draft-morgan-pam-08.txt" target="_blank" rel="noopener noreferrer">(PAM Draft / RFC)</a>
+            <a class="pam-spec-link pam-spec-link--xsso" href="https://pubs.opengroup.org/onlinepubs/8329799/toc.htm" target="_blank" rel="noopener noreferrer">(XSSO P702)</a>
           </div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div class="pam-top-actions">
         <button type="button" class="deck-open-btn" data-deck-src="decks/pam-wallet-evolution.html" data-deck-title="Linux PAM Wallet &amp; Keyring Evolution">PAM Evolution Deck</button>
         <button type="button" class="game-btn" id="linuxPamMinimizeBtn">○ Minimize</button>
       </div>
@@ -1792,46 +1789,46 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
         <div class="cpp-metric">PAM Hook<strong id="pamHookOut">idle</strong></div>
         <div class="cpp-metric">KDF / AEAD<strong>Argon2id + XChaCha20</strong></div>
         <div class="cpp-metric">RAM Guard<strong id="pamRamOut">mlock() armed</strong></div>
-        <div class="cpp-metric">Vault State<strong id="pamStateOut" style="color:#ef4444;">LOCKED</strong></div>
+        <div class="cpp-metric">Vault State<strong id="pamStateOut" class="pam-state-locked">LOCKED</strong></div>
       </div>
       <div class="linux-proc-log" id="linuxPamLog">[pam_vault.so] Waiting for /etc/pam.d/system-auth login session...</div>
     </div>
-    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
+    <div class="cpp-lesson-pane pam-lesson-pane">
       <div class="cpp-lesson-text"><strong>How PAM Auto-Unlock Works:</strong> On Omarchy/Arch login, <code>pam_sm_authenticate()</code> captures <code>PAM_AUTHTOK</code> in <code>mlock()</code>'d memory, derives a Key Encryption Key via <code>Argon2id</code>, unwraps the <code>XChaCha20-Poly1305</code> vault master key in <code>pam_sm_open_session()</code>, and immediately calls <code>sodium_memzero()</code> on logout.</div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
-        <div><strong style="color:#4ade80;">Single-Sign-On Desktop</strong> — Log into Omarchy once and your password vault, API tokens, and SSH keys unlock automatically—no second popup.</div>
-        <div><strong style="color:#4ade80;">Anti-Forensic RAM Guard</strong> — Prevents passwords from leaking to disk swap or hibernation files via <code>mlock()</code>, and wipes them on logout.</div>
-        <div><strong style="color:#4ade80;">Minimal &amp; Auditable</strong> — Replaces heavy desktop keyrings (GNOME/KDE) with a small, standalone C PAM module tailored for Hyprland/Arch.</div>
+      <div class="pam-divider pam-card-grid">
+        <div><strong class="pam-accent-green">Single-Sign-On Desktop</strong> — Log into Omarchy once and your password vault, API tokens, and SSH keys unlock automatically—no second popup.</div>
+        <div><strong class="pam-accent-green">Anti-Forensic RAM Guard</strong> — Prevents passwords from leaking to disk swap or hibernation files via <code>mlock()</code>, and wipes them on logout.</div>
+        <div><strong class="pam-accent-green">Minimal &amp; Auditable</strong> — Replaces heavy desktop keyrings (GNOME/KDE) with a small, standalone C PAM module tailored for Hyprland/Arch.</div>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
-        <div><strong style="color:#fde047;"><code>PAM_AUTHTOK</code></strong> — Your login password passed temporarily in RAM to PAM modules so you don't type it twice.</div>
-        <div><strong style="color:#fde047;"><code>Argon2id</code></strong> — Memory-hard key derivation function that slows down GPU/ASIC brute-force cracking.</div>
-        <div><strong style="color:#fde047;"><code>mlock()</code> + <code>sodium_memzero()</code></strong> — Locks key pages out of disk swap and scrubs RAM bytes before freeing.</div>
+      <div class="pam-divider pam-card-grid">
+        <div><strong class="pam-accent-yellow"><code>PAM_AUTHTOK</code></strong> — Your login password passed temporarily in RAM to PAM modules so you don't type it twice.</div>
+        <div><strong class="pam-accent-yellow"><code>Argon2id</code></strong> — Memory-hard key derivation function that slows down GPU/ASIC brute-force cracking.</div>
+        <div><strong class="pam-accent-yellow"><code>mlock()</code> + <code>sodium_memzero()</code></strong> — Locks key pages out of disk swap and scrubs RAM bytes before freeing.</div>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
-        <div style="font-size:0.76rem;font-weight:700;color:#e2e8f0;margin-bottom:6px;">Modern Auth Beyond <code>/etc/passwd</code> &amp; Hardware Devices</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.74rem;color:#cbd5e1;">
-          <div><strong style="color:#38bdf8;"><code>systemd-homed</code></strong> — Replaces <code>/etc/passwd</code> + <code>/etc/shadow</code> with signed JSON user records and LUKS2-encrypted home directories mounted on login.</div>
-          <div><strong style="color:#38bdf8;">SSSD / LDAP / Kerberos</strong> — Centralizes enterprise identity &amp; SSO tickets (Active Directory, FreeIPA) via <code>pam_sss.so</code> + <code>pam_krb5.so</code>.</div>
-          <div><strong style="color:#38bdf8;">FIDO2 &amp; Smart Cards</strong> — Hardware keys (<code>pam_u2f</code>) &amp; PIV smart cards (<code>pam_pkcs11</code>); leaves <code>PAM_AUTHTOK</code> empty unless paired with TPM sealing.</div>
-          <div><strong style="color:#38bdf8;">Biometrics &amp; MFA</strong> — Fingerprint readers (<code>pam_fprintd.so</code>) and TOTP tokens (<code>pam_oath</code> / <code>pam_google_authenticator</code>) stacked in <code>/etc/pam.d/</code>.</div>
+      <div class="pam-divider">
+        <div class="pam-grid-heading">Modern Auth Beyond <code>/etc/passwd</code> &amp; Hardware Devices</div>
+        <div class="pam-card-grid pam-card-grid--auth">
+          <div><strong class="pam-accent-cyan"><code>systemd-homed</code></strong> — Replaces <code>/etc/passwd</code> + <code>/etc/shadow</code> with signed JSON user records and LUKS2-encrypted home directories mounted on login.</div>
+          <div><strong class="pam-accent-cyan">SSSD / LDAP / Kerberos</strong> — Centralizes enterprise identity &amp; SSO tickets (Active Directory, FreeIPA) via <code>pam_sss.so</code> + <code>pam_krb5.so</code>.</div>
+          <div><strong class="pam-accent-cyan">FIDO2 &amp; Smart Cards</strong> — Hardware keys (<code>pam_u2f</code>) &amp; PIV smart cards (<code>pam_pkcs11</code>); leaves <code>PAM_AUTHTOK</code> empty unless paired with TPM sealing.</div>
+          <div><strong class="pam-accent-cyan">Biometrics &amp; MFA</strong> — Fingerprint readers (<code>pam_fprintd.so</code>) and TOTP tokens (<code>pam_oath</code> / <code>pam_google_authenticator</code>) stacked in <code>/etc/pam.d/</code>.</div>
         </div>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
-        <div style="font-size:0.76rem;font-weight:700;color:#e2e8f0;margin-bottom:4px;">Inspect PAM &amp; Keyrings on Omarchy / Arch</div>
-        <pre style="margin:0;padding:8px 10px;border-radius:8px;background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.12);font-size:0.71rem;line-height:1.45;color:#e2e8f0;overflow-x:auto;">ls -la /etc/pam.d/ &amp;&amp; grep -rn "keyring\|kwallet\|fprintd" /etc/pam.d/
+      <div class="pam-divider">
+        <div class="pam-code-heading">Inspect PAM &amp; Keyrings on Omarchy / Arch</div>
+        <pre class="report-code pam-code">ls -la /etc/pam.d/ &amp;&amp; grep -rn "keyring\|kwallet\|fprintd" /etc/pam.d/
 cat /etc/pam.d/omarchy-login &amp;&amp; cat /etc/pam.d/omarchy-lock-password
 ls -la ~/.local/share/keyrings/ &amp;&amp; ps -ef | grep -E "keyring|kwallet|greetd" | grep -v grep</pre>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:0.73rem;">
-        <strong style="color:#e2e8f0;">Docs:</strong>
-        <a href="https://wiki.archlinux.org/title/PAM" target="_blank" rel="noopener noreferrer" style="color:#4ade80;text-decoration:underline;">Arch Wiki: PAM</a>
-        <a href="https://wiki.archlinux.org/title/GNOME/Keyring" target="_blank" rel="noopener noreferrer" style="color:#4ade80;text-decoration:underline;">Arch Wiki: GNOME/Keyring</a>
-        <a href="https://wiki.archlinux.org/title/Greetd" target="_blank" rel="noopener noreferrer" style="color:#4ade80;text-decoration:underline;">Arch Wiki: greetd</a>
-        <a href="https://github.com/linux-pam/linux-pam" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">Linux-PAM Guides</a>
-        <a href="https://man7.org/linux/man-pages/man8/pam.8.html" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">man7: pam(8)</a>
-        <a href="https://man7.org/linux/man-pages/man7/unix.7.html" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">man7: unix(7) SO_PEERCRED</a>
-        <a href="https://doc.libsodium.org/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">Libsodium Docs</a>
+      <div class="pam-divider pam-docs-row">
+        <strong class="pam-docs-label">Docs:</strong>
+        <a class="pam-doc-link pam-doc-link--arch" href="https://wiki.archlinux.org/title/PAM" target="_blank" rel="noopener noreferrer">Arch Wiki: PAM</a>
+        <a class="pam-doc-link pam-doc-link--arch" href="https://wiki.archlinux.org/title/GNOME/Keyring" target="_blank" rel="noopener noreferrer">Arch Wiki: GNOME/Keyring</a>
+        <a class="pam-doc-link pam-doc-link--arch" href="https://wiki.archlinux.org/title/Greetd" target="_blank" rel="noopener noreferrer">Arch Wiki: greetd</a>
+        <a class="pam-doc-link pam-doc-link--ref" href="https://github.com/linux-pam/linux-pam" target="_blank" rel="noopener noreferrer">Linux-PAM Guides</a>
+        <a class="pam-doc-link pam-doc-link--ref" href="https://man7.org/linux/man-pages/man8/pam.8.html" target="_blank" rel="noopener noreferrer">man7: pam(8)</a>
+        <a class="pam-doc-link pam-doc-link--ref" href="https://man7.org/linux/man-pages/man7/unix.7.html" target="_blank" rel="noopener noreferrer">man7: unix(7) SO_PEERCRED</a>
+        <a class="pam-doc-link pam-doc-link--ref" href="https://doc.libsodium.org/" target="_blank" rel="noopener noreferrer">Libsodium Docs</a>
       </div>
     </div>
   </section>
@@ -1841,11 +1838,11 @@ ls -la ~/.local/share/keyrings/ &amp;&amp; ps -ef | grep -E "keyring|kwallet|gre
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <span class="game-badge" style="color:#38bdf8;">Omarchy — vault-agent &amp; Password Manager</span>
+        <span class="game-badge ls-049">Omarchy — vault-agent &amp; Password Manager</span>
       </div>
       <button type="button" class="game-btn" id="linuxKeyringMinimizeBtn">○ Minimize</button>
     </div>
@@ -1860,19 +1857,19 @@ ls -la ~/.local/share/keyrings/ &amp;&amp; ps -ef | grep -E "keyring|kwallet|gre
         <div class="cpp-metric">UNIX Socket<strong id="krSockOut">/run/user/1000/vault.sock</strong></div>
         <div class="cpp-metric">SO_PEERCRED<strong id="krPeerOut">idle</strong></div>
         <div class="cpp-metric">Wayland Clipboard<strong id="krClipOut">empty</strong></div>
-        <div class="cpp-metric">Agent Status<strong id="krStateOut" style="color:#94a3b8;">STOPPED</strong></div>
+        <div class="cpp-metric">Agent Status<strong class="ls-050" id="krStateOut">STOPPED</strong></div>
       </div>
       <div class="linux-proc-log" id="linuxKeyringLog">[vault-agent] Not running. Start agent to bind 0600 UNIX socket inside 0700 runtime dir.</div>
     </div>
-    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span class="cpp-lesson-badge" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.14);">Zero-Trust Agent</span>
+    <div class="cpp-lesson-pane ls-040">
+      <div class="ls-041">
+        <span class="cpp-lesson-badge ls-051">Zero-Trust Agent</span>
         <div class="cpp-lesson-text"><strong>Funtoo Keychain + Least Privilege:</strong> Like <code>keychain</code>, <code>vault-agent</code> keeps your session unlocked across Hyprland terminals—but instead of trusting ambient env vars, it verifies every client via kernel <code>SO_PEERCRED</code> (<code>cred.uid == getuid()</code>), copies secrets via Wayland <code>wl-copy</code>, and wipes them after a 15s TTL.</div>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
-        <div><strong style="color:#38bdf8;">Share One Unlock Across Shells</strong> — Open new terminals, tmux panes, or deploy scripts without re-typing your master passphrase every time.</div>
-        <div><strong style="color:#38bdf8;">Self-Destructing Clipboard</strong> — Run <code>vaultctl get github</code> to copy a secret via <code>wl-copy</code>; it auto-clears after 15 seconds so passwords don't linger.</div>
-        <div><strong style="color:#38bdf8;">Kernel-Verified Access</strong> — <code>SO_PEERCRED</code> checks the caller's UID inside the Linux kernel, rejecting rogue users or unauthorized local processes.</div>
+      <div class="ls-052">
+        <div><strong class="ls-049">Share One Unlock Across Shells</strong> — Open new terminals, tmux panes, or deploy scripts without re-typing your master passphrase every time.</div>
+        <div><strong class="ls-049">Self-Destructing Clipboard</strong> — Run <code>vaultctl get github</code> to copy a secret via <code>wl-copy</code>; it auto-clears after 15 seconds so passwords don't linger.</div>
+        <div><strong class="ls-049">Kernel-Verified Access</strong> — <code>SO_PEERCRED</code> checks the caller's UID inside the Linux kernel, rejecting rogue users or unauthorized local processes.</div>
       </div>
     </div>
   </section>
@@ -1880,62 +1877,62 @@ ls -la ~/.local/share/keyrings/ &amp;&amp; ps -ef | grep -E "keyring|kwallet|gre
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <div style="display:flex;flex-direction:column;gap:2px;">
-          <span class="game-badge" style="color:#38bdf8;">Docker — Linux Containers, OCI Runtime &amp; Compose</span>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.72rem;font-family:ui-monospace,Consolas,monospace;">
-            <a href="https://docs.docker.com/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;font-weight:600;">(Docker Docs)</a>
-            <a href="https://opencontainers.org/" target="_blank" rel="noopener noreferrer" style="color:#a5b4fc;text-decoration:underline;font-weight:600;">(OCI Spec)</a>
+        <div class="ls-053">
+          <span class="game-badge ls-049">Docker — Linux Containers, OCI Runtime &amp; Compose</span>
+          <div class="ls-054">
+            <a class="ls-055" href="https://docs.docker.com/" target="_blank" rel="noopener noreferrer">(Docker Docs)</a>
+            <a class="ls-056" href="https://opencontainers.org/" target="_blank" rel="noopener noreferrer">(OCI Spec)</a>
           </div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div class="ls-057">
         <button type="button" class="game-btn" id="dockerMinimizeBtn">○ Minimize</button>
       </div>
     </div>
     <div class="visualizer-stack-box">
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-        <span style="font-size:0.74rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#93c5fd;">Lifecycle Pipeline — Click Steps 1 → 4 in Order</span>
-        <span id="dockerNextHint" style="font-size:0.74rem; color:#86efac; font-family:ui-monospace,Consolas,monospace;">Next: Step 1 (Build Image)</span>
+      <div class="ls-058">
+        <span class="ls-059">Lifecycle Pipeline — Click Steps 1 → 4 in Order</span>
+        <span class="ls-060" id="dockerNextHint">Next: Step 1 (Build Image)</span>
       </div>
-      <div class="cpp-scale-row" style="align-items:center; gap:6px;">
+      <div class="cpp-scale-row ls-061">
         <button type="button" class="cpp-scale-btn is-active" id="dockerBuildBtn">1. Build Image</button>
-        <span aria-hidden="true" style="color:#64748b; font-weight:700;">→</span>
+        <span class="ls-062" aria-hidden="true">→</span>
         <button type="button" class="cpp-scale-btn" id="dockerRunBtn">2. Run Container</button>
-        <span aria-hidden="true" style="color:#64748b; font-weight:700;">→</span>
+        <span class="ls-062" aria-hidden="true">→</span>
         <button type="button" class="cpp-scale-btn" id="dockerComposeBtn">3. Compose Multi-Service</button>
-        <span aria-hidden="true" style="color:#64748b; font-weight:700;">→</span>
+        <span class="ls-062" aria-hidden="true">→</span>
         <button type="button" class="cpp-scale-btn" id="dockerCleanBtn">4. Stop &amp; Prune</button>
       </div>
       <div class="cpp-metrics-row">
         <div class="cpp-metric">Stage<strong id="dockerStageOut">idle</strong></div>
         <div class="cpp-metric">Isolation<strong>PID · NET · MNT · Cgroups</strong></div>
         <div class="cpp-metric">Runtime<strong id="dockerRuntimeOut">containerd + runc</strong></div>
-        <div class="cpp-metric">Container State<strong id="dockerStateOut" style="color:#94a3b8;">STOPPED</strong></div>
+        <div class="cpp-metric">Container State<strong class="ls-050" id="dockerStateOut">STOPPED</strong></div>
       </div>
       <div class="linux-proc-log" id="dockerLog">[dockerd] Waiting for CLI command (build / run / compose up)...</div>
     </div>
-    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
+    <div class="cpp-lesson-pane ls-040">
       <div class="cpp-lesson-text"><strong>What Docker Is:</strong> Docker packages an application and its runtime dependencies into a layered, immutable <strong>OCI image</strong> and runs it inside isolated Linux kernel <strong>namespaces</strong> (PID, network, mount, UTS) with <strong>cgroup</strong> CPU/memory limits—sharing the host kernel without full VM overhead.</div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
-        <div><strong style="color:#38bdf8;">History (2013 → Today)</strong> — Debuted by Solomon Hykes (dotCloud) at PyCon 2013 on top of LXC, later replaced by Go-based <code>libcontainer</code>/<code>runc</code>, the Open Container Initiative (OCI) standard, and BuildKit.</div>
-        <div><strong style="color:#38bdf8;">Core Use Cases</strong> — Identical dev-to-prod environments, isolated microservices, deterministic CI/CD build runners, and one-command local databases or caches.</div>
-        <div><strong style="color:#38bdf8;">Images vs. Containers</strong> — An <em>image</em> is a read-only stack of UnionFS layers; a <em>container</em> is a live process with a thin writable copy-on-write layer on top.</div>
+      <div class="ls-052">
+        <div><strong class="ls-049">History (2013 → Today)</strong> — Debuted by Solomon Hykes (dotCloud) at PyCon 2013 on top of LXC, later replaced by Go-based <code>libcontainer</code>/<code>runc</code>, the Open Container Initiative (OCI) standard, and BuildKit.</div>
+        <div><strong class="ls-049">Core Use Cases</strong> — Identical dev-to-prod environments, isolated microservices, deterministic CI/CD build runners, and one-command local databases or caches.</div>
+        <div><strong class="ls-049">Images vs. Containers</strong> — An <em>image</em> is a read-only stack of UnionFS layers; a <em>container</em> is a live process with a thin writable copy-on-write layer on top.</div>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
-        <div style="font-size:0.76rem;font-weight:700;color:#e2e8f0;margin-bottom:4px;">Basic Examples (Run, Build &amp; Compose)</div>
-        <pre style="margin:0;padding:8px 10px;border-radius:8px;background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.12);font-size:0.71rem;line-height:1.45;color:#e2e8f0;overflow-x:auto;"># Run an ephemeral PostgreSQL 16 container with a named volume
+      <div class="ls-063">
+        <div class="ls-064">Basic Examples (Run, Build &amp; Compose)</div>
+        <pre class="ls-065"># Run an ephemeral PostgreSQL 16 container with a named volume
 docker run -d --name pg-dev -e POSTGRES_PASSWORD=dev -v pgdata:/var/lib/postgresql/data -p 5432:5432 postgres:16-alpine
 
 # Build a local image from a Dockerfile and inspect running containers
 docker build -t myapp:1.0 . &amp;&amp; docker ps -a</pre>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
-        <div style="font-size:0.76rem;font-weight:700;color:#e2e8f0;margin-bottom:4px;">Advanced Examples (Multi-Stage Builds, Non-Root Hardening &amp; BuildKit Cache)</div>
-        <pre style="margin:0;padding:8px 10px;border-radius:8px;background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.12);font-size:0.71rem;line-height:1.45;color:#e2e8f0;overflow-x:auto;"># Multi-stage Dockerfile: compile in builder, ship minimal non-root runtime
+      <div class="ls-063">
+        <div class="ls-064">Advanced Examples (Multi-Stage Builds, Non-Root Hardening &amp; BuildKit Cache)</div>
+        <pre class="ls-065"># Multi-stage Dockerfile: compile in builder, ship minimal non-root runtime
 FROM node:22-alpine AS builder
 WORKDIR /app
 RUN --mount=type=cache,target=/root/.npm npm ci
@@ -1950,9 +1947,9 @@ CMD ["node", "dist/server.js"]
 # Run with read-only root filesystem, dropped capabilities, and memory cap
 docker run --read-only --tmpfs /tmp --cap-drop=ALL --memory=256m myapp:1.0</pre>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
-        <div style="font-size:0.76rem;font-weight:700;color:#86efac;margin-bottom:4px;">Linux Quick-Start (Install, Auto-Start Service &amp; Project Init)</div>
-        <pre style="margin:0;padding:8px 10px;border-radius:8px;background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.12);font-size:0.71rem;line-height:1.45;color:#e2e8f0;overflow-x:auto;"># 1. Install Docker + Compose plugin
+      <div class="ls-063">
+        <div class="ls-066">Linux Quick-Start (Install, Auto-Start Service &amp; Project Init)</div>
+        <pre class="ls-065"># 1. Install Docker + Compose plugin
 # Arch Linux:       sudo pacman -S docker docker-compose
 # Ubuntu / Debian:  sudo apt update &amp;&amp; sudo apt install -y docker.io docker-compose-v2
 # Fedora:           sudo dnf install -y docker docker-compose-plugin
@@ -1964,9 +1961,9 @@ sudo usermod -aG docker "$USER" &amp;&amp; newgrp docker
 # 3. Verify daemon &amp; launch any project with a compose file
 docker info --format '{{.ServerVersion}}' &amp;&amp; docker compose up -d</pre>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;">
-        <div style="font-size:0.76rem;font-weight:700;color:#38bdf8;margin-bottom:4px;">Hack The Box Style Networking Lab (Isolated Virtual Bridge)</div>
-        <pre style="margin:0;padding:8px 10px;border-radius:8px;background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.12);font-size:0.71rem;line-height:1.45;color:#e2e8f0;overflow-x:auto;"># 1. Create a private bridge network (no -p host ports exposed)
+      <div class="ls-063">
+        <div class="ls-067">Hack The Box Style Networking Lab (Isolated Virtual Bridge)</div>
+        <pre class="ls-065"># 1. Create a private bridge network (no -p host ports exposed)
 docker network create htb-lab
 
 # 2. Start a target web service on the lab network
@@ -1989,18 +1986,18 @@ docker rm -f htb-target &amp;&amp; docker network rm htb-lab</pre>
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <div style="display:flex;flex-direction:column;gap:2px;">
-          <span class="game-badge" style="color:#818cf8;">PostgreSQL — MVCC, Schemas &amp; Relational Integrity</span>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.72rem;font-family:ui-monospace,Consolas,monospace;">
-            <a href="https://www.postgresql.org/docs/current/" target="_blank" rel="noopener noreferrer" style="color:#818cf8;text-decoration:underline;font-weight:600;">(PostgreSQL Docs)</a>
+        <div class="ls-053">
+          <span class="game-badge ls-068">PostgreSQL — MVCC, Schemas &amp; Relational Integrity</span>
+          <div class="ls-054">
+            <a class="ls-069" href="https://www.postgresql.org/docs/current/" target="_blank" rel="noopener noreferrer">(PostgreSQL Docs)</a>
           </div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div class="ls-057">
         <button type="button" class="game-btn" id="postgresMinimizeBtn">○ Minimize</button>
       </div>
     </div>
@@ -2012,12 +2009,12 @@ docker rm -f htb-target &amp;&amp; docker network rm htb-lab</pre>
         <div class="cpp-metric">Extensions<strong>JSONB · pgvector · GIN</strong></div>
       </div>
     </div>
-    <div class="cpp-lesson-pane" style="flex-direction:column;align-items:stretch;gap:8px;">
+    <div class="cpp-lesson-pane ls-040">
       <div class="cpp-lesson-text"><strong>How PostgreSQL Works:</strong> Originating from UC Berkeley's POSTGRES project (1986), PostgreSQL uses <strong>Multi-Version Concurrency Control (MVCC)</strong> so readers never block writers and writers never block readers, backed by Write-Ahead Logging (WAL) for crash-safe ACID durability.</div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:0.75rem;color:#cbd5e1;">
-        <div><strong style="color:#818cf8;">Schemas &amp; Isolation</strong> — Logical namespaces inside one database let multiple apps or parallel test workers isolate tables cleanly.</div>
-        <div><strong style="color:#818cf8;">Atomic Upserts &amp; Locks</strong> — <code>INSERT ... ON CONFLICT DO UPDATE</code> and unique constraints prevent race conditions under concurrent requests.</div>
-        <div><strong style="color:#818cf8;">Relational + JSONB</strong> — Combines strict foreign-key cascades with indexed <code>JSONB</code> columns for semi-structured document payloads.</div>
+      <div class="ls-052">
+        <div><strong class="ls-068">Schemas &amp; Isolation</strong> — Logical namespaces inside one database let multiple apps or parallel test workers isolate tables cleanly.</div>
+        <div><strong class="ls-068">Atomic Upserts &amp; Locks</strong> — <code>INSERT ... ON CONFLICT DO UPDATE</code> and unique constraints prevent race conditions under concurrent requests.</div>
+        <div><strong class="ls-068">Relational + JSONB</strong> — Combines strict foreign-key cascades with indexed <code>JSONB</code> columns for semi-structured document payloads.</div>
       </div>
     </div>
   </section>
@@ -2031,21 +2028,21 @@ docker rm -f htb-target &amp;&amp; docker network rm htb-lab</pre>
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
-        <span class="game-badge" style="color: #93c5fd;">NutriScan360</span>
-        <span class="game-controls-hint" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Android Java · CameraX 1.3 + ML Kit + OkHttp</span>
+        <span class="game-badge java-badge">NutriScan360</span>
+        <span class="game-controls-hint java-hint">Android Java · CameraX 1.3 + ML Kit + OkHttp</span>
       </div>
       <div class="game-stats">
-        <a href="https://github.com/uturuncuayaku/SNHU-Portfolio/tree/692ab8e4d080f339507091ec9b790d2e010bf3bd/UI%20UX%20Design%20and%20Development/Nutriscan%20Mobile%20App/NutriScan360" target="_blank" rel="noopener noreferrer" class="game-btn" style="text-decoration:none;">Source ↗</a>
-        <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer" class="game-btn" style="text-decoration:none;">Open Food Facts ↗</a>
+        <a href="https://github.com/uturuncuayaku/SNHU-Portfolio/tree/692ab8e4d080f339507091ec9b790d2e010bf3bd/UI%20UX%20Design%20and%20Development/Nutriscan%20Mobile%20App/NutriScan360" target="_blank" rel="noopener noreferrer" class="game-btn java-top-link">Source ↗</a>
+        <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer" class="game-btn java-top-link">Open Food Facts ↗</a>
         <button type="button" class="game-btn" id="javaMinimizeBtn">○ Minimize</button>
       </div>
     </div>
-    <div class="cpp-pane" style="position:relative; z-index:2; width: min(980px, calc(100% - 48px)); margin: 22px auto 48px; padding: 28px 32px; display:flex; flex-direction:column; gap:18px;">
-      <div class="wireflow-tabs" role="tablist" aria-label="NutriScan360 architecture tabs" style="margin-bottom: 16px;">
+    <div class="cpp-pane">
+      <div class="wireflow-tabs java-tabs" role="tablist" aria-label="NutriScan360 architecture tabs">
         <button type="button" class="wireflow-tab-btn is-active" role="tab" aria-selected="true" data-java-tab="overview">Overview</button>
         <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-java-tab="classes">Class Breakdown</button>
         <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-java-tab="uml">UML Diagram</button>
@@ -2055,7 +2052,7 @@ docker rm -f htb-target &amp;&amp; docker network rm htb-lab</pre>
 
       <!-- Tab 1: Overview -->
       <div class="writing-area wireflow-tab-panel is-active" data-java-panel="overview">
-        <h2 style="margin-top:0;">NutriScan360 — Android Barcode &amp; Nutrition Scanner</h2>
+        <h2 class="java-panel-title">NutriScan360 — Android Barcode &amp; Nutrition Scanner</h2>
         <p><strong>NutriScan360</strong> is a native Android application written in <strong>Java</strong> (<code>minSdk 24</code>, <code>targetSdk 35</code>) that lets users scan product barcodes via a live CameraX viewfinder or pick an existing photo from their gallery, decode UPC/EAN codes on-device with Google ML Kit, and fetch real-time nutritional facts from the <strong>Open Food Facts v0 API</strong>.</p>
         <dl class="bio-specs">
           <dt>Language &amp; SDK</dt><dd>Java · Android SDK 35 (<code>minSdk 24</code>) · Material Components</dd>
@@ -2068,54 +2065,54 @@ docker rm -f htb-target &amp;&amp; docker network rm htb-lab</pre>
 
       <!-- Tab 2: Class Breakdown -->
       <div class="writing-area wireflow-tab-panel" data-java-panel="classes">
-        <h2 style="margin-top:0;">Class Breakdown &amp; Integration Points</h2>
-        <table style="width:100%; border-collapse:collapse; font-size:0.84rem; margin:10px 0 16px;">
+        <h2 class="java-panel-title">Class Breakdown &amp; Integration Points</h2>
+        <table class="report-table java-table">
           <thead>
-            <tr style="border-bottom:1px solid rgba(255,255,255,0.16); text-align:left; color:#86efac;">
-              <th style="padding:8px 10px;">Class</th>
-              <th style="padding:8px 10px;">Responsibility</th>
-              <th style="padding:8px 10px;">Key Libraries / APIs</th>
+            <tr>
+              <th>Class</th>
+              <th>Responsibility</th>
+              <th>Key Libraries / APIs</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-              <td style="padding:8px 10px;"><code>MainActivity</code></td>
-              <td style="padding:8px 10px;">Entry point coordinating live scan vs. gallery image upload and hosting UI fragments.</td>
-              <td style="padding:8px 10px;">AppCompat, Material</td>
-            </tr>
-            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-              <td style="padding:8px 10px;"><code>ScannerActivity</code></td>
-              <td style="padding:8px 10px;">Live camera viewfinder streaming frames to ML Kit for real-time barcode detection.</td>
-              <td style="padding:8px 10px;">CameraX 1.3.0</td>
-            </tr>
-            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-              <td style="padding:8px 10px;"><code>ImagePickerActivity</code></td>
-              <td style="padding:8px 10px;">Selects a saved product photo from storage and passes its <code>Uri</code> to <code>BarcodeProcessor</code>.</td>
-              <td style="padding:8px 10px;">ContentResolver / MediaStore</td>
-            </tr>
-            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-              <td style="padding:8px 10px;"><code>BarcodeProcessor</code></td>
-              <td style="padding:8px 10px;">Converts <code>Uri</code> → <code>Bitmap</code> → <code>InputImage</code> and extracts UPC strings via callback.</td>
-              <td style="padding:8px 10px;">ML Kit <code>BarcodeScanning</code></td>
-            </tr>
-            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-              <td style="padding:8px 10px;"><code>ProductApiClient</code></td>
-              <td style="padding:8px 10px;">Executes non-blocking HTTP GET requests to Open Food Facts by UPC.</td>
-              <td style="padding:8px 10px;">OkHttp <code>enqueue()</code></td>
-            </tr>
-            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-              <td style="padding:8px 10px;"><code>ProductParser</code> &amp; <code>ProductData</code></td>
-              <td style="padding:8px 10px;">Deserializes raw JSON into typed nutrition fields (calories, macros, ingredients).</td>
-              <td style="padding:8px 10px;">Gson</td>
+            <tr>
+              <td><code>MainActivity</code></td>
+              <td>Entry point coordinating live scan vs. gallery image upload and hosting UI fragments.</td>
+              <td>AppCompat, Material</td>
             </tr>
             <tr>
-              <td style="padding:8px 10px;"><code>NutritionFragment</code></td>
-              <td style="padding:8px 10px;">Displays decoded product info and macro breakdown inside the UI.</td>
-              <td style="padding:8px 10px;">AndroidX Fragment</td>
+              <td><code>ScannerActivity</code></td>
+              <td>Live camera viewfinder streaming frames to ML Kit for real-time barcode detection.</td>
+              <td>CameraX 1.3.0</td>
+            </tr>
+            <tr>
+              <td><code>ImagePickerActivity</code></td>
+              <td>Selects a saved product photo from storage and passes its <code>Uri</code> to <code>BarcodeProcessor</code>.</td>
+              <td>ContentResolver / MediaStore</td>
+            </tr>
+            <tr>
+              <td><code>BarcodeProcessor</code></td>
+              <td>Converts <code>Uri</code> → <code>Bitmap</code> → <code>InputImage</code> and extracts UPC strings via callback.</td>
+              <td>ML Kit <code>BarcodeScanning</code></td>
+            </tr>
+            <tr>
+              <td><code>ProductApiClient</code></td>
+              <td>Executes non-blocking HTTP GET requests to Open Food Facts by UPC.</td>
+              <td>OkHttp <code>enqueue()</code></td>
+            </tr>
+            <tr>
+              <td><code>ProductParser</code> &amp; <code>ProductData</code></td>
+              <td>Deserializes raw JSON into typed nutrition fields (calories, macros, ingredients).</td>
+              <td>Gson</td>
+            </tr>
+            <tr>
+              <td><code>NutritionFragment</code></td>
+              <td>Displays decoded product info and macro breakdown inside the UI.</td>
+              <td>AndroidX Fragment</td>
             </tr>
           </tbody>
         </table>
-        <pre style="background:rgba(2,6,23,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:12px 14px; font-size:0.78rem; overflow-x:auto; color:#cbd5e1;">// BarcodeProcessor.java — decode UPC from selected image
+        <pre class="report-code report-code--muted">// BarcodeProcessor.java — decode UPC from selected image
 Bitmap bitmap = MediaStore.Images.Media.getBitmap(context.getContentResolver(), uri);
 InputImage image = InputImage.fromBitmap(bitmap, 0);
 BarcodeScanning.getClient().process(image)
@@ -2128,10 +2125,10 @@ client.newCall(new Request.Builder().url(url).build()).enqueue(new okhttp3.Callb
 
       <!-- Tab 3: UML Diagram -->
       <div class="writing-area wireflow-tab-panel" data-java-panel="uml">
-        <h2 style="margin-top:0;">UML Class Diagram</h2>
-        <p style="font-size:0.84rem; color:#94a3b8;">Package <code>com.student.snhu.nutriscan360</code> — relationships across Activities, Vision/Network helpers, and Data models.</p>
-        <div style="overflow-x:auto; padding:8px 0;">
-          <svg viewBox="0 0 880 430" width="100%" style="max-width:880px; display:block; margin:0 auto; font-family:ui-monospace,Consolas,monospace;" role="img" aria-label="NutriScan360 UML Class Diagram">
+        <h2 class="java-panel-title">UML Class Diagram</h2>
+        <p class="java-panel-lead">Package <code>com.student.snhu.nutriscan360</code> — relationships across Activities, Vision/Network helpers, and Data models.</p>
+        <div class="java-diagram-wrap">
+          <svg class="java-diagram-svg" viewBox="0 0 880 430" width="100%" role="img" aria-label="NutriScan360 UML Class Diagram">
             <defs>
               <marker id="umlArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
@@ -2215,10 +2212,10 @@ client.newCall(new Request.Builder().url(url).build()).enqueue(new okhttp3.Callb
 
       <!-- Tab 4: User Flow -->
       <div class="writing-area wireflow-tab-panel" data-java-panel="flow">
-        <h2 style="margin-top:0;">User Flow &amp; Error Handling</h2>
-        <p style="font-size:0.84rem; color:#94a3b8;">From launching NutriScan360 to displaying parsed nutrition facts (with fallback paths for unreadable barcodes and network errors).</p>
-        <div style="overflow-x:auto; padding:8px 0;">
-          <svg viewBox="0 0 880 300" width="100%" style="max-width:880px; display:block; margin:0 auto; font-family:ui-monospace,Consolas,monospace;" role="img" aria-label="NutriScan360 User Flow Diagram">
+        <h2 class="java-panel-title">User Flow &amp; Error Handling</h2>
+        <p class="java-panel-lead">From launching NutriScan360 to displaying parsed nutrition facts (with fallback paths for unreadable barcodes and network errors).</p>
+        <div class="java-diagram-wrap">
+          <svg class="java-diagram-svg" viewBox="0 0 880 300" width="100%" role="img" aria-label="NutriScan360 User Flow Diagram">
             <defs>
               <marker id="flowArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#86efac" />
@@ -2276,51 +2273,51 @@ client.newCall(new Request.Builder().url(url).build()).enqueue(new okhttp3.Callb
 
       <!-- Tab 5: UI Assets, PowerShell Scripts & Sample API JSON -->
       <div class="writing-area wireflow-tab-panel" data-java-panel="assets">
-        <h2 style="margin-top:0;">UI Mockups, Rating Badges &amp; API Tooling</h2>
-        <p style="font-size:0.84rem; color:#94a3b8;">Visual assets, PowerShell JSON-inspection scripts, and a real Open Food Facts payload captured during NutriScan360 development.</p>
+        <h2 class="java-panel-title">UI Mockups, Rating Badges &amp; API Tooling</h2>
+        <p class="java-panel-lead">Visual assets, PowerShell JSON-inspection scripts, and a real Open Food Facts payload captured during NutriScan360 development.</p>
 
-        <h3 style="color:#93c5fd; margin-top:20px;">1. App Screens, Icon &amp; Nutrition Rating Badges</h3>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:12px 0 18px;">
-          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
-            <img src="assets/nutriscan/NutriScan360App_Icon.png" alt="NutriScan360 App Icon" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
-            <figcaption style="margin-top:6px; font-size:0.74rem; color:#cbd5e1;">App Icon</figcaption>
+        <h3 class="java-subhead">1. App Screens, Icon &amp; Nutrition Rating Badges</h3>
+        <div class="java-asset-grid">
+          <figure class="java-asset-card">
+            <img class="java-asset-img" src="assets/nutriscan/NutriScan360App_Icon.png" alt="NutriScan360 App Icon" loading="lazy" />
+            <figcaption class="java-asset-caption">App Icon</figcaption>
           </figure>
-          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
-            <img src="assets/nutriscan/NutriScan360App_Loading_screen.png" alt="NutriScan360 Loading Screen" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
-            <figcaption style="margin-top:6px; font-size:0.74rem; color:#cbd5e1;">Loading Screen</figcaption>
+          <figure class="java-asset-card">
+            <img class="java-asset-img" src="assets/nutriscan/NutriScan360App_Loading_screen.png" alt="NutriScan360 Loading Screen" loading="lazy" />
+            <figcaption class="java-asset-caption">Loading Screen</figcaption>
           </figure>
-          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
-            <img src="assets/nutriscan/login_screen2.png" alt="NutriScan360 Login Screen" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
-            <figcaption style="margin-top:6px; font-size:0.74rem; color:#cbd5e1;">Login Screen</figcaption>
+          <figure class="java-asset-card">
+            <img class="java-asset-img" src="assets/nutriscan/login_screen2.png" alt="NutriScan360 Login Screen" loading="lazy" />
+            <figcaption class="java-asset-caption">Login Screen</figcaption>
           </figure>
-          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
-            <img src="assets/nutriscan/EXCELLENT_W_TEXT.png" alt="Excellent Nutrition Rating Badge" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
-            <figcaption style="margin-top:6px; font-size:0.74rem; color:#86efac;">Rating: Excellent</figcaption>
+          <figure class="java-asset-card">
+            <img class="java-asset-img" src="assets/nutriscan/EXCELLENT_W_TEXT.png" alt="Excellent Nutrition Rating Badge" loading="lazy" />
+            <figcaption class="java-asset-caption java-asset-caption--good">Rating: Excellent</figcaption>
           </figure>
-          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
-            <img src="assets/nutriscan/NEUTRAL_W_TEXT.png" alt="Neutral Nutrition Rating Badge" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
-            <figcaption style="margin-top:6px; font-size:0.74rem; color:#fbbf24;">Rating: Neutral</figcaption>
+          <figure class="java-asset-card">
+            <img class="java-asset-img" src="assets/nutriscan/NEUTRAL_W_TEXT.png" alt="Neutral Nutrition Rating Badge" loading="lazy" />
+            <figcaption class="java-asset-caption java-asset-caption--neutral">Rating: Neutral</figcaption>
           </figure>
-          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
-            <img src="assets/nutriscan/BAD_W_TEXT.png" alt="Bad Nutrition Rating Badge" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
-            <figcaption style="margin-top:6px; font-size:0.74rem; color:#fca5a5;">Rating: Bad</figcaption>
+          <figure class="java-asset-card">
+            <img class="java-asset-img" src="assets/nutriscan/BAD_W_TEXT.png" alt="Bad Nutrition Rating Badge" loading="lazy" />
+            <figcaption class="java-asset-caption java-asset-caption--bad">Rating: Bad</figcaption>
           </figure>
-          <figure style="margin:0; padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); text-align:center;">
-            <img src="assets/nutriscan/THREE_ICONS_FINAL.png" alt="Three Rating Icons Set" loading="lazy" style="width:100%; height:130px; object-fit:contain; border-radius:8px;" />
-            <figcaption style="margin-top:6px; font-size:0.74rem; color:#cbd5e1;">Rating Icon Set</figcaption>
+          <figure class="java-asset-card">
+            <img class="java-asset-img" src="assets/nutriscan/THREE_ICONS_FINAL.png" alt="Three Rating Icons Set" loading="lazy" />
+            <figcaption class="java-asset-caption">Rating Icon Set</figcaption>
           </figure>
         </div>
 
-        <h3 style="color:#93c5fd; margin-top:20px;">2. PowerShell API Tooling &amp; Captured Sample Payload</h3>
-        <ul style="font-size:0.84rem; line-height:1.65;">
+        <h3 class="java-subhead">2. PowerShell API Tooling &amp; Captured Sample Payload</h3>
+        <ul class="java-tooling-list">
           <li>
-            <strong><a href="assets/nutriscan/Get-Json.ps1" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Get-Json.ps1 ↗</a></strong> — Fetches live Open Food Facts JSON for any UPC (<code>Invoke-RestMethod</code> → <code>OFF_&lt;UPC&gt;.json</code>) to inspect fields before writing Java parsers.
+            <strong><a class="java-tooling-link" href="assets/nutriscan/Get-Json.ps1" target="_blank" rel="noopener noreferrer">Get-Json.ps1 ↗</a></strong> — Fetches live Open Food Facts JSON for any UPC (<code>Invoke-RestMethod</code> → <code>OFF_&lt;UPC&gt;.json</code>) to inspect fields before writing Java parsers.
           </li>
           <li>
-            <strong><a href="assets/nutriscan/Find-NovaGroup.ps1" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Find-NovaGroup.ps1 ↗</a></strong> — Recursive JSON tree walker (<code>Find-Key</code> across <code>PSCustomObject</code> and arrays) that pinpoints nested <code>nutriments</code> / NOVA paths and nesting depth.
+            <strong><a class="java-tooling-link" href="assets/nutriscan/Find-NovaGroup.ps1" target="_blank" rel="noopener noreferrer">Find-NovaGroup.ps1 ↗</a></strong> — Recursive JSON tree walker (<code>Find-Key</code> across <code>PSCustomObject</code> and arrays) that pinpoints nested <code>nutriments</code> / NOVA paths and nesting depth.
           </li>
           <li>
-            <strong><a href="assets/nutriscan/OFF_0123456789104.json" target="_blank" rel="noopener noreferrer" style="color:#86efac;">OFF_0123456789104.json ↗</a></strong> — Captured 101 KB Open Food Facts payload for UPC <code>0123456789104</code> (<em>"Quinoa fluor"</em>, <code>nova_group: 3</code>, full <code>nutriments</code> dictionary).
+            <strong><a class="java-tooling-link--json" href="assets/nutriscan/OFF_0123456789104.json" target="_blank" rel="noopener noreferrer">OFF_0123456789104.json ↗</a></strong> — Captured 101 KB Open Food Facts payload for UPC <code>0123456789104</code> (<em>"Quinoa fluor"</em>, <code>nova_group: 3</code>, full <code>nutriments</code> dictionary).
           </li>
         </ul>
       </div>
@@ -2331,9 +2328,9 @@ client.newCall(new Request.Builder().url(url).build()).enqueue(new okhttp3.Callb
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
         <span class="game-badge">Agent Skill Verification — Census Report v2.2</span>
       </div>
@@ -2997,9 +2994,9 @@ Suppressed Nits: Unnecessary else after return, variable name s, temp variable o
     <div class="cpp-top-bar">
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About Me"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Skills"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Github"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
         </div>
         <span class="game-badge">C++ AI Skill — Personal Knowledge Notes</span>
       </div>
@@ -3170,7 +3167,7 @@ clang-tidy -p build src/new_file.cpp
                 <li><strong><code>resources/templates-and-concepts.md</code>:</strong> Standard-aware constraints (<code>typename std::enable_if&lt;...&gt;::type</code> in C++11 vs. <code>concept</code>/<code>requires</code> in C++20+), dependent base <code>this-&gt;</code> qualification, no partial specialization of function templates, and derived-type forwarding guards.</li>
                 <li><strong><code>resources/legacy-interop.md</code>:</strong> C-boundary checks borrowed from Trail of Bits' <code>c-review</code>—<code>realloc</code> temp pointers, cross-DLL deallocators, never passing <code>string_view::data()</code> to C APIs, <code>memcpy</code> <code>NULL</code>/overlap, <code>snprintf</code> truncation, <code>std::bit_cast</code>, and <code>noexcept</code> exception firewalls on callbacks.</li>
               </ol>
-              <div class="report-code-label">Decision tree + example guard (C++20 vs. C++11)</div>
+              <div class="report-code-label">Example guards (C++20+)</div>
               <pre class="report-code">// C++20+: constrain forwarding ctor against self &amp; derived types
 template&lt;class T&gt;
   requires (!std::derived_from&lt;std::remove_cvref_t&lt;T&gt;, Foo&gt;)

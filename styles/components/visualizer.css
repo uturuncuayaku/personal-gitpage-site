@@ -1276,3 +1276,17 @@
       }
     }
   </style>
+
+/* Per-visualizer radial-gradient orb modifiers */
+.cpp-bg-orb--dns {
+  background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(212,140,98,0.42) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(212,140,98,0.34) 0%, rgba(56,30,18,0.48) 60%, rgba(13,18,22,0.8) 100%);
+}
+.cpp-bg-orb--rbac {
+  background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(167,139,250,0.4) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(129,140,248,0.34) 0%, rgba(44,36,78,0.52) 60%, rgba(13,18,22,0.82) 100%);
+}
+.cpp-bg-orb--tls {
+  background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(45,212,191,0.4) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(56,189,248,0.34) 0%, rgba(20,62,68,0.52) 60%, rgba(13,18,22,0.82) 100%);
+}
+.cpp-bg-orb--threads {
+  background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 56%), radial-gradient(circle at 72% 76%, rgba(250,204,21,0.36) 0%, transparent 50%), radial-gradient(circle at 42% 52%, rgba(234,179,8,0.34) 0%, rgba(74,56,20,0.52) 60%, rgba(13,18,22,0.82) 100%);
+}
