@@ -279,6 +279,7 @@
       java: { btnSelector: "[data-java-tab]", panelSelector: "[data-java-panel]", dataKey: "javaTab", panelKey: "javaPanel" },
       dns: { btnSelector: "[data-dns-tab]", panelSelector: "[data-dns-panel]", dataKey: "dnsTab", panelKey: "dnsPanel" },
       skillCensus: { btnSelector: "[data-census-tab]", panelSelector: "[data-census-panel]", dataKey: "censusTab", panelKey: "censusPanel" },
+      cppSkill: { btnSelector: "[data-cppskill-tab]", panelSelector: "[data-cppskill-panel]", dataKey: "cppskillTab", panelKey: "cppskillPanel" },
     };
 
     function setAppTab(appName, target, syncHash = true) {
@@ -885,6 +886,13 @@
     document.querySelectorAll("[data-census-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         setAppTab("skillCensus", btn.dataset.censusTab, true);
+      });
+    });
+
+    // C++ AI Skill inner tabs (synced to #app=cppSkill&tab=...)
+    document.querySelectorAll("[data-cppskill-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setAppTab("cppSkill", btn.dataset.cppskillTab, true);
       });
     });
 

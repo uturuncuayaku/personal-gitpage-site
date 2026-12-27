@@ -3011,8 +3011,13 @@ Suppressed Nits: Unnecessary else after return, variable name s, temp variable o
         <div class="report-eyebrow">C++ Drawer · AI Skill</div>
         <h2 class="report-title">How I Build &amp; Verify a C++ AI Skill</h2>
         <p class="report-lead">Skills are folders of instructions, scripts, and resources (centered on a <code>SKILL.md</code> file) that an AI agent loads dynamically to improve performance on specialized tasks. They teach the agent how to complete specific tasks in a repeatable way—whether that's creating documents with brand guidelines, analyzing data using team workflows, or automating personal tasks like C++ code generation and review. Using progressive disclosure, the agent only sees each skill's short name and description at startup and pulls in the full instructions, scripts, and references on demand so context stays fast and clean. Across the industry, <strong>Anthropic</strong> pairs modular <code>SKILL.md</code> folders with <code>CLAUDE.md</code>, <strong>Google</strong> packages reusable <code>SKILL.md</code> workflows and tools inside Antigravity/Gemini plugins and <code>AGENTS.md</code>, and <strong>Microsoft</strong> uses <code>.github/copilot-instructions.md</code> alongside reusable prompt files and custom agent modes. All three converge on the same pattern: keep rules concise, separate generation from review, and back instructions with deterministic tools instead of hoping the model remembers everything.</p>
+        <div class="wireflow-tabs report-tabs" role="tablist" aria-label="C++ AI Skill sections">
+          <button type="button" class="wireflow-tab-btn is-active" data-cppskill-tab="overview" role="tab" aria-selected="true">Overview</button>
+          <button type="button" class="wireflow-tab-btn" data-cppskill-tab="iteration-1" role="tab" aria-selected="false">Iteration 1 · Builder &amp; Reviewer</button>
+        </div>
       </header>
 
+      <div class="wireflow-tab-panel is-active" data-cppskill-panel="overview" role="tabpanel">
       <section class="report-section">
         <h3 class="report-heading"><span class="report-num">01</span>Plan: Adding This Skill to the Agent's Brain</h3>
         <ol class="report-list">
@@ -3050,7 +3055,7 @@ Suppressed Nits: Unnecessary else after return, variable name s, temp variable o
               <tr>
                 <td class="is-nowrap"><strong>Compiler flags</strong></td>
                 <td>Free · GCC / Clang / MSVC</td>
-                <td>Strict type and lifetime warnings via <code>-Wall -Wextra -Wpedantic -Wconversion -Werror</code> (or MSVC <code>/W4 /permissive-</code>)</td>
+                <td>Strict type and lifetime warnings via <code>-Wall -Wextra -Wpedantic -Wconversion -Wshadow</code> (or MSVC <code>/W4 /permissive-</code>; <code>-Werror</code> opt-in)</td>
               </tr>
               <tr>
                 <td class="is-nowrap"><strong>Sanitizers</strong></td>
@@ -3104,6 +3109,131 @@ Suppressed Nits: Unnecessary else after return, variable name s, temp variable o
           <li><a class="report-link" href="https://github.com/cplusplus/draft" target="_blank" rel="noopener noreferrer">cplusplus/draft ↗</a> — the public LaTeX source of the C++ working draft maintained by WG21 editors and open-source contributors.</li>
         </ul>
       </section>
+      </div>
+
+      <div class="wireflow-tab-panel" data-cppskill-panel="iteration-1" role="tabpanel">
+        <section class="report-section">
+          <p class="report-text">My first iteration splits C++ assistance into two small global skills that work on any folder or codebase (C++11 through C++26): <strong><code>cpp-builder</code></strong> writes and edits code behind a 4-stage automated check harness, and <strong><code>cpp-reviewer</code></strong> runs strictly read-only in a fresh turn to audit the diff against a 10-question checklist (<code>Q1</code>–<code>Q10</code>). Instead of stuffing textbook prose into prompts, the skills let zero-token local tools catch syntax, warnings, and static bugs first, and reserve AI reasoning for lifetime, concurrency, exception safety, and cross-function contracts—verified by a small Python script (<code>check_ledger.py</code>) so nothing can be silently skipped. Expand any tile below for the plain-English breakdown and code examples.</p>
+        </section>
+
+        <section class="report-section">
+          <div class="report-drawers">
+            <details class="report-drawer report-drawer--accent" open>
+              <summary>01 · cpp-builder — 4-Stage Deterministic Gate</summary>
+              <p class="report-text">A repeatable build-and-check pipeline that runs before the agent is allowed to say its code works. Following Qt's <code>qt-cpp-review</code> v3.1 rule, the analyzer wins on overlap so tokens aren't wasted re-checking what compilers already catch.</p>
+              <ol class="report-list">
+                <li><strong>Stage 0 · Discovery:</strong> Inspect <code>CMakeLists.txt</code>, <code>meson.build</code>, <code>Makefile</code>, and <code>.clang-tidy</code> to detect the existing C++ standard, toolchain, and baseline failures. Never upgrade a project's standard without asking.</li>
+                <li><strong>Stage 1 · Compiler:</strong> Compile touched files with strict warnings (GCC/Clang: <code>-Wall -Wextra -Wpedantic -Wconversion -Wshadow</code>; MSVC: <code>/W4 /permissive-</code>).</li>
+                <li><strong>Stage 2 · Static Analysis:</strong> Run <code>clang-tidy</code> scoped only to the diff (plus directly on untracked new files, since <code>clang-tidy-diff</code> skips them). Layer <code>cppcheck</code> or <code>clazy</code> when installed.</li>
+                <li><strong>Stage 3 · Sanitizers (opt-in):</strong> Avoid triggering a full rebuild on large projects unless requested or a preset already exists. Run <strong>ASan + UBSan</strong> and a <strong>separate TSan + UBSan</strong> pass (they cannot be linked together). On MSVC/Windows, mark TSan <code>NOT RUN</code>.</li>
+              </ol>
+              <div class="report-code-label">Gate commands (Linux / Windows Ninja)</div>
+              <pre class="report-code"># Stage 0: export compile_commands.json (use -G Ninja on Windows MSVC)
+cmake -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+# Stage 1: strict warnings on touched units
+g++ -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -c src/foo.cpp
+
+# Stage 2: diff-scoped clang-tidy + untracked new files
+git diff -U0 | clang-tidy-diff -p1 -path build
+clang-tidy -p build src/new_file.cpp
+
+# Stage 3: separate sanitizer passes (never combine ASan and TSan)
+-fsanitize=address,undefined
+-fsanitize=thread,undefined</pre>
+            </details>
+
+            <details class="report-drawer">
+              <summary>02 · RFC 2119 Contracts &amp; Exact ISO C++ Terminology</summary>
+              <p class="report-text">Soft advice like "write clean, safe C++" fails because models already think their output is clean. Replacing adjectives with binary contract rules and exact standard terms forces stricter behavior and verifiable evidence.</p>
+              <ul class="report-list">
+                <li><strong>Binary contract keywords:</strong> Use <code>MUST</code>, <code>MUST NOT</code>, <code>FORBIDDEN</code>, and <code>STOP AND REPORT</code> so rules can pass or fail unambiguously.</li>
+                <li><strong>Anti-hallucination evidence rule:</strong> The agent may never claim code compiles or passes tests without running the command and reporting its exact exit code (otherwise mark it <code>NOT RUN</code> with the reason).</li>
+                <li><strong>Exact standard language:</strong> Swap vague phrases ("avoid weird bugs", "be careful with threads") for precise concepts like <em>object lifetime</em>, <em>dangling view</em>, <em>happens-before</em>, and <em>exception safety guarantee</em>.</li>
+                <li><strong>Lookup trigger instead of pasting drafts:</strong> Never copy N4950 paragraphs into <code>SKILL.md</code>—tell the agent to query a local index (or <code>eel.is/c++draft/</code>) when a rule is non-obvious and cite the clause ID.</li>
+              </ul>
+              <div class="report-code-label">Contract rule + draft lookup trigger in SKILL.md</div>
+              <pre class="report-code">## Contract Rules
+- You MUST NOT state that code compiles or passes lint without reporting
+  the exact exit code. Label skipped gates NOT RUN with the concrete reason.
+- Guarantee data-race freedom with an explicit happens-before relationship.
+  Default to std::memory_order_seq_cst; weaker orderings MUST justify why.
+- For non-obvious lifetime or overload rules, query the local C++23 index
+  and cite the exact [clause.name] (e.g., [basic.life]) before finalizing.</pre>
+            </details>
+
+            <details class="report-drawer">
+              <summary>03 · On-Demand Domain Playbooks (resources/)</summary>
+              <p class="report-text">Keeping everything in one giant <code>SKILL.md</code> causes context rot—the agent starts ignoring important rules buried in the middle. Splitting advanced C++ domains into small playbooks keeps the main file lean (~100 lines) and loads deep rules only when needed.</p>
+              <ol class="report-list">
+                <li><strong><code>resources/concurrency.md</code>:</strong> Lock ordering (<code>std::scoped_lock</code> in C++17+ or <code>std::lock</code> + <code>adopt_lock</code> in C++11/14), atomic-predicate lost wakeups, <code>std::jthread</code> declared last in a class, <code>this</code>/<code>[&amp;]</code> captures, and coroutine <code>co_await</code> lifetimes.</li>
+                <li><strong><code>resources/templates-and-concepts.md</code>:</strong> Standard-aware constraints (<code>typename std::enable_if&lt;...&gt;::type</code> in C++11 vs. <code>concept</code>/<code>requires</code> in C++20+), dependent base <code>this-&gt;</code> qualification, no partial specialization of function templates, and derived-type forwarding guards.</li>
+                <li><strong><code>resources/legacy-interop.md</code>:</strong> C-boundary checks borrowed from Trail of Bits' <code>c-review</code>—<code>realloc</code> temp pointers, cross-DLL deallocators, never passing <code>string_view::data()</code> to C APIs, <code>memcpy</code> <code>NULL</code>/overlap, <code>snprintf</code> truncation, <code>std::bit_cast</code>, and <code>noexcept</code> exception firewalls on callbacks.</li>
+              </ol>
+              <div class="report-code-label">Decision tree + example guard (C++20 vs. C++11)</div>
+              <pre class="report-code">// C++20+: constrain forwarding ctor against self &amp; derived types
+template&lt;class T&gt;
+  requires (!std::derived_from&lt;std::remove_cvref_t&lt;T&gt;, Foo&gt;)
+explicit Foo(T&amp;&amp; value) : member_(std::forward&lt;T&gt;(value)) {}
+
+// C++20+: declare std::jthread LAST so state outlives it
+struct Worker {
+  std::mutex mu_;
+  std::vector&lt;int&gt; queue_;
+  std::jthread thread_; // destroyed first, stops before mu_/queue_
+};</pre>
+            </details>
+
+            <details class="report-drawer">
+              <summary>04 · cpp-reviewer — Strictly Read-Only Q1–Q10 Ledger</summary>
+              <p class="report-text">The writer never grades its own homework. Running <code>cpp-reviewer</code> in a fresh turn keeps edits completely disabled, splits changed code into ~150-line function units so nothing gets skimmed, deduplicates against AST tools, and scores every unit against 10 core C++ questions.</p>
+              <ul class="report-list">
+                <li><strong>Two-tier confidence gate:</strong> General/API/logic findings (<code>Q6</code>, <code>Q8</code>, <code>Q10</code>) are reported only at <code>&gt;= 80/100</code>. Safety/UB/concurrency findings (<code>Q1</code>–<code>Q5</code>, <code>Q7</code>, <code>Q9</code>) are reported down to <code>&gt;= 50/100</code> tagged <code>[NEEDS VERIFICATION]</code> so subtle UB is never silently dropped.</li>
+                <li><strong>Strict overlap deduplication:</strong> If <code>clang-tidy</code>, <code>clazy</code>, or the compiler already flagged <code>file:line</code>, the reviewer drops the duplicate AI finding.</li>
+                <li><strong>Explicit statuses only:</strong> Every question <code>Q1</code>–<code>Q10</code> on every function unit must be <code>PASS</code>, <code>FAIL (F1[, F2])</code>, or <code>N/A (&lt;reason&gt;)</code>. Bare <code>N/A</code> is rejected.</li>
+              </ul>
+              <div class="report-code-label">Structured JSON ledger checked for every review</div>
+              <pre class="report-code">{
+  "tool_lines": ["src/example.cpp:12:5"],
+  "units": [
+    {
+      "id": "src/example.cpp:foo",
+      "checks": {
+        "Q1": "PASS", "Q2": "N/A (no containers)", "Q3": "PASS",
+        "Q4": "FAIL (F1)", "Q5": "N/A (single-threaded)",
+        "Q6": "N/A (no inheritance)", "Q7": "PASS",
+        "Q8": "PASS", "Q9": "PASS", "Q10": "PASS"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1", "check": "Q4", "category": "lifetime",
+      "file": "src/example.cpp", "line": 42,
+      "confidence": 65, "needs_verification": true
+    }
+  ]
+}</pre>
+            </details>
+
+            <details class="report-drawer">
+              <summary>05 · check_ledger.py — Zero-Dependency Verifier</summary>
+              <p class="report-text">Asking an AI to "check these 10 things" still lets it quietly skip items 7–10. Piping the JSON ledger directly into a tiny Python script (borrowed from Trail of Bits' pattern) turns coverage and confidence rules into a hard pass/fail exit code without writing temp files to disk.</p>
+              <ol class="report-list">
+                <li><strong>Read-only <code>stdin</code> mode:</strong> Accepts <code>--ledger -</code> so the reviewer never modifies or clutters the project folder.</li>
+                <li><strong>Coverage &amp; ID integrity:</strong> Confirms no duplicate units, no duplicate finding IDs, all <code>Q1</code>–<code>Q10</code> keys present, and every <code>FAIL (F#)</code> matches a real finding (no orphans).</li>
+                <li><strong>Strict type checks:</strong> Rejects <code>bool</code> pretending to be an integer/confidence, rejects <code>"false"</code> strings masquerading as <code>true</code>, and requires finite confidence in <code>[0, 100]</code>.</li>
+                <li><strong>Normalized overlap check:</strong> Strips leading <code>./</code> and trailing <code>:col</code> (plus Windows case-folding) so AI findings can't accidentally bypass <code>clang-tidy</code> deduplication.</li>
+              </ol>
+              <div class="report-code-label">PowerShell smoke test (piping JSON over stdin)</div>
+              <pre class="report-code">@'
+{"units":[{"id":"a.cpp:f","checks":{"Q1":"PASS","Q2":"PASS","Q3":"PASS","Q4":"PASS","Q5":"PASS","Q6":"PASS","Q7":"PASS","Q8":"PASS","Q9":"PASS","Q10":"PASS"}}]}
+'@ | py -3 check_ledger.py --ledger -</pre>
+              <p class="report-note"><strong>Next (Iteration 2):</strong> Add the black-box <code>cpp_gate.py</code> wrapper and a split adversarial trap suite (tool-gate traps vs. reasoning traps) to test both skills end-to-end.</p>
+            </details>
+          </div>
+        </section>
+      </div>
     </div>
   </section>
 
