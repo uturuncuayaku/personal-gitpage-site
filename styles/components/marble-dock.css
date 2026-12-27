@@ -34,6 +34,7 @@
     .marble-holder[data-category="linux"] { --drawer-accent: rgba(163, 230, 53, 0.92); --drawer-glow: rgba(163, 230, 53, 0.30); }
     .marble-holder[data-category="docker"] { --drawer-accent: rgba(56, 189, 248, 0.92); --drawer-glow: rgba(56, 189, 248, 0.30); }
     .marble-holder[data-category="postgres"] { --drawer-accent: rgba(129, 140, 248, 0.92); --drawer-glow: rgba(129, 140, 248, 0.30); }
+    .marble-holder[data-category="hobbies"] { --drawer-accent: rgba(251, 191, 36, 0.92); --drawer-glow: rgba(251, 191, 36, 0.30); }
 
     .drawer-deck-wrap {
       position: relative;
@@ -170,6 +171,7 @@
     .marble-holder[data-category="security"] .holder-dot { background: var(--color-teal-400); color: var(--color-teal-400); }
     .marble-holder[data-category="games"] .holder-dot { background: var(--color-emerald-300); color: var(--color-emerald-300); }
     .marble-holder[data-category="linux"] .holder-dot { background: var(--color-lime-400); color: var(--color-lime-400); }
+    .marble-holder[data-category="hobbies"] .holder-dot { background: #fbbf24; color: #fbbf24; }
 
     .marble-socket-empty {
       width: 78px;
@@ -334,11 +336,18 @@
         radial-gradient(circle at 40% 44%, rgba(16, 185, 129, 0.46) 0%, rgba(12, 52, 46, 0.74) 54%, rgba(8, 12, 16, 0.94) 100%);
     }
 
+    .marble-orb.orb-wing-chun {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
+        radial-gradient(circle at 74% 78%, rgba(245, 158, 11, 0.56) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(217, 119, 6, 0.48) 0%, rgba(69, 39, 14, 0.78) 54%, rgba(8, 12, 16, 0.94) 100%);
+    }
+
     .marble-orb.orb-cpp-skill {
       background:
         radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 14%, transparent 38%),
-        radial-gradient(circle at 74% 78%, rgba(96, 165, 250, 0.54) 0%, transparent 46%),
-        radial-gradient(circle at 40% 44%, rgba(59, 130, 246, 0.48) 0%, rgba(23, 37, 84, 0.74) 54%, rgba(8, 12, 16, 0.94) 100%);
+        radial-gradient(circle at 74% 78%, rgba(56, 189, 248, 0.56) 0%, transparent 46%),
+        radial-gradient(circle at 40% 44%, rgba(59, 130, 246, 0.48) 0%, rgba(15, 39, 68, 0.78) 54%, rgba(8, 12, 16, 0.94) 100%);
     }
 
     .marble-java-cup {

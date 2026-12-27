@@ -123,10 +123,11 @@
     const orbDocker = document.getElementById("orbDocker");
     const orbPostgres = document.getElementById("orbPostgres");
     const orbSkillCensus = document.getElementById("orbSkillCensus");
+    const orbWingChun = document.getElementById("orbWingChun");
     const orbCppSkill = document.getElementById("orbCppSkill");
 
     // Wait 250ms after load so tiles settle, then drop & bounce each marble off the glass tiles
-    const allOrbs = [orbGame, orbCpp, orbCppSkill, orbDns, orbRbac, orbTls, orbThreads, orbLinuxPerms, orbLinuxProc, orbLinuxPam, orbLinuxKeyring, orbJava, orbDocker, orbPostgres, orbSkillCensus];
+    const allOrbs = [orbGame, orbCpp, orbDns, orbRbac, orbTls, orbThreads, orbLinuxPerms, orbLinuxProc, orbLinuxPam, orbLinuxKeyring, orbJava, orbDocker, orbPostgres, orbSkillCensus, orbWingChun, orbCppSkill];
     allOrbs.forEach((orb) => orb.classList.add("is-pre-drop"));
     setTimeout(() => {
       allOrbs.forEach((orb, idx) => {
@@ -154,6 +155,7 @@
     const postgresSection = document.getElementById("postgresAppSection");
     const javaSection = document.getElementById("javaAppSection");
     const skillCensusSection = document.getElementById("skillCensusAppSection");
+    const wingChunSection = document.getElementById("wingChunAppSection");
     const cppSkillSection = document.getElementById("cppSkillAppSection");
 
     const gameMinimizeBtn = document.getElementById("gameMinimizeBtn");
@@ -170,6 +172,7 @@
     const postgresMinimizeBtn = document.getElementById("postgresMinimizeBtn");
     const javaMinimizeBtn = document.getElementById("javaMinimizeBtn");
     const skillCensusMinimizeBtn = document.getElementById("skillCensusMinimizeBtn");
+    const wingChunMinimizeBtn = document.getElementById("wingChunMinimizeBtn");
     const cppSkillMinimizeBtn = document.getElementById("cppSkillMinimizeBtn");
 
     let activeInnerApp = null; // "game" | "cpp" | "dns" | "rbac" | "tls" | "threads" | null
@@ -200,6 +203,7 @@
       document.body.classList.toggle("is-postgres-fullscreen", activeInnerApp === "postgres");
       document.body.classList.toggle("is-java-fullscreen", activeInnerApp === "java");
       document.body.classList.toggle("is-skill-census-fullscreen", activeInnerApp === "skillCensus");
+      document.body.classList.toggle("is-wing-chun-fullscreen", activeInnerApp === "wingChun");
       document.body.classList.toggle("is-cpp-skill-fullscreen", activeInnerApp === "cppSkill");
 
       gameSection.classList.toggle("is-hidden", activeInnerApp !== "game");
@@ -216,6 +220,7 @@
       postgresSection.classList.toggle("is-hidden", activeInnerApp !== "postgres");
       if (javaSection) javaSection.classList.toggle("is-hidden", activeInnerApp !== "java");
       if (skillCensusSection) skillCensusSection.classList.toggle("is-hidden", activeInnerApp !== "skillCensus");
+      if (wingChunSection) wingChunSection.classList.toggle("is-hidden", activeInnerApp !== "wingChun");
       if (cppSkillSection) cppSkillSection.classList.toggle("is-hidden", activeInnerApp !== "cppSkill");
 
       orbGame.classList.toggle("is-active-app", activeInnerApp === "game");
@@ -232,6 +237,7 @@
       orbPostgres.classList.toggle("is-active-app", activeInnerApp === "postgres");
       if (orbJava) orbJava.classList.toggle("is-active-app", activeInnerApp === "java");
       if (orbSkillCensus) orbSkillCensus.classList.toggle("is-active-app", activeInnerApp === "skillCensus");
+      if (orbWingChun) orbWingChun.classList.toggle("is-active-app", activeInnerApp === "wingChun");
       if (orbCppSkill) orbCppSkill.classList.toggle("is-active-app", activeInnerApp === "cppSkill");
 
       if (activeInnerApp !== "game") {
@@ -266,7 +272,7 @@
     const VALID_INNER_APPS = new Set([
       "game", "cpp", "dns", "rbac", "tls", "threads",
       "linuxPerms", "linuxProc", "linuxPam", "linuxKeyring",
-      "docker", "postgres", "java", "skillCensus", "cppSkill"
+      "docker", "postgres", "java", "skillCensus", "wingChun", "cppSkill"
     ]);
 
     const TABBED_APPS = {
@@ -364,9 +370,10 @@
     orbPostgres.addEventListener("click", () => launchMarbleToApp(orbPostgres, "postgres"));
     if (orbJava) orbJava.addEventListener("click", () => launchMarbleToApp(orbJava, "java"));
     if (orbSkillCensus) orbSkillCensus.addEventListener("click", () => launchMarbleToApp(orbSkillCensus, "skillCensus"));
+    if (orbWingChun) orbWingChun.addEventListener("click", () => launchMarbleToApp(orbWingChun, "wingChun"));
     if (orbCppSkill) orbCppSkill.addEventListener("click", () => launchMarbleToApp(orbCppSkill, "cppSkill"));
 
-    [gameMinimizeBtn, cppMinimizeBtn, cppSkillMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn, linuxPamMinimizeBtn, linuxKeyringMinimizeBtn, dockerMinimizeBtn, postgresMinimizeBtn, javaMinimizeBtn, skillCensusMinimizeBtn].forEach((btn) => {
+    [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn, linuxPamMinimizeBtn, linuxKeyringMinimizeBtn, dockerMinimizeBtn, postgresMinimizeBtn, javaMinimizeBtn, skillCensusMinimizeBtn, wingChunMinimizeBtn, cppSkillMinimizeBtn].forEach((btn) => {
       if (btn) btn.addEventListener("click", () => setActiveInnerApp(null));
     });
 

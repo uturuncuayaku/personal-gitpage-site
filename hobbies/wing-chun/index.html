@@ -1,0 +1,1409 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wing Chun Rattan Ring — Aligned Flipbook &amp; Refinement Lab</title>
+<style>
+  :root {
+    --bg: #111317;
+    --panel: #191c22;
+    --panel-2: #22262f;
+    --border: #2e3340;
+    --text: #eceef2;
+    --muted: #9aa3b2;
+    --accent: #d4a259;
+    --accent-dim: rgba(212, 162, 89, 0.16);
+    --cyan: #4bc6e8;
+    --danger: #e06c75;
+    --ok: #7bc47f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-ring {
+    width: 24px;
+    height: 24px;
+    border: 4px solid var(--accent);
+    border-radius: 50%;
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.6);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .brand small {
+    color: var(--muted);
+    font-size: 11px;
+    display: block;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  button, select {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  button:hover, select:hover { border-color: #4b5368; background: #292e3a; }
+  button.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: #f6d59e;
+  }
+  button.primary {
+    background: var(--accent);
+    color: #14120e;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  button.primary:hover { background: #e0b069; }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 0;
+    min-height: 0;
+  }
+  @media (max-width: 980px) {
+    main { grid-template-columns: 1fr; }
+    aside { border-left: none; border-top: 1px solid var(--border); position: static; max-height: none; padding-top: 14px; }
+  }
+  .stage-col {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 18px;
+    gap: 12px;
+    min-width: 0;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .layer-pill {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  .viewer-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #1d2129 0%, #101216 100%);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    min-height: 360px;
+    position: relative;
+  }
+  .stage {
+    position: relative;
+    overflow: hidden;
+    background: #a6a6a6;
+    border-radius: 6px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    user-select: none;
+    touch-action: none;
+  }
+  .stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    transform-origin: center center;
+  }
+  .stage.mirror .mirror-box { transform: scaleX(-1); }
+  .mirror-box {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #imgCompareClip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    display: none;
+  }
+  #compareHandle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(0,0,0,0.8);
+    display: none;
+    cursor: ew-resize;
+    z-index: 25;
+  }
+  #compareHandle::after {
+    content: "⇆";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #14120e;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+  #imgPrevGhost, #imgNextGhost {
+    display: none;
+    mix-blend-mode: normal;
+  }
+  #imgCrossfade {
+    opacity: 0;
+    transition: opacity 0s linear;
+  }
+  #gridOverlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 18;
+    display: none;
+  }
+  .stage-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(15, 17, 22, 0.78);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    z-index: 30;
+    backdrop-filter: blur(4px);
+  }
+  .stage-badge-right {
+    left: auto;
+    right: 10px;
+    color: var(--accent);
+  }
+  .missing-refined {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(17, 19, 23, 0.86);
+    color: var(--muted);
+    text-align: center;
+    padding: 20px;
+    z-index: 20;
+    font-size: 12px;
+  }
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  label.inline {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+  input[type="checkbox"] { accent-color: var(--accent); cursor: pointer; }
+  .filmstrip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .thumb {
+    flex: 0 0 auto;
+    width: 82px;
+    background: var(--panel-2);
+    border: 2px solid transparent;
+    border-radius: 6px;
+    padding: 3px;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.12s, opacity 0.12s;
+  }
+  .thumb:hover { border-color: #555e75; }
+  .thumb.active { border-color: var(--accent); background: #2c2820; }
+  .thumb.excluded { opacity: 0.32; }
+  .thumb img {
+    width: 100%;
+    height: 62px;
+    object-fit: contain;
+    display: block;
+    background: #8f8f8f;
+    border-radius: 3px;
+  }
+  .thumb .num {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+    padding: 0 2px;
+  }
+  .thumb.active .num { color: #f6d59e; font-weight: 600; }
+  .thumb .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+    display: none;
+  }
+  .thumb.has-refined .dot { display: inline-block; }
+  aside {
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 52px 14px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100vh;
+  }
+  .card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .card h2 {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #f6d59e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card p.hint {
+    margin: 4px 0 0 0;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  textarea, input[type="text"] {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+  }
+  textarea:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .nudge-row {
+    display: grid;
+    grid-template-columns: 58px 1fr 44px;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .nudge-val {
+    text-align: right;
+    font-family: monospace;
+    color: var(--text);
+  }
+  .prompt-box {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    min-height: 120px;
+  }
+  .btn-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    font-size: 10px;
+    border-radius: 3px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: monospace;
+  }
+  .status-msg {
+    font-size: 11px;
+    color: var(--ok);
+    min-height: 15px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-ring"></div>
+    <div>
+      <h1>Wing Chun Rattan Ring Flipbook</h1>
+      <small id="seqSubtitle">Aligned keyframe viewer &amp; iterative refinement lab</small>
+    </div>
+  </div>
+  <div class="tabs" id="seqTabs"></div>
+</header>
+
+<main>
+  <section class="stage-col">
+    <div class="toolbar">
+      <div class="toolbar-group" id="layerButtons">
+        <span style="color:var(--muted);font-size:11px;margin-right:2px;">Layer:</span>
+        <button class="layer-pill" data-layer="raw">1. Raw Crop</button>
+        <button class="layer-pill" data-layer="aligned">2. Aligned</button>
+        <button class="layer-pill active" data-layer="enhanced">3. Enhanced</button>
+        <button class="layer-pill" data-layer="refined">4. Refined (AI)</button>
+      </div>
+      <div class="toolbar-group">
+        <label class="inline" title="Drag across the image to compare two layers">
+          <input type="checkbox" id="chkCompare"> A/B Wipe vs
+        </label>
+        <select id="selCompareLayer" style="padding:3px 6px;font-size:11px;">
+          <option value="raw">Raw Crop</option>
+          <option value="aligned" selected>Aligned</option>
+          <option value="enhanced">Enhanced</option>
+          <option value="refined">Refined (AI)</option>
+        </select>
+        <label class="inline"><input type="checkbox" id="chkGrid" checked> Centerline</label>
+        <label class="inline"><input type="checkbox" id="chkMirror"> Mirror</label>
+      </div>
+    </div>
+
+    <div class="viewer-wrap" id="viewerWrap">
+      <div class="stage" id="stage">
+        <div class="stage-badge" id="frameBadge">Frame 01 / 12</div>
+        <div class="stage-badge stage-badge-right" id="layerBadge">ENHANCED</div>
+        <div class="mirror-box" id="mirrorBox">
+          <img id="imgMain" alt="Current frame">
+          <img id="imgCrossfade" alt="">
+          <div id="imgCompareClip"><img id="imgCompare" alt=""></div>
+          <img id="imgPrevGhost" alt="">
+          <img id="imgNextGhost" alt="">
+        </div>
+        <div class="missing-refined" id="missingRefined">
+          <div>
+            <strong style="color:#f6d59e;">No refined frame found yet</strong><br><br>
+            Save your Nano Banana output as:<br>
+            <code id="missingPath" style="color:var(--cyan);">frames/refined/seq1_01.png</code><br><br>
+            then reload (or re-run <code>scripts/build_viewer.ps1</code>) to unlock live A/B comparison.
+          </div>
+        </div>
+        <div id="compareHandle"></div>
+        <svg id="gridOverlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line id="lineV" x1="50" y1="0" x2="50" y2="100" stroke="rgba(212,162,89,0.72)" stroke-width="0.45" stroke-dasharray="2,2"/>
+          <line x1="0" y1="30" x2="100" y2="30" stroke="rgba(75,198,232,0.32)" stroke-width="0.35" stroke-dasharray="1.5,2.5"/>
+          <line x1="0" y1="54" x2="100" y2="54" stroke="rgba(75,198,232,0.45)" stroke-width="0.4" stroke-dasharray="2,2"/>
+          <line x1="0" y1="78" x2="100" y2="78" stroke="rgba(75,198,232,0.28)" stroke-width="0.35" stroke-dasharray="1.5,2.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="ctrl-group">
+        <button id="btnPrev" title="Previous frame (←)">◀</button>
+        <button id="btnPlay" class="primary" style="min-width:74px;">Play</button>
+        <button id="btnNext" title="Next frame (→)">▶</button>
+        <select id="selMode" title="Loop mode">
+          <option value="loop">Loop</option>
+          <option value="pingpong">Ping-Pong</option>
+          <option value="once">Once</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label class="inline">Speed:
+          <input type="range" id="rngFps" min="0.25" max="6" step="0.25" value="1.5" style="width:100px;">
+          <span id="lblFps" style="color:var(--text);min-width:78px;font-family:monospace;">1.5 fps</span>
+        </label>
+        <label class="inline">Fade:
+          <input type="range" id="rngFade" min="0" max="400" step="25" value="0" style="width:65px;">
+          <span id="lblFade" style="color:var(--text);min-width:34px;font-family:monospace;">0ms</span>
+        </label>
+      </div>
+      <div class="ctrl-group">
+        <label class="inline" title="Show faint ghost of previous frame (O)"><input type="checkbox" id="chkOnionPrev"> Prev Ghost</label>
+        <label class="inline" title="Show faint ghost of next frame"><input type="checkbox" id="chkOnionNext"> Next Ghost</label>
+        <input type="range" id="rngOnion" min="0.1" max="0.6" step="0.05" value="0.3" style="width:60px;" title="Ghost opacity">
+      </div>
+    </div>
+
+    <div class="filmstrip" id="filmstrip"></div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>
+        <span>Live Alignment Nudge</span>
+        <button id="btnResetNudge" style="padding:2px 6px;font-size:10px;">Reset</button>
+      </h2>
+      <div class="nudge-row">
+        <span>Offset X</span>
+        <input type="range" id="nudX" min="-80" max="80" step="1" value="0">
+        <span class="nudge-val" id="valX">0px</span>
+      </div>
+      <div class="nudge-row">
+        <span>Offset Y</span>
+        <input type="range" id="nudY" min="-60" max="60" step="1" value="0">
+        <span class="nudge-val" id="valY">0px</span>
+      </div>
+      <div class="nudge-row">
+        <span>Scale</span>
+        <input type="range" id="nudS" min="0.85" max="1.15" step="0.01" value="1">
+        <span class="nudge-val" id="valS">1.00</span>
+      </div>
+      <div class="nudge-row">
+        <span>Rotate</span>
+        <input type="range" id="nudR" min="-8" max="8" step="0.2" value="0">
+        <span class="nudge-val" id="valR">0.0°</span>
+      </div>
+      <div class="btn-row">
+        <button id="btnExportManifest">Export Adjustments JSON</button>
+      </div>
+      <p class="hint">Tip: Turn on <strong>Prev Ghost</strong> + <strong>Centerline</strong> and tap <span class="kbd">Shift</span>+<span class="kbd">←→↑↓</span> to lock the collar perfectly.</p>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>Frame Note &amp; Pose Label</span>
+        <label class="inline" style="font-weight:400;"><input type="checkbox" id="chkInclude" checked> In Loop</label>
+      </h2>
+      <textarea id="txtNote" rows="3" placeholder="Describe hand positions, ring plane, over/under occlusion..."></textarea>
+      <p class="hint">Saved locally. Used to auto-fill your Nano Banana prompts below.</p>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>Nano Banana Refinement Prompt</span>
+        <select id="selPromptStyle" style="padding:2px 5px;font-size:10px;">
+          <option value="restore">Single-Frame Restore</option>
+          <option value="diagram">Clean Instructional Diagram</option>
+          <option value="transition">Pair Transition (N → N+1)</option>
+        </select>
+      </h2>
+      <textarea id="txtPrompt" class="prompt-box" readonly></textarea>
+      <div class="btn-row">
+        <button id="btnCopyPrompt" class="primary">Copy Prompt</button>
+      </div>
+      <div class="status-msg" id="copyStatus"></div>
+      <p class="hint">Pass <strong>this frame's Enhanced PNG</strong> + the <strong>Page 1 reference photo</strong> (and refined Frame 01 as style anchor) for consistent hands &amp; rattan ring.</p>
+    </div>
+
+    <div class="card" style="font-size:11px;color:var(--muted);">
+      <h2 style="margin-bottom:6px;">Shortcuts</h2>
+      <div><span class="kbd">Space</span> Play/Pause &nbsp; <span class="kbd">←</span>/<span class="kbd">→</span> Step &nbsp; <span class="kbd">O</span> Ghost</div>
+      <div style="margin-top:4px;"><span class="kbd">1</span>–<span class="kbd">4</span> Layers &nbsp; <span class="kbd">G</span> Centerline &nbsp; <span class="kbd">M</span> Mirror</div>
+    </div>
+  </aside>
+</main>
+
+<script>
+const SEQUENCES = [
+    {
+        "id":  "seq1",
+        "title":  "Bong, Lop, Da cycle variations from Kwan Sao",
+        "canvasW":  440,
+        "canvasH":  344,
+        "anchorTargetX":  182,
+        "anchorTargetY":  10,
+        "frames":  [
+                       {
+                           "index":  1,
+                           "num":  "01",
+                           "raw":  "frames/raw/seq1_01.png",
+                           "aligned":  "frames/aligned/seq1_01.png",
+                           "enhanced":  "frames/enhanced/seq1_01.png",
+                           "refined":  "frames/refined/seq1_01.png",
+                           "collarX":  69,
+                           "topY":  1,
+                           "torsoX":  79,
+                           "bgGray":  161,
+                           "offX":  115,
+                           "offY":  10,
+                           "cropW":  298,
+                           "cropH":  314,
+                           "note":  "Frame 1 — Kwan Sao entry (left edge clipped in original print)"
+                       },
+                       {
+                           "index":  2,
+                           "num":  "02",
+                           "raw":  "frames/raw/seq1_02.png",
+                           "aligned":  "frames/aligned/seq1_02.png",
+                           "enhanced":  "frames/enhanced/seq1_02.png",
+                           "refined":  "frames/refined/seq1_02.png",
+                           "collarX":  113,
+                           "topY":  11,
+                           "torsoX":  103,
+                           "bgGray":  167,
+                           "offX":  69,
+                           "offY":  10,
+                           "cropW":  283,
+                           "cropH":  314,
+                           "note":  "Frame 2 — Transition into vertical palm / ring hold"
+                       },
+                       {
+                           "index":  3,
+                           "num":  "03",
+                           "raw":  "frames/raw/seq1_03.png",
+                           "aligned":  "frames/aligned/seq1_03.png",
+                           "enhanced":  "frames/enhanced/seq1_03.png",
+                           "refined":  "frames/refined/seq1_03.png",
+                           "collarX":  116,
+                           "topY":  14,
+                           "torsoX":  103,
+                           "bgGray":  165,
+                           "offX":  74,
+                           "offY":  10,
+                           "cropW":  279,
+                           "cropH":  314,
+                           "note":  "Frame 3 — Rising palm, ring rotates vertically"
+                       },
+                       {
+                           "index":  4,
+                           "num":  "04",
+                           "raw":  "frames/raw/seq1_04.png",
+                           "aligned":  "frames/aligned/seq1_04.png",
+                           "enhanced":  "frames/enhanced/seq1_04.png",
+                           "refined":  "frames/refined/seq1_04.png",
+                           "collarX":  103,
+                           "topY":  16,
+                           "torsoX":  103,
+                           "bgGray":  162,
+                           "offX":  65,
+                           "offY":  10,
+                           "cropW":  291,
+                           "cropH":  314,
+                           "note":  "Frame 4 — Ring brought horizontal / chambered forward"
+                       },
+                       {
+                           "index":  5,
+                           "num":  "05",
+                           "raw":  "frames/raw/seq1_05.png",
+                           "aligned":  "frames/aligned/seq1_05.png",
+                           "enhanced":  "frames/enhanced/seq1_05.png",
+                           "refined":  "frames/refined/seq1_05.png",
+                           "collarX":  110,
+                           "topY":  1,
+                           "torsoX":  103,
+                           "bgGray":  155,
+                           "offX":  58,
+                           "offY":  10,
+                           "cropW":  317,
+                           "cropH":  309,
+                           "note":  "Frame 5 — Lowered ring press / wrist roll"
+                       },
+                       {
+                           "index":  6,
+                           "num":  "06",
+                           "raw":  "frames/raw/seq1_06.png",
+                           "aligned":  "frames/aligned/seq1_06.png",
+                           "enhanced":  "frames/enhanced/seq1_06.png",
+                           "refined":  "frames/refined/seq1_06.png",
+                           "collarX":  80,
+                           "topY":  0,
+                           "torsoX":  85,
+                           "bgGray":  158,
+                           "offX":  108,
+                           "offY":  10,
+                           "cropW":  278,
+                           "cropH":  320,
+                           "note":  "Frame 6 — Palms angled forward along ring plane"
+                       },
+                       {
+                           "index":  7,
+                           "num":  "07",
+                           "raw":  "frames/raw/seq1_07.png",
+                           "aligned":  "frames/aligned/seq1_07.png",
+                           "enhanced":  "frames/enhanced/seq1_07.png",
+                           "refined":  "frames/refined/seq1_07.png",
+                           "collarX":  103,
+                           "topY":  9,
+                           "torsoX":  101,
+                           "bgGray":  166,
+                           "offX":  65,
+                           "offY":  10,
+                           "cropW":  310,
+                           "cropH":  320,
+                           "note":  "Frame 7 — Elevated elbow / Bong-like lift inside ring"
+                       },
+                       {
+                           "index":  8,
+                           "num":  "08",
+                           "raw":  "frames/raw/seq1_08.png",
+                           "aligned":  "frames/aligned/seq1_08.png",
+                           "enhanced":  "frames/enhanced/seq1_08.png",
+                           "refined":  "frames/refined/seq1_08.png",
+                           "collarX":  125,
+                           "topY":  13,
+                           "torsoX":  128,
+                           "bgGray":  169,
+                           "offX":  67,
+                           "offY":  10,
+                           "cropW":  304,
+                           "cropH":  320,
+                           "note":  "Frame 8 — Forward clearing / extended palm drop"
+                       },
+                       {
+                           "index":  9,
+                           "num":  "09",
+                           "raw":  "frames/raw/seq1_09.png",
+                           "aligned":  "frames/aligned/seq1_09.png",
+                           "enhanced":  "frames/enhanced/seq1_09.png",
+                           "refined":  "frames/refined/seq1_09.png",
+                           "collarX":  140,
+                           "topY":  11,
+                           "torsoX":  142,
+                           "bgGray":  163,
+                           "offX":  46,
+                           "offY":  10,
+                           "cropW":  302,
+                           "cropH":  320,
+                           "note":  "Frame 9 — Deep Lop / downward wrist sweep"
+                       },
+                       {
+                           "index":  10,
+                           "num":  "10",
+                           "raw":  "frames/raw/seq1_10.png",
+                           "aligned":  "frames/aligned/seq1_10.png",
+                           "enhanced":  "frames/enhanced/seq1_10.png",
+                           "refined":  "frames/refined/seq1_10.png",
+                           "collarX":  116,
+                           "topY":  0,
+                           "torsoX":  140,
+                           "bgGray":  153,
+                           "offX":  62,
+                           "offY":  10,
+                           "cropW":  330,
+                           "cropH":  320,
+                           "note":  "Frame 10 — Horizontal cross-press / ring flat"
+                       },
+                       {
+                           "index":  10.5,
+                           "num":  "10b",
+                           "raw":  "frames/raw/seq1_10b.png",
+                           "aligned":  "frames/aligned/seq1_10b.png",
+                           "enhanced":  "frames/enhanced/seq1_10b.png",
+                           "refined":  "frames/refined/seq1_10b.png",
+                           "collarX":  182,
+                           "topY":  0,
+                           "torsoX":  182,
+                           "bgGray":  166,
+                           "offX":  0,
+                           "offY":  0,
+                           "cropW":  440,
+                           "cropH":  344,
+                           "note":  "Frame 10b (AI midpoint bridge) — Elbows drop halfway, wrists uncross, ring tilts open toward #11"
+                       },
+                       {
+                           "index":  11,
+                           "num":  "11",
+                           "raw":  "frames/raw/seq1_11.png",
+                           "aligned":  "frames/aligned/seq1_11.png",
+                           "enhanced":  "frames/enhanced/seq1_11.png",
+                           "refined":  "frames/refined/seq1_11.png",
+                           "collarX":  117,
+                           "topY":  1,
+                           "torsoX":  111,
+                           "bgGray":  153,
+                           "offX":  55,
+                           "offY":  10,
+                           "cropW":  326,
+                           "cropH":  329,
+                           "note":  "Frame 11 — Lower forward press / wrist switch"
+                       },
+                       {
+                           "index":  12,
+                           "num":  "12",
+                           "raw":  "frames/raw/seq1_12.png",
+                           "aligned":  "frames/aligned/seq1_12.png",
+                           "enhanced":  "frames/enhanced/seq1_12.png",
+                           "refined":  "frames/refined/seq1_12.png",
+                           "collarX":  119,
+                           "topY":  4,
+                           "torsoX":  117,
+                           "bgGray":  155,
+                           "offX":  55,
+                           "offY":  10,
+                           "cropW":  330,
+                           "cropH":  329,
+                           "note":  "Frame 12 — Open-palm follow-through"
+                       }
+                   ]
+    },
+    {
+        "id":  "seq2",
+        "title":  "Kwan Sao cycle, 2nd section Chum Kiu with Oy seen Wai Ma step",
+        "canvasW":  540,
+        "canvasH":  440,
+        "anchorTargetX":  255,
+        "anchorTargetY":  10,
+        "frames":  [
+                       {
+                           "index":  1,
+                           "num":  "01",
+                           "raw":  "frames/raw/seq2_01.png",
+                           "aligned":  "frames/aligned/seq2_01.png",
+                           "enhanced":  "frames/enhanced/seq2_01.png",
+                           "refined":  "frames/refined/seq2_01.png",
+                           "collarX":  148,
+                           "topY":  1,
+                           "torsoX":  125,
+                           "bgGray":  139,
+                           "offX":  115,
+                           "offY":  10,
+                           "cropW":  434,
+                           "cropH":  406,
+                           "note":  "Frame 1 — Opening Kwan Sao (facing right)"
+                       },
+                       {
+                           "index":  2,
+                           "num":  "02",
+                           "raw":  "frames/raw/seq2_02.png",
+                           "aligned":  "frames/aligned/seq2_02.png",
+                           "enhanced":  "frames/enhanced/seq2_02.png",
+                           "refined":  "frames/refined/seq2_02.png",
+                           "collarX":  222,
+                           "topY":  24,
+                           "torsoX":  171,
+                           "bgGray":  151,
+                           "offX":  61,
+                           "offY":  10,
+                           "cropW":  428,
+                           "cropH":  406,
+                           "note":  "Frame 2 — Arms rotate vertically inside the ring"
+                       },
+                       {
+                           "index":  3,
+                           "num":  "03",
+                           "raw":  "frames/raw/seq2_03.png",
+                           "aligned":  "frames/aligned/seq2_03.png",
+                           "enhanced":  "frames/enhanced/seq2_03.png",
+                           "refined":  "frames/refined/seq2_03.png",
+                           "collarX":  194,
+                           "topY":  9,
+                           "torsoX":  179,
+                           "bgGray":  155,
+                           "offX":  55,
+                           "offY":  10,
+                           "cropW":  470,
+                           "cropH":  406,
+                           "note":  "Frame 3 — Ring swings forward to center chest height"
+                       },
+                       {
+                           "index":  4,
+                           "num":  "04",
+                           "raw":  "frames/raw/seq2_04.png",
+                           "aligned":  "frames/aligned/seq2_04.png",
+                           "enhanced":  "frames/enhanced/seq2_04.png",
+                           "refined":  "frames/refined/seq2_04.png",
+                           "collarX":  207,
+                           "topY":  0,
+                           "torsoX":  178,
+                           "bgGray":  155,
+                           "offX":  38,
+                           "offY":  10,
+                           "cropW":  430,
+                           "cropH":  406,
+                           "note":  "Frame 4 — Low palm tuck under opposite forearm"
+                       },
+                       {
+                           "index":  5,
+                           "num":  "05",
+                           "raw":  "frames/raw/seq2_05.png",
+                           "aligned":  "frames/aligned/seq2_05.png",
+                           "enhanced":  "frames/enhanced/seq2_05.png",
+                           "refined":  "frames/refined/seq2_05.png",
+                           "collarX":  164,
+                           "topY":  0,
+                           "torsoX":  140,
+                           "bgGray":  142,
+                           "offX":  73,
+                           "offY":  10,
+                           "cropW":  416,
+                           "cropH":  414,
+                           "note":  "Frame 5 — Compression / wrist turnover on right side"
+                       },
+                       {
+                           "index":  6,
+                           "num":  "06",
+                           "raw":  "frames/raw/seq2_06.png",
+                           "aligned":  "frames/aligned/seq2_06.png",
+                           "enhanced":  "frames/enhanced/seq2_06.png",
+                           "refined":  "frames/refined/seq2_06.png",
+                           "collarX":  179,
+                           "topY":  0,
+                           "torsoX":  160,
+                           "bgGray":  149,
+                           "offX":  64,
+                           "offY":  10,
+                           "cropW":  462,
+                           "cropH":  414,
+                           "note":  "Frame 6 — Arms level out across centerline"
+                       },
+                       {
+                           "index":  7,
+                           "num":  "07",
+                           "raw":  "frames/raw/seq2_07.png",
+                           "aligned":  "frames/aligned/seq2_07.png",
+                           "enhanced":  "frames/enhanced/seq2_07.png",
+                           "refined":  "frames/refined/seq2_07.png",
+                           "collarX":  195,
+                           "topY":  1,
+                           "torsoX":  200,
+                           "bgGray":  148,
+                           "offX":  60,
+                           "offY":  10,
+                           "cropW":  438,
+                           "cropH":  414,
+                           "note":  "Frame 7 — Front-facing X-cross transition (center pivot)"
+                       },
+                       {
+                           "index":  8,
+                           "num":  "08",
+                           "raw":  "frames/raw/seq2_08.png",
+                           "aligned":  "frames/aligned/seq2_08.png",
+                           "enhanced":  "frames/enhanced/seq2_08.png",
+                           "refined":  "frames/refined/seq2_08.png",
+                           "collarX":  237,
+                           "topY":  0,
+                           "torsoX":  286,
+                           "bgGray":  144,
+                           "offX":  10,
+                           "offY":  10,
+                           "cropW":  464,
+                           "cropH":  414,
+                           "note":  "Frame 8 — Mirrored Kwan Sao (facing left)"
+                       }
+                   ]
+    }
+];
+const REFINED_SET = new Set(["seq1_10b.png"]);
+
+const STORAGE_KEY = "wc_flipbook_state_v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+
+let state = {
+  seqIdx: 0,
+  frameIdx: 0,
+  layer: "enhanced",
+  compare: false,
+  compareLayer: "aligned",
+  comparePos: 0.5,
+  playing: false,
+  fps: 1.5,
+  fadeMs: 0,
+  mode: "loop",
+  dir: 1,
+  onionPrev: false,
+  onionNext: false,
+  onionOpacity: 0.3,
+  grid: true,
+  mirror: false,
+  notes: saved.notes || {},
+  nudges: saved.nudges || {},
+  excluded: saved.excluded || {}
+};
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      notes: state.notes,
+      nudges: state.nudges,
+      excluded: state.excluded
+    }));
+  } catch {}
+}
+
+function fKey(seq, f) { return `${seq.id}_${f.num}`; }
+function getNudge(seq, f) {
+  return state.nudges[fKey(seq, f)] || { x: 0, y: 0, s: 1, r: 0 };
+}
+function getNote(seq, f) {
+  const k = fKey(seq, f);
+  return (k in state.notes) ? state.notes[k] : (f.note || "");
+}
+function isExcluded(seq, f) { return !!state.excluded[fKey(seq, f)]; }
+function hasRefined(seq, f) { return REFINED_SET.has(`${seq.id}_${f.num}.png`); }
+function getSrc(f, layer) { return f[layer] || f.enhanced; }
+
+const $ = (id) => document.getElementById(id);
+let timer = null;
+
+function initTabs() {
+  const tabs = $("seqTabs");
+  tabs.innerHTML = "";
+  SEQUENCES.forEach((seq, idx) => {
+    const btn = document.createElement("button");
+    btn.textContent = `Seq ${idx + 1}: ${idx === 0 ? "Bong, Lop, Da" : "Kwan Sao / Chum Kiu"} (${seq.frames.length})`;
+    if (idx === state.seqIdx) btn.classList.add("active");
+    btn.onclick = () => {
+      stopPlay();
+      state.seqIdx = idx;
+      state.frameIdx = 0;
+      initTabs();
+      buildFilmstrip();
+      resizeStage();
+      render();
+    };
+    tabs.appendChild(btn);
+  });
+}
+
+function buildFilmstrip() {
+  const seq = SEQUENCES[state.seqIdx];
+  const strip = $("filmstrip");
+  strip.innerHTML = "";
+  seq.frames.forEach((f, idx) => {
+    const el = document.createElement("div");
+    el.className = "thumb";
+    if (isExcluded(seq, f)) el.classList.add("excluded");
+    if (hasRefined(seq, f)) el.classList.add("has-refined");
+    el.innerHTML = `<img src="${f.enhanced}" alt="Frame ${f.num}"><div class="num"><span>#${f.num}</span><span class="dot" title="Refined frame present"></span></div>`;
+    el.onclick = () => {
+      state.frameIdx = idx;
+      render();
+    };
+    strip.appendChild(el);
+  });
+}
+
+function resizeStage() {
+  const seq = SEQUENCES[state.seqIdx];
+  const wrap = $("viewerWrap");
+  const maxW = Math.max(260, wrap.clientWidth - 28);
+  const maxH = Math.max(260, Math.min(window.innerHeight - 280, 560));
+  const aspect = seq.canvasW / seq.canvasH;
+  let w = maxW, h = w / aspect;
+  if (h > maxH) { h = maxH; w = h * aspect; }
+  const stage = $("stage");
+  stage.style.width = `${Math.round(w)}px`;
+  stage.style.height = `${Math.round(h)}px`;
+  // Position centerline SVG at exact anchorTargetX
+  const pctX = (seq.anchorTargetX / seq.canvasW) * 100;
+  $("lineV").setAttribute("x1", pctX.toFixed(2));
+  $("lineV").setAttribute("x2", pctX.toFixed(2));
+}
+
+function applyTransform(img, nudge) {
+  img.style.transform = `translate(${nudge.x}px, ${nudge.y}px) scale(${nudge.s}) rotate(${nudge.r}deg)`;
+}
+
+function prevIncludedIndex(fromIdx, step) {
+  const seq = SEQUENCES[state.seqIdx];
+  const n = seq.frames.length;
+  for (let i = 1; i <= n; i++) {
+    const j = (fromIdx + step * i + n * 2) % n;
+    if (!isExcluded(seq, seq.frames[j])) return j;
+  }
+  return fromIdx;
+}
+
+function render(fromPlay = false) {
+  const seq = SEQUENCES[state.seqIdx];
+  const f = seq.frames[state.frameIdx];
+  $("seqSubtitle").textContent = `${seq.title} — ${seq.frames.length} keyframes`;
+  $("frameBadge").textContent = `Frame ${f.num} / ${String(seq.frames.length).padStart(2, "0")}`;
+  $("layerBadge").textContent = state.layer.toUpperCase();
+
+  // Crossfade support
+  const mainImg = $("imgMain");
+  const fadeImg = $("imgCrossfade");
+  const targetSrc = getSrc(f, state.layer);
+  const missing = (state.layer === "refined" && !hasRefined(seq, f));
+  $("missingRefined").style.display = missing ? "flex" : "none";
+  $("missingPath").textContent = `frames/refined/${seq.id}_${f.num}.png`;
+
+  if (fromPlay && state.fadeMs > 0 && mainImg.src && !missing) {
+    fadeImg.src = mainImg.src;
+    fadeImg.style.transform = mainImg.style.transform;
+    fadeImg.style.transition = "none";
+    fadeImg.style.opacity = "1";
+    void fadeImg.offsetWidth;
+    fadeImg.style.transition = `opacity ${state.fadeMs}ms ease`;
+    fadeImg.style.opacity = "0";
+  } else {
+    fadeImg.style.opacity = "0";
+  }
+
+  if (!missing) mainImg.src = targetSrc;
+  const nudge = getNudge(seq, f);
+  applyTransform(mainImg, nudge);
+
+  // Compare A/B wipe
+  const showCmp = state.compare;
+  $("imgCompareClip").style.display = showCmp ? "block" : "none";
+  $("compareHandle").style.display = showCmp ? "block" : "none";
+  if (showCmp) {
+    const cmpSrc = getSrc(f, state.compareLayer);
+    const cmpMissing = (state.compareLayer === "refined" && !hasRefined(seq, f));
+    $("imgCompare").src = cmpMissing ? f.enhanced : cmpSrc;
+    applyTransform($("imgCompare"), nudge);
+    const pct = state.comparePos * 100;
+    $("imgCompareClip").style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    $("compareHandle").style.left = `${pct}%`;
+  }
+
+  // Onion skinning ghosts
+  const pIdx = prevIncludedIndex(state.frameIdx, -1);
+  const nIdx = prevIncludedIndex(state.frameIdx, 1);
+  const pg = $("imgPrevGhost"), ng = $("imgNextGhost");
+  if (state.onionPrev && pIdx !== state.frameIdx) {
+    const pf = seq.frames[pIdx];
+    pg.style.display = "block";
+    pg.src = (state.layer === "refined" && hasRefined(seq, pf)) ? pf.refined : pf.enhanced;
+    pg.style.opacity = state.onionOpacity;
+    pg.style.filter = "sepia(1) hue-rotate(155deg) saturate(2.5)";
+    applyTransform(pg, getNudge(seq, pf));
+  } else pg.style.display = "none";
+
+  if (state.onionNext && nIdx !== state.frameIdx) {
+    const nf = seq.frames[nIdx];
+    ng.style.display = "block";
+    ng.src = (state.layer === "refined" && hasRefined(seq, nf)) ? nf.refined : nf.enhanced;
+    ng.style.opacity = state.onionOpacity;
+    ng.style.filter = "sepia(1) hue-rotate(-15deg) saturate(2.5)";
+    applyTransform(ng, getNudge(seq, nf));
+  } else ng.style.display = "none";
+
+  $("gridOverlay").style.display = state.grid ? "block" : "none";
+  $("stage").classList.toggle("mirror", state.mirror);
+
+  // Update layer button states
+  document.querySelectorAll("#layerButtons button").forEach(b => {
+    b.classList.toggle("active", b.dataset.layer === state.layer);
+  });
+
+  // Filmstrip highlight
+  const thumbs = $("filmstrip").children;
+  for (let i = 0; i < thumbs.length; i++) {
+    thumbs[i].classList.toggle("active", i === state.frameIdx);
+    thumbs[i].classList.toggle("excluded", isExcluded(seq, seq.frames[i]));
+  }
+  if (thumbs[state.frameIdx]) {
+    thumbs[state.frameIdx].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  }
+
+  // Inspector values
+  $("txtNote").value = getNote(seq, f);
+  $("chkInclude").checked = !isExcluded(seq, f);
+  $("nudX").value = nudge.x; $("valX").textContent = `${nudge.x}px`;
+  $("nudY").value = nudge.y; $("valY").textContent = `${nudge.y}px`;
+  $("nudS").value = nudge.s; $("valS").textContent = Number(nudge.s).toFixed(2);
+  $("nudR").value = nudge.r; $("valR").textContent = `${Number(nudge.r).toFixed(1)}°`;
+  updatePrompt();
+}
+
+function updatePrompt() {
+  const seq = SEQUENCES[state.seqIdx];
+  const f = seq.frames[state.frameIdx];
+  const nextF = seq.frames[(state.frameIdx + 1) % seq.frames.length];
+  const note = getNote(seq, f).trim() || "(describe exact hand/wrist/ring placement)";
+  const nextNote = getNote(seq, nextF).trim() || "(describe destination pose)";
+  const style = $("selPromptStyle").value;
+  let txt = "";
+  if (style === "restore") {
+    txt = `Restore and clarify this Wing Chun rattan ring training photo (${seq.id}_${f.num}) into a crisp, high-resolution studio photograph.
+
+STRICT GEOMETRY LOCK:
+- Preserve the EXACT pose, torso angle, shoulder height, wrist cross-over, finger angles, and palm orientations shown in the input frame.
+- Keep the rigid circular rattan ring (Jook Wan) perfectly round, solid, and in the exact same plane and contact points around BOTH forearms.
+- Keep the practitioner's head/collar centered on the exact same vertical axis and scale so it aligns cleanly in a flipbook.
+
+CLARITY & STYLE:
+- Remove all halftone print dots, paper grain, and shadows.
+- Crisp dark charcoal Kung Fu jacket with bright white folded cuffs for clear wrist tracking; natural realistic hands with exactly 5 fingers per hand.
+- Uniform clean neutral mid-grey studio background (#A6A6A6), soft diffused lighting.
+- Pose note: ${note}`;
+  } else if (style === "diagram") {
+    txt = `Convert this Wing Chun rattan ring training photo (${seq.id}_${f.num}) into a super-clear instructional illustration / technical manual plate.
+
+STRICT POSE & TOPOLOGY:
+- Trace the EXACT arm geometry, wrist overlap, palm orientation, finger count, and forearm angle from the input image.
+- Draw the rattan ring as a clean, rigid, slightly warm brown torus with clear front/back occlusion (clearly show which wrist goes OVER vs UNDER the ring).
+- Keep collar/shoulders locked to the exact frame coordinates for flipbook animation.
+
+VISUAL CLARITY:
+- Crisp vector-like clean linework, flat neutral light-grey background (#E2E4E8), matte dark slate sleeves, bright white cuffs, clearly shaded hands.
+- Zero text, zero watermarks, zero extra objects.
+- Movement note: ${note}`;
+  } else {
+    txt = `Generate a smooth, physically accurate Wing Chun transition between Start Frame (${seq.id}_${f.num}) and End Frame (${seq.id}_${nextF.num}).
+
+MOVEMENT:
+- From: ${note}
+- To: ${nextNote}
+
+CONSTRAINTS:
+- Camera is completely locked (static tripod, zero zoom or pan). Practitioner's torso/collar stays centered on the vertical axis.
+- The rattan ring is rigid wood/rattan: it NEVER bends, warps, splits, or passes through flesh.
+- Hands slide smoothly around and inside the ring along the shortest natural Wing Chun arc. Keep exactly 5 fingers on each hand.
+- Uniform studio lighting and background throughout the clip.`;
+  }
+  $("txtPrompt").value = txt;
+}
+
+function stepFrame(delta) {
+  const seq = SEQUENCES[state.seqIdx];
+  if (state.mode === "pingpong") {
+    let next = state.frameIdx + state.dir * delta;
+    if (next >= seq.frames.length || next < 0) {
+      state.dir *= -1;
+      next = state.frameIdx + state.dir * delta;
+    }
+    state.frameIdx = Math.max(0, Math.min(seq.frames.length - 1, next));
+  } else {
+    state.frameIdx = prevIncludedIndex(state.frameIdx, delta >= 0 ? 1 : -1);
+  }
+  render(false);
+}
+
+function tick() {
+  const seq = SEQUENCES[state.seqIdx];
+  if (state.mode === "once" && state.frameIdx >= seq.frames.length - 1) {
+    stopPlay();
+    return;
+  }
+  if (state.mode === "pingpong") {
+    let next = state.frameIdx + state.dir;
+    if (next >= seq.frames.length || next < 0) {
+      state.dir *= -1;
+      next = state.frameIdx + state.dir;
+    }
+    while (isExcluded(seq, seq.frames[next]) && next > 0 && next < seq.frames.length - 1) {
+      next += state.dir;
+    }
+    state.frameIdx = Math.max(0, Math.min(seq.frames.length - 1, next));
+  } else {
+    state.frameIdx = prevIncludedIndex(state.frameIdx, 1);
+  }
+  render(true);
+}
+
+function startPlay() {
+  if (timer) clearInterval(timer);
+  state.playing = true;
+  $("btnPlay").textContent = "Pause";
+  timer = setInterval(tick, Math.round(1000 / state.fps));
+}
+function stopPlay() {
+  if (timer) { clearInterval(timer); timer = null; }
+  state.playing = false;
+  $("btnPlay").textContent = "Play";
+}
+
+// Wire controls
+$("btnPlay").onclick = () => state.playing ? stopPlay() : startPlay();
+$("btnPrev").onclick = () => { stopPlay(); stepFrame(-1); };
+$("btnNext").onclick = () => { stopPlay(); stepFrame(1); };
+$("selMode").onchange = (e) => { state.mode = e.target.value; state.dir = 1; };
+$("rngFps").oninput = (e) => {
+  state.fps = parseFloat(e.target.value);
+  $("lblFps").textContent = `${state.fps.toFixed(2).replace(/\.00$/,"")} fps`;
+  if (state.playing) startPlay();
+};
+$("rngFade").oninput = (e) => {
+  state.fadeMs = parseInt(e.target.value, 10);
+  $("lblFade").textContent = `${state.fadeMs}ms`;
+};
+$("chkOnionPrev").onchange = (e) => { state.onionPrev = e.target.checked; render(); };
+$("chkOnionNext").onchange = (e) => { state.onionNext = e.target.checked; render(); };
+$("rngOnion").oninput = (e) => { state.onionOpacity = parseFloat(e.target.value); render(); };
+$("chkGrid").onchange = (e) => { state.grid = e.target.checked; render(); };
+$("chkMirror").onchange = (e) => { state.mirror = e.target.checked; render(); };
+$("chkCompare").onchange = (e) => { state.compare = e.target.checked; render(); };
+$("selCompareLayer").onchange = (e) => { state.compareLayer = e.target.value; render(); };
+document.querySelectorAll("#layerButtons button").forEach(b => {
+  b.onclick = () => { state.layer = b.dataset.layer; render(); };
+});
+
+// Compare wipe drag
+let draggingCmp = false;
+$("compareHandle").addEventListener("pointerdown", (e) => {
+  draggingCmp = true;
+  $("compareHandle").setPointerCapture(e.pointerId);
+});
+window.addEventListener("pointermove", (e) => {
+  if (!draggingCmp) return;
+  const rect = $("stage").getBoundingClientRect();
+  state.comparePos = Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width));
+  render();
+});
+window.addEventListener("pointerup", () => { draggingCmp = false; });
+
+// Notes & loop include
+$("txtNote").oninput = (e) => {
+  const seq = SEQUENCES[state.seqIdx];
+  const f = seq.frames[state.frameIdx];
+  state.notes[fKey(seq, f)] = e.target.value;
+  saveLocal();
+  updatePrompt();
+};
+$("chkInclude").onchange = (e) => {
+  const seq = SEQUENCES[state.seqIdx];
+  const f = seq.frames[state.frameIdx];
+  state.excluded[fKey(seq, f)] = !e.target.checked;
+  saveLocal();
+  render();
+};
+
+// Nudges
+function setNudge(prop, val) {
+  const seq = SEQUENCES[state.seqIdx];
+  const f = seq.frames[state.frameIdx];
+  const k = fKey(seq, f);
+  const cur = getNudge(seq, f);
+  cur[prop] = val;
+  state.nudges[k] = cur;
+  saveLocal();
+  render();
+}
+$("nudX").oninput = (e) => setNudge("x", parseInt(e.target.value, 10));
+$("nudY").oninput = (e) => setNudge("y", parseInt(e.target.value, 10));
+$("nudS").oninput = (e) => setNudge("s", parseFloat(e.target.value));
+$("nudR").oninput = (e) => setNudge("r", parseFloat(e.target.value));
+$("btnResetNudge").onclick = () => {
+  const seq = SEQUENCES[state.seqIdx];
+  const f = seq.frames[state.frameIdx];
+  delete state.nudges[fKey(seq, f)];
+  saveLocal();
+  render();
+};
+
+$("btnExportManifest").onclick = () => {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    notes: state.notes,
+    nudges: state.nudges,
+    excluded: state.excluded
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "flipbook_adjustments.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+$("selPromptStyle").onchange = updatePrompt;
+$("btnCopyPrompt").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("txtPrompt").value);
+    $("copyStatus").textContent = "Prompt copied to clipboard.";
+  } catch {
+    $("txtPrompt").select();
+    document.execCommand("copy");
+    $("copyStatus").textContent = "Prompt copied.";
+  }
+  setTimeout(() => { $("copyStatus").textContent = ""; }, 2200);
+};
+
+window.addEventListener("keydown", (e) => {
+  if (["TEXTAREA", "INPUT", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (e.shiftKey && ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)) {
+    e.preventDefault();
+    const seq = SEQUENCES[state.seqIdx], f = seq.frames[state.frameIdx], cur = getNudge(seq, f);
+    if (e.key === "ArrowLeft") setNudge("x", cur.x - 1);
+    if (e.key === "ArrowRight") setNudge("x", cur.x + 1);
+    if (e.key === "ArrowUp") setNudge("y", cur.y - 1);
+    if (e.key === "ArrowDown") setNudge("y", cur.y + 1);
+    return;
+  }
+  if (e.code === "Space") { e.preventDefault(); state.playing ? stopPlay() : startPlay(); }
+  else if (e.key === "ArrowRight") { stopPlay(); stepFrame(1); }
+  else if (e.key === "ArrowLeft") { stopPlay(); stepFrame(-1); }
+  else if (e.key.toLowerCase() === "o") { state.onionPrev = !state.onionPrev; $("chkOnionPrev").checked = state.onionPrev; render(); }
+  else if (e.key.toLowerCase() === "g") { state.grid = !state.grid; $("chkGrid").checked = state.grid; render(); }
+  else if (e.key.toLowerCase() === "m") { state.mirror = !state.mirror; $("chkMirror").checked = state.mirror; render(); }
+  else if (["1","2","3","4"].includes(e.key)) {
+    const layers = ["raw","aligned","enhanced","refined"];
+    state.layer = layers[parseInt(e.key, 10) - 1];
+    render();
+  }
+});
+
+window.addEventListener("resize", resizeStage);
+
+initTabs();
+buildFilmstrip();
+resizeStage();
+render();
+</script>
+</body>
+</html>
