@@ -98,14 +98,25 @@
 
   <div class="viewport-frame" id="viewportFrame" aria-hidden="true"></div>
 
-  <div class="help-hint-wrap" id="helpHintWrap">
-    <button type="button" class="help-hint-btn" id="helpHintBtn" aria-label="Show navigation hint" aria-expanded="false" title="Navigation hint">?</button>
-    <div class="help-hint-terminal" id="helpHintTerminal" role="status" aria-live="polite" hidden><span id="helpHintTyped"></span><span class="help-hint-cursor" aria-hidden="true">▌</span></div>
-  </div>
-
-  <div id="synthWidget">
-    <button type="button" id="synthPlayBtn" aria-pressed="false" title="Play procedural Web Audio synthwave"><span class="synth-icon" aria-hidden="true">♪</span><span class="synth-label"> Synth</span></button>
-    <button type="button" id="synthVolBtn" title="Mute synth" aria-label="Mute synth" aria-pressed="false">🔊</button>
+  <div class="utility-dock" id="utilityDock" role="toolbar" aria-label="Ambient controls and navigation help">
+    <div id="synthWidget">
+      <button type="button" id="synthPlayBtn" aria-pressed="false" title="Play procedural Web Audio synthwave"><span class="synth-icon" aria-hidden="true">♪</span><span class="synth-label"> Synth</span></button>
+      <button type="button" id="synthVolBtn" title="Mute synth" aria-label="Mute synth" aria-pressed="false">🔊</button>
+    </div>
+    <span class="utility-dock-sep" aria-hidden="true"></span>
+    <a class="utility-dock-btn utility-screensaver-btn" id="screensaverBtn" href="screensaver/index.html" aria-label="Open Antigravity Screensaver" title="Open Antigravity Screensaver (offline deep-space mode)">
+      <svg class="utility-dock-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="2.2" />
+        <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-24 12 12)" />
+        <circle cx="19.6" cy="8.2" r="1.1" fill="currentColor" stroke="none" />
+      </svg>
+      <span class="utility-dock-label">Saver</span>
+    </a>
+    <span class="utility-dock-sep" aria-hidden="true"></span>
+    <div class="help-hint-wrap" id="helpHintWrap">
+      <button type="button" class="help-hint-btn" id="helpHintBtn" aria-label="Show navigation hint" aria-expanded="false" title="Navigation hint">?</button>
+      <div class="help-hint-terminal" id="helpHintTerminal" role="status" aria-live="polite" hidden><span id="helpHintTyped"></span><span class="help-hint-cursor" aria-hidden="true">▌</span></div>
+    </div>
   </div>
 
   <div class="carousels-row" id="carouselsRow">

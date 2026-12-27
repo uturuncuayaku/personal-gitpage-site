@@ -240,9 +240,11 @@
 }
 
 /* ---- Synth Widget & Dynamic Bar Initial States ---- */
-#synthWidget { position:fixed; top:22px; left:24px; z-index:45; display:inline-flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:rgba(14,19,24,0.82); border:1px solid rgba(148,197,255,0.24); backdrop-filter:blur(12px); }
-#synthPlayBtn { appearance:none; border:0; background:transparent; color:#7dd3fc; font-size:0.74rem; font-weight:600; font-family:ui-monospace,Consolas,monospace; padding:4px 10px; border-radius:999px; cursor:pointer; }
-#synthVolBtn { appearance:none; border:0; background:transparent; color:#94a3b8; font-size:0.76rem; padding:4px 7px; border-radius:999px; cursor:pointer; }
+#synthWidget { display:inline-flex; align-items:center; gap:2px; padding:0; }
+#synthPlayBtn { appearance:none; border:1px solid transparent; background:transparent; color:#7dd3fc; height:28px; display:inline-flex; align-items:center; gap:4px; font-size:0.74rem; font-weight:600; font-family:ui-monospace,Consolas,monospace; padding:0 10px; border-radius:999px; cursor:pointer; transition:background 0.18s ease, border-color 0.18s ease, color 0.18s ease; }
+#synthPlayBtn:hover { background:rgba(96,165,250,0.14); border-color:rgba(148,197,255,0.28); color:#f8fafc; }
+#synthVolBtn { appearance:none; border:1px solid transparent; background:transparent; color:#94a3b8; height:28px; width:28px; display:inline-grid; place-items:center; font-size:0.76rem; padding:0; border-radius:999px; cursor:pointer; transition:background 0.18s ease, color 0.18s ease; }
+#synthVolBtn:hover { background:rgba(96,165,250,0.12); color:#e2e8f0; }
 #cppCapBar { width:0%; }
 
 /* ---- Remaining Legacy Utility Classes (Pass 3) ---- */

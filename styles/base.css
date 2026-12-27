@@ -287,29 +287,42 @@
   border: 0;
 }
 
-/* Minimize synth button to a compact music icon inside marbles & sub-tiles */
-body.is-expanded #synthWidget:not(:hover):not(:focus-within),
-body[class*="-fullscreen"] #synthWidget:not(:hover):not(:focus-within),
-body.has-open-game #synthWidget:not(:hover):not(:focus-within) {
-  padding: 2px;
-  gap: 0;
-  width: 32px;
-  height: 32px;
-  justify-content: center;
+/* Compact utility dock (synth + screensaver + help) to crisp icons inside marbles & sub-tiles */
+body.is-expanded .utility-dock:not(:hover):not(:focus-within),
+body[class*="-fullscreen"] .utility-dock:not(:hover):not(:focus-within),
+body.has-open-game .utility-dock:not(:hover):not(:focus-within) {
+  padding: 3px 4px;
+  gap: 2px;
 }
 
-body.is-expanded #synthWidget:not(:hover):not(:focus-within) .synth-label,
-body[class*="-fullscreen"] #synthWidget:not(:hover):not(:focus-within) .synth-label,
-body.has-open-game #synthWidget:not(:hover):not(:focus-within) .synth-label,
-body.is-expanded #synthWidget:not(:hover):not(:focus-within) #synthVolBtn,
-body[class*="-fullscreen"] #synthWidget:not(:hover):not(:focus-within) #synthVolBtn,
-body.has-open-game #synthWidget:not(:hover):not(:focus-within) #synthVolBtn {
+body.is-expanded .utility-dock:not(:hover):not(:focus-within) .synth-label,
+body[class*="-fullscreen"] .utility-dock:not(:hover):not(:focus-within) .synth-label,
+body.has-open-game .utility-dock:not(:hover):not(:focus-within) .synth-label,
+body.is-expanded .utility-dock:not(:hover):not(:focus-within) .utility-dock-label,
+body[class*="-fullscreen"] .utility-dock:not(:hover):not(:focus-within) .utility-dock-label,
+body.has-open-game .utility-dock:not(:hover):not(:focus-within) .utility-dock-label,
+body.is-expanded .utility-dock:not(:hover):not(:focus-within) #synthVolBtn,
+body[class*="-fullscreen"] .utility-dock:not(:hover):not(:focus-within) #synthVolBtn,
+body.has-open-game .utility-dock:not(:hover):not(:focus-within) #synthVolBtn,
+body.is-expanded .utility-dock:not(:hover):not(:focus-within) .utility-dock-sep,
+body[class*="-fullscreen"] .utility-dock:not(:hover):not(:focus-within) .utility-dock-sep,
+body.has-open-game .utility-dock:not(:hover):not(:focus-within) .utility-dock-sep {
   display: none;
 }
 
-body.is-expanded #synthWidget:not(:hover):not(:focus-within) #synthPlayBtn,
-body[class*="-fullscreen"] #synthWidget:not(:hover):not(:focus-within) #synthPlayBtn,
-body.has-open-game #synthWidget:not(:hover):not(:focus-within) #synthPlayBtn {
-  padding: 4px 6px;
+body.is-expanded .utility-dock:not(:hover):not(:focus-within) #synthPlayBtn,
+body[class*="-fullscreen"] .utility-dock:not(:hover):not(:focus-within) #synthPlayBtn,
+body.has-open-game .utility-dock:not(:hover):not(:focus-within) #synthPlayBtn,
+body.is-expanded .utility-dock:not(:hover):not(:focus-within) .utility-dock-btn,
+body[class*="-fullscreen"] .utility-dock:not(:hover):not(:focus-within) .utility-dock-btn,
+body.has-open-game .utility-dock:not(:hover):not(:focus-within) .utility-dock-btn {
+  width: 28px;
+  padding: 0;
+  justify-content: center;
+}
+
+body.is-expanded .utility-dock:not(:hover):not(:focus-within) #synthPlayBtn,
+body[class*="-fullscreen"] .utility-dock:not(:hover):not(:focus-within) #synthPlayBtn,
+body.has-open-game .utility-dock:not(:hover):not(:focus-within) #synthPlayBtn {
   font-size: 0.92rem;
 }
