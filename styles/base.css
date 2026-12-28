@@ -166,12 +166,6 @@
       body:not(.is-expanded):not(.has-open-game):not([class*="-fullscreen"]) .hero-viewport--bottom {
         min-height: 210px;
       }
-
-      .hero-identity {
-        position: absolute;
-        top: 14px;
-        left: 12px;
-      }
     }
 
     @media (max-width: 720px) {
@@ -371,6 +365,14 @@ body[class*="-fullscreen"] .hero-identity,
 body.has-open-game .hero-identity {
   opacity: 0;
   visibility: hidden;
+}
+
+@media (max-width: 768px) {
+  .hero-identity {
+    position: absolute;
+    top: 14px;
+    left: 12px;
+  }
 }
 
 @media (max-width: 640px) {
