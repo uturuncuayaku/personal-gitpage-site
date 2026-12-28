@@ -313,8 +313,8 @@
 
 .hero-identity {
   position: fixed;
-  top: 22px;
-  left: 24px;
+  top: 28px;
+  left: 34px;
   z-index: var(--z-visualizer);
   display: flex;
   flex-direction: column;

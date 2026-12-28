@@ -85,20 +85,20 @@
       }
 
       .holder-slots {
-        gap: 8px;
-        flex-wrap: wrap;
+        gap: 6px;
+        flex-wrap: nowrap;
         justify-content: center;
       }
 
       .marble-orb,
       .marble-socket-empty {
-        width: 68px;
-        height: 68px;
+        width: 58px;
+        height: 58px;
       }
 
       .marble-orb-word {
-        font-size: 0.48rem;
-        letter-spacing: 0.05em;
+        font-size: 0.44rem;
+        letter-spacing: 0.04em;
         padding: 2px 4px;
       }
     }
