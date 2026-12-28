@@ -152,15 +152,29 @@
       display: none;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 768px) {
       body:not(.is-expanded):not(.has-open-game):not([class*="-fullscreen"]) {
         height: auto;
         min-height: 100dvh;
         overflow-y: auto;
         overflow-x: hidden;
+        padding-top: 64px;
         padding-bottom: 32px;
       }
 
+      body:not(.is-expanded):not(.has-open-game):not([class*="-fullscreen"]) .hero-viewport,
+      body:not(.is-expanded):not(.has-open-game):not([class*="-fullscreen"]) .hero-viewport--bottom {
+        min-height: 210px;
+      }
+
+      .hero-identity {
+        position: absolute;
+        top: 14px;
+        left: 12px;
+      }
+    }
+
+    @media (max-width: 720px) {
       .carousels-row {
         flex-direction: column;
         gap: 6px;

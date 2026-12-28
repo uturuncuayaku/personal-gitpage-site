@@ -44,6 +44,13 @@
       padding: 12px 14px 8px;
     }
 
+    @media (max-width: 768px) {
+      .app-dock {
+        max-height: none;
+        overflow-y: visible;
+      }
+    }
+
     @media (max-width: 640px) {
       .app-dock {
         gap: 10px 8px;

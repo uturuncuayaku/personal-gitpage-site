@@ -306,6 +306,14 @@
       transition: padding 0.22s var(--ease-standard), gap 0.22s var(--ease-standard), border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
+    @media (max-width: 768px) {
+      .utility-dock {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+      }
+    }
+
     .utility-dock:hover,
     .utility-dock:focus-within {
       border-color: rgba(148, 197, 255, 0.36);
