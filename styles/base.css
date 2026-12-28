@@ -76,6 +76,10 @@
       100% { opacity: 0.72; }
     }
 
+    :root {
+      --synth-pulse: 0;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;

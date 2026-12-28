@@ -10,12 +10,20 @@
 
   let ctx = null;
   let masterGain = null;
+  let analyser = null;
+  let freqData = null;
   let noiseBuffer = null;
   let isPlaying = false;
   let isMuted = false;
   let timerId = null;
+  let pulseRafId = 0;
+  let lastSlabTickMs = 0;
   let nextStepTime = 0;
   let stepIndex = 0;
+
+  const SLAB_TICK_COOLDOWN_MS = 75;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const PENTATONIC_RATIOS = [1, 1.125, 1.25, 1.5, 1.667, 2, 2.25, 2.5];
 
   const BPM = 104;
   const STEP_SEC = 60 / BPM / 4; // 16th note (~0.144s)
@@ -57,6 +65,13 @@
     masterGain = ctx.createGain();
     masterGain.gain.value = 0.28;
     masterGain.connect(ctx.destination);
+
+    // Parallel AnalyserNode tap for tray LED glow (does not alter audible signal)
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.8;
+    masterGain.connect(analyser);
+    freqData = new Uint8Array(analyser.frequencyBinCount);
 
     // Pre-generate 0.5s white noise buffer for snare & hi-hats
     const length = Math.floor(ctx.sampleRate * 0.5);
@@ -260,6 +275,111 @@
     }
   }
 
+  function stopPulseLoop() {
+    if (pulseRafId) {
+      window.cancelAnimationFrame(pulseRafId);
+      pulseRafId = 0;
+    }
+    document.documentElement.style.setProperty("--synth-pulse", "0");
+  }
+
+  function tickPulseLoop() {
+    if (!analyser || !freqData || !isPlaying || isMuted || document.hidden || reducedMotion.matches) {
+      stopPulseLoop();
+      return;
+    }
+    analyser.getByteFrequencyData(freqData);
+    // Low/mid-band energy (bins 0..23) normalized to 0.0-1.0
+    let sum = 0;
+    const bins = Math.min(24, freqData.length);
+    for (let i = 0; i < bins; i++) sum += freqData[i];
+    const energy = Math.min(1, sum / (bins * 255));
+    document.documentElement.style.setProperty("--synth-pulse", energy.toFixed(3));
+    pulseRafId = window.requestAnimationFrame(tickPulseLoop);
+  }
+
+  function syncPulseLoop() {
+    if (isPlaying && !isMuted && !document.hidden && !reducedMotion.matches) {
+      if (!pulseRafId) pulseRafId = window.requestAnimationFrame(tickPulseLoop);
+    } else {
+      stopPulseLoop();
+    }
+  }
+
+  function isFoleyAllowed() {
+    return Boolean(ctx && isPlaying && !isMuted && ctx.state === "running");
+  }
+
+  function playGlassClink(index) {
+    if (!isFoleyAllowed()) return;
+    const now = ctx.currentTime;
+    const ratio = PENTATONIC_RATIOS[index % PENTATONIC_RATIOS.length];
+    const octave = index >= PENTATONIC_RATIOS.length ? 1.189 : 1;
+    const baseFreq = 880 * ratio * octave;
+
+    const osc1 = ctx.createOscillator();
+    const g1 = ctx.createGain();
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(baseFreq, now);
+    g1.gain.setValueAtTime(0.0001, now);
+    g1.gain.linearRampToValueAtTime(0.055, now + 0.004);
+    g1.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
+    osc1.connect(g1);
+    g1.connect(ctx.destination);
+
+    const osc2 = ctx.createOscillator();
+    const g2 = ctx.createGain();
+    osc2.type = "triangle";
+    osc2.frequency.setValueAtTime(baseFreq * 2.756, now); // glass partial
+    g2.gain.setValueAtTime(0.0001, now);
+    g2.gain.linearRampToValueAtTime(0.022, now + 0.003);
+    g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+    osc2.connect(g2);
+    g2.connect(ctx.destination);
+
+    osc1.onended = () => { osc1.disconnect(); g1.disconnect(); };
+    osc2.onended = () => { osc2.disconnect(); g2.disconnect(); };
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + 0.15);
+    osc2.stop(now + 0.15);
+  }
+
+  function playSlabTick() {
+    if (!isFoleyAllowed()) return;
+    const perfNow = performance.now();
+    if (perfNow - lastSlabTickMs < SLAB_TICK_COOLDOWN_MS) return;
+    lastSlabTickMs = perfNow;
+
+    const now = ctx.currentTime;
+    const osc1 = ctx.createOscillator();
+    const g1 = ctx.createGain();
+    osc1.type = "triangle";
+    osc1.frequency.setValueAtTime(520, now);
+    g1.gain.setValueAtTime(0.0001, now);
+    g1.gain.linearRampToValueAtTime(0.032, now + 0.003);
+    g1.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+    osc1.connect(g1);
+    g1.connect(ctx.destination);
+
+    const osc2 = ctx.createOscillator();
+    const g2 = ctx.createGain();
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(1433, now);
+    g2.gain.setValueAtTime(0.0001, now);
+    g2.gain.linearRampToValueAtTime(0.012, now + 0.002);
+    g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+    osc2.connect(g2);
+    g2.connect(ctx.destination);
+
+    osc1.onended = () => { osc1.disconnect(); g1.disconnect(); };
+    osc2.onended = () => { osc2.disconnect(); g2.disconnect(); };
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + 0.15);
+    osc2.stop(now + 0.15);
+  }
+
   playBtn.addEventListener("click", async () => {
     ensureAudioContext();
     if (isPlaying) {
@@ -273,6 +393,7 @@
       timerId = setInterval(scheduler, 25);
       isPlaying = true;
     }
+    syncPulseLoop();
     updateUI();
   });
 
@@ -281,7 +402,33 @@
       ensureAudioContext();
       isMuted = !isMuted;
       masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.28, ctx.currentTime, 0.02);
+      syncPulseLoop();
       updateUI();
     });
+  }
+
+  document.addEventListener("visibilitychange", syncPulseLoop);
+  if (typeof reducedMotion.addEventListener === "function") {
+    reducedMotion.addEventListener("change", syncPulseLoop);
+  }
+
+  // Synthesized glass-clink foley on marble clicks (strictly muted until audio enabled)
+  const orbs = Array.from(document.querySelectorAll(".marble-orb"));
+  orbs.forEach((orb, idx) => {
+    orb.addEventListener("click", () => playGlassClink(idx));
+  });
+
+  // Softer glass tick when the active front slab changes (arrow buttons, drag, wheel, keys)
+  const wheelStage = document.getElementById("wheelStage");
+  if (wheelStage) {
+    let lastFront = wheelStage.querySelector(".glass-slab.is-front");
+    const slabObserver = new MutationObserver(() => {
+      const current = wheelStage.querySelector(".glass-slab.is-front");
+      if (current && current !== lastFront) {
+        lastFront = current;
+        playSlabTick();
+      }
+    });
+    slabObserver.observe(wheelStage, { subtree: true, attributes: true, attributeFilter: ["class"] });
   }
 })();
