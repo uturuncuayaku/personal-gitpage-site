@@ -93,6 +93,11 @@
     .glass-slab[data-index="3"] { --slab-edge: rgba(167, 139, 250, 0.86); }
 
     .glass-slab.is-front {
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --sheen-x: 50%;
+      --sheen-y: 50%;
+      --sheen-opacity: 0;
       border-color: rgba(255, 255, 255, 0.48);
       box-shadow:
         0 2px 0 rgba(255, 255, 255, 0.34),
@@ -100,6 +105,46 @@
         0 9px 0 rgba(212, 140, 98, 0.18),
         0 34px 64px rgba(0, 0, 0, 0.68),
         inset 0 2px 4px rgba(255, 255, 255, 0.42);
+    }
+
+    /* Pointer-tracked specular sheen overlay on active front slab only */
+    .glass-slab.is-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: var(--z-layer-4);
+      background: radial-gradient(
+        circle 220px at var(--sheen-x) var(--sheen-y),
+        rgba(224, 242, 254, 0.20) 0%,
+        rgba(255, 255, 255, 0.08) 38%,
+        transparent 72%
+      );
+      opacity: var(--sheen-opacity);
+      transition: opacity 0.24s var(--ease-standard);
+    }
+
+    .glass-slab.is-front:not(.is-standing) .slab-content {
+      transform: perspective(760px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transform-origin: center center;
+      transition: transform 0.2s var(--ease-standard);
+      will-change: transform;
+    }
+
+    .glass-slab.is-standing::after {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glass-slab.is-front::after {
+        display: none;
+      }
+
+      .glass-slab.is-front:not(.is-standing) .slab-content {
+        transform: none;
+        transition: none;
+      }
     }
 
     .glass-slab.is-standing {

@@ -37,11 +37,63 @@
     .marble-holder[data-category="hobbies"] { --drawer-accent: rgba(251, 191, 36, 0.92); --drawer-glow: rgba(251, 191, 36, 0.30); }
 
     .drawer-deck-wrap {
+      --caustic-color: var(--drawer-accent);
       position: relative;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       padding: 12px 14px 8px;
+    }
+
+    /* Unclipped caustic light pool spilled onto the sloped glass tray lip */
+    .drawer-deck-wrap::after {
+      content: "";
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -8px;
+      height: 62%;
+      z-index: var(--z-layer-3);
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse 62% 58% at 50% 72%,
+        var(--caustic-color) 0%,
+        transparent 72%
+      );
+      opacity: 0;
+      transform: scale(0.86) translateY(4px);
+      transition: opacity 0.26s var(--ease-standard), transform 0.26s var(--ease-standard);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .drawer-deck-wrap:has(.marble-orb:hover)::after,
+      .drawer-deck-wrap:has(.marble-orb:focus-visible)::after {
+        opacity: 0.48;
+        transform: scale(1.06) translateY(0);
+      }
+
+      .drawer-deck-wrap:has(.orb-dns:hover),
+      .drawer-deck-wrap:has(.orb-dns:focus-visible) { --caustic-color: rgba(234, 148, 96, 0.92); }
+      .drawer-deck-wrap:has(.orb-threads:hover),
+      .drawer-deck-wrap:has(.orb-threads:focus-visible) { --caustic-color: rgba(250, 204, 21, 0.88); }
+      .drawer-deck-wrap:has(.orb-rbac:hover),
+      .drawer-deck-wrap:has(.orb-rbac:focus-visible) { --caustic-color: rgba(167, 139, 250, 0.92); }
+      .drawer-deck-wrap:has(.orb-tls:hover),
+      .drawer-deck-wrap:has(.orb-tls:focus-visible) { --caustic-color: rgba(56, 189, 248, 0.92); }
+      .drawer-deck-wrap:has(.orb-skill-census:hover),
+      .drawer-deck-wrap:has(.orb-skill-census:focus-visible) { --caustic-color: rgba(52, 211, 153, 0.92); }
+      .drawer-deck-wrap:has(.orb-linux-proc:hover),
+      .drawer-deck-wrap:has(.orb-linux-proc:focus-visible) { --caustic-color: rgba(16, 185, 129, 0.92); }
+      .drawer-deck-wrap:has(.orb-linux-keyring:hover),
+      .drawer-deck-wrap:has(.orb-linux-keyring:focus-visible) { --caustic-color: rgba(56, 189, 248, 0.92); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .drawer-deck-wrap::after {
+        transition: none;
+        transform: none;
+      }
     }
 
     @media (max-width: 768px) {
