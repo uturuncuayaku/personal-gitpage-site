@@ -28,6 +28,7 @@
 
     /* 3. LITERAL GLASS TABLETOP SLAB (60" x 24" PROPORTION) */
     .glass-slab {
+      --slab-edge: rgba(148, 163, 184, 0.45);
       position: absolute;
       container-type: inline-size;
       width: min(440px, 42vw, 38vh);
@@ -71,6 +72,25 @@
 
       transition: border-color 0.25s ease, box-shadow 0.25s ease, width 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    .glass-slab::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 0;
+      width: 4px;
+      border-radius: 0 999px 999px 0;
+      background: var(--slab-edge);
+      box-shadow: 0 0 12px var(--slab-edge);
+      pointer-events: none;
+      z-index: var(--z-layer-2);
+    }
+
+    .glass-slab[data-index="0"] { --slab-edge: rgba(56, 189, 248, 0.88); }
+    .glass-slab[data-index="1"] { --slab-edge: rgba(203, 213, 225, 0.82); }
+    .glass-slab[data-index="2"] { --slab-edge: rgba(96, 165, 250, 0.86); }
+    .glass-slab[data-index="3"] { --slab-edge: rgba(167, 139, 250, 0.86); }
 
     .glass-slab.is-front {
       border-color: rgba(255, 255, 255, 0.48);
@@ -269,7 +289,7 @@
     .arrow-btn.holding {
       background-color: rgba(255, 255, 255, 0.26);
       color: var(--color-white);
-      transform: scale(0.92);
+      transform: translateY(1px) scale(0.96);
     }
 
     .arrow-btn:focus-visible {
@@ -283,7 +303,9 @@
       }
 
       .arrow-btn[data-dir="up"]:hover,
-      .arrow-btn[data-dir="down"]:hover {
+      .arrow-btn[data-dir="down"]:hover,
+      .arrow-btn:active,
+      .arrow-btn.holding {
         transform: none;
       }
     }
@@ -390,12 +412,31 @@
     }
 
     .help-hint-btn:hover,
+    .help-hint-btn:focus-visible,
     .help-hint-btn[aria-expanded="true"] {
       transform: scale(1.05);
       background: rgba(59, 130, 246, 0.18);
       border-color: var(--color-sky-300);
       color: var(--color-text);
       box-shadow: 0 0 14px rgba(96, 165, 250, 0.28);
+      outline: none;
+    }
+
+    .help-hint-btn:active {
+      transform: translateY(1px) scale(0.96);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .help-hint-btn {
+        transition: none;
+      }
+
+      .help-hint-btn:hover,
+      .help-hint-btn:focus-visible,
+      .help-hint-btn:active,
+      .help-hint-btn[aria-expanded="true"] {
+        transform: none;
+      }
     }
 
     .help-hint-wrap .help-hint-terminal {

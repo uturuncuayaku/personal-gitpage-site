@@ -404,17 +404,44 @@
       filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.75));
     }
 
-    .marble-orb:hover {
-      transform: translateY(2px);
-      box-shadow:
-        0 4px 10px rgba(0, 0, 0, 0.72),
-        0 0 18px rgba(134, 239, 172, 0.28),
-        inset 0 4px 10px rgba(0, 0, 0, 0.55),
-        inset 0 -2px 4px rgba(255, 255, 255, 0.25);
+    .marble-orb::after {
+      content: "";
+      position: absolute;
+      inset: -18%;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: var(--z-base);
+      background: radial-gradient(circle at 50% 62%, var(--drawer-accent, rgba(134, 239, 172, 0.5)) 0%, transparent 62%);
+      opacity: 0;
+      transform: scale(0.86);
+      transition: opacity 0.24s var(--ease-standard), transform 0.24s var(--ease-standard);
+    }
+
+    @media (hover: hover) {
+      .marble-orb:hover,
+      .marble-orb:focus-visible {
+        transform: translateY(-6px) scale(1.06);
+        border-color: rgba(255, 255, 255, 0.72);
+      }
+
+      .marble-orb:hover::after,
+      .marble-orb:focus-visible::after {
+        opacity: 0.56;
+        transform: scale(1.18);
+      }
+
+      .holder-slots:hover .marble-orb:not(:hover):not(:focus-visible) {
+        opacity: 0.85;
+      }
+    }
+
+    .marble-orb:focus-visible {
+      outline: 2px solid var(--color-emerald-300);
+      outline-offset: 3px;
     }
 
     .marble-orb:active {
-      transform: translateY(4px) scale(0.96);
+      transform: translateY(1px) scale(0.96);
     }
 
     .marble-orb.is-launching {
@@ -480,6 +507,10 @@
       .marble-orb.is-launching { animation: none; }
       .marble-orb-ring { animation: none; }
       .marble-orb::before { animation: none; opacity: 0.78; }
+      .marble-orb::after { transition: none; transform: none; }
+      .marble-orb:hover,
+      .marble-orb:focus-visible,
+      .marble-orb:active { transform: none; }
     }
 
     .marble-orb.is-active-app {
