@@ -153,6 +153,14 @@
     }
 
     @media (max-width: 720px) {
+      body:not(.is-expanded):not(.has-open-game):not([class*="-fullscreen"]) {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-bottom: 32px;
+      }
+
       .carousels-row {
         flex-direction: column;
         gap: 6px;
@@ -162,7 +170,7 @@
       .hero-viewport,
       .hero-viewport--bottom {
         width: 100%;
-        min-height: 115px;
+        min-height: 210px;
         padding: 4px 8px;
       }
     }
@@ -292,11 +300,12 @@
   top: 12px;
   left: 12px;
   z-index: 9999;
-  padding: 8px 14px;
+  padding: 10px 16px;
   border-radius: var(--radius-pill);
-  background: var(--color-bg-elevated);
+  background: #0b1220;
   color: var(--color-text);
-  border: 1px solid var(--color-teal-400);
+  border: 1.5px solid var(--color-teal-400);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: var(--text-sm);

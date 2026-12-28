@@ -46,12 +46,10 @@
 
     @media (max-width: 640px) {
       .app-dock {
-        gap: 6px;
-        padding: 0 4px;
-        max-height: 44vh;
-        overflow-y: auto;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
+        gap: 10px 8px;
+        padding: 4px 6px 24px;
+        max-height: none;
+        overflow-y: visible;
       }
 
       .app-dock::-webkit-scrollbar {

@@ -44,4 +44,25 @@ Never repeat inline `style="..."` attributes or hardcoded hex colors in `index.h
 | **Home / Project Tiles & Cards** | `deck-tile.css`, `project-card.css`, `glass-slab.css` | `.deck-tile`, `.project-card`, `.glass-slab`, `.bio-specs` |
 | **Tabs & Action Buttons** | `visualizer.css`, `deck-tile.css` | `.wireflow-tabs` > `.wireflow-tab-btn` (with `.is-active`), `.wireflow-tab-panel`, `.game-btn`, `.cpp-mini-logo-btn` |
 
-- **Enforcement:** `scripts/verify-marble.py` fails if any `.marble-report` section has `> 5` inline `style="..."` attributes and warns on legacy sections exceeding `25`. Override a marble's accent color via `--marble-accent` in CSS, not inline hex strings.
+- **Enforcement:** `scripts/verify-marble.py` enforces `0` inline `style="..."` attributes, `0` `<style>` tags, and `0` non-JSON-LD inline `<script>` tags across `index.html`. Override a marble's accent color via `--marble-accent` in CSS, not inline hex strings.
+
+## Repo-Specific Constraints & Invariants (Personal_Page)
+
+### Runtime & Hosting
+- **Zero-build static site:** Keep all pages working without a build step over both `file://` and the GitHub Pages project subpath (`https://uturuncuayaku.github.io/personal-gitpage-site/`).
+- **Path discipline:** Use depth-matched relative paths (`../`, `../../`) for local stylesheets, scripts, assets, and static fallback favicons; never use leading-slash root-relative paths. Use full absolute `https://` URLs for `canonical`, `og:image`, `og:url`, and `sitemap.xml`.
+- **Fonts:** Keep `JetBrains Mono` lightweight; if eliminating external font requests for offline `file://` reliability, self-host subsetted Latin `.woff2` files with `font-display: swap`.
+
+### Zero-Inline & Asset Boundaries
+- **CSS:** Maintain `0` inline `style="..."` attributes and `0` `<style>` tags. Add styles only to the existing external stylesheets (`tokens.css`, `base.css`, `marble-dock.css`, `visualizer.css`, `java-report.css`, `legacy-sections.css`, or component stylesheets under `styles/components/`).
+- **Scripts:** Maintain `0` inline `<script>` tags. The only allowed inline script block is `<script type="application/ld+json">`.
+- **Inline report sections:** Keep `#skillCensusAppSection` and `#cppSkillAppSection` inline in `index.html` for SEO/LLM crawlability and `file://` loading; do not extract them into fetched fragments.
+- **Dynamic favicon:** Keep runtime favicon behavior in `scripts/favicon.js` (static on local/loopback hosts; blinking cyan core every 1,000 ms on live hosts unless `prefers-reduced-motion: reduce` is enabled). Do not replace it with an inline script.
+
+### Visual & DOM Invariants
+- **Core concept:** Preserve the existing Glass marble-rack and tilted glass-slab layout; do not redesign from scratch.
+- **Navigation alignment:** Keep all 8 deck-tile `.vertical-tabs` navs aligned.
+- **Orb registry & IDs:** Keep all 16 `#orb*` elements registered in `scripts/core.js` and maintain `0` duplicate IDs across the document.
+
+### Verification Gate
+- Run `python scripts/verify-marble.py` after any HTML, CSS, or JS change and require exit code `0` before committing or re-scoring with `/jury`.
