@@ -634,7 +634,7 @@
         panel.classList.toggle("is-active", panel.dataset.wireflowPanel === target);
       });
       if (syncHash) {
-        syncTileHash(5, target);
+        syncTileHash(3, target);
       }
     }
 
@@ -995,8 +995,8 @@
         if (!src) return;
         const title = btn.dataset.deckTitle || "Architecture Deck";
         if (typeof setActiveInnerApp === "function") setActiveInnerApp(null);
-        // Switch directly to Tile 4 (Architecture Decks) where deckViewerPanel lives
-        activeDeckIndex = 4;
+        // Switch directly to Tile 2 (Architecture Decks) where deckViewerPanel lives
+        activeDeckIndex = 2;
         renderDeck();
         deckViewerTitle.textContent = title;
         deckViewerFrame.src = src;

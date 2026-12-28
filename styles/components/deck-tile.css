@@ -56,6 +56,96 @@
       border-color: rgba(255, 255, 255, 0.42);
     }
 
+    /* Dedicated right-hand action rail outside .deck-body (Decks & Wireflow) */
+    .tile-action-rail {
+      width: 224px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px 14px;
+      overflow-y: auto;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(6, 10, 16, 0.46);
+    }
+
+    .tile-rail-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tile-rail-group + .tile-rail-group {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .tile-rail-heading {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-dim);
+      padding: 0 4px 2px;
+    }
+
+    .tile-action-rail .deck-stack-filters,
+    .tile-action-rail .wireflow-inner-tabs {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      flex-wrap: nowrap;
+      gap: 5px;
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+
+    .tile-action-rail .stack-filter-btn,
+    .tile-action-rail .wireflow-tab-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 8px;
+      white-space: normal;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 768px) {
+      .deck-tile:has(.tile-action-rail) {
+        flex-direction: column;
+      }
+
+      .tile-action-rail {
+        width: 100%;
+        max-height: 180px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 12px;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .tile-rail-group + .tile-rail-group {
+        padding-top: 0;
+        border-top: none;
+      }
+
+      .tile-action-rail .deck-stack-filters,
+      .tile-action-rail .wireflow-inner-tabs {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .tile-action-rail .stack-filter-btn,
+      .tile-action-rail .wireflow-tab-btn {
+        width: auto;
+      }
+    }
+
     /* Left-hand vertical tabs: About | Skills | Github */
     .vertical-tabs {
       width: 54px;

@@ -61,7 +61,7 @@ Never repeat inline `style="..."` attributes or hardcoded hex colors in `index.h
 
 ### Visual & DOM Invariants
 - **Core concept:** Preserve the existing Glass marble-rack and tilted glass-slab layout; do not redesign from scratch.
-- **Navigation alignment:** Keep all 8 deck-tile `.vertical-tabs` navs aligned.
+- **Navigation alignment:** Keep all 6 deck-tile `.vertical-tabs` navs aligned (`About`, `Blog`, `Decks`, `Wireflow` + Wireflow's 2 deep-dive sub-tiles).
 - **Orb registry & IDs:** Keep all 16 `#orb*` elements registered in `scripts/core.js` and maintain `0` duplicate IDs across the document.
 
 ### Verification Gate
