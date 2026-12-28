@@ -23,15 +23,15 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://uturuncuayaku.github.io/#website",
-        "url": "https://uturuncuayaku.github.io/",
+        "@id": "https://uturuncuayaku.github.io/personal-gitpage-site/#website",
+        "url": "https://uturuncuayaku.github.io/personal-gitpage-site/",
         "name": "Andres Trujillo — Software Engineering Portfolio"
       },
       {
         "@type": "Person",
-        "@id": "https://uturuncuayaku.github.io/#person",
+        "@id": "https://uturuncuayaku.github.io/personal-gitpage-site/#person",
         "name": "Andres Trujillo",
-        "url": "https://uturuncuayaku.github.io/",
+        "url": "https://uturuncuayaku.github.io/personal-gitpage-site/",
         "jobTitle": "Software Engineer",
         "alumniOf": {
           "@type": "CollegeOrUniversity",
@@ -49,16 +49,16 @@
       {
         "@type": "SoftwareSourceCode",
         "name": "Wireflow Systems",
-        "description": "Self-hosted enterprise identity and application ecosystem hosting Wireflow Text Editor and NutriScan360 over Keycloak OIDC/PKCE, TLS 1.3 clamping via mkcert, Prisma + PostgreSQL, Garage S3-compatible object storage, and Mailpit SMTP verification.",
+        "description": "Self-hosted enterprise identity and application ecosystem hosting Wireflow Text Editor, with planned integration for NutriScan360 (native Android/Java mobile app using CameraX, ML Kit, and Open Food Facts).",
         "codeRepository": "https://github.com/uturuncuayaku/wireflow-systems",
-        "url": "https://uturuncuayaku.github.io/decks/wireflow.html",
+        "url": "https://uturuncuayaku.github.io/personal-gitpage-site/decks/wireflow.html",
         "subjectOf": {
           "@type": "TechArticle",
-          "@id": "https://uturuncuayaku.github.io/decks/wireflow.html#article",
-          "url": "https://uturuncuayaku.github.io/decks/wireflow.html"
+          "@id": "https://uturuncuayaku.github.io/personal-gitpage-site/decks/wireflow.html#article",
+          "url": "https://uturuncuayaku.github.io/personal-gitpage-site/decks/wireflow.html"
         },
         "programmingLanguage": ["TypeScript", "SQL", "HTML", "CSS"],
-        "author": { "@id": "https://uturuncuayaku.github.io/#person" }
+        "author": { "@id": "https://uturuncuayaku.github.io/personal-gitpage-site/#person" }
       },
       {
         "@type": "SoftwareSourceCode",
@@ -66,7 +66,7 @@
         "description": "C++ fork and file-handle research across 500K+ LOC emulator internals for CodePath AI301 Capstone.",
         "codeRepository": "https://github.com/uturuncuayaku/dosbox-staging",
         "programmingLanguage": ["C++"],
-        "author": { "@id": "https://uturuncuayaku.github.io/#person" }
+        "author": { "@id": "https://uturuncuayaku.github.io/personal-gitpage-site/#person" }
       },
       {
         "@type": "SoftwareSourceCode",
@@ -74,7 +74,7 @@
         "description": "Express/MongoDB/Passport JWT MEAN app evolved into an Angular SPA backed by AWS API Gateway, Lambda, and DynamoDB.",
         "codeRepository": "https://github.com/uturuncuayaku/SNHU-Portfolio",
         "programmingLanguage": ["JavaScript", "TypeScript"],
-        "author": { "@id": "https://uturuncuayaku.github.io/#person" }
+        "author": { "@id": "https://uturuncuayaku.github.io/personal-gitpage-site/#person" }
       }
     ]
   }
@@ -96,9 +96,10 @@
 
   <a class="skip-link" href="#wheelStage">Skip to main content</a>
 
-  <div class="hero-identity" aria-hidden="true">
-    <span class="hero-identity__name">Andres Trujillo</span>
-    <span class="hero-identity__role">Software Engineer</span>
+  <div class="hero-identity">
+    <span class="hero-identity__name" aria-hidden="true">Andres Trujillo</span>
+    <span class="hero-identity__role" aria-hidden="true">Software Engineer</span>
+    <p class="hero-identity__cue">Spin the slabs for projects, or click a marble below for interactive engineering notes.</p>
   </div>
 
   <div class="ice-background" aria-hidden="true">
@@ -253,95 +254,48 @@
   </div>
 
   <div class="app-dock" aria-label="Categorized marble holders">
-    <div class="marble-holder" data-category="cpp" aria-label="C++ marble drawer">
+    <div class="marble-holder" data-category="cpp" aria-label="C++ and Systems marble drawer">
       <div class="drawer-deck-wrap">
         <div class="drawer-slope-board" aria-hidden="true"></div>
         <div class="holder-slots">
-          <button type="button" class="marble-orb orb-cpp" id="orbCpp" title="C++ Memory & Function Visualizer (keeps state in background)" aria-label="C++ MEM: Toggle C++ Memory Visualizer">
+          <button type="button" class="marble-orb orb-cpp" id="orbCpp" data-desc="C++ Memory &amp; Function Visualizer (keeps state in background)" aria-label="C++ MEM: Toggle C++ Memory Visualizer">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">C++ MEM</span>
           </button>
-          <button type="button" class="marble-orb orb-dns" id="orbDns" title="DNS Server & Client-Server Visualizer (keeps state in background)" aria-label="DNS SRV: Toggle DNS Server Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">DNS SRV</span>
-          </button>
-          <button type="button" class="marble-orb orb-threads" id="orbThreads" title="C++ Concurrency: Data Race vs Mutex vs Atomic" aria-label="THREADS: Toggle Threads Concurrency Visualizer">
+          <button type="button" class="marble-orb orb-threads" id="orbThreads" data-desc="C++ Concurrency: Data Race vs Mutex vs Atomic" aria-label="THREADS: Toggle Threads Concurrency Visualizer">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">THREADS</span>
           </button>
-          <button type="button" class="marble-orb orb-cpp-skill" id="orbCppSkill" title="C++ AI Skill — Standards Corpus, Authoring &amp; Code Verification" aria-label="Toggle C++ AI Skill Report">
+          <button type="button" class="marble-orb orb-dns" id="orbDns" data-desc="DNS Server &amp; Client-Server Visualizer (keeps state in background)" aria-label="DNS SRV: Toggle DNS Server Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">DNS SRV</span>
+          </button>
+          <button type="button" class="marble-orb orb-cpp-skill" id="orbCppSkill" data-desc="C++ AI Skill — Standards Corpus, Authoring &amp; Code Verification" aria-label="Toggle C++ AI Skill Report">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">AI SKILL</span>
           </button>
         </div>
       </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>C++</div></div>
-    </div>
-
-    <div class="marble-holder" data-category="java" aria-label="Java marble drawer">
-      <div class="drawer-deck-wrap">
-        <div class="drawer-slope-board" aria-hidden="true"></div>
-        <div class="holder-slots">
-          <button type="button" class="marble-orb orb-java" id="orbJava" title="NutriScan360 — Android / Java Mobile App" aria-label="NUTRISCAN: Toggle NutriScan360 Java Mobile App Explorer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">NUTRISCAN</span>
-          </button>
-        </div>
-      </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Java</div></div>
-    </div>
-
-    <div class="marble-holder" data-category="security" aria-label="Security marble drawer">
-      <div class="drawer-deck-wrap">
-        <div class="drawer-slope-board" aria-hidden="true"></div>
-        <div class="holder-slots">
-          <button type="button" class="marble-orb orb-rbac" id="orbRbac" title="RBAC / IdP & std::unordered_map Visualizer" aria-label="RBAC IDP: Toggle RBAC and IdP Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">RBAC IDP</span>
-          </button>
-          <button type="button" class="marble-orb orb-tls" id="orbTls" title="TLS 1.3 Handshake & Session Resumption Visualizer" aria-label="TLS 1.3: Toggle TLS 1.3 Visualizer">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">TLS 1.3</span>
-          </button>
-          <button type="button" class="marble-orb orb-skill-census" id="orbSkillCensus" title="Agent Skill Verification — Code-Review Census (v2.2)" aria-label="CENSUS: Toggle Skill Census Report">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">CENSUS</span>
-          </button>
-        </div>
-      </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Security</div></div>
-    </div>
-
-    <div class="marble-holder" data-category="games" aria-label="Games marble drawer">
-      <div class="drawer-deck-wrap">
-        <div class="drawer-slope-board" aria-hidden="true"></div>
-        <div class="holder-slots">
-          <button type="button" class="marble-orb" id="orbGame" title="Marble Run Shooter (resets on minimize)" aria-label="ORBIT: Toggle Antigravity Marble Run">
-            <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">ORBIT</span>
-          </button>
-        </div>
-      </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Games</div></div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>C++ &amp; Systems</div></div>
     </div>
 
     <div class="marble-holder" data-category="linux" aria-label="Linux marble drawer">
       <div class="drawer-deck-wrap">
         <div class="drawer-slope-board" aria-hidden="true"></div>
         <div class="holder-slots">
-          <button type="button" class="marble-orb orb-linux-perms" id="orbLinuxPerms" title="Linux Permissions, Octal Mode &amp; Special Bits Visualizer" aria-label="CHMOD: Toggle Linux Permissions Visualizer">
+          <button type="button" class="marble-orb orb-linux-perms" id="orbLinuxPerms" data-desc="Linux Permissions, Octal Mode &amp; Special Bits Visualizer" aria-label="CHMOD: Toggle Linux Permissions Visualizer">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">CHMOD</span>
           </button>
-          <button type="button" class="marble-orb orb-linux-proc" id="orbLinuxProc" title="Linux Process Lifecycle, Signals &amp; systemd Visualizer" aria-label="SYSTEMD: Toggle Linux Process &amp; Signals Visualizer">
+          <button type="button" class="marble-orb orb-linux-proc" id="orbLinuxProc" data-desc="Linux Process Lifecycle, Signals &amp; systemd Visualizer" aria-label="SYSTEMD: Toggle Linux Process &amp; Signals Visualizer">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">SYSTEMD</span>
           </button>
-          <button type="button" class="marble-orb orb-linux-pam" id="orbLinuxPam" title="Omarchy PAM Vault Unlock &amp; Zero-Trust Crypto Blueprint" aria-label="Toggle PAM Vault Blueprint">
+          <button type="button" class="marble-orb orb-linux-pam" id="orbLinuxPam" data-desc="Omarchy PAM Vault Unlock &amp; Zero-Trust Crypto Blueprint" aria-label="Toggle PAM Vault Blueprint">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">PAM VAULT</span>
           </button>
-          <button type="button" class="marble-orb orb-linux-keyring" id="orbLinuxKeyring" title="Funtoo-Style Agent, SO_PEERCRED &amp; Password Manager Blueprint" aria-label="Toggle Keyring Agent Blueprint">
+          <button type="button" class="marble-orb orb-linux-keyring" id="orbLinuxKeyring" data-desc="Funtoo-Style Agent, SO_PEERCRED &amp; Password Manager Blueprint" aria-label="Toggle Keyring Agent Blueprint">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">KEYRING</span>
           </button>
@@ -350,45 +304,66 @@
       <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Linux</div></div>
     </div>
 
-    <div class="marble-holder" data-category="docker" aria-label="Docker marble drawer">
+    <div class="marble-holder" data-category="security" aria-label="Security marble drawer">
       <div class="drawer-deck-wrap">
         <div class="drawer-slope-board" aria-hidden="true"></div>
         <div class="holder-slots">
-          <button type="button" class="marble-orb orb-docker" id="orbDocker" title="Wireflow Docker Compose Orchestration" aria-label="COMPOSE: Toggle Docker Compose Visualizer">
+          <button type="button" class="marble-orb orb-rbac" id="orbRbac" data-desc="RBAC / IdP &amp; std::unordered_map Visualizer" aria-label="RBAC IDP: Toggle RBAC and IdP Visualizer">
             <span class="marble-orb-ring" aria-hidden="true"></span>
-            <span class="marble-orb-word">COMPOSE</span>
+            <span class="marble-orb-word">RBAC IDP</span>
+          </button>
+          <button type="button" class="marble-orb orb-tls" id="orbTls" data-desc="TLS 1.3 Handshake &amp; Session Resumption Visualizer" aria-label="TLS 1.3: Toggle TLS 1.3 Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">TLS 1.3</span>
+          </button>
+          <button type="button" class="marble-orb orb-skill-census" id="orbSkillCensus" data-desc="Agent Skill Verification — Code-Review Census (v2.2)" aria-label="CENSUS: Toggle Skill Census Report">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">CENSUS</span>
           </button>
         </div>
       </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Docker</div></div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Security</div></div>
     </div>
 
-    <div class="marble-holder" data-category="postgres" aria-label="PostgreSQL marble drawer">
+    <div class="marble-holder" data-category="infra" aria-label="Apps and Infra marble drawer">
       <div class="drawer-deck-wrap">
         <div class="drawer-slope-board" aria-hidden="true"></div>
         <div class="holder-slots">
-          <button type="button" class="marble-orb orb-postgres" id="orbPostgres" title="Wireflow PostgreSQL Schemas &amp; Test Isolation" aria-label="SCHEMAS: Toggle PostgreSQL Visualizer">
+          <button type="button" class="marble-orb orb-java" id="orbJava" data-desc="NutriScan360 — Android / Java Mobile App" aria-label="NUTRISCAN: Toggle NutriScan360 Java Mobile App Explorer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">NUTRISCAN</span>
+          </button>
+          <button type="button" class="marble-orb orb-docker" id="orbDocker" data-desc="Wireflow Docker Compose Orchestration" aria-label="COMPOSE: Toggle Docker Compose Visualizer">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">COMPOSE</span>
+          </button>
+          <button type="button" class="marble-orb orb-postgres" id="orbPostgres" data-desc="Wireflow PostgreSQL Schemas &amp; Test Isolation" aria-label="SCHEMAS: Toggle PostgreSQL Visualizer">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">SCHEMAS</span>
           </button>
         </div>
       </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Postgres</div></div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Apps &amp; Infra</div></div>
     </div>
 
-    <div class="marble-holder" data-category="hobbies" aria-label="Hobbies marble drawer">
+    <div class="marble-holder" data-category="labs" aria-label="Play and Labs marble drawer">
       <div class="drawer-deck-wrap">
         <div class="drawer-slope-board" aria-hidden="true"></div>
         <div class="holder-slots">
-          <button type="button" class="marble-orb orb-wing-chun" id="orbWingChun" title="Wing Chun Rattan Ring — Aligned Flipbook &amp; Refinement Lab" aria-label="Toggle Wing Chun Rattan Ring Flipbook">
+          <button type="button" class="marble-orb" id="orbGame" data-desc="Marble Run Shooter (resets on minimize)" aria-label="ORBIT: Toggle Antigravity Marble Run">
+            <span class="marble-orb-ring" aria-hidden="true"></span>
+            <span class="marble-orb-word">ORBIT</span>
+          </button>
+          <button type="button" class="marble-orb orb-wing-chun" id="orbWingChun" data-desc="Wing Chun Rattan Ring — Aligned Flipbook &amp; Refinement Lab" aria-label="Toggle Wing Chun Rattan Ring Flipbook">
             <span class="marble-orb-ring" aria-hidden="true"></span>
             <span class="marble-orb-word">WING CHUN</span>
           </button>
         </div>
       </div>
-      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Hobbies</div></div>
+      <div class="drawer-front-face"><div class="holder-label"><span class="holder-dot" aria-hidden="true"></span>Play &amp; Labs</div></div>
     </div>
   </div>
+  <div class="dock-readout" id="dockReadout" role="status" aria-live="polite">Hover or focus a marble to inspect</div>
 
   </div>
 
@@ -418,7 +393,7 @@
 
           <h2>Projects</h2>
           <ul>
-            <li><strong>Wireflow Systems</strong> — Self-hosted enterprise identity and application ecosystem (Keycloak OIDC/PKCE, PostgreSQL 16, Garage S3, NIST SP 800-171 Rev. 3 mapping) hosting the collaborative Wireflow Text Editor and planned NutriScan360 app.</li>
+            <li><strong>Wireflow Systems</strong> — Self-hosted enterprise identity and application ecosystem (Keycloak OIDC/PKCE, PostgreSQL 16, Garage S3, NIST SP 800-171 Rev. 3 mapping) hosting the collaborative Wireflow Text Editor, with planned integration for NutriScan360 (native Android/Java mobile app using CameraX, ML Kit, and Open Food Facts).</li>
             <li><strong>Secure Development Suite</strong> — Built buffer overflow mitigation with boundary checking, an XOR cipher module with assertions, and SQL injection defense using parameterized SQLite queries in C/C++; authored a 10-principle Secure Development Policy covering C/C++, Java, and SQL.</li>
             <li><strong>Q&amp;A Portal: Serverless Cloud Migration</strong> — Migrated a Node.js/MongoDB Q&amp;A app from Docker containers to AWS serverless (Lambda, API Gateway, DynamoDB) while maintaining REST API compatibility.</li>
             <li><strong>Course Planner: Data Structures &amp; Algorithms</strong> — Built a C++ course advising tool using merge sort (O(n log n)) and case-insensitive search with input validation and runtime analysis.</li>
@@ -454,23 +429,32 @@
       </nav>
       <section class="deck-body">
         <div class="article-meta">
-          <span class="article-tag">Udacity Frontend Fundamentals Blog</span>
-          <span class="article-hint">Published <time datetime="2024-08-01">8/1/2024</time> · <a href="https://github.com/uturuncuayaku/Udacity-Frontend-Web-Fundamentals/tree/main/Udacity%20Blog" target="_blank" rel="noopener noreferrer" class="link-emerald">View Source ↗</a></span>
+          <span class="article-tag">Engineering Notes &amp; Archive</span>
+          <span class="article-hint">Recent debugging notes · Older coursework archived below</span>
         </div>
         <div class="writing-area">
-          <h2>First Post — Critical Thought &amp; Engineering</h2>
-          <p><u>AI won't replace the software engineer's job</u> because of the need for understanding and critical thought needed to untangle complexity. Data is simply not as dynamic as the thread of thought connecting it to a solution for a computer to understand, which will require proper communication within the best programming language available for the task or problem.</p>
-          <p>This blog is my personal blog and recollections of the past detailing my previous jobs and personal opinions as I finish my software engineering degree at Southern New Hampshire University.</p>
-          <p>I have a daughter named Amelya who makes plenty of appearances on the blog, as that is what is most important to me outside of my job at Amazon Logistics Delivery Center.</p>
-          <p>Thank you for reading — I also share LeetCode solutions for concepts I find difficult to help others along the way, using mostly C++, Java, Python, and Go.</p>
-          <p><em>Sincerely, Andres — <time datetime="2024-08-01T00:39">8/1/2024 @ 12:39 AM</time></em></p>
-          <p><strong>P.S. Daughter Update:</strong> Amelya was crying in her bed because the TV auto shut down. She had mashed potatoes (picky eater), while learning about scheduling breakfast before daycare and saying goodnight with some tosses on the bed.</p>
+          <h2><time datetime="2026-12-21">2026-12-21</time> — Catching a 13-Minute <code>git ls-tree -l</code> Hang on Partial Clones</h2>
+          <p>Running <code>git ls-tree -r -l</code> against a <code>--filter=blob:none</code> partial clone triggered lazy HTTPS blob fetches for every tree entry, stalling the census run for 13 minutes. Fixed by dropping <code>-l</code>, adding bounded subprocess timeouts, and passing <code>PYTHONUNBUFFERED=1</code> so stalls surface immediately. The full post-mortem lives in the <strong>CENSUS</strong> marble (<code>SDLC Log</code> → <code>LOG-01</code>).</p>
 
-          <h2>Udacity Frontend Web Fundamentals Repo</h2>
-          <ul>
-            <li><strong><a href="https://github.com/uturuncuayaku/Udacity-Frontend-Web-Fundamentals/tree/main/Udacity%20Blog" target="_blank" rel="noopener noreferrer" class="link-emerald">Udacity Blog ↗</a></strong> — Personal blog layout with responsive CSS, subscribe page, and post reader.</li>
-            <li><strong><a href="https://github.com/uturuncuayaku/Udacity-Frontend-Web-Fundamentals" target="_blank" rel="noopener noreferrer" class="link-sky">Full Coursework Repository ↗</a></strong> — Also includes <em>Udacity Landing Page</em>, <em>Udacity Shopping Cart</em>, and <em>Udacity Trading Cards</em>.</li>
-          </ul>
+          <h2><time datetime="2026-12-12">2026-12-12</time> — Replacing Archived MinIO CE with Garage S3</h2>
+          <p>Swapped archived MinIO containers in Wireflow Systems for single-binary Rust <code>dxflrs/garage:v2.6.0</code> with HMAC-signed capability URLs, keeping local S3-compatible object storage self-contained and actively maintained. The full entry lives in the <strong>Wireflow</strong> tab (<code>SDLC Log</code>).</p>
+
+          <details class="report-drawer">
+            <summary>Archive · Udacity Frontend Fundamentals Blog (2024-08-01)</summary>
+            <h2>First Post — Critical Thought &amp; Engineering</h2>
+            <p><u>AI won't replace the software engineer's job</u> because of the need for understanding and critical thought needed to untangle complexity. Data is simply not as dynamic as the thread of thought connecting it to a solution for a computer to understand, which will require proper communication within the best programming language available for the task or problem.</p>
+            <p>This blog is my personal blog and recollections of the past detailing my previous jobs and personal opinions as I finish my software engineering degree at Southern New Hampshire University.</p>
+            <p>I have a daughter named Amelya who makes plenty of appearances on the blog, as that is what is most important to me outside of my job at Amazon Logistics Delivery Center.</p>
+            <p>Thank you for reading — I also share LeetCode solutions for concepts I find difficult to help others along the way, using mostly C++, Java, Python, and Go.</p>
+            <p><em>Sincerely, Andres — <time datetime="2024-08-01T00:39">8/1/2024 @ 12:39 AM</time></em></p>
+            <p><strong>P.S. Daughter Update:</strong> Amelya was crying in her bed because the TV auto shut down. She had mashed potatoes (picky eater), while learning about scheduling breakfast before daycare and saying goodnight with some tosses on the bed.</p>
+
+            <h2>Udacity Frontend Web Fundamentals Repo</h2>
+            <ul>
+              <li><strong><a href="https://github.com/uturuncuayaku/Udacity-Frontend-Web-Fundamentals/tree/main/Udacity%20Blog" target="_blank" rel="noopener noreferrer" class="link-emerald">Udacity Blog ↗</a></strong> — Personal blog layout with responsive CSS, subscribe page, and post reader.</li>
+              <li><strong><a href="https://github.com/uturuncuayaku/Udacity-Frontend-Web-Fundamentals" target="_blank" rel="noopener noreferrer" class="link-sky">Full Coursework Repository ↗</a></strong> — Also includes <em>Udacity Landing Page</em>, <em>Udacity Shopping Cart</em>, and <em>Udacity Trading Cards</em>.</li>
+            </ul>
+          </details>
         </div>
       </section>
     </div>
@@ -660,12 +644,23 @@
           <span class="article-hint">Wireflow Text Editor &amp; NutriScan360 · Self-Hosted Infrastructure</span>
         </div>
 
+        <div class="wireflow-tabs wireflow-inner-tabs" role="tablist" aria-label="Wireflow sections">
+          <button type="button" class="wireflow-tab-btn is-active" role="tab" data-wireflow-tab="overview" aria-selected="true">Overview</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" data-wireflow-tab="step-1-docker" aria-selected="false">Docker</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" data-wireflow-tab="step-1" aria-selected="false">PostgreSQL</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" data-wireflow-tab="step-2" aria-selected="false">OIDC / PKCE</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" data-wireflow-tab="step-3" aria-selected="false">RBAC &amp; Garage</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" data-wireflow-tab="step-4" aria-selected="false">Vitest</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" data-wireflow-tab="sdlc-log" aria-selected="false">SDLC Log</button>
+          <button type="button" class="wireflow-tab-btn" role="tab" data-wireflow-tab="nist" aria-selected="false">NIST</button>
+        </div>
+
         <div class="writing-area wireflow-tab-panel is-active" data-wireflow-panel="overview">
           <h2>Wireflow Systems</h2>
-          <p><strong>Wireflow Systems</strong> is a self-hosted enterprise identity and application ecosystem powering two core web applications—<strong>Wireflow Text Editor</strong> (collaborative rich-text workspace) and <strong>NutriScan360</strong> (nutrition &amp; barcode scanning web app)—behind a unified Keycloak OIDC/PKCE SSO, TLS 1.3 transport clamping, PostgreSQL + Garage S3 persistence, and Mailpit SMTP verification.</p>
+          <p><strong>Wireflow Systems</strong> is a self-hosted enterprise identity and application ecosystem hosting <strong>Wireflow Text Editor</strong> (collaborative rich-text workspace) with planned web integration for <strong>NutriScan360</strong> (a native Android/Java mobile app built with CameraX, ML Kit, and Open Food Facts)—all unified behind Keycloak OIDC/PKCE SSO, TLS 1.3 transport clamping, PostgreSQL + Garage S3 persistence, and Mailpit SMTP verification.</p>
 
           <dl class="bio-specs">
-            <dt>Ecosystem Apps</dt><dd><strong>Wireflow Text Editor</strong> (Next.js + Tiptap) &amp; <strong>NutriScan360</strong> (Web App)</dd>
+            <dt>Ecosystem Apps</dt><dd><strong>Wireflow Text Editor</strong> (Next.js + Tiptap) &amp; <strong>NutriScan360</strong> (native Android/Java mobile app — CameraX, ML Kit, Open Food Facts; planned web integration)</dd>
             <dt>Identity &amp; SSO</dt><dd>Keycloak OIDC Authorization Code + S256 PKCE, JWKS verification, shared RBAC</dd>
             <dt>Transport</dt><dd>Local CA via <code>mkcert</code> with strict TLS 1.3 clamping across service boundaries</dd>
             <dt>Persistence</dt><dd>Prisma + PostgreSQL metadata paired with self-hosted Garage S3 private bucket storage</dd>
@@ -686,7 +681,7 @@
         </div>
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-1-docker">
-          <h2>01 · Docker &amp; Multi-Stage Container Architecture</h2>
+          <h2>Docker &amp; Multi-Stage Container Architecture</h2>
 
           <details class="docker-install-accordion">
             <summary class="docker-install-summary">Install Docker (Linux · macOS · Windows)</summary>
@@ -798,7 +793,7 @@ CMD ["node", "server.js"]</pre>
         </div>
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-1">
-          <h2>02 · PostgreSQL 16 &amp; Schema Isolation</h2>
+          <h2>PostgreSQL 16 &amp; Schema Isolation</h2>
           <p><strong>Report Summary:</strong> For an enterprise multi-service platform handling concurrent collaborative edits, authentication state, and file metadata, an embedded single-file database introduces full-database write locking and cannot be shared cleanly across containers. In the Requirements &amp; Design phase, we selected containerized PostgreSQL 16 (<code>postgres:16-alpine</code>) inside <code>docker-compose.yml</code> with a persistent volume (<code>wireflow-pg-data</code>) and health check, isolating application tables inside a dedicated schema within the shared <code>wireflow</code> database.</p>
           <ul>
             <li>
@@ -819,7 +814,7 @@ CMD ["node", "server.js"]</pre>
         </div>
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-2">
-          <h2>03 · OIDC / PKCE &amp; Encrypted Sessions</h2>
+          <h2>OIDC / PKCE &amp; Encrypted Sessions</h2>
           <p><strong>Report Summary:</strong> Instead of trusting client-side user switchers or storing raw tokens in <code>localStorage</code>, Wireflow authenticates users through Keycloak using OAuth 2.1 Authorization Code + PKCE (<code>S256</code>) and seals session state inside encrypted <code>__Host-</code> cookies.</p>
           <ul>
             <li><strong>Cryptographic Boundaries:</strong> Verified asymmetric <code>RS256</code> JWTs with <code>jose</code> (pinned <code>requiredClaims: ["exp", "sub"]</code> + <code>nonce</code> binding), scoped role extraction strictly to <code>resource_access[clientId].roles</code>, and encrypted session cookies using <code>A256GCM</code> JWE with <code>requiredClaims: ["exp"]</code>.</li>
@@ -836,7 +831,7 @@ CMD ["node", "server.js"]</pre>
         </div>
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-3">
-          <h2>04 · RBAC &amp; Self-Contained Garage Storage</h2>
+          <h2>RBAC &amp; Self-Contained Garage Storage</h2>
           <p><strong>Report Summary:</strong> Document permissions and binary file uploads are enforced on the server before any database mutation or storage URL is signed. Because Wireflow runs as a self-contained Docker stack without AWS (and MinIO Community Edition was archived in 2026), we use a lightweight self-hosted <strong>Garage</strong> S3 container with HMAC-signed capability URLs.</p>
           <ul>
             <li><strong>Document Authorization Policy:</strong> Centralized <code>read</code>, <code>edit</code>, <code>delete</code>, and <code>share</code> checks in <code>document-authz.ts</code>, enforcing <code>OWNER</code>, <code>wireflow-admin</code> override, <code>EDITOR</code> write access, and <code>VIEWER</code> read-only access.</li>
@@ -852,7 +847,7 @@ CMD ["node", "server.js"]</pre>
         </div>
 
         <div class="writing-area wireflow-tab-panel" data-wireflow-panel="step-4">
-          <h2>05 · Parallel Isolated Vitest Suite</h2>
+          <h2>Parallel Isolated Vitest Suite</h2>
           <p><strong>Report Summary:</strong> Testing against a real PostgreSQL container eliminates mock drift, but parallel test files sharing one schema will collide. We built a Vitest <code>globalSetup</code> harness that provisions a dedicated pool of 8 pre-pushed schemas inside a separate <code>wireflow_test</code> database.</p>
           <ul>
             <li><strong>Deterministic Worker Isolation:</strong> <code>global-setup.ts</code> pushes the Prisma schema once per worker slot (<code>vitest_worker_1..8</code>) before tests start and drops all test schemas on teardown. Capping <code>maxWorkers: 8</code> and mapping numeric <code>VITEST_WORKER_ID</code> directly guarantees zero cross-file collisions.</li>
@@ -994,31 +989,6 @@ CMD ["node", "server.js"]</pre>
           </ul>
         </div>
       </article>
-      <aside class="tile-action-rail" aria-label="Wireflow navigation">
-        <div class="tile-rail-group">
-          <span class="tile-rail-heading">Overview</span>
-          <div class="wireflow-inner-tabs" role="tablist" aria-label="Wireflow overview">
-            <button type="button" class="wireflow-tab-btn is-active" role="tab" aria-selected="true" data-wireflow-tab="overview">Overview &amp; Timeline</button>
-          </div>
-        </div>
-        <div class="tile-rail-group">
-          <span class="tile-rail-heading">Milestones</span>
-          <div class="wireflow-inner-tabs" role="tablist" aria-label="Wireflow milestones">
-            <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-1-docker">01 · Docker &amp; System Design</button>
-            <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-1">02 · PostgreSQL &amp; Schema</button>
-            <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-2">03 · OIDC / PKCE &amp; Sessions</button>
-            <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-3">04 · RBAC &amp; Garage Storage</button>
-            <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="step-4">05 · Parallel Vitest Suite</button>
-          </div>
-        </div>
-        <div class="tile-rail-group">
-          <span class="tile-rail-heading">Records</span>
-          <div class="wireflow-inner-tabs" role="tablist" aria-label="Wireflow records">
-            <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="sdlc-log">SDLC Log</button>
-            <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" data-wireflow-tab="nist">NIST Standards</button>
-          </div>
-        </div>
-      </aside>
     </div>
 
     <!-- Tile 6: Wireflow Schema Upgrades Deep-Dive -->
@@ -1338,10 +1308,10 @@ CMD ["node", "server.js"]</pre>
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
           </button>
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog">
-            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg>
           </button>
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks">
-            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg>
           </button>
         </div>
         <span class="game-badge ls-019">DNS Server (UDP :53)</span>
@@ -1447,8 +1417,8 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <span class="game-badge ls-030">RBAC / IdP — std::unordered_map</span>
         <span class="game-controls-hint" id="rbacStatusDesc">Select a Role &amp; Endpoint, then send an OIDC/JWT request</span>
@@ -1496,8 +1466,8 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <span class="game-badge ls-032">TLS 1.3 — Handshake &amp; Framing</span>
         <span class="game-controls-hint" id="tlsStatusDesc">Ready — run a 1-RTT Handshake or 0-RTT PSK Resumption</span>
@@ -1539,10 +1509,13 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <span class="game-badge ls-035">C++ Concurrency — std::thread</span>
+      </div>
+      <div class="game-stats">
+        <button type="button" class="game-btn" id="threadsMinimizeBtn">○ Minimize</button>
       </div>
     </div>
     <div class="dns-main-box">
@@ -1554,7 +1527,6 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
         <div class="threads-btn-group">
           <button type="button" class="game-btn" id="threadsBurstBtn">Run 3-Thread Burst</button>
           <button type="button" class="game-btn" id="threadsResetBtn">Reset</button>
-          <button type="button" class="game-btn" id="threadsMinimizeBtn">○ Minimize</button>
         </div>
       </div>
       <canvas id="threadsCanvas" data-canvas="threads"></canvas>
@@ -1585,8 +1557,8 @@ Answer RR (16 bytes): c0 0c  00 01  00 01  00 00 01 2c  00 04  cb 00 71 2a
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <span class="game-badge ls-038">Linux — POSIX Permissions &amp; Octal Mode</span>
       </div>
@@ -1685,8 +1657,8 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <span class="game-badge ls-047">Linux — systemd, Signals &amp; /proc</span>
       </div>
@@ -1720,8 +1692,8 @@ return false; /* -&gt; setattr_prepare() returns -EPERM on chmod/chown/utimes */
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <div class="pam-header-stack">
           <span class="game-badge pam-badge">Omarchy — PAM Wallet Module (pam_vault.so)</span>
@@ -1797,8 +1769,8 @@ ls -la ~/.local/share/keyrings/ &amp;&amp; ps -ef | grep -E "keyring|kwallet|gre
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <span class="game-badge ls-049">Omarchy — vault-agent &amp; Password Manager</span>
       </div>
@@ -1836,8 +1808,8 @@ ls -la ~/.local/share/keyrings/ &amp;&amp; ps -ef | grep -E "keyring|kwallet|gre
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <div class="ls-053">
           <span class="game-badge ls-049">Docker — Linux Containers, OCI Runtime &amp; Compose</span>
@@ -1945,8 +1917,8 @@ docker rm -f htb-target &amp;&amp; docker network rm htb-lab</pre>
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <div class="ls-053">
           <span class="game-badge ls-068">PostgreSQL — MVCC, Schemas &amp; Relational Integrity</span>
@@ -1974,6 +1946,20 @@ docker rm -f htb-target &amp;&amp; docker network rm htb-lab</pre>
         <div><strong class="ls-068">Atomic Upserts &amp; Locks</strong> — <code>INSERT ... ON CONFLICT DO UPDATE</code> and unique constraints prevent race conditions under concurrent requests.</div>
         <div><strong class="ls-068">Relational + JSONB</strong> — Combines strict foreign-key cascades with indexed <code>JSONB</code> columns for semi-structured document payloads.</div>
       </div>
+      <div class="postgres-lesson-extra">
+        <div class="report-code-label">Wireflow Schema &amp; Idempotent User Upsert</div>
+        <pre class="report-code report-code--muted">CREATE SCHEMA IF NOT EXISTS editor;
+
+INSERT INTO editor.users (email, display_name, updated_at)
+VALUES ($1, $2, NOW())
+ON CONFLICT (email)
+DO UPDATE SET
+  display_name = EXCLUDED.display_name,
+  updated_at   = NOW();</pre>
+        <div class="postgres-lesson-actions">
+          <button type="button" class="wireflow-tab-btn is-active" data-open-deck-tile="4">Open Wireflow Schema Deep-Dive →</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1987,8 +1973,8 @@ docker rm -f htb-target &amp;&amp; docker network rm htb-lab</pre>
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <span class="game-badge java-badge">NutriScan360</span>
         <span class="game-controls-hint java-hint">Android Java · CameraX 1.3 + ML Kit + OkHttp</span>
@@ -2287,8 +2273,8 @@ client.newCall(new Request.Builder().url(url).build()).enqueue(new okhttp3.Callb
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <span class="game-badge">Agent Skill Verification — Census Report v2.2</span>
       </div>
@@ -2927,13 +2913,18 @@ Suppressed Nits: Unnecessary else after return, variable name s, temp variable o
   <!-- Wing Chun Rattan Ring Hobby Marble (Isolated Flipbook Viewer) -->
   <section class="dns-section wing-chun-marble is-hidden" id="wingChunAppSection" data-component="visualizer" data-entity="interactive-demo" data-variant="hobbies" aria-label="Wing Chun Rattan Ring Flipbook">
     <div class="cpp-top-bar">
-      <div class="cpp-title-group">
-        <span class="cpp-badge">Hobby · Flipbook Lab</span>
-        <span class="cpp-title">Wing Chun Rattan Ring — Aligned Sequence Viewer</span>
+      <div class="cpp-top-left">
+        <div class="cpp-mini-logos" aria-label="Return to home tiles">
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
+        </div>
+        <span class="game-badge">Hobby · Flipbook Lab</span>
+        <span class="game-controls-hint">Wing Chun Rattan Ring — Aligned Sequence Viewer</span>
       </div>
-      <div class="cpp-top-actions">
+      <div class="game-stats">
         <a class="game-btn" href="hobbies/wing-chun/index.html" target="_blank" rel="noopener noreferrer">Open Standalone ↗</a>
-        <button type="button" class="game-btn" id="wingChunMinimizeBtn" aria-label="Minimize Wing Chun Flipbook">← Back</button>
+        <button type="button" class="game-btn" id="wingChunMinimizeBtn" aria-label="Minimize Wing Chun Flipbook">○ Minimize</button>
       </div>
     </div>
     <div class="wing-chun-frame-wrap">
@@ -2953,8 +2944,8 @@ Suppressed Nits: Unnecessary else after return, variable name s, temp variable o
       <div class="cpp-top-left">
         <div class="cpp-mini-logos" aria-label="Return to home tiles">
           <button type="button" class="cpp-mini-logo-btn" data-home-tile="0" title="About" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></button>
-          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="1" title="Blog" aria-label="Blog"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 12 12 17 22 12" /><polyline points="2 17 12 22 22 17" /></svg></button>
+          <button type="button" class="cpp-mini-logo-btn" data-home-tile="2" title="Decks" aria-label="Decks"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg></button>
         </div>
         <span class="game-badge">C++ AI Skill — Personal Knowledge Notes</span>
       </div>
@@ -2965,7 +2956,7 @@ Suppressed Nits: Unnecessary else after return, variable name s, temp variable o
       <header class="report-header">
         <div class="report-eyebrow">C++ Drawer · AI Skill</div>
         <h2 class="report-title">How I Build &amp; Verify a C++ AI Skill</h2>
-        <p class="report-lead">Skills are folders of instructions, scripts, and resources (centered on a <code>SKILL.md</code> file) that an AI agent loads dynamically to improve performance on specialized tasks. They teach the agent how to complete specific tasks in a repeatable way—whether that's creating documents with brand guidelines, analyzing data using team workflows, or automating personal tasks like C++ code generation and review. Using progressive disclosure, the agent only sees each skill's short name and description at startup and pulls in the full instructions, scripts, and references on demand so context stays fast and clean. Across the industry, <strong>Anthropic</strong> pairs modular <code>SKILL.md</code> folders with <code>CLAUDE.md</code>, <strong>Google</strong> packages reusable <code>SKILL.md</code> workflows and tools inside Antigravity/Gemini plugins and <code>AGENTS.md</code>, and <strong>Microsoft</strong> uses <code>.github/copilot-instructions.md</code> alongside reusable prompt files and custom agent modes. All three converge on the same pattern: keep rules concise, separate generation from review, and back instructions with deterministic tools instead of hoping the model remembers everything.</p>
+        <p class="report-lead">Skills are folders of instructions, scripts, and resources (centered on a <code>SKILL.md</code> file) that an AI agent loads on demand for specialized tasks. Using progressive disclosure, the agent reads only each skill's short name and description at startup and pulls in full instructions and references only when relevant so context stays lean. Across the industry, teams converge on the same core pattern: keep rules concise, separate generation from review, and back instructions with deterministic tool gates.</p>
         <div class="wireflow-tabs report-tabs" role="tablist" aria-label="C++ AI Skill sections">
           <button type="button" class="wireflow-tab-btn is-active" data-cppskill-tab="overview" role="tab" aria-selected="true">Overview</button>
           <button type="button" class="wireflow-tab-btn" data-cppskill-tab="iteration-1" role="tab" aria-selected="false">Iteration 1 · Builder &amp; Reviewer</button>
@@ -2973,6 +2964,34 @@ Suppressed Nits: Unnecessary else after return, variable name s, temp variable o
       </header>
 
       <div class="wireflow-tab-panel is-active" data-cppskill-panel="overview" role="tabpanel">
+      <div class="report-table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Files / Packaging</th>
+              <th>Shared Pattern</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-nowrap"><strong>Anthropic</strong></td>
+              <td><code>SKILL.md</code> folders + <code>CLAUDE.md</code></td>
+              <td>Modular, on-demand instructions paired with repo-level rules</td>
+            </tr>
+            <tr>
+              <td class="is-nowrap"><strong>Google</strong></td>
+              <td><code>SKILL.md</code> workflows (Antigravity/Gemini) + <code>AGENTS.md</code></td>
+              <td>Reusable skill folders and tools loaded dynamically</td>
+            </tr>
+            <tr>
+              <td class="is-nowrap"><strong>Microsoft</strong></td>
+              <td><code>.github/copilot-instructions.md</code> + prompt files</td>
+              <td>Repo instructions paired with reusable prompts and custom agent modes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <section class="report-section">
         <h3 class="report-heading"><span class="report-num">01</span>Plan: Adding This Skill to the Agent's Brain</h3>
         <ol class="report-list">

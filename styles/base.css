@@ -364,6 +364,16 @@
   opacity: 0.86;
 }
 
+.hero-identity__cue {
+  margin: var(--space-1) 0 0;
+  max-width: 34ch;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  line-height: var(--leading-tight);
+  color: var(--color-text-dim);
+  opacity: 0.92;
+}
+
 body.is-expanded .hero-identity,
 body[class*="-fullscreen"] .hero-identity,
 body.has-open-game .hero-identity {
@@ -376,6 +386,7 @@ body.has-open-game .hero-identity {
     position: absolute;
     top: 14px;
     left: 12px;
+    max-width: min(220px, 52vw);
   }
 }
 
@@ -399,6 +410,11 @@ body.has-open-game .hero-identity {
   .hero-identity__role {
     font-size: 0.56rem;
     letter-spacing: 0.04em;
+  }
+
+  .hero-identity__cue {
+    font-size: 0.56rem;
+    max-width: min(185px, 48vw);
   }
 }
 

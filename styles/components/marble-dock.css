@@ -13,8 +13,37 @@
     }
 
     body.is-expanded .app-dock,
-    body[class*="-fullscreen"] .app-dock {
+    body[class*="-fullscreen"] .app-dock,
+    body.is-expanded .dock-readout,
+    body[class*="-fullscreen"] .dock-readout {
       display: none;
+    }
+
+    .dock-readout {
+      position: relative;
+      z-index: var(--z-overlay);
+      width: min(560px, calc(100% - 24px));
+      margin: 2px auto 0;
+      padding: 6px var(--space-3);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-panel);
+      color: var(--color-text-dim);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      line-height: var(--leading-tight);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      transition: color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard);
+    }
+
+    .dock-readout.is-active {
+      color: var(--color-text);
+      border-color: var(--glass-border-strong);
     }
 
     /* Lean-to tent drawer: sloped glass board into background + raised 3D ridge + front text face */
@@ -28,13 +57,10 @@
     }
 
     .marble-holder[data-category="cpp"] { --drawer-accent: rgba(96, 165, 250, 0.92); --drawer-glow: rgba(96, 165, 250, 0.30); }
-    .marble-holder[data-category="java"] { --drawer-accent: rgba(251, 146, 60, 0.92); --drawer-glow: rgba(251, 146, 60, 0.30); }
-    .marble-holder[data-category="security"] { --drawer-accent: rgba(45, 212, 191, 0.92); --drawer-glow: rgba(45, 212, 191, 0.30); }
-    .marble-holder[data-category="games"] { --drawer-accent: rgba(134, 239, 172, 0.94); --drawer-glow: rgba(134, 239, 172, 0.32); }
     .marble-holder[data-category="linux"] { --drawer-accent: rgba(163, 230, 53, 0.92); --drawer-glow: rgba(163, 230, 53, 0.30); }
-    .marble-holder[data-category="docker"] { --drawer-accent: rgba(56, 189, 248, 0.92); --drawer-glow: rgba(56, 189, 248, 0.30); }
-    .marble-holder[data-category="postgres"] { --drawer-accent: rgba(129, 140, 248, 0.92); --drawer-glow: rgba(129, 140, 248, 0.30); }
-    .marble-holder[data-category="hobbies"] { --drawer-accent: rgba(251, 191, 36, 0.92); --drawer-glow: rgba(251, 191, 36, 0.30); }
+    .marble-holder[data-category="security"] { --drawer-accent: rgba(45, 212, 191, 0.92); --drawer-glow: rgba(45, 212, 191, 0.30); }
+    .marble-holder[data-category="infra"] { --drawer-accent: rgba(251, 146, 60, 0.92); --drawer-glow: rgba(251, 146, 60, 0.30); }
+    .marble-holder[data-category="labs"] { --drawer-accent: rgba(134, 239, 172, 0.94); --drawer-glow: rgba(134, 239, 172, 0.32); }
 
     .drawer-deck-wrap {
       --caustic-color: var(--drawer-accent);
@@ -87,6 +113,12 @@
       .drawer-deck-wrap:has(.orb-linux-proc:focus-visible) { --caustic-color: rgba(16, 185, 129, 0.92); }
       .drawer-deck-wrap:has(.orb-linux-keyring:hover),
       .drawer-deck-wrap:has(.orb-linux-keyring:focus-visible) { --caustic-color: rgba(56, 189, 248, 0.92); }
+      .drawer-deck-wrap:has(.orb-docker:hover),
+      .drawer-deck-wrap:has(.orb-docker:focus-visible) { --caustic-color: rgba(56, 189, 248, 0.92); }
+      .drawer-deck-wrap:has(.orb-postgres:hover),
+      .drawer-deck-wrap:has(.orb-postgres:focus-visible) { --caustic-color: rgba(129, 140, 248, 0.92); }
+      .drawer-deck-wrap:has(.orb-wing-chun:hover),
+      .drawer-deck-wrap:has(.orb-wing-chun:focus-visible) { --caustic-color: rgba(251, 191, 36, 0.92); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -165,86 +197,66 @@
       }
     }
 
+    /* Orbital Track: floating plasma horizon rail with levitating marbles */
     .drawer-slope-board {
       position: absolute;
-      inset: 0;
+      left: -4px;
+      right: -4px;
+      bottom: 2px;
+      height: 4px;
       z-index: var(--z-layer-2);
       pointer-events: none;
-      border-radius: 18px 18px 0 0;
-      background:
-        linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%, rgba(255, 255, 255, 0.06) 100%),
-        linear-gradient(180deg, rgba(6, 10, 15, 0.32) 0%, rgba(14, 21, 28, 0.84) 100%);
-      backdrop-filter: blur(20px) saturate(155%);
-      -webkit-backdrop-filter: blur(20px) saturate(155%);
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
-      border-bottom: none;
-      box-shadow:
-        0 -12px 28px rgba(0, 0, 0, 0.52),
-        inset 0 1px 2px rgba(255, 255, 255, 0.34),
-        inset 0 -10px 20px rgba(0, 0, 0, 0.42);
-      transform-origin: bottom center;
-      transform: perspective(750px) rotateX(58deg);
-      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--drawer-accent) 18%,
+        var(--drawer-accent) 82%,
+        transparent 100%
+      );
+      box-shadow: 0 0 18px var(--drawer-glow), 0 0 6px var(--drawer-accent);
+      opacity: 0.9;
     }
 
     .drawer-front-face {
       position: relative;
       z-index: var(--z-layer-4);
       width: 100%;
-      margin-top: -1px;
+      margin-top: 2px;
       pointer-events: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 16px 7px;
-      border-radius: 0 0 14px 14px;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(14, 20, 26, 0.88) 48%,
-        rgba(8, 12, 16, 0.94) 100%
-      );
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
-      border-top: 3px solid var(--drawer-accent);
-      box-shadow:
-        0 -3px 14px var(--drawer-glow),
-        0 2px 0 rgba(255, 255, 255, 0.20),
-        0 5px 0 rgba(107, 163, 140, 0.14),
-        0 16px 30px rgba(0, 0, 0, 0.62),
-        inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      transform-origin: top center;
-      transform: perspective(900px) rotateX(-12deg);
-      transition: box-shadow 0.22s ease, border-color 0.22s ease;
+      padding: 6px 10px 2px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
 
     .drawer-front-face::before {
       content: "";
       position: absolute;
-      top: -3px;
-      left: 6px;
-      right: 6px;
-      height: 3px;
+      top: -5px;
+      left: 8px;
+      right: 8px;
+      height: 4px;
       border-radius: 999px;
-      background: var(--drawer-accent);
-      opacity: calc(var(--synth-pulse, 0) * 0.72);
-      transform: scaleY(calc(1 + var(--synth-pulse, 0) * 0.65));
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--drawer-accent) 22%,
+        rgba(255, 255, 255, 0.9) 50%,
+        var(--drawer-accent) 78%,
+        transparent 100%
+      );
+      opacity: calc(var(--synth-pulse, 0) * 0.78);
+      transform: scaleY(calc(1 + var(--synth-pulse, 0) * 0.7));
       transform-origin: center center;
       pointer-events: none;
     }
 
     .marble-holder:hover .drawer-slope-board {
-      border-color: rgba(255, 255, 255, 0.32);
-    }
-
-    .marble-holder:hover .drawer-front-face {
-      box-shadow:
-        0 -4px 18px var(--drawer-glow),
-        0 2px 0 rgba(255, 255, 255, 0.26),
-        0 5px 0 rgba(107, 163, 140, 0.20),
-        0 18px 34px rgba(0, 0, 0, 0.68),
-        inset 0 1px 0 rgba(255, 255, 255, 0.68);
+      opacity: 1;
     }
 
     .holder-slots {
@@ -254,7 +266,7 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      padding: 0 2px;
+      padding: 0 2px 12px;
     }
 
     .holder-label {
@@ -279,11 +291,10 @@
     }
 
     .marble-holder[data-category="cpp"] .holder-dot { background: var(--color-sky-400); color: var(--color-sky-400); }
-    .marble-holder[data-category="java"] .holder-dot { background: var(--color-orange-400); color: var(--color-orange-400); }
-    .marble-holder[data-category="security"] .holder-dot { background: var(--color-teal-400); color: var(--color-teal-400); }
-    .marble-holder[data-category="games"] .holder-dot { background: var(--color-emerald-300); color: var(--color-emerald-300); }
     .marble-holder[data-category="linux"] .holder-dot { background: var(--color-lime-400); color: var(--color-lime-400); }
-    .marble-holder[data-category="hobbies"] .holder-dot { background: #fbbf24; color: #fbbf24; }
+    .marble-holder[data-category="security"] .holder-dot { background: var(--color-teal-400); color: var(--color-teal-400); }
+    .marble-holder[data-category="infra"] .holder-dot { background: var(--color-orange-400); color: var(--color-orange-400); }
+    .marble-holder[data-category="labs"] .holder-dot { background: var(--color-emerald-300); color: var(--color-emerald-300); }
 
     .marble-socket-empty {
       width: 78px;

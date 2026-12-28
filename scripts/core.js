@@ -1051,7 +1051,15 @@
 
     document.querySelectorAll("[data-open-deck-tile]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeDeckIndex = Number(btn.dataset.openDeckTile);
+        const targetDeckIdx = Number(btn.dataset.openDeckTile);
+        if (activeInnerApp) {
+          cancelActiveMorph();
+          setActiveInnerApp(null);
+        }
+        if (expandedIndex === null) {
+          topWheel.openSlabByIndex(targetDeckIdx >= 3 ? 0 : 1);
+        }
+        activeDeckIndex = targetDeckIdx;
         renderDeck();
         syncTileHash(activeDeckIndex);
       });
@@ -1096,4 +1104,29 @@
       if (e.key === "ArrowUp") topWheel.stepWheel(-1);
       if (e.key === "ArrowDown") topWheel.stepWheel(1);
     });
+
+    // Hover / focus readout bar beneath .app-dock
+    const appDockEl = document.querySelector(".app-dock");
+    const dockReadoutEl = document.getElementById("dockReadout");
+    if (appDockEl && dockReadoutEl) {
+      const defaultReadout = dockReadoutEl.textContent.trim() || "Hover or focus a marble to inspect";
+      const showOrbReadout = (orb) => {
+        const desc = orb.dataset.desc || orb.getAttribute("aria-label") || "";
+        dockReadoutEl.textContent = desc || defaultReadout;
+        dockReadoutEl.classList.toggle("is-active", Boolean(desc));
+      };
+      const resetOrbReadout = () => {
+        dockReadoutEl.textContent = defaultReadout;
+        dockReadoutEl.classList.remove("is-active");
+      };
+
+      appDockEl.querySelectorAll(".marble-orb").forEach((orb) => {
+        orb.addEventListener("mouseenter", () => showOrbReadout(orb));
+        orb.addEventListener("focusin", () => showOrbReadout(orb));
+      });
+      appDockEl.addEventListener("mouseleave", resetOrbReadout);
+      appDockEl.addEventListener("focusout", (e) => {
+        if (!appDockEl.contains(e.relatedTarget)) resetOrbReadout();
+      });
+    }
 

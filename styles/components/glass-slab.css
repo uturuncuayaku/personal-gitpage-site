@@ -26,49 +26,38 @@
       cursor: grabbing;
     }
 
-    /* 3. LITERAL GLASS TABLETOP SLAB (60" x 24" PROPORTION) */
+    /* Orbital Card: sleek frosted glass pane hovering over a glowing plasma horizon rail */
     .glass-slab {
-      --slab-edge: rgba(148, 163, 184, 0.45);
+      --slab-edge: rgba(148, 163, 184, 0.55);
       position: absolute;
       container-type: inline-size;
       width: min(440px, 42vw, 38vh);
       aspect-ratio: 60 / 24;
-      border-radius: 22px;
+      border-radius: 20px 20px 10px 10px;
       display: flex;
       flex-direction: row;
       align-items: stretch;
       justify-content: space-between;
-      overflow: hidden;
+      overflow: visible;
       color: var(--color-text-bright);
       cursor: inherit;
       transform-origin: left center;
       will-change: transform, opacity;
 
-      /* Sweeping specular light sheen + smoky frosted refraction */
       background: linear-gradient(
-        115deg,
+        155deg,
         rgba(255, 255, 255, 0.08) 0%,
-        rgba(255, 255, 255, 0.2) 38%,
-        rgba(148, 197, 178, 0.08) 58%,
-        rgba(255, 255, 255, 0.16) 100%
+        rgba(12, 18, 30, 0.56) 54%,
+        rgba(8, 13, 22, 0.72) 100%
       );
-      background-size: 200% 200%;
-      background-position: var(--sheen, 50%) 50%;
       backdrop-filter: blur(22px) saturate(145%);
       -webkit-backdrop-filter: blur(22px) saturate(145%);
 
-      /* Crisp beveled glass rim */
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
-      border-bottom: 2px solid rgba(255, 255, 255, 0.38);
-
-      /* Cut-glass front edge + deep ambient shadow */
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: none;
       box-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.22),
-        0 5px 0 rgba(107, 163, 140, 0.16),
-        0 8px 0 rgba(255, 255, 255, 0.12),
-        0 26px 52px rgba(0, 0, 0, 0.55),
-        inset 0 1px 2px rgba(255, 255, 255, 0.35),
-        inset 0 -3px 8px rgba(0, 0, 0, 0.25);
+        0 24px 48px rgba(0, 0, 0, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
 
       transition: border-color 0.25s ease, box-shadow 0.25s ease, width 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -76,15 +65,23 @@
     .glass-slab::before {
       content: "";
       position: absolute;
-      top: 10px;
-      bottom: 10px;
       left: 0;
-      width: 4px;
-      border-radius: 0 999px 999px 0;
-      background: var(--slab-edge);
-      box-shadow: 0 0 12px var(--slab-edge);
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--slab-edge) 18%,
+        rgba(240, 249, 255, 0.92) 50%,
+        var(--slab-edge) 82%,
+        transparent 100%
+      );
+      box-shadow: 0 0 14px var(--slab-edge), 0 0 4px var(--slab-edge);
       pointer-events: none;
-      z-index: var(--z-layer-2);
+      z-index: var(--z-layer-3);
+      opacity: 0.72;
     }
 
     .glass-slab[data-index="0"] { --slab-edge: rgba(56, 189, 248, 0.88); }
@@ -98,13 +95,14 @@
       --sheen-x: 50%;
       --sheen-y: 50%;
       --sheen-opacity: 0;
-      border-color: rgba(255, 255, 255, 0.48);
+      border-color: rgba(255, 255, 255, 0.28);
       box-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.34),
-        0 5px 0 rgba(107, 163, 140, 0.28),
-        0 9px 0 rgba(212, 140, 98, 0.18),
-        0 34px 64px rgba(0, 0, 0, 0.68),
-        inset 0 2px 4px rgba(255, 255, 255, 0.42);
+        0 30px 60px rgba(0, 0, 0, 0.66),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+
+    .glass-slab.is-front::before {
+      opacity: 1;
     }
 
     /* Pointer-tracked specular sheen overlay on active front slab only */
@@ -158,8 +156,8 @@
 
     .slab-content {
       position: relative;
-      width: 85%;
-      padding: clamp(10px, 4cqi, 26px) clamp(10px, 4cqi, 32px) clamp(10px, 4cqi, 26px) clamp(26px, 7.5cqi, 46px);
+      width: 100%;
+      padding: clamp(10px, 4cqi, 26px) clamp(14px, 4cqi, 32px) clamp(10px, 4cqi, 26px) clamp(26px, 7.5cqi, 46px);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -249,19 +247,60 @@
       display: block;
     }
 
-    /* 4. 15% ETCHED GLASS ARROW COLUMN */
+    /* 4. Floating Orbital Stepper Nodes positioned outside the slab edge */
     .etched-arrows {
-      width: 15%;
+      position: absolute;
+      left: calc(100% + 18px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 56px;
       display: flex;
       flex-direction: column;
-      border-left: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.04);
-      opacity: 0.35;
-      transition: opacity 0.25s ease;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 0;
+      border-left: none;
+      background: transparent;
+      opacity: 0;
+      transform: translateY(-50%) scale(0.92);
+      pointer-events: none;
+      /* Disappear instantly when leaving front (forward or backward) */
+      transition: opacity 0s linear, transform 0s linear;
     }
 
     .glass-slab.is-front .etched-arrows {
       opacity: 1;
+      transform: translateY(-50%) scale(1);
+      pointer-events: auto;
+      /* Materialize calmly from its spot after the new slab settles */
+      transition: opacity 0.65s var(--ease-standard) 0.38s, transform 0.65s var(--ease-standard) 0.38s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .etched-arrows,
+      .glass-slab.is-front .etched-arrows {
+        transform: translateY(-50%);
+        transition: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .glass-slab {
+        width: min(286px, 74vw);
+      }
+
+      .etched-arrows {
+        left: calc(100% + 10px);
+        width: 40px;
+        gap: 10px;
+      }
+
+      .arrow-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 0.94rem;
+      }
     }
 
     .glass-slab.is-standing .etched-arrows {
@@ -297,29 +336,35 @@
     }
 
     .arrow-btn {
-      flex: 1;
+      flex: none;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
       appearance: none;
-      border: none;
-      background: transparent;
+      border: 1px solid rgba(125, 211, 252, 0.48);
+      background: rgba(12, 20, 34, 0.84);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
-      color: rgba(241, 245, 249, 0.82);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+      font-size: 1.15rem;
+      line-height: 1;
+      color: rgba(186, 230, 253, 0.94);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
       cursor: pointer;
-      transition: background-color 0.18s ease, color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
     }
 
     .arrow-btn:first-child {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.48);
     }
 
     .arrow-btn:hover,
     .arrow-btn:focus-visible {
-      background-color: rgba(125, 211, 252, 0.18);
+      background-color: rgba(56, 189, 248, 0.22);
+      border-color: rgba(125, 211, 252, 0.85);
       color: var(--color-white);
-      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.24);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .arrow-btn[data-dir="up"]:hover {
