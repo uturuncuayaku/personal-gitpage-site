@@ -287,6 +287,98 @@
   border: 0;
 }
 
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 9999;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  border: 1px solid var(--color-teal-400);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--color-teal-400);
+  outline-offset: 2px;
+}
+
+.hero-identity {
+  position: fixed;
+  top: 22px;
+  left: 24px;
+  z-index: var(--z-visualizer);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.15;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.hero-identity__name {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.hero-identity__role {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-sky-300);
+  opacity: 0.86;
+}
+
+body.is-expanded .hero-identity,
+body[class*="-fullscreen"] .hero-identity,
+body.has-open-game .hero-identity {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 640px) {
+  .hero-identity {
+    top: 14px;
+    left: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-identity {
+    top: 14px;
+    left: 10px;
+  }
+
+  .hero-identity__name {
+    font-size: 0.72rem;
+  }
+
+  .hero-identity__role {
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
+
 /* Compact utility dock (synth + screensaver + help) to crisp icons inside marbles & sub-tiles */
 body.is-expanded .utility-dock:not(:hover):not(:focus-within),
 body[class*="-fullscreen"] .utility-dock:not(:hover):not(:focus-within),

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://uturuncuayaku.github.io/personal-gitpage-site/sitemap.xml

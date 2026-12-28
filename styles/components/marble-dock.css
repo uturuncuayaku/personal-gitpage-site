@@ -68,6 +68,41 @@
       }
     }
 
+    @media (max-width: 480px) {
+      .app-dock {
+        max-width: 100%;
+        gap: 6px;
+        padding: 0 8px 6px;
+        box-sizing: border-box;
+      }
+
+      .marble-holder {
+        max-width: 100%;
+      }
+
+      .drawer-deck-wrap {
+        padding: 8px 10px 6px;
+      }
+
+      .holder-slots {
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .marble-orb,
+      .marble-socket-empty {
+        width: 68px;
+        height: 68px;
+      }
+
+      .marble-orb-word {
+        font-size: 0.48rem;
+        letter-spacing: 0.05em;
+        padding: 2px 4px;
+      }
+    }
+
     .drawer-slope-board {
       position: absolute;
       inset: 0;
