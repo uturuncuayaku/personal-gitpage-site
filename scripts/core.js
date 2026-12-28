@@ -334,9 +334,152 @@
 
     let marbleLaunchTimer = null;
 
-    function launchMarbleToApp(orb, appName) {
-      if (activeInnerApp === appName) {
+    const appSections = {
+      game: gameSection,
+      cpp: cppSection,
+      dns: dnsSection,
+      rbac: rbacSection,
+      tls: tlsSection,
+      threads: threadsSection,
+      linuxPerms: linuxPermsSection,
+      linuxProc: linuxProcSection,
+      linuxPam: linuxPamSection,
+      linuxKeyring: linuxKeyringSection,
+      docker: dockerSection,
+      postgres: postgresSection,
+      java: javaSection,
+      skillCensus: skillCensusSection,
+      wingChun: wingChunSection,
+      cppSkill: cppSkillSection
+    };
+    const appOrbs = {
+      game: orbGame,
+      cpp: orbCpp,
+      dns: orbDns,
+      rbac: orbRbac,
+      tls: orbTls,
+      threads: orbThreads,
+      linuxPerms: orbLinuxPerms,
+      linuxProc: orbLinuxProc,
+      linuxPam: orbLinuxPam,
+      linuxKeyring: orbLinuxKeyring,
+      docker: orbDocker,
+      postgres: orbPostgres,
+      java: orbJava,
+      skillCensus: orbSkillCensus,
+      wingChun: orbWingChun,
+      cppSkill: orbCppSkill
+    };
+
+    const MORPH_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+    const MORPH_OPEN_MS = 280;
+    const MORPH_CLOSE_MS = 260;
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let activeMorphAnim = null;
+    let activeMorphOverlay = null;
+    let lastOpenedOrb = null;
+
+    function cancelActiveMorph() {
+      if (activeMorphAnim) {
+        const anim = activeMorphAnim;
+        activeMorphAnim = null;
+        anim.cancel();
+      }
+      if (activeMorphOverlay) {
+        activeMorphOverlay.remove();
+        activeMorphOverlay = null;
+      }
+    }
+
+    function runMarbleMorph(fromRect, toRect, fromRadius, toRadius, accent, durationMs, opening, onDone) {
+      cancelActiveMorph();
+      if (!fromRect || !toRect || !fromRect.width || !toRect.width) {
+        if (typeof onDone === "function") onDone();
+        return;
+      }
+      const overlay = document.createElement("div");
+      overlay.className = "marble-morph-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.style.setProperty("--morph-accent", accent || "rgba(96, 165, 250, 0.42)");
+      document.body.appendChild(overlay);
+      activeMorphOverlay = overlay;
+
+      const keyframes = [
+        {
+          transform: `translate3d(${fromRect.left}px, ${fromRect.top}px, 0)`,
+          width: `${fromRect.width}px`,
+          height: `${fromRect.height}px`,
+          borderRadius: fromRadius,
+          opacity: opening ? 0.92 : 0.72
+        },
+        {
+          transform: `translate3d(${toRect.left}px, ${toRect.top}px, 0)`,
+          width: `${toRect.width}px`,
+          height: `${toRect.height}px`,
+          borderRadius: toRadius,
+          opacity: opening ? 0.08 : 0.86
+        }
+      ];
+
+      const anim = overlay.animate(keyframes, {
+        duration: durationMs,
+        easing: MORPH_EASING,
+        fill: "forwards"
+      });
+      activeMorphAnim = anim;
+
+      const cleanup = () => {
+        if (activeMorphOverlay === overlay) {
+          overlay.remove();
+          activeMorphOverlay = null;
+        }
+        if (activeMorphAnim === anim) {
+          activeMorphAnim = null;
+        }
+        if (typeof onDone === "function") onDone();
+      };
+      anim.addEventListener("finish", cleanup, { once: true });
+      anim.addEventListener("cancel", () => {
+        if (activeMorphOverlay === overlay) {
+          overlay.remove();
+          activeMorphOverlay = null;
+        }
+        if (activeMorphAnim === anim) {
+          activeMorphAnim = null;
+        }
+      }, { once: true });
+    }
+
+    function getOrbAccent(orb) {
+      const holder = orb && orb.closest(".marble-holder");
+      return holder ? getComputedStyle(holder).getPropertyValue("--drawer-accent").trim() : "";
+    }
+
+    function closeActiveInnerApp() {
+      if (!activeInnerApp) return;
+      const appName = activeInnerApp;
+      const section = appSections[appName];
+      const orb = appOrbs[appName] || lastOpenedOrb;
+      cancelActiveMorph();
+
+      if (reducedMotionQuery.matches || !section) {
         setActiveInnerApp(null);
+        if (orb && typeof orb.focus === "function") orb.focus();
+        return;
+      }
+
+      const sectionRect = section.getBoundingClientRect();
+      const accent = getOrbAccent(orb);
+      setActiveInnerApp(null);
+      const orbRect = orb ? orb.getBoundingClientRect() : null;
+      if (orb && typeof orb.focus === "function") orb.focus();
+      runMarbleMorph(sectionRect, orbRect, "18px", "50%", accent, MORPH_CLOSE_MS, false);
+    }
+
+    function launchMarbleToApp(orb, appName) {
+      if (!orb) return;
+      if (activeInnerApp === appName) {
+        closeActiveInnerApp();
         return;
       }
       if (marbleLaunchTimer) {
@@ -344,17 +487,20 @@
         marbleLaunchTimer = null;
       }
       allOrbs.forEach((o) => o.classList.remove("is-launching"));
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      cancelActiveMorph();
+      lastOpenedOrb = orb;
+
+      if (reducedMotionQuery.matches) {
         setActiveInnerApp(appName);
         return;
       }
-      void orb.offsetWidth;
-      orb.classList.add("is-launching");
-      marbleLaunchTimer = setTimeout(() => {
-        marbleLaunchTimer = null;
-        orb.classList.remove("is-launching");
-        setActiveInnerApp(appName);
-      }, 340);
+
+      const orbRect = orb.getBoundingClientRect();
+      const accent = getOrbAccent(orb);
+      setActiveInnerApp(appName);
+      const section = appSections[appName];
+      const sectionRect = section ? section.getBoundingClientRect() : null;
+      runMarbleMorph(orbRect, sectionRect, "50%", "18px", accent, MORPH_OPEN_MS, true);
     }
 
     orbGame.addEventListener("click", () => launchMarbleToApp(orbGame, "game"));
@@ -375,7 +521,14 @@
     if (orbCppSkill) orbCppSkill.addEventListener("click", () => launchMarbleToApp(orbCppSkill, "cppSkill"));
 
     [gameMinimizeBtn, cppMinimizeBtn, dnsMinimizeBtn, rbacMinimizeBtn, tlsMinimizeBtn, threadsMinimizeBtn, linuxPermsMinimizeBtn, linuxProcMinimizeBtn, linuxPamMinimizeBtn, linuxKeyringMinimizeBtn, dockerMinimizeBtn, postgresMinimizeBtn, javaMinimizeBtn, skillCensusMinimizeBtn, wingChunMinimizeBtn, cppSkillMinimizeBtn].forEach((btn) => {
-      if (btn) btn.addEventListener("click", () => setActiveInnerApp(null));
+      if (btn) btn.addEventListener("click", closeActiveInnerApp);
+    });
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && activeInnerApp) {
+        ev.preventDefault();
+        closeActiveInnerApp();
+      }
     });
 
     // Docker interactive lifecycle buttons

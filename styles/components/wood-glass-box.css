@@ -54,64 +54,190 @@ body[class*="-fullscreen"] .wood-glass-box {
   -webkit-backdrop-filter: blur(10px) saturate(135%);
 }
 
-/* Open-top side glass walls with vertical up-and-down brushed lines (clipped cleanly above floor) */
+@keyframes boxWallDriftLeft {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: -32px 0, 0 0; }
+}
+
+@keyframes boxWallDriftRight {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 32px 0, 0 0; }
+}
+
+@keyframes boxFloorDriftForward {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 36px, 0 0; }
+}
+
+@keyframes boxPulseLeft {
+  0%   { opacity: 0; transform: translateX(0); }
+  15%  { opacity: 0.72; }
+  85%  { opacity: 0.36; }
+  100% { opacity: 0; transform: translateX(-100%); }
+}
+
+@keyframes boxPulseRight {
+  0%   { opacity: 0; transform: translateX(0); }
+  15%  { opacity: 0.72; }
+  85%  { opacity: 0.36; }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+@keyframes boxPulseFloor {
+  0%   { opacity: 0; transform: translateY(0); }
+  15%  { opacity: 0.7; }
+  85%  { opacity: 0.34; }
+  100% { opacity: 0; transform: translateY(100%); }
+}
+
+@keyframes boxTunnelRing {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.14);
+  }
+  20% {
+    opacity: 0.52;
+  }
+  75% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65);
+  }
+}
+
+/* Open-top side glass walls — full-height soft strips reaching the outer edge */
 .wood-glass-left {
-  inset: 0;
-  clip-path: polygon(0% 0%, 16% 0%, 16% 74%, 0% 100%);
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 24%;
+  overflow: hidden;
   background:
-    repeating-linear-gradient(90deg, rgba(226, 232, 240, 0.085) 0px 1px, transparent 1px 8px),
-    linear-gradient(90deg, rgba(226, 232, 240, 0.14) 0%, rgba(12, 16, 24, 0.38) 65%, transparent 100%);
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
-    linear-gradient(to right, black 0%, black 55%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
-    linear-gradient(to right, black 0%, black 55%, transparent 100%);
-  mask-composite: intersect;
+    repeating-linear-gradient(90deg, rgba(241, 245, 249, 0.095) 0px 1px, transparent 1px 10px),
+    linear-gradient(90deg, rgba(241, 245, 249, 0.06) 0%, transparent 100%);
+  background-size: 32px 100%, 100% 100%;
+  animation: boxWallDriftLeft 3.4s linear infinite;
+  -webkit-mask-image: linear-gradient(to right, black 0%, rgba(0, 0, 0, 0.65) 55%, transparent 100%);
+  mask-image: linear-gradient(to right, black 0%, rgba(0, 0, 0, 0.65) 55%, transparent 100%);
+}
+
+.wood-glass-left::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 78%, rgba(224, 242, 254, 0.34) 90%, rgba(255, 255, 255, 0.48) 94%, transparent 100%);
+  opacity: 0;
+  animation: boxPulseLeft 3.2s linear infinite;
 }
 
 .wood-glass-right {
-  inset: 0;
-  clip-path: polygon(84% 0%, 100% 0%, 100% 100%, 84% 74%);
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 24%;
+  overflow: hidden;
   background:
-    repeating-linear-gradient(90deg, rgba(226, 232, 240, 0.085) 0px 1px, transparent 1px 8px),
-    linear-gradient(-90deg, rgba(226, 232, 240, 0.14) 0%, rgba(12, 16, 24, 0.38) 65%, transparent 100%);
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
-    linear-gradient(to left, black 0%, black 55%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
-    linear-gradient(to left, black 0%, black 55%, transparent 100%);
-  mask-composite: intersect;
+    repeating-linear-gradient(90deg, rgba(241, 245, 249, 0.095) 0px 1px, transparent 1px 10px),
+    linear-gradient(-90deg, rgba(241, 245, 249, 0.06) 0%, transparent 100%);
+  background-size: 32px 100%, 100% 100%;
+  animation: boxWallDriftRight 3.4s linear infinite;
+  -webkit-mask-image: linear-gradient(to left, black 0%, rgba(0, 0, 0, 0.65) 55%, transparent 100%);
+  mask-image: linear-gradient(to left, black 0%, rgba(0, 0, 0, 0.65) 55%, transparent 100%);
 }
 
-/* Deep recessed Frosted Titanium infinity-cove back wall (blurred edges dissolving into depth) */
+.wood-glass-right::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(-90deg, transparent 78%, rgba(224, 242, 254, 0.34) 90%, rgba(255, 255, 255, 0.48) 94%, transparent 100%);
+  opacity: 0;
+  animation: boxPulseRight 3.2s linear infinite;
+  animation-delay: -1.1s;
+}
+
+/* Deep recessed Frosted Titanium infinity-cove back wall (hollow tunnel rings drifting forward) */
 .wood-glass-back {
   top: 0;
-  bottom: 20%;
-  left: 10%;
-  right: 10%;
+  bottom: 34%;
+  left: 20%;
+  right: 20%;
   border: none;
+  overflow: hidden;
   background:
     linear-gradient(118deg, transparent 24%, rgba(226, 232, 240, 0.09) 44%, rgba(255, 255, 255, 0.07) 52%, transparent 66%),
     radial-gradient(ellipse 72% 70% at 50% 48%, rgba(68, 78, 92, 0.56) 0%, rgba(20, 25, 34, 0.62) 55%, transparent 100%);
-  filter: blur(10px);
+  filter: blur(8px);
   -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 48%, black 34%, rgba(0, 0, 0, 0.45) 70%, transparent 100%);
   mask-image: radial-gradient(ellipse 76% 74% at 50% 48%, black 34%, rgba(0, 0, 0, 0.45) 70%, transparent 100%);
 }
 
-/* Flat bottom floor — Precision Slate fading softly into the infinity back */
+.wood-glass-back::before,
+.wood-glass-back::after {
+  content: "";
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 82%;
+  height: 78%;
+  border: 1.5px solid rgba(224, 242, 254, 0.46);
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: boxTunnelRing 8s linear infinite;
+}
+
+.wood-glass-back::after {
+  animation-delay: -4s;
+}
+
+/* Flat bottom floor fading smoothly back with softer lines reaching the outer edge */
 .wood-glass-bottom {
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44%;
   z-index: 1;
-  clip-path: polygon(16% 74%, 84% 74%, 100% 100%, 0% 100%);
+  overflow: hidden;
   background:
-    repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.09) 0px, rgba(148, 163, 184, 0.09) 1px, transparent 1px, transparent 12px),
-    linear-gradient(0deg, rgba(71, 85, 105, 0.42) 0%, rgba(30, 41, 59, 0.58) 52%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to top, black 0%, black 55%, transparent 100%);
-  mask-image: linear-gradient(to top, black 0%, black 55%, transparent 100%);
+    repeating-linear-gradient(0deg, rgba(241, 245, 249, 0.095) 0px, rgba(241, 245, 249, 0.095) 1px, transparent 1px, transparent 12px),
+    linear-gradient(0deg, rgba(71, 85, 105, 0.28) 0%, rgba(30, 41, 59, 0.22) 52%, transparent 100%);
+  background-size: 100% 36px, 100% 100%;
+  animation: boxFloorDriftForward 3.4s linear infinite;
+  -webkit-mask-image: linear-gradient(to top, black 0%, rgba(0, 0, 0, 0.65) 52%, transparent 100%);
+  mask-image: linear-gradient(to top, black 0%, rgba(0, 0, 0, 0.65) 52%, transparent 100%);
+}
+
+.wood-glass-bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(224, 242, 254, 0.30) 10%, rgba(255, 255, 255, 0.44) 14%, transparent 24%);
+  opacity: 0;
+  animation: boxPulseFloor 3.0s linear infinite;
+  animation-delay: -0.6s;
+}
+
+.wood-glass-seams {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wood-glass-left,
+  .wood-glass-right,
+  .wood-glass-bottom,
+  .wood-glass-left::after,
+  .wood-glass-right::after,
+  .wood-glass-bottom::after,
+  .wood-glass-back::before,
+  .wood-glass-back::after {
+    animation: none;
+  }
 }
 
 /* Softened floor corner seams fading into the infinity cove */
