@@ -1183,106 +1183,405 @@ CMD ["node", "server.js"]</pre>
         <span class="game-controls-hint ls-012" id="cppStepDesc">std::vector&lt;uint8_t&gt; + std::unique_ptr&lt;Packet&gt;</span>
       </div>
       <div class="game-stats">
-        <button type="button" class="game-btn" id="cppRunScaleBtn">Run Scale Burst</button>
         <button type="button" class="game-btn" id="cppResetBtn">Reset</button>
         <button type="button" class="game-btn" id="cppMinimizeBtn">○ Minimize</button>
       </div>
     </div>
-    <div class="cpp-grid">
-      <!-- Left: cppreference STL abstractions & Scale -->
-      <div class="cpp-pane">
-        <div class="cpp-pane-title"><span>cppreference — STL &amp; Scale</span></div>
-        <div class="cpp-subtabs">
-          <button type="button" class="cpp-subtab is-active" data-stl="vector">std::vector&lt;uint8_t&gt;</button>
-          <button type="button" class="cpp-subtab" data-stl="unique_ptr">std::unique_ptr&lt;Packet&gt;</button>
+
+    <div class="cpp-flow-shell">
+      <div class="wireflow-tabs cpp-tabs" role="tablist" aria-label="C++ Memory learning steps">
+        <button type="button" class="wireflow-tab-btn is-active" role="tab" aria-selected="true" aria-controls="cppPanelTypes" id="cppTabTypes" data-cpp-tab="types">1. Types &amp; Bytes</button>
+        <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" aria-controls="cppPanelStackHeap" id="cppTabStackHeap" data-cpp-tab="stack-heap">2. Stack vs. Heap</button>
+        <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" aria-controls="cppPanelGrowth" id="cppTabGrowth" data-cpp-tab="growth">3. Growth &amp; Pages</button>
+        <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" aria-controls="cppPanelKernel" id="cppTabKernel" data-cpp-tab="kernel">4. Kernel Boundary</button>
+        <button type="button" class="wireflow-tab-btn" role="tab" aria-selected="false" aria-controls="cppPanelBurst" id="cppTabBurst" data-cpp-tab="burst">5. 1M Burst</button>
+      </div>
+
+      <!-- TAB 1: TYPES & BYTES -->
+      <div class="wireflow-tab-panel is-active cpp-pane cpp-tab-panel" role="tabpanel" id="cppPanelTypes" aria-labelledby="cppTabTypes" data-cpp-panel="types">
+        <div class="cpp-pane-title">
+          <span>1. Types &amp; Bytes</span>
+          <span class="cpp-step-q">How much space does a single value actually take?</span>
         </div>
-        <div class="cpp-ops" id="cppOps"></div>
         <div class="cpp-scale-row" id="cppWidthRow" aria-label="Integer width selector">
           <button type="button" class="cpp-scale-btn cpp-width-btn is-active" data-bits="8">uint8_t (1B)</button>
           <button type="button" class="cpp-scale-btn cpp-width-btn" data-bits="16">uint16_t (2B)</button>
           <button type="button" class="cpp-scale-btn cpp-width-btn" data-bits="32">uint32_t (4B)</button>
           <button type="button" class="cpp-scale-btn cpp-width-btn" data-bits="64">uint64_t (8B)</button>
         </div>
-        <div class="cpp-scale-row" aria-label="Scale selector">
-          <button type="button" class="cpp-scale-btn is-active" data-scale="10">10 pkts</button>
-          <button type="button" class="cpp-scale-btn" data-scale="10000">10K pkts</button>
-          <button type="button" class="cpp-scale-btn" data-scale="1000000">1M pkts</button>
+        <div class="cpp-visual-stack cpp-mid-view" id="cppByteMapView">
+          <div class="cpp-byte-meta">
+            <span id="cppByteUnit">1 cell = 1 B</span>
+            <span id="cppByteRange">Byte offsets 0x00–0x0f (16 B shown) · uint8_t uses 1 B</span>
+          </div>
+          <div class="cpp-byte-rows" id="cppByteRows"></div>
+          <div class="cpp-byte-legend">
+            <span class="cpp-legend-item"><i class="cpp-legend-dot cpp-legend-dot--value"></i>Value</span>
+            <span class="cpp-legend-item"><i class="cpp-legend-dot cpp-legend-dot--unused"></i>Unused</span>
+          </div>
+        </div>
+        <div class="report-code-label">C++</div>
+        <pre class="report-code report-code--muted" id="cppTypesCode">uint8_t val = 42; // 1 byte (range: 0 to 255)
+static_assert(sizeof(val) == 1);</pre>
+
+        <div class="report-drawers">
+          <details class="report-drawer cpp-dive-drawer">
+            <summary>Assembly</summary>
+            <div class="report-code-label">x86-64 Assembly (g++ -S -O0 -masm=intel, Intel syntax)</div>
+            <p class="report-note">Intel syntax order: <code>instruction destination, source</code> — size keywords like <code>BYTE PTR</code> specify how many bytes to write, and <code>[rbp-1]</code> denotes a memory address relative to the base pointer.</p>
+            <pre class="report-code report-code--muted" id="cppTypesAsm">mov BYTE PTR [rbp-1], 42   # write 1 byte (BYTE PTR) at rbp - 1</pre>
+            <ul class="report-list">
+              <li id="cppTypesAsmWidth"><strong>Instruction width:</strong> For <code>uint8_t</code>, the operand size <code>BYTE PTR</code> tells the CPU to write 1 byte (8 bits, called a <em>byte</em>).</li>
+              <li id="cppTypesAsmAlign"><strong>Memory alignment:</strong> A 1-byte value has 1-byte alignment, so it can start at any byte address—here <code>[rbp-1]</code>.</li>
+              <li><strong>Compiler optimization (<code>-O0</code> vs. <code>-O2</code>):</strong> The assembly above is compiled with optimizations disabled (<code>-O0</code>) so the variable is visibly written to memory. With optimizations enabled (<code>-O2</code>), the compiler determines that <code>42</code> never leaves the function and keeps it inside a fast CPU register—or removes the write entirely.</li>
+            </ul>
+          </details>
+          <details class="report-drawer cpp-dive-drawer">
+            <summary>Why 1 Byte?</summary>
+            <div class="cpp-dive-grid">
+              <div class="cpp-dive-block">
+                <p class="cpp-dive-label">CPU Addressing &amp; Cache</p>
+                <ul class="report-list">
+                  <li><strong>1 byte (8 bits):</strong> x86-64 is byte-addressable. Individual bits have no address, so <code>uint8_t</code> (1 B) is the smallest type C++ can address (<em>Intel SDM Vol. 1, §3.3</em>).</li>
+                  <li><strong>64 bytes (cache line):</strong> A 1-byte read still fetches a 64-byte aligned block from RAM into L1 data cache.</li>
+                </ul>
+              </div>
+              <div class="cpp-dive-block">
+                <p class="cpp-dive-label">OS Virtual Memory</p>
+                <ul class="report-list">
+                  <li><strong>4 KB (4,096 B) page:</strong> Linux reserves a virtual stack range (typically 8 MB) and maps 4 KB physical pages only when first touched.</li>
+                  <li><strong>Local variables:</strong> Inside a mapped page, <code>uint8_t small = 42;</code> only moves <code>rsp</code>—or stays in a register.</li>
+                </ul>
+              </div>
+            </div>
+            <p class="report-note">My i7-11700KF (8 cores, Cypress Cove) has 48 KB L1D, 32 KB L1I, and 512 KB L2 cache per core, plus 16 MB of shared L3 cache. Any RAM read loads a full 64-byte line into L1D, even if the program only uses 1 byte of it.</p>
+          </details>
+        </div>
+
+        <p class="report-note">In C++, every type maps to a specific number of addressed bytes in memory. Next, see where those stack offsets (<code>%rbp</code>) and dynamically allocated objects live: <strong>Stack vs. Heap</strong>.</p>
+        <div class="cpp-step-nav">
+          <span class="cpp-step-indicator">Step 1 of 5</span>
+          <button type="button" class="game-btn" data-cpp-next="stack-heap">Next →</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: STACK VS. HEAP -->
+      <div class="wireflow-tab-panel cpp-pane cpp-tab-panel" role="tabpanel" id="cppPanelStackHeap" aria-labelledby="cppTabStackHeap" data-cpp-panel="stack-heap">
+        <div class="cpp-pane-title">
+          <span>2. Stack vs. Heap</span>
+          <span class="cpp-step-q">Where does memory live, and who cleans it up?</span>
+        </div>
+        <div class="cpp-shared-slot" id="cppOpsSlotStackHeap">
+          <div class="cpp-ops" id="cppOps"></div>
+        </div>
+        <div class="cpp-frame-card">
+          <div class="cpp-frame-name">Stack: main()</div>
+          <div class="cpp-var-row"><span>buf.data() (0x7ffd10)</span><strong id="cppStackPtr">0x55a000</strong></div>
+          <div class="cpp-var-row"><span>buf.size() / cap()</span><strong id="cppStackSize">0 B / 0 B</strong></div>
+          <div class="cpp-var-row"><span>buf.elements</span><strong id="cppStackElems">0 × 1B</strong></div>
+          <div class="cpp-var-row"><span>pkt (unique_ptr)</span><strong id="cppUniquePtr">nullptr</strong></div>
+        </div>
+        <div class="cpp-shared-slot" id="cppHeapSlotStackHeap">
+          <div class="cpp-heap-card ls-013" id="cppHeapBox">
+            <div class="cpp-var-row"><span>Heap Buffer (<span id="cppHeapAddr">0x55a000</span>)</span><strong id="cppHeapState">empty</strong></div>
+            <div class="cpp-cap-bar-wrap"><div class="cpp-cap-bar-fill" id="cppCapBar"></div></div>
+          </div>
+        </div>
+        <div class="cpp-shared-slot" id="cppNoteSlotStackHeap">
+          <div class="cpp-ref-note" id="cppRefNote"></div>
+        </div>
+        <pre class="report-code report-code--muted">int local = 5; // lives on the stack; freed when main() returns
+
+// 8-byte pointer on the stack; Packet payload on the heap
+auto pkt = std::make_unique&lt;Packet&gt;();
+// pkt automatically frees the heap payload when it leaves scope</pre>
+        <p class="cpp-bridge">The stack holds the fast, fixed-size handle; the heap holds the dynamic payload. Next: what happens when a heap container runs out of room? → <strong>Growth &amp; Pages</strong>.</p>
+        <div class="cpp-step-nav">
+          <button type="button" class="game-btn" data-cpp-prev="types">← Back</button>
+          <span class="cpp-step-indicator">Step 2 of 5</span>
+          <button type="button" class="game-btn" data-cpp-next="growth">Next →</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: GROWTH & PAGES -->
+      <div class="wireflow-tab-panel cpp-pane cpp-tab-panel" role="tabpanel" id="cppPanelGrowth" aria-labelledby="cppTabGrowth" data-cpp-panel="growth">
+        <div class="cpp-pane-title">
+          <span>3. Growth &amp; Pages</span>
+          <span class="cpp-step-q">What happens when a std::vector runs out of room?</span>
+        </div>
+        <div class="cpp-shared-slot" id="cppOpsSlotGrowth"></div>
+        <div class="cpp-shared-slot" id="cppHeapSlotGrowth"></div>
+        <div class="cpp-metrics-row cpp-metrics-row--three">
+          <div class="cpp-metric">Reallocs<strong id="cppReallocs">0</strong></div>
+          <div class="cpp-metric">Bytes Copied<strong id="cppCopied">0 B</strong></div>
+          <div class="cpp-metric">OS Pages (4KB)<strong id="cppPages">0</strong></div>
+        </div>
+        <div class="cpp-shared-slot" id="cppNoteSlotGrowth"></div>
+        <pre class="report-code report-code--muted">std::vector&lt;uint8_t&gt; buf;
+buf.reserve(4096); // claim 1 OS page up front (0 reallocs)
+
+for (int i = 0; i &lt; 4096; ++i) {
+    buf.push_back(static_cast&lt;uint8_t&gt;(i)); // avoids copy spikes
+}</pre>
+        <p class="cpp-bridge">Without .reserve(), growing a buffer repeatedly copies memory and asks the OS for new 4KB pages. Next: how do bytes from a network cable get inside it? → <strong>Kernel Boundary</strong>.</p>
+        <div class="cpp-step-nav">
+          <button type="button" class="game-btn" data-cpp-prev="stack-heap">← Back</button>
+          <span class="cpp-step-indicator">Step 3 of 5</span>
+          <button type="button" class="game-btn" data-cpp-next="kernel">Next →</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: KERNEL BOUNDARY -->
+      <div class="wireflow-tab-panel cpp-pane cpp-tab-panel" role="tabpanel" id="cppPanelKernel" aria-labelledby="cppTabKernel" data-cpp-panel="kernel">
+        <div class="cpp-pane-title">
+          <span>4. Kernel Boundary</span>
+          <span class="cpp-step-q">How do bytes get from the network cable into my heap?</span>
         </div>
         <div class="cpp-scale-row" aria-label="NIC MTU selector">
           <button type="button" class="cpp-scale-btn cpp-mtu-btn" data-mtu="64">64B Min</button>
           <button type="button" class="cpp-scale-btn cpp-mtu-btn is-active" data-mtu="1500">1500B Std</button>
           <button type="button" class="cpp-scale-btn cpp-mtu-btn" data-mtu="9000">9000B Jumbo</button>
         </div>
-        <div class="cpp-ref-note" id="cppRefNote"></div>
-      </div>
+        <div class="cpp-diagram-wrap">
+          <svg id="cppKernelSvg" class="cpp-diagram-svg is-mtu-1500" viewBox="0 0 840 240" role="img" aria-label="Packet journey from NIC through Linux kernel to user-space C++ heap">
+            <defs>
+              <marker id="cppArrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="cpp-arrow-emerald" />
+              </marker>
+              <marker id="cppArrowSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="cpp-arrow-sky" />
+              </marker>
+            </defs>
 
-      <!-- Middle: Visual Stack & User-Space Heap + Byte Map Sub-tab -->
-      <div class="cpp-pane">
-        <div class="cpp-pane-title"><span>Stack ↔ User-Space Heap</span></div>
-        <div class="cpp-subtabs" aria-label="Middle pane view">
-          <button type="button" class="cpp-subtab cpp-midtab is-active" data-midview="stackheap">Stack / Heap</button>
-          <button type="button" class="cpp-subtab cpp-midtab" data-midview="bytemap">Byte Map (0x00..N)</button>
+            <!-- Zone backgrounds -->
+            <rect x="16" y="14" width="188" height="212" rx="12" class="cpp-zone cpp-zone--hw" />
+            <text x="110" y="36" text-anchor="middle" class="cpp-zone-label cpp-zone-label--hw">HARDWARE</text>
+
+            <rect x="218" y="14" width="212" height="212" rx="12" class="cpp-zone cpp-zone--kernel" />
+            <text x="324" y="36" text-anchor="middle" class="cpp-zone-label cpp-zone-label--kernel">KERNEL SPACE · RING 0</text>
+
+            <rect x="456" y="14" width="368" height="212" rx="12" class="cpp-zone cpp-zone--user" />
+            <text x="640" y="36" text-anchor="middle" class="cpp-zone-label cpp-zone-label--user">USER SPACE · RING 3</text>
+
+            <!-- Privilege Wall -->
+            <line x1="443" y1="16" x2="443" y2="224" class="cpp-priv-wall" />
+            <text x="443" y="236" text-anchor="middle" class="cpp-priv-label">Privilege Wall (Syscall)</text>
+
+            <!-- Node 1: NIC (Hardware) -->
+            <g class="cpp-svg-node cpp-svg-node--hw cpp-svg-clickable" data-term="nic_mtu" role="button" tabindex="0" aria-label="NIC MTU glossary">
+              <rect x="34" y="68" width="152" height="114" rx="10" class="cpp-node-box cpp-node-box--hw" />
+              <text x="110" y="92" text-anchor="middle" class="cpp-node-title">NIC (Hardware)</text>
+              <text x="110" y="112" text-anchor="middle" id="cppSvgMtuLabel" class="cpp-node-mono cpp-text-hw">1500B</text>
+              <!-- 64B tiny frames -->
+              <g class="cpp-mtu-chunks cpp-mtu-chunks--64">
+                <rect x="52" y="128" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="68" y="128" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="84" y="128" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="100" y="128" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="116" y="128" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="132" y="128" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="148" y="128" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="52" y="146" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="68" y="146" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="84" y="146" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="100" y="146" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="116" y="146" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="132" y="146" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="148" y="146" width="12" height="14" rx="2" class="cpp-chunk cpp-chunk--hw" />
+              </g>
+              <!-- 1500B standard frames -->
+              <g class="cpp-mtu-chunks cpp-mtu-chunks--1500">
+                <rect x="54" y="132" width="32" height="22" rx="4" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="94" y="132" width="32" height="22" rx="4" class="cpp-chunk cpp-chunk--hw" />
+                <rect x="134" y="132" width="32" height="22" rx="4" class="cpp-chunk cpp-chunk--hw" />
+              </g>
+              <!-- 9000B jumbo frame -->
+              <g class="cpp-mtu-chunks cpp-mtu-chunks--9000">
+                <rect x="52" y="128" width="116" height="30" rx="5" class="cpp-chunk cpp-chunk--jumbo" />
+                <text x="110" y="147" text-anchor="middle" class="cpp-chunk-text">JUMBO FRAME</text>
+              </g>
+              <text x="110" y="172" text-anchor="middle" class="cpp-node-sub">Click for MTU info</text>
+            </g>
+
+            <!-- Node 2: RX Ring / sk_buff (Kernel) -->
+            <g class="cpp-svg-node cpp-svg-node--kernel cpp-svg-clickable" data-term="rx_ring" role="button" tabindex="0" aria-label="RX Ring glossary">
+              <rect x="240" y="68" width="168" height="72" rx="10" class="cpp-node-box cpp-node-box--kernel" />
+              <text x="324" y="96" text-anchor="middle" class="cpp-node-title">RX Ring Buffer</text>
+              <text x="324" y="116" text-anchor="middle" class="cpp-node-mono cpp-text-kernel">2048 descriptors</text>
+            </g>
+            <g class="cpp-svg-node cpp-svg-node--kernel cpp-svg-clickable" data-term="sk_buff" role="button" tabindex="0" aria-label="sk_buff glossary">
+              <rect x="256" y="150" width="136" height="36" rx="8" class="cpp-node-box cpp-node-box--kernel" />
+              <text x="324" y="172" text-anchor="middle" class="cpp-node-mono cpp-text-kernel">sk_buff (~256B hdr)</text>
+            </g>
+
+            <!-- Node 3: buf.data() (User Heap) -->
+            <g class="cpp-svg-node cpp-svg-node--heap">
+              <rect x="488" y="68" width="154" height="114" rx="10" class="cpp-node-box cpp-node-box--heap" />
+              <text x="565" y="98" text-anchor="middle" class="cpp-node-title">buf.data()</text>
+              <text x="565" y="118" text-anchor="middle" class="cpp-node-mono cpp-text-heap">std::vector&lt;uint8_t&gt;</text>
+              <text x="565" y="140" text-anchor="middle" class="cpp-node-sub">User Heap (Tab 3)</text>
+              <text x="565" y="158" text-anchor="middle" class="cpp-node-sub">Pre-reserved pages</text>
+            </g>
+
+            <!-- Node 4: main() (User Stack) -->
+            <g class="cpp-svg-node cpp-svg-node--stack">
+              <rect x="684" y="88" width="120" height="74" rx="10" class="cpp-node-box cpp-node-box--stack" />
+              <text x="744" y="116" text-anchor="middle" class="cpp-node-title">main()</text>
+              <text x="744" y="136" text-anchor="middle" class="cpp-node-mono cpp-text-sky">User Stack</text>
+              <text x="744" y="152" text-anchor="middle" class="cpp-node-sub">24B handle (Tab 2)</text>
+            </g>
+
+            <!-- Edge 1: NIC -> RX Ring (DMA + IRQ) -->
+            <line x1="186" y1="104" x2="236" y2="104" class="cpp-edge cpp-edge--dma" marker-end="url(#cppArrowEmerald)" />
+            <text x="211" y="60" text-anchor="middle" class="cpp-edge-label cpp-text-heap">DMA (no CPU copy) + IRQ</text>
+
+            <!-- Edge 2: RX Ring -> buf.data() (syscall + copy) -->
+            <g class="cpp-svg-clickable" data-term="os_syscall" role="button" tabindex="0" aria-label="OS Syscall glossary">
+              <line x1="408" y1="104" x2="484" y2="104" class="cpp-edge cpp-edge--syscall" marker-end="url(#cppArrowSky)" />
+              <rect x="404" y="114" width="78" height="32" rx="6" class="cpp-label-pill" />
+              <text x="443" y="128" text-anchor="middle" class="cpp-edge-label cpp-text-sky">recv() syscall</text>
+              <text x="443" y="140" text-anchor="middle" class="cpp-edge-label cpp-text-sky">+ copy</text>
+            </g>
+
+            <!-- Edge 3: main() -> buf.data() (pointer reference) -->
+            <line x1="684" y1="125" x2="646" y2="125" class="cpp-edge cpp-edge--ptr" marker-end="url(#cppArrowSky)" />
+            <text x="665" y="116" text-anchor="middle" class="cpp-edge-label cpp-text-sky">ptr</text>
+          </svg>
         </div>
-
-        <div class="cpp-visual-stack cpp-mid-view" id="cppStackHeapView">
-          <div class="cpp-frame-card">
-            <div class="cpp-frame-name">Stack: main()</div>
-            <div class="cpp-var-row"><span>buf.data() (0x7ffd10)</span><strong id="cppStackPtr">0x55a000</strong></div>
-            <div class="cpp-var-row"><span>buf.size() / cap()</span><strong id="cppStackSize">0 B / 0 B</strong></div>
-            <div class="cpp-var-row"><span>buf.elements</span><strong id="cppStackElems">0 × 1B</strong></div>
-            <div class="cpp-var-row"><span>pkt (unique_ptr)</span><strong id="cppUniquePtr">nullptr</strong></div>
-          </div>
-          <div class="cpp-heap-card ls-013" id="cppHeapBox">
-            <div class="cpp-var-row"><span>Heap Buffer (<span id="cppHeapAddr">0x55a000</span>)</span><strong id="cppHeapState">empty</strong></div>
-            <div class="cpp-cap-bar-wrap"><div class="cpp-cap-bar-fill" id="cppCapBar"></div></div>
-          </div>
-          <div class="cpp-metrics-row">
-            <div class="cpp-metric">Reallocs<strong id="cppReallocs">0</strong></div>
-            <div class="cpp-metric">OS Pages (4KB)<strong id="cppPages">0</strong></div>
-            <div class="cpp-metric">Bytes Copied<strong id="cppCopied">0 B</strong></div>
-            <div class="cpp-metric">Est. Latency<strong id="cppLatency">0.0 ms</strong></div>
-          </div>
-        </div>
-
-        <div class="cpp-visual-stack cpp-mid-view is-hidden" id="cppByteMapView">
-          <div class="cpp-byte-meta">
-            <span id="cppByteUnit">1 cell = 64 B</span>
-            <span id="cppByteRange">0x00 .. 0x7f (N=128)</span>
-          </div>
-          <div class="cpp-byte-rows" id="cppByteRows"></div>
-          <div class="cpp-byte-legend">
-            <span class="cpp-legend-item"><i class="cpp-legend-dot ls-014"></i>Stack</span>
-            <span class="cpp-legend-item"><i class="cpp-legend-dot ls-015"></i>Used</span>
-            <span class="cpp-legend-item"><i class="cpp-legend-dot ls-016"></i>Reserved</span>
-            <span class="cpp-legend-item"><i class="cpp-legend-dot ls-017"></i>Freed</span>
-            <span class="cpp-legend-item"><i class="cpp-legend-dot ls-018"></i>Packet</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: Live OS Kernel & Network Flow Diagram -->
-      <div class="cpp-pane">
-        <div class="cpp-pane-title"><span>NIC ↔ OS Kernel ↔ Heap ↔ Stack</span></div>
         <div class="cpp-metrics-row" aria-label="NIC and OS Specifications">
           <div class="cpp-metric"><button type="button" class="glossary-term" data-term="nic_mtu">NIC MTU</button> / <button type="button" class="glossary-term" data-term="rx_ring">RX Ring</button><strong id="cppNicSpec">1500B • 2048 desc</strong></div>
           <div class="cpp-metric"><button type="button" class="glossary-term" data-term="os_page">OS Page</button> / <button type="button" class="glossary-term" data-term="sk_buff">sk_buff</button><strong id="cppOsSpec">4096B • 256B hdr</strong></div>
           <div class="cpp-metric"><button type="button" class="glossary-term" data-term="nic_irq">NIC IRQs</button> / <button type="button" class="glossary-term" data-term="dma_ops">DMA Ops</button><strong id="cppNicOps">0</strong></div>
           <div class="cpp-metric"><button type="button" class="glossary-term" data-term="os_syscall">OS Syscalls</button> (recv/mmap)<strong id="cppOsSyscalls">0</strong></div>
         </div>
-        <canvas id="cppFlowCanvas" data-canvas="cpp-flow"></canvas>
-      </div>
-    </div>
-    <div class="cpp-clients-box" aria-label="Live C++ Server and Concurrent Clients">
-      <div class="cpp-clients-header">
-        <span>Live C++ Server Event Loop (epoll) — recv() → parse → send()</span>
-        <div class="cpp-clients-stats">
-          <span>Active Clients: <strong id="cppClientCount" class="link-emerald">3</strong></span>
-          <span>RX Queue: <strong id="cppQueueDepth" class="link-copper">0 pkts</strong></span>
-          <span>Status: <strong id="cppServerState" class="link-sky">Listening :8080</strong></span>
+        <pre class="report-code report-code--muted">std::vector&lt;uint8_t&gt; buf(1500); // sized for 1 standard MTU frame
+
+// Crosses from Ring 3 (user) to Ring 0 (kernel) to copy received bytes
+ssize_t n = recv(fd, buf.data(), buf.size(), 0);
+if (n &gt; 0) {
+    // buf[0 .. n-1] now holds the payload safely in user space
+}</pre>
+        <p class="cpp-bridge">User-space C++ cannot touch the NIC directly—every recv() crosses a privilege wall and costs a syscall. Next: what breaks when 1,000,000 packets arrive at once? → <strong>1M Burst</strong>.</p>
+        <div class="cpp-step-nav">
+          <button type="button" class="game-btn" data-cpp-prev="growth">← Back</button>
+          <span class="cpp-step-indicator">Step 4 of 5</span>
+          <button type="button" class="game-btn" data-cpp-next="burst">Next →</button>
         </div>
       </div>
-      <canvas id="cppClientsCanvas" data-canvas="cpp-clients"></canvas>
+
+      <!-- TAB 5: 1M BURST -->
+      <div class="wireflow-tab-panel cpp-pane cpp-tab-panel" role="tabpanel" id="cppPanelBurst" aria-labelledby="cppTabBurst" data-cpp-panel="burst">
+        <div class="cpp-pane-title">
+          <span>5. 1M Burst</span>
+          <span class="cpp-step-q">What breaks when 1,000,000 packets hit at once?</span>
+        </div>
+        <div class="cpp-burst-controls">
+          <div class="cpp-scale-row" aria-label="Scale selector">
+            <button type="button" class="cpp-scale-btn is-active" data-scale="10">10 pkts</button>
+            <button type="button" class="cpp-scale-btn" data-scale="10000">10K pkts</button>
+            <button type="button" class="cpp-scale-btn" data-scale="1000000">1M pkts</button>
+          </div>
+          <button type="button" class="game-btn cpp-burst-btn" id="cppRunScaleBtn">Run Scale Burst</button>
+        </div>
+        <div class="cpp-diagram-wrap">
+          <svg id="cppBurstSvg" class="cpp-diagram-svg" viewBox="0 0 840 280" role="img" aria-label="1M packet burst flow through epoll_wait and latency cost breakdown">
+            <defs>
+              <marker id="cppArrowBurstSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="cpp-arrow-sky" />
+              </marker>
+              <marker id="cppArrowBurstEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="cpp-arrow-emerald" />
+              </marker>
+            </defs>
+
+            <!-- Top Row: 3-column flow -->
+            <rect x="16" y="14" width="808" height="164" rx="12" class="cpp-zone cpp-zone--hw" />
+            <text x="36" y="34" class="cpp-zone-label cpp-zone-label--hw">CONCURRENT EVENT LOOP PIPELINE</text>
+
+            <!-- Column 1: Clients (:8080) -->
+            <g class="cpp-svg-node">
+              <rect x="34" y="50" width="144" height="28" rx="7" class="cpp-node-box cpp-node-box--sky" />
+              <text x="106" y="68" text-anchor="middle" class="cpp-node-mono cpp-text-sky">Client 10.0.0.12</text>
+              <rect x="34" y="86" width="144" height="28" rx="7" class="cpp-node-box cpp-node-box--heap" />
+              <text x="106" y="104" text-anchor="middle" class="cpp-node-mono cpp-text-heap">Client 10.0.0.27</text>
+              <rect x="34" y="122" width="144" height="28" rx="7" class="cpp-node-box cpp-node-box--hw" />
+              <text x="106" y="140" text-anchor="middle" class="cpp-node-mono cpp-text-hw">Client 10.0.0.44</text>
+              <text x="106" y="168" text-anchor="middle" id="cppSvgClients" class="cpp-node-sub">3 active (:8080)</text>
+            </g>
+
+            <!-- Fan-in edges -->
+            <path d="M 178 64 L 256 100" class="cpp-edge cpp-edge--burst" marker-end="url(#cppArrowBurstSky)" />
+            <path d="M 178 100 L 256 100" class="cpp-edge cpp-edge--burst" marker-end="url(#cppArrowBurstSky)" />
+            <path d="M 178 136 L 256 100" class="cpp-edge cpp-edge--burst" marker-end="url(#cppArrowBurstSky)" />
+
+            <!-- Column 2: RX Queue + epoll_wait() Gate -->
+            <g class="cpp-svg-node">
+              <rect x="262" y="48" width="276" height="114" rx="10" class="cpp-node-box cpp-node-box--kernel" />
+              <text x="400" y="72" text-anchor="middle" class="cpp-node-title">RX Queue &amp; epoll_wait() Gate</text>
+              <text x="282" y="94" class="cpp-node-sub">Queue depth</text>
+              <text x="518" y="94" text-anchor="end" id="cppSvgQueueLabel" class="cpp-node-mono cpp-text-kernel">0 pkts</text>
+              <rect x="282" y="102" width="236" height="14" rx="7" class="cpp-queue-track" />
+              <rect x="282" y="102" width="0" height="14" rx="7" id="cppSvgQueueFill" class="cpp-queue-fill" />
+              <rect x="318" y="126" width="164" height="24" rx="6" class="cpp-label-pill" />
+              <text x="400" y="142" text-anchor="middle" class="cpp-node-mono cpp-text-heap">epoll_wait() · ready only</text>
+            </g>
+
+            <!-- Gate -> Worker edge -->
+            <line x1="538" y1="104" x2="604" y2="104" class="cpp-edge cpp-edge--dma" marker-end="url(#cppArrowBurstEmerald)" />
+
+            <!-- Column 3: C++ Worker (Heap) -->
+            <g class="cpp-svg-node">
+              <rect x="610" y="52" width="194" height="106" rx="10" class="cpp-node-box cpp-node-box--heap" />
+              <text x="707" y="82" text-anchor="middle" class="cpp-node-title">C++ Worker (Heap)</text>
+              <text x="707" y="106" text-anchor="middle" class="cpp-node-mono cpp-text-heap">recv() → parse → send()</text>
+              <text x="707" y="132" text-anchor="middle" id="cppSvgWorkerState" class="cpp-node-sub">Listening :8080</text>
+            </g>
+
+            <!-- Bottom Row: Cost Breakdown Bar -->
+            <rect x="16" y="190" width="808" height="78" rx="12" class="cpp-zone cpp-zone--user" />
+            <text x="36" y="210" class="cpp-zone-label cpp-zone-label--user">COST BREAKDOWN BAR (EST. LATENCY SHARE)</text>
+            <rect x="34" y="220" width="772" height="22" rx="6" class="cpp-cost-track" />
+            <rect x="34" y="220" width="120" height="22" rx="4" id="cppSvgCostRealloc" class="cpp-cost-seg cpp-cost-seg--realloc" />
+            <rect x="154" y="220" width="380" height="22" id="cppSvgCostSyscall" class="cpp-cost-seg cpp-cost-seg--syscall" />
+            <rect x="534" y="220" width="272" height="22" rx="4" id="cppSvgCostMtu" class="cpp-cost-seg cpp-cost-seg--mtu" />
+
+            <!-- Cost Legend -->
+            <circle cx="42" cy="256" r="4" class="cpp-dot-realloc" />
+            <text x="52" y="260" id="cppSvgLegendRealloc" class="cpp-node-sub">Realloc / Copy</text>
+            <circle cx="290" cy="256" r="4" class="cpp-dot-syscall" />
+            <text x="300" y="260" id="cppSvgLegendSyscall" class="cpp-node-sub">Syscalls (recv/mmap)</text>
+            <circle cx="566" cy="256" r="4" class="cpp-dot-mtu" />
+            <text x="576" y="260" id="cppSvgLegendMtu" class="cpp-node-sub">Wire / MTU Overhead</text>
+          </svg>
+        </div>
+        <div class="cpp-metrics-row">
+          <div class="cpp-metric">Est. Latency<strong id="cppLatency">0.0 ms</strong></div>
+          <div class="cpp-metric">Active Clients<strong id="cppClientCount" class="link-emerald">3</strong></div>
+          <div class="cpp-metric">RX Queue<strong id="cppQueueDepth" class="link-copper">0 pkts</strong></div>
+          <div class="cpp-metric">Server Status<strong id="cppServerState" class="link-sky">Listening :8080</strong></div>
+        </div>
+        <div class="cpp-metrics-row cpp-summary-row" aria-label="Combined pipeline summary">
+          <div class="cpp-metric">Element Type<strong id="cppSumType">uint8_t (1B)</strong></div>
+          <div class="cpp-metric">Reallocs<strong id="cppSumReallocs">0</strong></div>
+          <div class="cpp-metric">OS Syscalls<strong id="cppSumSyscalls">0</strong></div>
+          <div class="cpp-metric">NIC MTU<strong id="cppSumMtu">1500B</strong></div>
+        </div>
+        <pre class="report-code report-code--muted">epoll_event events[1024];
+
+// Sleep until sockets are ready (no scanning idle clients)
+int ready = epoll_wait(epfd, events, 1024, -1);
+for (int i = 0; i &lt; ready; ++i) {
+    handle_client(events[i].data.fd); // recv() -&gt; parse -&gt; send()
+}</pre>
+        <p class="cpp-bridge">At 1M packets, latency isn't one bug—it is your type sizes, heap reallocations, MTU framing, and syscalls compounding together.</p>
+        <div class="cpp-step-nav">
+          <button type="button" class="game-btn" data-cpp-prev="kernel">← Back</button>
+          <span class="cpp-step-indicator">Step 5 of 5</span>
+          <button type="button" class="game-btn" data-cpp-next="types">↺ Start Over</button>
+        </div>
+      </div>
     </div>
+
     <div class="cpp-lesson-pane" id="cppLessonPane" aria-live="polite">
       <span class="cpp-lesson-badge" id="cppLessonBadge">Engineering Lesson</span>
       <div class="cpp-lesson-text" id="cppLessonText"></div>

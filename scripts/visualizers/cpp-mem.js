@@ -3,13 +3,19 @@
     // =========================================================
     (function initCppVisualizer() {
       const opsEl = document.getElementById("cppOps");
+      const opsSlotStackHeapEl = document.getElementById("cppOpsSlotStackHeap");
+      const opsSlotGrowthEl = document.getElementById("cppOpsSlotGrowth");
+      const heapBoxEl = document.getElementById("cppHeapBox");
+      const heapSlotStackHeapEl = document.getElementById("cppHeapSlotStackHeap");
+      const heapSlotGrowthEl = document.getElementById("cppHeapSlotGrowth");
       const refNoteEl = document.getElementById("cppRefNote");
+      const noteSlotStackHeapEl = document.getElementById("cppNoteSlotStackHeap");
+      const noteSlotGrowthEl = document.getElementById("cppNoteSlotGrowth");
       const stepDescEl = document.getElementById("cppStepDesc");
       const stackPtrEl = document.getElementById("cppStackPtr");
       const stackSizeEl = document.getElementById("cppStackSize");
       const stackElemsEl = document.getElementById("cppStackElems");
       const uniquePtrEl = document.getElementById("cppUniquePtr");
-      const widthRowEl = document.getElementById("cppWidthRow");
       const heapAddrEl = document.getElementById("cppHeapAddr");
       const heapStateEl = document.getElementById("cppHeapState");
       const capBarEl = document.getElementById("cppCapBar");
@@ -17,6 +23,28 @@
       const pagesEl = document.getElementById("cppPages");
       const copiedEl = document.getElementById("cppCopied");
       const latencyEl = document.getElementById("cppLatency");
+      const sumTypeEl = document.getElementById("cppSumType");
+      const sumReallocsEl = document.getElementById("cppSumReallocs");
+      const sumSyscallsEl = document.getElementById("cppSumSyscalls");
+      const sumMtuEl = document.getElementById("cppSumMtu");
+      const queueDepthEl = document.getElementById("cppQueueDepth");
+      const serverStateEl = document.getElementById("cppServerState");
+      const kernelSvg = document.getElementById("cppKernelSvg");
+      const svgMtuLabelEl = document.getElementById("cppSvgMtuLabel");
+      const burstSvg = document.getElementById("cppBurstSvg");
+      const svgQueueLabelEl = document.getElementById("cppSvgQueueLabel");
+      const svgQueueFillEl = document.getElementById("cppSvgQueueFill");
+      const svgWorkerStateEl = document.getElementById("cppSvgWorkerState");
+      const svgCostReallocEl = document.getElementById("cppSvgCostRealloc");
+      const svgCostSyscallEl = document.getElementById("cppSvgCostSyscall");
+      const svgCostMtuEl = document.getElementById("cppSvgCostMtu");
+      const svgLegendReallocEl = document.getElementById("cppSvgLegendRealloc");
+      const svgLegendSyscallEl = document.getElementById("cppSvgLegendSyscall");
+      const svgLegendMtuEl = document.getElementById("cppSvgLegendMtu");
+      const typesCodeEl = document.getElementById("cppTypesCode");
+      const typesAsmEl = document.getElementById("cppTypesAsm");
+      const typesAsmWidthEl = document.getElementById("cppTypesAsmWidth");
+      const typesAsmAlignEl = document.getElementById("cppTypesAsmAlign");
       const runScaleBtn = document.getElementById("cppRunScaleBtn");
       const resetBtn = document.getElementById("cppResetBtn");
       const lessonBadgeEl = document.getElementById("cppLessonBadge");
@@ -25,8 +53,6 @@
       const osSpecEl = document.getElementById("cppOsSpec");
       const nicOpsEl = document.getElementById("cppNicOps");
       const osSyscallsEl = document.getElementById("cppOsSyscalls");
-      const stackHeapViewEl = document.getElementById("cppStackHeapView");
-      const byteMapViewEl = document.getElementById("cppByteMapView");
       const byteUnitEl = document.getElementById("cppByteUnit");
       const byteRangeEl = document.getElementById("cppByteRange");
       const byteRowsEl = document.getElementById("cppByteRows");
@@ -34,11 +60,9 @@
       const glossaryTermEl = document.getElementById("cppGlossaryTerm");
       const glossaryBodyEl = document.getElementById("cppGlossaryBody");
       const glossaryCloseBtn = document.getElementById("cppGlossaryCloseBtn");
-      const flowCanvas = document.getElementById("cppFlowCanvas");
-      const fctx = flowCanvas.getContext("2d");
 
+      let activeTab = "types";
       let activeStl = "vector";
-      let activeMidView = "stackheap";
       let elemBits = 8;
       let scaleCount = 10;
       let mtuBytes = 1500;
@@ -51,8 +75,7 @@
       let bytesCopied = 0;
       let nicOps = 0;
       let osSyscalls = 0;
-      let flowPackets = [];
-      let lastFlowTime = performance.now();
+      let isBursting = false;
 
       const GLOSSARY_DEFS = {
         nic_mtu: {
@@ -114,9 +137,18 @@
       });
 
       document.addEventListener("click", (e) => {
-        const btn = e.target.closest(".glossary-term");
+        const btn = e.target.closest(".glossary-term, #cppKernelSvg [data-term]");
         if (btn && btn.dataset.term) {
           openGlossary(btn.dataset.term);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const target = e.target.closest("#cppKernelSvg [data-term]");
+        if (target && target.dataset.term) {
+          e.preventDefault();
+          openGlossary(target.dataset.term);
         }
       });
 
@@ -146,30 +178,104 @@
       };
 
       function fmtBytes(b) {
-        if (b >= 1e6) return `${(b / 1e6).toFixed(2)} MB`;
-        if (b >= 1e3) return `${(b / 1e3).toFixed(1)} KB`;
+        if (b >= 1024 * 1024) return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+        if (b >= 1024) return `${(b / 1024).toFixed(1)} KB`;
         return `${b} B`;
       }
 
-      function spawnFlow(fromIdx, toIdx, color, label) {
-        flowPackets.push({ from: fromIdx, to: toIdx, t: 0, color, label });
+      function updateKernelSvg() {
+        if (!kernelSvg) return;
+        kernelSvg.classList.toggle("is-mtu-64", mtuBytes === 64);
+        kernelSvg.classList.toggle("is-mtu-1500", mtuBytes === 1500);
+        kernelSvg.classList.toggle("is-mtu-9000", mtuBytes === 9000);
+        if (svgMtuLabelEl) svgMtuLabelEl.textContent = `${mtuBytes}B`;
       }
 
-      function resizeFlowCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = flowCanvas.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          flowCanvas.width = Math.round(rect.width * dpr);
-          flowCanvas.height = Math.round(rect.height * dpr);
-          fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      function updateBurstSvg() {
+        if (!burstSvg) return;
+        const isWarn = isBursting && scaleCount === 10000;
+        const isCrit = isBursting && scaleCount >= 1000000;
+        burstSvg.classList.toggle("is-bursting", isBursting);
+        burstSvg.classList.toggle("is-warn", isWarn);
+        burstSvg.classList.toggle("is-crit", isCrit);
+
+        if (svgQueueFillEl) {
+          const fillW = !isBursting ? (nicOps > 0 ? 28 : 0) : (isCrit ? 228 : (isWarn ? 156 : 56));
+          svgQueueFillEl.setAttribute("width", String(fillW));
+          svgQueueFillEl.classList.toggle("is-warn", isWarn);
+          svgQueueFillEl.classList.toggle("is-crit", isCrit);
         }
+        if (svgQueueLabelEl) {
+          svgQueueLabelEl.textContent = isBursting ? `${scaleCount.toLocaleString()} pkts` : (queueDepthEl ? queueDepthEl.textContent : "0 pkts");
+        }
+        if (svgWorkerStateEl && serverStateEl) {
+          svgWorkerStateEl.textContent = serverStateEl.textContent;
+        }
+
+        // Cost Breakdown Bar (total width = 772, starting x = 34)
+        const BAR_X = 34;
+        const BAR_W = 772;
+        const reallocWeight = Math.max(0.05, reallocs * 0.015 + bytesCopied / 8e6);
+        const syscallWeight = Math.max(0.08, (isBursting ? scaleCount : osSyscalls) * 0.0004);
+        const mtuFactor = mtuBytes === 64 ? 3.2 : (mtuBytes === 9000 ? 0.55 : 1.0);
+        const mtuWeight = Math.max(0.08, (isBursting ? scaleCount : Math.max(10, nicOps)) * 0.00025 * mtuFactor);
+        const total = reallocWeight + syscallWeight + mtuWeight;
+
+        const wRealloc = Math.round((reallocWeight / total) * BAR_W);
+        const wSyscall = Math.round((syscallWeight / total) * BAR_W);
+        const wMtu = Math.max(0, BAR_W - wRealloc - wSyscall);
+
+        if (svgCostReallocEl) {
+          svgCostReallocEl.setAttribute("x", String(BAR_X));
+          svgCostReallocEl.setAttribute("width", String(wRealloc));
+          svgCostReallocEl.classList.toggle("is-dominant", isBursting && wRealloc >= wSyscall && wRealloc >= wMtu);
+        }
+        if (svgCostSyscallEl) {
+          svgCostSyscallEl.setAttribute("x", String(BAR_X + wRealloc));
+          svgCostSyscallEl.setAttribute("width", String(wSyscall));
+          svgCostSyscallEl.classList.toggle("is-dominant", isBursting && wSyscall > wRealloc && wSyscall >= wMtu);
+        }
+        if (svgCostMtuEl) {
+          svgCostMtuEl.setAttribute("x", String(BAR_X + wRealloc + wSyscall));
+          svgCostMtuEl.setAttribute("width", String(wMtu));
+          svgCostMtuEl.classList.toggle("is-dominant", isBursting && wMtu > wRealloc && wMtu > wSyscall);
+        }
+
+        const pRealloc = Math.round((wRealloc / BAR_W) * 100);
+        const pSyscall = Math.round((wSyscall / BAR_W) * 100);
+        const pMtu = Math.max(0, 100 - pRealloc - pSyscall);
+        if (svgLegendReallocEl) svgLegendReallocEl.textContent = `Realloc / Copy (${pRealloc}%)`;
+        if (svgLegendSyscallEl) svgLegendSyscallEl.textContent = `Syscalls (${pSyscall}%)`;
+        if (svgLegendMtuEl) svgLegendMtuEl.textContent = `Wire / MTU (${pMtu}%)`;
       }
-      window.addEventListener("resize", resizeFlowCanvas);
-      onResizeCppHook = resizeFlowCanvas;
 
       function renderByteMap() {
-        // 8 rows x 16 cols = 128 cells (0x00 .. 0x7f), dynamically scaled to fit current scale/capacity
+        // 8 rows x 16 cols = 128 cells (0x00 .. 0x7f)
         const TOTAL_CELLS = 128;
+
+        // Tab 1 (Types & Bytes): compact 1 row x 16 cols (16 B) preview for 1 sample value (42) at 0x00
+        if (activeTab === "types") {
+          const elemBytes = elemBits / 8;
+          byteUnitEl.textContent = "1 cell = 1 B";
+          byteRangeEl.textContent = `Byte offsets 0x00–0x0f (16 B shown) · uint${elemBits}_t uses ${elemBytes} B`;
+
+          let html = `<div class="cpp-byte-row"><span class="cpp-byte-addr">0x00</span>`;
+          for (let c = 0; c < 16; c++) {
+            const addrHex = `0x${c.toString(16).padStart(2, "0")}`;
+            let cls = "cpp-byte-cell";
+            let role = "Unused";
+            if (c < elemBytes) {
+              cls += " is-used";
+              role = `uint${elemBits}_t = 42 (byte ${c + 1} of ${elemBytes})`;
+            }
+            html += `<span class="${cls}" title="${addrHex} • ${role}"></span>`;
+          }
+          html += `</div>`;
+          byteRowsEl.innerHTML = html;
+          return;
+        }
+
+        // Other tabs: dynamically scaled to fit current scale/capacity
         const maxNeeded = Math.max(bufCap, scaleCount * mtuBytes, 128);
         let cellBytes = 1;
         if (maxNeeded > 128 * 1024 * 64) cellBytes = 1048576; // 1 MB
@@ -220,62 +326,155 @@
         byteRowsEl.innerHTML = html;
       }
 
+      function setCppTab(tabId) {
+        activeTab = tabId;
+        document.querySelectorAll("#cppAppSection [data-cpp-tab]").forEach((btn) => {
+          const isMatch = btn.dataset.cppTab === tabId;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-selected", String(isMatch));
+        });
+        document.querySelectorAll("#cppAppSection [data-cpp-panel]").forEach((panel) => {
+          panel.classList.toggle("is-active", panel.dataset.cppPanel === tabId);
+        });
+
+        // Reparent shared controls between Tab 2 (unique_ptr) and Tab 3 (vector) with zero duplicate IDs
+        if (tabId === "stack-heap") {
+          activeStl = "unique_ptr";
+          if (opsEl && opsSlotStackHeapEl && opsEl.parentElement !== opsSlotStackHeapEl) {
+            opsSlotStackHeapEl.appendChild(opsEl);
+          }
+          if (heapBoxEl && heapSlotStackHeapEl && heapBoxEl.parentElement !== heapSlotStackHeapEl) {
+            heapSlotStackHeapEl.appendChild(heapBoxEl);
+          }
+          if (refNoteEl && noteSlotStackHeapEl && refNoteEl.parentElement !== noteSlotStackHeapEl) {
+            noteSlotStackHeapEl.appendChild(refNoteEl);
+          }
+        } else if (tabId === "growth") {
+          activeStl = "vector";
+          if (opsEl && opsSlotGrowthEl && opsEl.parentElement !== opsSlotGrowthEl) {
+            opsSlotGrowthEl.appendChild(opsEl);
+          }
+          if (heapBoxEl && heapSlotGrowthEl && heapBoxEl.parentElement !== heapSlotGrowthEl) {
+            heapSlotGrowthEl.appendChild(heapBoxEl);
+          }
+          if (refNoteEl && noteSlotGrowthEl && refNoteEl.parentElement !== noteSlotGrowthEl) {
+            noteSlotGrowthEl.appendChild(refNoteEl);
+          }
+        }
+        renderCppUI();
+      }
+
+      const TYPE_DETAILS = {
+        8: {
+          max: "255",
+          ptrSize: "BYTE PTR",
+          unit: "byte",
+          offset: "[rbp-1]",
+          offsetDesc: "rbp - 1",
+          alignNote: "A 1-byte value has 1-byte alignment, so it can start at any byte address—here <code>[rbp-1]</code>."
+        },
+        16: {
+          max: "65,535",
+          ptrSize: "WORD PTR",
+          unit: "word",
+          offset: "[rbp-2]",
+          offsetDesc: "rbp - 2",
+          alignNote: "A 2-byte value is aligned to a 2-byte boundary (an even address) so the CPU can read it cleanly in one access—here <code>[rbp-2]</code>."
+        },
+        32: {
+          max: "4,294,967,295",
+          ptrSize: "DWORD PTR",
+          unit: "doubleword",
+          offset: "[rbp-4]",
+          offsetDesc: "rbp - 4",
+          alignNote: "A 4-byte value is aligned to a 4-byte boundary so its starting address is a multiple of 4—here <code>[rbp-4]</code>."
+        },
+        64: {
+          max: "18,446,744,073,709,551,615",
+          ptrSize: "QWORD PTR",
+          unit: "quadword",
+          offset: "[rbp-8]",
+          offsetDesc: "rbp - 8",
+          alignNote: "An 8-byte value is aligned to an 8-byte boundary so its starting address is a multiple of 8—here <code>[rbp-8]</code>."
+        }
+      };
+
+      function updateTypesSnippets() {
+        const info = TYPE_DETAILS[elemBits] || TYPE_DETAILS[8];
+        const elemBytes = elemBits / 8;
+        const byteLabel = elemBytes === 1 ? "byte" : "bytes";
+        if (typesCodeEl) {
+          typesCodeEl.textContent =
+            `uint${elemBits}_t val = 42; // ${elemBytes} ${byteLabel} (range: 0 to ${info.max})\n` +
+            `static_assert(sizeof(val) == ${elemBytes});`;
+        }
+        if (typesAsmEl) {
+          typesAsmEl.textContent =
+            `mov ${info.ptrSize} ${info.offset}, 42   # write ${elemBytes} ${byteLabel} (${info.ptrSize}) at ${info.offsetDesc}`;
+        }
+        if (typesAsmWidthEl) {
+          typesAsmWidthEl.innerHTML =
+            `<strong>Instruction width:</strong> For <code>uint${elemBits}_t</code>, the operand size <code>${info.ptrSize}</code> tells the CPU to write ${elemBytes} ${byteLabel} (${elemBits} bits, called a <em>${info.unit}</em>).`;
+        }
+        if (typesAsmAlignEl) {
+          typesAsmAlignEl.innerHTML = `<strong>Memory alignment:</strong> ${info.alignNote}`;
+        }
+      }
+
       function renderCppUI(noteOverride) {
         const doc = STL_DOCS[activeStl];
         const elemBytes = elemBits / 8;
-        const vecTab = document.querySelector(".cpp-subtab[data-stl='vector']");
-        if (vecTab) vecTab.textContent = `std::vector<uint${elemBits}_t>`;
 
-        document.querySelectorAll(".cpp-subtab[data-stl]").forEach((el) => {
-          el.classList.toggle("is-active", el.dataset.stl === activeStl);
-        });
-        document.querySelectorAll(".cpp-midtab").forEach((el) => {
-          el.classList.toggle("is-active", el.dataset.midview === activeMidView);
-        });
-        stackHeapViewEl.classList.toggle("is-hidden", activeMidView !== "stackheap");
-        byteMapViewEl.classList.toggle("is-hidden", activeMidView !== "bytemap");
-        if (widthRowEl) widthRowEl.style.display = activeStl === "vector" ? "flex" : "none";
-        document.querySelectorAll(".cpp-width-btn").forEach((el) => {
+        document.querySelectorAll("#cppAppSection .cpp-width-btn").forEach((el) => {
           el.classList.toggle("is-active", Number(el.dataset.bits) === elemBits);
         });
-        document.querySelectorAll(".cpp-scale-btn:not(.cpp-mtu-btn):not(.cpp-width-btn)").forEach((el) => {
+        document.querySelectorAll("#cppAppSection .cpp-scale-btn:not(.cpp-mtu-btn):not(.cpp-width-btn)").forEach((el) => {
           el.classList.toggle("is-active", Number(el.dataset.scale) === scaleCount);
         });
-        document.querySelectorAll(".cpp-mtu-btn").forEach((el) => {
+        document.querySelectorAll("#cppAppSection .cpp-mtu-btn").forEach((el) => {
           el.classList.toggle("is-active", Number(el.dataset.mtu) === mtuBytes);
         });
 
-        opsEl.innerHTML = doc.ops.map((op) =>
-          `<button type="button" class="cpp-op-btn" data-op="${op.id}">${op.label}</button>`
-        ).join("");
+        if (opsEl) {
+          opsEl.innerHTML = doc.ops.map((op) =>
+            `<button type="button" class="cpp-op-btn" data-op="${op.id}">${op.label}</button>`
+          ).join("");
 
-        opsEl.querySelectorAll(".cpp-op-btn").forEach((btn) => {
-          btn.addEventListener("click", () => runOp(btn.dataset.op));
-        });
+          opsEl.querySelectorAll(".cpp-op-btn").forEach((btn) => {
+            btn.addEventListener("click", () => runOp(btn.dataset.op));
+          });
+        }
 
-        refNoteEl.innerHTML = noteOverride || doc.note;
+        if (refNoteEl) refNoteEl.innerHTML = noteOverride || doc.note;
         const addrHex = `0x${heapAddr.toString(16)}`;
-        stackPtrEl.textContent = bufCap > 0 ? addrHex : "nullptr";
+        if (stackPtrEl) stackPtrEl.textContent = bufCap > 0 ? addrHex : "nullptr";
         const elemCount = Math.floor(bufSize / elemBytes);
-        stackSizeEl.textContent = `${fmtBytes(bufSize)} / ${fmtBytes(bufCap)}`;
+        if (stackSizeEl) stackSizeEl.textContent = `${fmtBytes(bufSize)} / ${fmtBytes(bufCap)}`;
         if (stackElemsEl) stackElemsEl.textContent = `${elemCount.toLocaleString()} × uint${elemBits}_t (${elemBytes}B)`;
-        uniquePtrEl.textContent = uniqueAddr ? `0x${uniqueAddr.toString(16)}` : "nullptr";
-        heapAddrEl.textContent = bufCap > 0 ? addrHex : "unallocated";
-        heapStateEl.textContent = bufCap > 0 ? `${Math.round((bufSize / bufCap) * 100)}% used` : "empty";
-        capBarEl.style.width = bufCap > 0 ? `${Math.min(100, (bufSize / bufCap) * 100)}%` : "0%";
+        if (uniquePtrEl) uniquePtrEl.textContent = uniqueAddr ? `0x${uniqueAddr.toString(16)}` : "nullptr";
+        if (heapAddrEl) heapAddrEl.textContent = bufCap > 0 ? addrHex : "unallocated";
+        if (heapStateEl) heapStateEl.textContent = bufCap > 0 ? `${Math.round((bufSize / bufCap) * 100)}% used` : "empty";
+        if (capBarEl) capBarEl.style.width = bufCap > 0 ? `${Math.min(100, (bufSize / bufCap) * 100)}%` : "0%";
 
         const pages = Math.ceil(bufCap / 4096);
         const latencyMs = (reallocs * 0.015 + bytesCopied / 8e6 + osSyscalls * 0.0004).toFixed(2);
-        reallocsEl.textContent = String(reallocs);
-        pagesEl.textContent = String(pages);
-        copiedEl.textContent = fmtBytes(bytesCopied);
-        latencyEl.textContent = `${latencyMs} ms`;
-        nicSpecEl.textContent = `${mtuBytes}B • 2048 desc`;
-        osSpecEl.textContent = `4096B • ${mtuBytes > 4096 ? Math.ceil(mtuBytes / 4096) + " pg/pkt" : "256B hdr"}`;
-        nicOpsEl.textContent = nicOps.toLocaleString();
-        osSyscallsEl.textContent = osSyscalls.toLocaleString();
+        if (reallocsEl) reallocsEl.textContent = String(reallocs);
+        if (pagesEl) pagesEl.textContent = String(pages);
+        if (copiedEl) copiedEl.textContent = fmtBytes(bytesCopied);
+        if (latencyEl) latencyEl.textContent = `${latencyMs} ms`;
+        if (nicSpecEl) nicSpecEl.textContent = `${mtuBytes}B • 2048 desc`;
+        if (osSpecEl) osSpecEl.textContent = `4096B • ${mtuBytes > 4096 ? Math.ceil(mtuBytes / 4096) + " pg/pkt" : "256B hdr"}`;
+        if (nicOpsEl) nicOpsEl.textContent = nicOps.toLocaleString();
+        if (osSyscallsEl) osSyscallsEl.textContent = osSyscalls.toLocaleString();
+        if (sumTypeEl) sumTypeEl.textContent = `uint${elemBits}_t (${elemBytes}B)`;
+        if (sumReallocsEl) sumReallocsEl.textContent = String(reallocs);
+        if (sumSyscallsEl) sumSyscallsEl.textContent = osSyscalls.toLocaleString();
+        if (sumMtuEl) sumMtuEl.textContent = `${mtuBytes}B`;
 
-        renderByteMap();
+        if (byteRowsEl && byteUnitEl && byteRangeEl) renderByteMap();
+        updateTypesSnippets();
+        updateKernelSvg();
+        updateBurstSvg();
         updateLesson(pages);
       }
 
@@ -284,10 +483,39 @@
       }
 
       function updateLesson(pages) {
+        if (!lessonBadgeEl || !lessonTextEl) return;
         const scaleLabel = scaleCount.toLocaleString();
         const neededBytes = fmtBytes(scaleCount * mtuBytes);
         const reserved = bufCap >= scaleCount * mtuBytes;
         const mtuLabel = mtuBytes === 9000 ? "9000B Jumbo" : `${mtuBytes}B`;
+
+        if (lastAction === "init") {
+          if (activeTab === "types") {
+            lessonBadgeEl.textContent = `Step 1 • uint${elemBits}_t (${elemBits / 8}B)`;
+            lessonTextEl.innerHTML = `<strong>Fixed-Width Integers:</strong> Switching from <code>uint8_t</code> to <code>uint64_t</code> multiplies every element by <strong>8×</strong>. A single value's byte width sets how fast buffers fill up.`;
+            return;
+          }
+          if (activeTab === "stack-heap") {
+            lessonBadgeEl.textContent = "Step 2 • Stack vs. Heap";
+            lessonTextEl.innerHTML = `<strong>${gt("raii", "RAII")} Ownership:</strong> The Stack holds small fixed handles (<code>unique_ptr</code> = 8B); the Heap holds payload bytes. Moving the handle transfers 8 bytes—zero ${gt("memcpy", "memcpy")}.`;
+            return;
+          }
+          if (activeTab === "growth") {
+            lessonBadgeEl.textContent = `Step 3 • vector Growth`;
+            lessonTextEl.innerHTML = `<strong>Contiguous Buffers:</strong> When <code>std::vector</code> runs out of capacity, it allocates a 2× Heap block, ${gt("memcpy", "copies")} old bytes, and asks the OS for ${gt("os_page", "4KB pages")}. Try <code>reserve()</code> first.`;
+            return;
+          }
+          if (activeTab === "kernel") {
+            lessonBadgeEl.textContent = `Step 4 • ${mtuLabel} Boundary`;
+            lessonTextEl.innerHTML = `<strong>Kernel → User Copy:</strong> Click any highlighted term above to inspect ${gt("nic_mtu", "NIC MTU")}, ${gt("rx_ring", "RX Ring")}, ${gt("sk_buff", "sk_buff")}, or ${gt("os_syscall", "OS Syscalls")}. Larger MTUs mean fewer boundary crossings per MB.`;
+            return;
+          }
+          if (activeTab === "burst") {
+            lessonBadgeEl.textContent = `Step 5 • ${scaleLabel} × ${mtuLabel}`;
+            lessonTextEl.innerHTML = `<strong>Ready for Burst:</strong> Click <code>Run Scale Burst</code> to combine your chosen type (<code>uint${elemBits}_t</code>), heap reservation, ${gt("os_syscall", "syscalls")}, and ${gt("nic_mtu", "MTU")} at <code>${scaleLabel}</code> packets.`;
+            return;
+          }
+        }
 
         if (activeStl === "vector") {
           lessonBadgeEl.textContent = `vector<uint${elemBits}_t> • ${scaleLabel} × ${mtuLabel}`;
@@ -344,13 +572,10 @@
             reallocs += 1;
             osSyscalls += 1;
             stepDescEl.textContent = `Realloc #${reallocs}: OS mapped ${fmtBytes(bufCap)} -> copied ${fmtBytes(bufSize)}`;
-            spawnFlow(1, 2, "#fdba74", "mmap+copy");
           } else {
             stepDescEl.textContent = `NIC (${mtuBytes}B) -> OS sk_buff -> Heap (${fmtBytes(bufSize + addBytes)})`;
           }
           bufSize += addBytes;
-          spawnFlow(0, 1, "#93c5fd", `NIC ${mtuBytes}B`);
-          spawnFlow(1, 2, "#86efac", `${mtuBytes}B`);
         } else if (opId === "reserve") {
           const needed = scaleCount * mtuBytes;
           if (needed > bufCap) {
@@ -359,7 +584,6 @@
             heapAddr += 0x2000;
             reallocs += 1;
             osSyscalls += 1;
-            spawnFlow(1, 2, "#86efac", `reserve(${fmtBytes(needed)})`);
           }
           stepDescEl.textContent = `Pre-reserved ${fmtBytes(bufCap)} (${Math.ceil(bufCap / 4096)} OS pages) — 0 future reallocs`;
         } else if (opId === "resize") {
@@ -374,7 +598,6 @@
           bufSize = needed;
           osSyscalls += Math.ceil(needed / 4096);
           stepDescEl.textContent = `resize(${scaleCount.toLocaleString()}): committed ${fmtBytes(bufSize)} across ${Math.ceil(bufCap / 4096)} OS pages`;
-          spawnFlow(3, 2, "#93c5fd", "zero-init");
         } else if (opId === "shrink") {
           if (bufCap > bufSize) {
             bytesCopied += bufSize;
@@ -382,7 +605,6 @@
             if (bufCap > 0) heapAddr += 0x1000;
             reallocs += 1;
             osSyscalls += 1;
-            spawnFlow(2, 1, "#fdba74", "free excess");
           }
           stepDescEl.textContent = `shrink_to_fit(): capacity tightened to ${fmtBytes(bufCap)}`;
         } else if (opId === "move_vec") {
@@ -395,35 +617,28 @@
           bufCap = 0;
           heapAddr += 0x1000;
           stepDescEl.textContent = `std::move(buf) -> unique_ptr 0x${uniqueAddr.toString(16)} (O(1) 24B Stack move)`;
-          spawnFlow(3, 2, "#fde047", "move buf");
         } else if (opId === "clear") {
           bufSize = 0;
           stepDescEl.textContent = "buf.clear(): size=0, capacity kept in Heap (zero OS syscalls)";
         } else if (opId === "make") {
           uniqueAddr = (uniqueAddr || 0x55c000) + 0x40;
           stepDescEl.textContent = `std::make_unique<Packet>(${mtuBytes}B) -> 0x${uniqueAddr.toString(16)}`;
-          spawnFlow(3, 2, "#86efac", `${mtuBytes}B Pkt`);
         } else if (opId === "get") {
           if (!uniqueAddr) uniqueAddr = 0x55c040;
           osSyscalls += 1;
           stepDescEl.textContent = `pkt.get() -> borrowed 0x${uniqueAddr.toString(16)} for OS send() without moving ownership`;
-          spawnFlow(2, 1, "#93c5fd", "borrow*");
         } else if (opId === "swap") {
           uniqueAddr = uniqueAddr ? (uniqueAddr ^ 0x80) : 0x55c0c0;
           stepDescEl.textContent = `pkt.swap(other) -> O(1) 8B Stack pointer swap to 0x${uniqueAddr.toString(16)}`;
-          spawnFlow(3, 2, "#86efac", "swap 8B");
         } else if (opId === "release") {
           const oldAddr = uniqueAddr ? `0x${uniqueAddr.toString(16)}` : "0x55c040";
           uniqueAddr = null;
           stepDescEl.textContent = `pkt.release() -> yielded raw ${oldAddr} (Stack=nullptr, Heap still live)`;
-          spawnFlow(3, 1, "#ef4444", "raw*");
         } else if (opId === "move") {
           if (!uniqueAddr) uniqueAddr = 0x55c040;
           nicOps += 1;
           osSyscalls += 1;
           stepDescEl.textContent = `std::move(pkt): zero-copy 8B pointer -> OS socket send(${mtuBytes}B)`;
-          spawnFlow(3, 1, "#fde047", "8B move");
-          spawnFlow(1, 0, "#fdba74", `NIC ${mtuBytes}B`);
           uniqueAddr = null;
         } else if (opId === "reset") {
           uniqueAddr = null;
@@ -434,6 +649,7 @@
 
       function runScaleBurst() {
         lastAction = "burst";
+        isBursting = true;
         const needed = scaleCount * mtuBytes;
         const wasReserved = bufCap >= needed;
         nicOps += scaleCount;
@@ -441,8 +657,6 @@
         if (wasReserved) {
           bufSize = needed;
           stepDescEl.textContent = `Scale ${scaleCount.toLocaleString()} × ${mtuBytes}B (Reserved): 0 extra reallocs!`;
-          spawnFlow(0, 1, "#86efac", "DMA");
-          spawnFlow(1, 2, "#86efac", "zero-realloc");
         } else {
           let cap = Math.max(2048, bufCap);
           let sz = bufSize;
@@ -463,278 +677,75 @@
           osSyscalls += addedReallocs;
           bytesCopied += addedCopy;
           stepDescEl.textContent = `Scale ${scaleCount.toLocaleString()} × ${mtuBytes}B: ${addedReallocs} reallocs, ${fmtBytes(addedCopy)} copied!`;
-          spawnFlow(0, 1, "#fdba74", "burst");
-          spawnFlow(1, 2, "#ef4444", `${addedReallocs} reallocs`);
+        }
+        if (queueDepthEl) queueDepthEl.textContent = `${scaleCount.toLocaleString()} pkts`;
+        if (serverStateEl) {
+          serverStateEl.textContent = wasReserved ? "epoll_wait :8080 (Optimal)" : (reallocs > 4 ? "Backpressure (Reallocs)" : "Burst complete :8080");
         }
         renderCppUI();
       }
 
-      document.querySelectorAll(".cpp-subtab[data-stl]").forEach((tab) => {
+      document.querySelectorAll("#cppAppSection [data-cpp-tab]").forEach((tab) => {
         tab.addEventListener("click", () => {
-          activeStl = tab.dataset.stl;
-          lastAction = "init";
-          renderCppUI();
+          setCppTab(tab.dataset.cppTab);
         });
       });
 
-      document.querySelectorAll(".cpp-midtab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          activeMidView = tab.dataset.midview;
-          renderCppUI();
+      document.querySelectorAll("#cppAppSection [data-cpp-prev]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setCppTab(btn.dataset.cppPrev);
         });
       });
 
-      document.querySelectorAll(".cpp-width-btn").forEach((btn) => {
+      document.querySelectorAll("#cppAppSection [data-cpp-next]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setCppTab(btn.dataset.cppNext);
+        });
+      });
+
+      document.querySelectorAll("#cppAppSection .cpp-width-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           elemBits = Number(btn.dataset.bits);
           renderCppUI();
         });
       });
 
-      document.querySelectorAll(".cpp-scale-btn:not(.cpp-mtu-btn):not(.cpp-width-btn)").forEach((btn) => {
+      document.querySelectorAll("#cppAppSection .cpp-scale-btn:not(.cpp-mtu-btn):not(.cpp-width-btn)").forEach((btn) => {
         btn.addEventListener("click", () => {
           scaleCount = Number(btn.dataset.scale);
           renderCppUI();
         });
       });
 
-      document.querySelectorAll(".cpp-mtu-btn").forEach((btn) => {
+      document.querySelectorAll("#cppAppSection .cpp-mtu-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           mtuBytes = Number(btn.dataset.mtu);
           renderCppUI();
         });
       });
 
-      runScaleBtn.addEventListener("click", runScaleBurst);
+      if (runScaleBtn) runScaleBtn.addEventListener("click", runScaleBurst);
 
-      resetBtn.addEventListener("click", () => {
-        lastAction = "init";
-        bufSize = 0;
-        bufCap = 0;
-        heapAddr = 0x55a000;
-        uniqueAddr = null;
-        reallocs = 0;
-        bytesCopied = 0;
-        nicOps = 0;
-        osSyscalls = 0;
-        flowPackets = [];
-        stepDescEl.textContent = "std::vector<uint8_t> + std::unique_ptr<Packet>";
-        renderCppUI();
-      });
-
-      function drawFlow(now) {
-        const dt = Math.min(0.05, (now - lastFlowTime) / 1000);
-        lastFlowTime = now;
-
-        if (activeInnerApp === "cpp") {
-          const w = flowCanvas.clientWidth;
-          const h = flowCanvas.clientHeight;
-          if (w && h) {
-            fctx.clearRect(0, 0, w, h);
-
-            const nodes = [
-              { x: w * 0.14, y: h * 0.5, label: "NIC / Net", color: "#fdba74" },
-              { x: w * 0.38, y: h * 0.5, label: "OS Kernel", sub: "sk_buff", color: "#93c5fd" },
-              { x: w * 0.64, y: h * 0.5, label: "User Heap", sub: fmtBytes(bufCap), color: "#86efac" },
-              { x: w * 0.88, y: h * 0.5, label: "Stack Ptr", sub: uniqueAddr ? "owned" : "buf", color: "#e2e8f0" }
-            ];
-
-            // Connection lines
-            fctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
-            fctx.lineWidth = 2;
-            for (let i = 0; i < nodes.length - 1; i++) {
-              fctx.beginPath();
-              fctx.moveTo(nodes[i].x, nodes[i].y);
-              fctx.lineTo(nodes[i + 1].x, nodes[i + 1].y);
-              fctx.stroke();
-            }
-
-            // Nodes
-            nodes.forEach((n) => {
-              fctx.beginPath();
-              fctx.roundRect(n.x - 42, n.y - 26, 84, 52, 10);
-              fctx.fillStyle = "rgba(20, 28, 36, 0.9)";
-              fctx.fill();
-              fctx.strokeStyle = n.color;
-              fctx.lineWidth = 1.5;
-              fctx.stroke();
-
-              fctx.fillStyle = "#f8fafc";
-              fctx.font = "700 10px sans-serif";
-              fctx.textAlign = "center";
-              fctx.fillText(n.label, n.x, n.y - 3);
-              if (n.sub) {
-                fctx.fillStyle = n.color;
-                fctx.font = "10px monospace";
-                fctx.fillText(n.sub, n.x, n.y + 13);
-              }
-            });
-
-            // Animated packets
-            for (let i = flowPackets.length - 1; i >= 0; i--) {
-              const p = flowPackets[i];
-              p.t += dt * 1.4;
-              if (p.t >= 1) {
-                flowPackets.splice(i, 1);
-                continue;
-              }
-              const a = nodes[p.from];
-              const b = nodes[p.to];
-              const px = a.x + (b.x - a.x) * p.t;
-              const py = a.y + (b.y - a.y) * p.t - Math.sin(p.t * Math.PI) * 24;
-
-              fctx.beginPath();
-              fctx.arc(px, py, 6, 0, Math.PI * 2);
-              fctx.fillStyle = p.color;
-              fctx.fill();
-
-              fctx.fillStyle = "#f8fafc";
-              fctx.font = "700 9px monospace";
-              fctx.fillText(p.label, px, py - 10);
-            }
-          }
-        }
-        requestAnimationFrame(drawFlow);
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          lastAction = "init";
+          isBursting = false;
+          bufSize = 0;
+          bufCap = 0;
+          heapAddr = 0x55a000;
+          uniqueAddr = null;
+          reallocs = 0;
+          bytesCopied = 0;
+          nicOps = 0;
+          osSyscalls = 0;
+          if (queueDepthEl) queueDepthEl.textContent = "0 pkts";
+          if (serverStateEl) serverStateEl.textContent = "Listening :8080";
+          if (stepDescEl) stepDescEl.textContent = "std::vector<uint8_t> + std::unique_ptr<Packet>";
+          renderCppUI();
+        });
       }
 
-      // Live Concurrent Clients <-> C++ epoll Server Animation
-      const clientsCanvas = document.getElementById("cppClientsCanvas");
-      const cctx = clientsCanvas.getContext("2d");
-      const queueDepthEl = document.getElementById("cppQueueDepth");
-      const serverStateEl = document.getElementById("cppServerState");
-      const clientPackets = [];
-      let clientSpawnTimer = 0;
-
-      function resizeClientsCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = clientsCanvas.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          clientsCanvas.width = Math.round(rect.width * dpr);
-          clientsCanvas.height = Math.round(rect.height * dpr);
-          cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-      }
-      window.addEventListener("resize", resizeClientsCanvas);
-      const prevCppResize = onResizeCppHook;
-      onResizeCppHook = () => {
-        if (prevCppResize) prevCppResize();
-        resizeClientsCanvas();
-      };
-
-      function drawClientsLoop(now) {
-        if (activeInnerApp === "cpp") {
-          const w = clientsCanvas.clientWidth;
-          const h = clientsCanvas.clientHeight;
-          if (w && h) {
-            cctx.clearRect(0, 0, w, h);
-
-            const clients = [
-              { x: w * 0.12, y: h * 0.22, label: "Client 10.0.0.12", color: "#93c5fd" },
-              { x: w * 0.12, y: h * 0.50, label: "Client 10.0.0.27", color: "#86efac" },
-              { x: w * 0.12, y: h * 0.78, label: "Client 10.0.0.44", color: "#fdba74" }
-            ];
-            const epollNode = { x: w * 0.48, y: h * 0.5, label: "C++ epoll() Loop", sub: `cap ${fmtBytes(bufCap)}` };
-            const workerNode = { x: w * 0.84, y: h * 0.5, label: "Process & Reply", sub: uniqueAddr ? "zero-copy send()" : "parse -> send()" };
-
-            // Spawn steady client traffic
-            clientSpawnTimer -= 0.016;
-            if (clientSpawnTimer <= 0) {
-              const cIdx = Math.floor(Math.random() * clients.length);
-              clientPackets.push({
-                fromIdx: cIdx,
-                phase: 0, // 0: client->epoll, 1: epoll->worker, 2: reply->client
-                t: 0,
-                color: clients[cIdx].color
-              });
-              clientSpawnTimer = scaleCount >= 10000 ? 0.16 : 0.42;
-            }
-
-            // Lines
-            cctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-            cctx.lineWidth = 1.5;
-            clients.forEach((c) => {
-              cctx.beginPath();
-              cctx.moveTo(c.x + 58, c.y);
-              cctx.lineTo(epollNode.x - 64, epollNode.y);
-              cctx.stroke();
-            });
-            cctx.beginPath();
-            cctx.moveTo(epollNode.x + 64, epollNode.y);
-            cctx.lineTo(workerNode.x - 58, workerNode.y);
-            cctx.stroke();
-
-            // Client boxes
-            clients.forEach((c) => {
-              cctx.beginPath();
-              cctx.roundRect(c.x - 58, c.y - 12, 116, 24, 6);
-              cctx.fillStyle = "rgba(20, 28, 36, 0.92)";
-              cctx.fill();
-              cctx.strokeStyle = c.color;
-              cctx.stroke();
-              cctx.fillStyle = "#f8fafc";
-              cctx.font = "600 10px monospace";
-              cctx.textAlign = "center";
-              cctx.fillText(c.label, c.x, c.y + 3);
-            });
-
-            // Server epoll & worker nodes
-            [epollNode, workerNode].forEach((n, idx) => {
-              cctx.beginPath();
-              cctx.roundRect(n.x - 64, n.y - 24, 128, 48, 10);
-              cctx.fillStyle = "rgba(18, 28, 38, 0.95)";
-              cctx.fill();
-              cctx.strokeStyle = idx === 0 ? "#86efac" : "#fde047";
-              cctx.lineWidth = 1.8;
-              cctx.stroke();
-              cctx.fillStyle = "#f8fafc";
-              cctx.font = "700 10px sans-serif";
-              cctx.fillText(n.label, n.x, n.y - 3);
-              cctx.fillStyle = idx === 0 ? "#86efac" : "#fde047";
-              cctx.font = "10px monospace";
-              cctx.fillText(n.sub, n.x, n.y + 12);
-            });
-
-            // Update & draw packets
-            const speedFactor = reallocs > 4 && bufCap < scaleCount * mtuBytes ? 0.014 : 0.028;
-            for (let i = clientPackets.length - 1; i >= 0; i--) {
-              const p = clientPackets[i];
-              p.t += speedFactor;
-              if (p.t >= 1) {
-                p.t = 0;
-                p.phase += 1;
-                if (p.phase > 2) {
-                  clientPackets.splice(i, 1);
-                  continue;
-                }
-              }
-              const cl = clients[p.fromIdx];
-              let ax, ay, bx, by;
-              if (p.phase === 0) {
-                ax = cl.x + 58; ay = cl.y; bx = epollNode.x - 64; by = epollNode.y;
-              } else if (p.phase === 1) {
-                ax = epollNode.x + 64; ay = epollNode.y; bx = workerNode.x - 58; by = workerNode.y;
-              } else {
-                ax = epollNode.x - 64; ay = epollNode.y; bx = cl.x + 58; by = cl.y;
-              }
-              const px = ax + (bx - ax) * p.t;
-              const py = ay + (by - ay) * p.t;
-              cctx.beginPath();
-              cctx.arc(px, py, 4.5, 0, Math.PI * 2);
-              cctx.fillStyle = p.phase === 2 ? "#fde047" : p.color;
-              cctx.fill();
-            }
-
-            if (queueDepthEl) queueDepthEl.textContent = `${clientPackets.length} pkts`;
-            if (serverStateEl) {
-              serverStateEl.textContent = reallocs > 4 ? "Backpressure (Reallocs)" : "epoll_wait :8080";
-            }
-          }
-        }
-        requestAnimationFrame(drawClientsLoop);
-      }
-
+      onResizeCppHook = null;
       renderCppUI();
-      requestAnimationFrame(drawFlow);
-      requestAnimationFrame(drawClientsLoop);
     })();
 

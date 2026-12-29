@@ -432,6 +432,19 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 18px rgba(96, 165, 250, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
+    /* In fullscreen marbles, hide utility dock unless synth music is actively playing */
+    body[class*="-fullscreen"] .utility-dock {
+      display: none;
+    }
+
+    body[class*="-fullscreen"] .utility-dock:has(#synthPlayBtn[aria-pressed="true"]) {
+      display: inline-flex;
+    }
+
+    body[class*="-fullscreen"] .utility-dock:has(#synthPlayBtn[aria-pressed="true"]) > :not(#synthWidget) {
+      display: none;
+    }
+
     .utility-dock-sep {
       width: 1px;
       height: 18px;
